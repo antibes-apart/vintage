@@ -184,6 +184,7 @@ function scanItems() {
       // Every shop item is sold directly by Cook & Collect unless info.json opts out
       // with "directSale": false. The enquiry Worker applies the same rule.
       directSale: info.directSale !== false,
+      ...(info.designerAttribution === 'unverified' ? {designerAttribution: 'unverified'} : {}),
       category: manualCategory || detectCategory(baseItem),
       sortPriority: parseSortPriority(info.sortPriority),
       sortBucket: getBucket({id: folder.name, title: info.title || folder.name}),
@@ -736,7 +737,7 @@ function itemHaystack(item) {
   return `${item.id} ${item.title}`.toLowerCase();
 }
 const isCousances = item => /cousances/.test(itemHaystack(item));
-const isDesignerPiece = item => /enzo[\s-]*mari|la[\s-]*mama|loewy|coquelle/.test(itemHaystack(item));
+const isDesignerPiece = item => item.designerAttribution !== 'unverified' && /enzo[\s-]*mari|la[\s-]*mama|loewy|coquelle/.test(itemHaystack(item));
 function brandKey(item) {
   const h = itemHaystack(item);
   if (/cousances/.test(h)) return 'cousances';
