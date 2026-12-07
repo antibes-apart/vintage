@@ -135,7 +135,8 @@ test('shop collection pages list only available pieces and link to existing page
   for (const file of shopFiles) {
     const html = read(file);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file} single h1`);
-    const ids = [...html.matchAll(/data-item-id="([^"]+)"/g)].map(m => m[1]);
+    // Only cards in the inventory count toward stock; editorial product links are separate.
+    const ids = [...html.matchAll(/<a\b[^>]*\bclass="[^"]*\bitem-card\b[^"]*"[^>]*\bdata-item-id="([^"]+)"/g)].map(m => m[1]);
     const collection = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
     assert.equal(ids.length, collection.mainEntity.numberOfItems, `${file} stock count`);
     ids.forEach(id => assert.ok(available.has(id), `${file}: ${id} is available`));
