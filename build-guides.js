@@ -45,6 +45,7 @@ const i18n = require('./i18n.js');
 
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
+const NL_GUIDE = require('./guide-pilot.json');
 
 /* ─── Guide registry ─── */
 // Order here is the display order on the Collector's Guides index.
@@ -670,6 +671,7 @@ function buildGuideIndex(locale) {
     .replace('{{footer}}', FOOTER)
     .replace('{{guideIndexHead}}', renderGuideIndexHead(locale.code, strings))
     .replace('{{guideIndexCards}}', renderGuideIndexCards(locale.code, base))
+    .replace('</main>', `<p class="guide-index-intro"><a href="../../${NL_GUIDE.route}" lang="nl" hreflang="nl">Cousances Doufeu herkennen en kiezen</a> (${locale.code === 'fr' ? 'en néerlandais' : 'in Dutch'})</p></main>`)
     .replace('</body>', `  ${trackScriptTag(base)}\n</body>`);
 
   const ctx = {
@@ -756,3 +758,10 @@ if (pendingImages.size) {
   console.log(`\n${pendingImages.size} image placeholder(s) awaiting original photography:`);
   [...pendingImages].sort().forEach(src => console.log(`  - ${src}`));
 }
+
+
+// Publish this informational Dutch route only when the separately reviewed release is approved.
+const nlGuide = tpl(NL_GUIDE.template).replace('{{nlPilotCanonical}}', SITE_URL + '/' + NL_GUIDE.route);
+const nlOut = path.join(__dirname, NL_GUIDE.route);
+fs.mkdirSync(path.dirname(nlOut), { recursive: true });
+fs.writeFileSync(nlOut, nlGuide);

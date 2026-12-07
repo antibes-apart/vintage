@@ -11,6 +11,7 @@ test('permanent bilingual shop routes survive stock cycles while unflagged facet
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
   fs.symlinkSync(path.join(root, 'templates'), path.join(fixture, 'templates'));
   fs.copyFileSync(path.join(root, 'i18n.js'), path.join(fixture, 'i18n.js'));
+  fs.copyFileSync(path.join(root, 'guide-pilot.json'), path.join(fixture, 'guide-pilot.json'));
   const generator = fs.readFileSync(path.join(root, 'build.js'), 'utf8');
   fs.writeFileSync(path.join(fixture, 'build.js'), generator.replace('const SHOP_CATEGORIES = [',
     "const SHOP_CATEGORIES = [{slug: 'fixture-facet', key: 'shopCousances', match: i => /Cousances|Facette/.test(i.title), guides: []},"));
