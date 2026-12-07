@@ -579,14 +579,14 @@ const en = {
   // confiturier case study. The Dehillerin guide only mentions it and links.
   // ══════════════════════════════════════════════════════════════════════
   guideMauvielDocTitle: 'Mauviel Vintage Copper Cookware: Marks, Construction & Identification | Cook & Collect',
-  guideMauvielMetaDesc: 'Identifying vintage Mauviel copper cookware \u2014 Mauviel and Made in France marks, Villedieu-les-Po\u00eales history, construction, and the manufacturer-versus-retailer question, through pieces from the Cook & Collect archive.',
+  guideMauvielMetaDesc: 'Read vintage Mauviel copper stamps on two sold archive pans. See what “Made in France” establishes and how to distinguish a maker’s mark from a retailer’s name.',
   guideMauvielOgTitle: 'Mauviel Vintage Copper Cookware: Marks, Construction & Identification',
   guideMauvielOgDesc: 'A collector\u2019s guide to vintage Mauviel copper, from Villedieu-les-Po\u00eales history to reading marks \u2014 including a confiturier carrying both Mauviel and E. Dehillerin references.',
   guideMauvielBreadcrumbGuides: 'Guides',
   guideMauvielBreadcrumbCurrent: 'Mauviel Vintage Copper Cookware',
   guideMauvielEyebrow: 'Mauviel \u00b7 Collector\u2019s Guide',
   guideMauvielH1: 'Mauviel Vintage Copper Cookware: Marks, Construction & Identification',
-  guideMauvielIntro: 'Mauviel is the most thoroughly documented of the Villedieu-les-Po\u00eales copper workshops, which makes a Mauviel mark unusually informative \u2014 and makes it unusually tempting to read more into it than it says. This guide works through what the mark establishes, what the company\u2019s own documented history does and does not allow us to infer, and how a second name on the same object changes the question. It draws on pieces previously sourced and examined by Cook & Collect, and forms part of our wider guide to <a href="vintage-french-copper-cookware.html">vintage French copper cookware</a>.',
+  guideMauvielIntro: 'Look first for the name stamped into the copper. On the sauté pan pictured below, “Mauviel” identifies the maker and “Made in France” gives the country of manufacture. A retailer’s name alone cannot establish who made a pan. The two sold pans in this guide show how to read those marks together.',
   guideMauvielNoteLabel: 'Collector\u2019s note',
   guideMauvielResearchLabel: 'Research in progress',
   guideMauvielArchiveNote: 'The objects in this guide have passed through our hands and are recorded here as research, not as stock. They are no longer available.',
