@@ -1311,6 +1311,7 @@ const en = {
   guideCastIronCousancesCaption: 'Cousances / Le Creuset casserole, model 16, 31 cm. Original Cook & Collect photography.',
   guideCastIronCousancesP1: 'Cousances takes its name from its foundry village, Cousances-les-Forges in the Meuse, in eastern France, where the company traded as Haut Fourneau et Fonderies de Cousances. It traces its foundry back to the sixteenth century: a company catalogue states that the works were founded in 1553, a date Le Creuset repeats.',
   guideCastIronCousancesP2: 'Le Creuset says it bought Cousances in 1957, and a 1990 court ruling shows that the company was a subsidiary of the Le Creuset group in the 1980s. The Cousances name now lives on in a Le Creuset range that revives designs the two makers shared.',
+  guideCastIronCousancesModele16Section: "",
 
   guideCastIronStaubAlt: 'Vintage Staub enamelled cast iron tealight food warmer',
   guideCastIronStaubCaption: 'Vintage Staub cast iron tealight food warmer. Original Cook & Collect photography.',
@@ -1326,6 +1327,11 @@ const en = {
   guideCastIronFontignacCaption: 'Vintage Fontignac cocotte, 31 cm. Original Cook & Collect photography.',
   guideCastIronFontignacP1: 'Fontignac was a cookware brand of the Fonderies Franco-Belges at Merville, in the Nord, a company founded in 1926 as a stove maker. In 2002 Staub took over its cookware business, sold under the Fontignac and Ménastyl names, together with the foundry, which now casts Staub cocottes.',
   guideCastIronFontignacP2: 'Zwilling listed Fontignac among its kitchen brands in 2017. When the Fontignac name was first used is not documented in any source we found, and dates given for it online are not reliable.',
+  guideCastIronFontignacCompareHeading: 'How to compare a vintage specimen',
+  guideCastIronFontignacCompareSpecimen: 'On our photographed oval cocotte, note the open handles, raised points under the lid and the knob. The approximate 31 cm is the length across the opening, excluding handles, not a round diameter.',
+  guideCastIronFontignacCompareManual: 'The Fontignac leaflet describes a Duroplast knob on its hands-free range and a metal knob on its self-basting range. This does not date our example or identify its knob material.',
+  guideCastIronFontignacCompareProduct: 'See the photographed cocotte',
+  guideCastIronFontignacCompareSource: 'Read the Fontignac leaflet',
 
   guideCastIronDescowareAlt: 'Vintage Descoware enamelled cast iron casserole in Flame orange-red',
   guideCastIronDescowareCaption: 'Vintage Descoware enamelled cast iron. Original Cook & Collect photography.',
@@ -2856,6 +2862,7 @@ const fr = {
   guideCastIronCousancesCaption: 'Cocotte Cousances / Le Creuset, modèle 16, 31 cm. Photographie originale Cook & Collect.',
   guideCastIronCousancesP1: 'Cousances tient son nom du village de sa fonderie, Cousances-les-Forges, dans la Meuse, où la société s’appelait Haut Fourneau et Fonderies de Cousances. Elle fait remonter sa fonderie au XVIe siècle : un catalogue de la société indique une usine fondée en 1553, date que reprend Le Creuset.',
   guideCastIronCousancesP2: 'Le Creuset indique avoir racheté Cousances en 1957, et un arrêt de 1990 montre que la société était une filiale du groupe Le Creuset dans les années 1980. Le nom Cousances survit aujourd’hui dans une gamme Le Creuset qui reprend des modèles communs aux deux maisons.',
+  guideCastIronCousancesModele16Section: "<section aria-labelledby=\"cousances-modele-16\"><h3 id=\"cousances-modele-16\">Cousances « 16 » : le numéro du couvercle ne mesure pas la cocotte</h3><p>Ces deux cocottes ovales portent le même marquage. Nous avons comparé les inscriptions sous les couvercles et les photos des cuves avec un ruban.</p><div class=\"comparison-cards\"><section><h4>Grise mouchetée</h4><p>Sous le couvercle : <strong>16 · COUSANCES · MADE IN FRANCE</strong>. Environ 31 cm d’après la photo du ruban, dans le sens de la longueur et hors anses.</p><p><a href=\"https://cookandcollect.eu/fr/collection/cousances-le-creuset-cast-iron-casserole-dish-mode.html\" rel=\"noreferrer\">Fiche et photographies d’origine</a></p></section><section><h4>Noire</h4><p>Sous le couvercle : <strong>16 · COUSANCES · MADE IN FRANCE</strong>. Environ 31 cm d’après la photo du ruban, dans le sens de la longueur et hors anses.</p><p><a href=\"https://cookandcollect.eu/fr/collection/le-creuset-cousances-cast-iron-casserole-dish-mode.html\" rel=\"noreferrer\">Fiche et photographies d’origine</a></p></section></div><p>Ce sont des lectures approximatives sur deux pièces. Elles ne donnent ni une contenance, ni une année de fabrication et ne prouvent pas que les couvercles sont interchangeables. Pour choisir un couvercle, mesurez le rebord où il repose, dans les deux sens.</p></section>",
 
   guideCastIronStaubAlt: 'Chauffe-plat Staub vintage en fonte émaillée pour bougies chauffe-plat',
   guideCastIronStaubCaption: 'Chauffe-plat Staub vintage en fonte pour bougies chauffe-plat. Photographie originale Cook & Collect.',
@@ -2871,6 +2878,11 @@ const fr = {
   guideCastIronFontignacCaption: 'Cocotte Fontignac vintage, 31 cm. Photographie originale Cook & Collect.',
   guideCastIronFontignacP1: 'Fontignac était une marque d’ustensiles de cuisine des Fonderies Franco-Belges, à Merville (Nord), une entreprise fondée en 1926 pour fabriquer des poêles. En 2002, Staub a repris son activité de poterie culinaire, vendue sous les marques Fontignac et Ménastyl, ainsi que la fonderie, qui coule aujourd’hui les cocottes Staub.',
   guideCastIronFontignacP2: 'Zwilling citait Fontignac parmi ses marques d’ustensiles de cuisine en 2017. La date d’apparition du nom Fontignac n’est documentée dans aucune source que nous avons trouvée, et les dates qui circulent en ligne ne sont pas fiables.',
+  guideCastIronFontignacCompareHeading: 'Comment comparer un exemplaire ancien ?',
+  guideCastIronFontignacCompareSpecimen: 'Sur notre cocotte ovale photographiée, observez les anses ajourées, les picots sous le couvercle et le bouton. Les 31 cm indiquent approximativement la longueur de l’ouverture hors anses, non un diamètre rond.',
+  guideCastIronFontignacCompareManual: 'La notice Fontignac distingue le bouton en Duroplast des cocottes mains-libres et le bouton métallique des auto-mijoteurs. Elle ne permet pas de dater notre cocotte ni d’identifier la matière de son bouton.',
+  guideCastIronFontignacCompareProduct: 'Voir la cocotte photographiée',
+  guideCastIronFontignacCompareSource: 'Consulter la notice Fontignac',
 
   guideCastIronDescowareAlt: 'Faitout Descoware vintage en fonte émaillée, dégradé Flame rouge orangé',
   guideCastIronDescowareCaption: 'Fonte émaillée Descoware vintage. Photographie originale Cook & Collect.',
