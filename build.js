@@ -1291,6 +1291,24 @@ function renderShopPage(cat, code) {
       <p>${escapeHtml(get('BuyerText'))}</p>
       <p>${list.length ? `<a href="#pieces-disponibles">${escapeHtml(get('BuyerStockLink'))}</a> · ` : ''}<a href="../shipping.html">${escapeHtml(get('BuyerShippingLink'))}</a></p>
     </section>` : '';
+  const fondueHeading = get('FondueSummary');
+  const fondueRows = fondueHeading ? [
+    ['vintage-le-creuset-fondue-bourguignonne-set-6420-c', '6420'],
+    ['vintage-le-creuset-fondue-set-complete-cast-iron-o', 'Boxed'],
+    ['vintage-le-creuset-paon-fondue-set-made-in-france', 'Paon'],
+  ].map(([id, key]) => {
+    const item = items.find(row => row.id === id);
+    if (!item) return '';
+    const label = escapeHtml(get(`Fondue${key}Label`));
+    const note = escapeHtml(get(`Fondue${key}Note`));
+    return `<li><a href="${itemHref(item, '../collection/')}" data-select-item data-item-id="${escapeHtml(item.id)}">${label}</a> : ${note}</li>`;
+  }).filter(Boolean) : [];
+  const fondueSection = fondueRows.length >= 2 ? `
+    <details class="shop-intro" id="comparer-services-fondue" data-list="category:fondue-comparison">
+      <summary>${escapeHtml(fondueHeading)}</summary>
+      <p>${escapeHtml(get('FondueNote'))}</p>
+      <ul>${fondueRows.join('')}</ul>
+    </details>` : '';
   const doufeuHeading = get('DoufeuHeading');
   const doufeuSection = doufeuHeading ? `
     <section class="shop-intro">
@@ -1346,7 +1364,7 @@ function renderShopPage(cat, code) {
     </div>
     <p class="collection-related-links">
       ${cat.guides.map(g => `<a href="../guides/${g.file}">${escapeHtml(strings[g.labelKey])}</a>`).join(' &middot; ')}
-    </p>${doufeuSection}${buyerSection}
+    </p>${doufeuSection}${buyerSection}${fondueSection}
     <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
