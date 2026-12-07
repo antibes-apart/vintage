@@ -1284,6 +1284,13 @@ function renderShopPage(cat, code) {
   const paragraphs = introKeys.map(get).filter(Boolean)
     .map(p => `<p>${p}</p>`).join('\n      ');
 
+  const buyerHeading = get('BuyerHeading');
+  const buyerSection = buyerHeading ? `
+    <section class="shop-intro">
+      <h2>${escapeHtml(buyerHeading)}</h2>
+      <p>${escapeHtml(get('BuyerText'))}</p>
+      <p>${list.length ? `<a href="#pieces-disponibles">${escapeHtml(get('BuyerStockLink'))}</a> · ` : ''}<a href="../shipping.html">${escapeHtml(get('BuyerShippingLink'))}</a></p>
+    </section>` : '';
   const doufeuHeading = get('DoufeuHeading');
   const doufeuSection = doufeuHeading ? `
     <section class="shop-intro">
@@ -1339,8 +1346,8 @@ function renderShopPage(cat, code) {
     </div>
     <p class="collection-related-links">
       ${cat.guides.map(g => `<a href="../guides/${g.file}">${escapeHtml(strings[g.labelKey])}</a>`).join(' &middot; ')}
-    </p>${doufeuSection}
-    <h2 class="shop-available-heading"${doufeuHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
+    </p>${doufeuSection}${buyerSection}
+    <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
     </div>${archiveSection}${archiveSlot}
