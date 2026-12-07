@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -18,12 +16,19 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
 
-  deploy:
+  build:
+    if: github.ref == 'refs/heads/main'
     needs: tests
+    # Keep environment-scoped site variables without creating a deployment.
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      deployment: false
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.package.outputs.name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -51,11 +56,30 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
+      - name: Name this build's artifact
+        id: package
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.package.outputs.name }}
           path: "."
 
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # A retry starts only this job and reuses the successful build's artifact.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
