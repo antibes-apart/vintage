@@ -1262,6 +1262,14 @@ function renderShopPage(cat, code) {
   const paragraphs = ['Intro1', 'Intro2', 'Intro3'].map(get).filter(Boolean)
     .map(p => `<p>${p}</p>`).join('\n      ');
 
+  const doufeuHeading = get('DoufeuHeading');
+  const doufeuSection = doufeuHeading ? `
+    <section class="shop-intro">
+        <h2>${escapeHtml(doufeuHeading)}</h2>
+        <p>${escapeHtml(get('DoufeuText'))}</p>
+        <p><a href="#pieces-disponibles">${escapeHtml(get('StockLink'))}</a> · <a href="../shipping.html">${escapeHtml(get('ShippingLink'))}</a></p>
+    </section>` : '';
+
   const langSwitchHTML = `<li class="lang-switch">
           <select onchange="location.href=this.value" aria-label="{{ariaLanguage}}">
             <option value="../../en/shop/${cat.slug}.html"${code === 'en' ? ' selected' : ''}>EN</option>
@@ -1309,8 +1317,8 @@ function renderShopPage(cat, code) {
     </div>
     <p class="collection-related-links">
       ${cat.guides.map(g => `<a href="../guides/${g.file}">${escapeHtml(strings[g.labelKey])}</a>`).join(' &middot; ')}
-    </p>
-    <h2 class="shop-available-heading">${escapeHtml(strings.shopAvailableHeading)} <span class="shop-count">(${list.length})</span></h2>
+    </p>${doufeuSection}
+    <h2 class="shop-available-heading"${doufeuHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(strings.shopAvailableHeading)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.noAvailable)}
     </div>
