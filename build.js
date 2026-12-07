@@ -748,13 +748,14 @@ function brandKey(item) {
 }
 
 /* ─── Shop collection landing pages: /en/shop/<slug>.html, /fr/shop/<slug>.html ───
-   One page per collection that has enough available pieces to be useful.
-   Below MIN_SHOP_ITEMS the page is not generated (no thin pages) and nothing
-   links to it; copper and champagne buckets are covered by their guides. */
+   The three bilingual editorial collections mapped in the SEO plan keep their
+   canonical paths across stock cycles. Unflagged categories retain the threshold. */
 const MIN_SHOP_ITEMS = 3;
 const SHOP_CATEGORIES = [
   {
     slug: 'vintage-le-creuset',
+    permanent: true,
+    alternatives: ['vintage-cousances', 'designer-cookware'],
     key: 'shopLeCreuset',
     match: isLeCreuset,
     guides: [
@@ -764,6 +765,8 @@ const SHOP_CATEGORIES = [
   },
   {
     slug: 'vintage-cousances',
+    permanent: true,
+    alternatives: ['vintage-le-creuset'],
     key: 'shopCousances',
     match: isCousances,
     guides: [
@@ -773,6 +776,8 @@ const SHOP_CATEGORIES = [
   },
   {
     slug: 'designer-cookware',
+    permanent: true,
+    alternatives: ['vintage-le-creuset'],
     key: 'shopDesigner',
     match: isDesignerPiece,
     guides: [
@@ -782,7 +787,7 @@ const SHOP_CATEGORIES = [
   }
 ];
 const shopCategoryItems = cat => items.filter(item => isPurchasable(item) && cat.match(item));
-const ACTIVE_SHOP_CATEGORIES = SHOP_CATEGORIES.filter(cat => shopCategoryItems(cat).length >= MIN_SHOP_ITEMS);
+const ACTIVE_SHOP_CATEGORIES = SHOP_CATEGORIES.filter(cat => cat.permanent || shopCategoryItems(cat).length >= MIN_SHOP_ITEMS);
 
 // The most specific shop collection an available item belongs to (designer > Cousances > Le Creuset).
 function shopCategoryFor(item) {
@@ -1231,8 +1236,8 @@ function renderShopPage(cat, code) {
   const list = shopCategoryItems(cat);
   const curatedHref = code === 'fr' ? '../curated-selection.html' : '../curatedselection';
   const legalHref = code === 'fr' ? '../mentions-legales.html' : '../legal-notice.html';
-  const docTitle = get('DocTitle');
-  const metaDesc = get('MetaDesc');
+  const docTitle = list.length ? get('DocTitle') : `${get('H1')} | Cook & Collect`;
+  const metaDesc = list.length ? get('MetaDesc') : `${get('EmptyIntro')} ${strings.shopEmptyStock}`;
   const firstCover = list.find(item => item.cover);
 
   const breadcrumbs = [
@@ -1258,8 +1263,24 @@ function renderShopPage(cat, code) {
     }
   };
 
-  const otherCats = ACTIVE_SHOP_CATEGORIES.filter(other => other.slug !== cat.slug);
-  const paragraphs = ['Intro1', 'Intro2', 'Intro3'].map(get).filter(Boolean)
+  const otherCats = ACTIVE_SHOP_CATEGORIES.filter(other =>
+    other !== cat && (list.length || cat.alternatives?.includes(other.slug)) && shopCategoryItems(other).length);
+  const moreLinks = otherCats.map(other => `<a href="${other.slug}.html">${escapeHtml(strings[`${other.key}LinkLabel`])}</a>`);
+  if (list.length) {
+    moreLinks.push(`<a href="../index.html">${escapeHtml(strings.shopAllAvailable)}</a>`,
+      `<a href="../sold.html">${escapeHtml(strings.shopSoldArchive)}</a>`);
+  }
+  const soldExamples = list.length ? [] : items.filter(item => item.sold && cat.match(item)).slice(0, 3);
+  const archiveSection = soldExamples.length ? `
+    <section class="shop-more">
+      <h2>${escapeHtml(strings.shopSoldExamples)}</h2>
+      <ul>${soldExamples.map(item => `<li><a href="${itemHref(item, '../collection/')}">${escapeHtml(itemTitle(item, code))}</a> — ${escapeHtml(strings.sold)}</li>`).join('')}</ul>
+    </section>` : '';
+  // The archive build fills this slot only after it writes the matching locale pages.
+  const archiveSlot = !list.length && !soldExamples.length && cat.permanent
+    ? '<!--shop-archive--><!--/shop-archive-->' : '';
+  const introKeys = list.length ? ['Intro1', 'Intro2', 'Intro3'] : ['EmptyIntro', 'Intro3'];
+  const paragraphs = introKeys.map(get).filter(Boolean)
     .map(p => `<p>${p}</p>`).join('\n      ');
 
   const doufeuHeading = get('DoufeuHeading');
@@ -1267,7 +1288,7 @@ function renderShopPage(cat, code) {
     <section class="shop-intro">
         <h2>${escapeHtml(doufeuHeading)}</h2>
         <p>${escapeHtml(get('DoufeuText'))}</p>
-        <p><a href="#pieces-disponibles">${escapeHtml(get('StockLink'))}</a> · <a href="../shipping.html">${escapeHtml(get('ShippingLink'))}</a></p>
+        <p><a href="#pieces-disponibles">${escapeHtml(list.length ? get('StockLink') : strings.shopStockStatus)}</a> · <a href="../shipping.html">${escapeHtml(get('ShippingLink'))}</a></p>
     </section>` : '';
 
   const langSwitchHTML = `<li class="lang-switch">
@@ -1318,16 +1339,16 @@ function renderShopPage(cat, code) {
     <p class="collection-related-links">
       ${cat.guides.map(g => `<a href="../guides/${g.file}">${escapeHtml(strings[g.labelKey])}</a>`).join(' &middot; ')}
     </p>${doufeuSection}
-    <h2 class="shop-available-heading"${doufeuHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(strings.shopAvailableHeading)} <span class="shop-count">(${list.length})</span></h2>
+    <h2 class="shop-available-heading"${doufeuHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
-      ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.noAvailable)}
-    </div>
-    <section class="shop-more">
+      ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
+    </div>${archiveSection}${archiveSlot}
+${moreLinks.length ? `    <section class="shop-more">
       <h2>${escapeHtml(strings.shopMoreHeading)}</h2>
       <p>
-        ${otherCats.map(other => `<a href="${other.slug}.html">${escapeHtml(strings[`${other.key}LinkLabel`])}</a>`).join(' &middot; ')}${otherCats.length ? ' &middot; ' : ''}<a href="../index.html">${escapeHtml(strings.shopAllAvailable)}</a> &middot; <a href="../sold.html">${escapeHtml(strings.shopSoldArchive)}</a>
+        ${moreLinks.join(' &middot; ')}
       </p>
-    </section>
+    </section>` : ''}
   </main>
   ${CONTACT_BUTTONS}
   ${FOOTER}
