@@ -531,6 +531,30 @@ function updateRobots(outRoot, publish) {
   fs.writeFileSync(file, `${kept.join('\n')}\n`);
 }
 
+// Complete empty editorial shop pages only with archive pages written by this build.
+function updateShopArchiveLinks(outRoot, objects) {
+  const collections = {
+    'vintage-cousances': object => object.brand === 'cousances',
+    'vintage-le-creuset': object => object.brand === 'le-creuset'
+  };
+  for (const lang of LANGS) {
+    const strings = i18n[lang.code];
+    for (const [slug, matches] of Object.entries(collections)) {
+      const page = path.join(outRoot, lang.code, 'shop', slug + '.html');
+      if (!fs.existsSync(page)) continue;
+      const html = fs.readFileSync(page, 'utf8');
+      if (!html.includes('<!--shop-archive-->')) continue;
+      const links = objects.filter(matches).slice(0, 3).map(object =>
+        `<li><a href="../archive/${object.slug}.html">${esc(object[lang.code].title)}</a></li>`);
+      const section = links.length
+        ? `<section class="shop-more"><h2>${esc(strings.shopArchiveExamples)}</h2><ul>${links.join('')}</ul></section>` : '';
+      const updated = html.replace(/<!--shop-archive-->[\s\S]*?<!--\/shop-archive-->/,
+        () => `<!--shop-archive-->${section}<!--/shop-archive-->`);
+      if (updated !== html) fs.writeFileSync(page, updated);
+    }
+  }
+}
+
 /* ─── Build ─── */
 
 /**
@@ -555,6 +579,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   for (const lang of LANGS) fs.rmSync(path.join(outRoot, lang.code, 'archive'), {recursive: true, force: true});
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
   if (!all.length) {
+    updateShopArchiveLinks(outRoot, []);
     updateRobots(outRoot, false);
     return {pages: 0, objects: 0, linked: 0};
   }
@@ -579,6 +604,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     fs.writeFileSync(path.join(dir, 'index.html'), hubPage(lang, langCtx));
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
+  updateShopArchiveLinks(outRoot, withPage);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};

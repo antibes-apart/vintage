@@ -136,7 +136,8 @@ test('shop collection pages list only available pieces and link to existing page
     const html = read(file);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file} single h1`);
     const ids = [...html.matchAll(/data-item-id="([^"]+)"/g)].map(m => m[1]);
-    assert.ok(ids.length >= 3, `${file} has enough pieces`);
+    const collection = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert.equal(ids.length, collection.mainEntity.numberOfItems, `${file} stock count`);
     ids.forEach(id => assert.ok(available.has(id), `${file}: ${id} is available`));
     for (const [, href] of html.matchAll(/<a href="(\.\.\/[^"#?]+)"/g)) {
       const target = path.join(root, path.dirname(file), href);
