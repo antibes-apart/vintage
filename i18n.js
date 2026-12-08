@@ -426,7 +426,7 @@ const en = {
   guideCopperS6Heading: 'Tin Lining, Wear and Restoration',
   guideCopperS6P1: 'Traditional French copper cookware is lined with tin. The interior is coated with a thin layer of tin over the copper, which is why \u00e9tamage was a specialist trade with its own workshops \u2014 large Parisian suppliers ran their own tinning shops, as the <a href="e-dehillerin-copper-cookware.html">E. Dehillerin</a> company history records. Tin is soft and does not last forever, so a working pan was expected to be retinned periodically. Retinning is therefore part of normal French copper practice rather than a modern intervention.',
   guideCopperS6P2: 'On a surviving piece, the lining is one of the more informative surfaces. Original tin usually shows a dulled, slightly mottled grey with utensil marks and thinning where heat and stirring concentrated; copper showing through at the base or on the walls indicates genuine use. A uniformly bright, unmarked interior on an otherwise well-used pan generally indicates professional retinning, which is a legitimate and often desirable treatment \u2014 we simply say when we believe it has happened, and we do not present a relined pan as an untouched original surface.',
-  guideCopperS6P3: 'We describe linings, not cooking. Whether a particular vintage piece should be used for food is a decision for its owner, informed by the actual condition of the lining and, where appropriate, by a professional retinner \u2014 and we would rather point someone to a retinning workshop than offer reassurance we are not in a position to give.',
+  guideCopperS6P3: 'Before buying from photos, ask for a daylight view of the entire interior and a close-up of worn patches or repairs. Ask whether any relining is documented. A shiny surface on its own does not establish what the lining is. We describe linings, not cooking. Whether a particular vintage piece should be used for food is a decision for its owner, informed by the actual condition of the lining and, where appropriate, by a professional retinner \u2014 and we would rather point someone to a retinning workshop than offer reassurance we are not in a position to give.',
 
   // ── Mauviel and Villedieu-les-Poêles ──
   guideMauvielS7Heading: 'Mauviel and Villedieu-les-Po\u00eales',
@@ -1670,7 +1670,7 @@ const fr = {
   shopLeCreusetFondueSummary: 'Comparer trois services à fondue Le Creuset vintage',
   shopLeCreusetFondueNote: 'Les accessoires ci-dessous sont visibles sur les photos de ces exemplaires. Consultez chaque fiche pour vérifier son état et sa disponibilité.',
   shopLeCreusetFondue6420Label: 'Fondue Bourguignonne 6420',
-  shopLeCreusetFondue6420Note: 'La boîte porte la référence 6420. Les photos montrent un caquelon à décor bleu avec couvercle, un support, une grille, un plateau en bois, des fourchettes et des documents imprimés.',
+  shopLeCreusetFondue6420Note: 'Sur cette boîte, repérez « DÉCOR HARMONIC » au-dessus de l’étiquette rouge portant la référence 6420. Les photos montrent un caquelon à décor bleu avec couvercle, un support, une grille, un plateau en bois, des fourchettes et des documents imprimés.',
   shopLeCreusetFondueBoxedLabel: 'Service avec boîte et support haut',
   shopLeCreusetFondueBoxedNote: 'Le caquelon uni repose sur un support à pieds hauts. Un brûleur et un coffret de fourchettes figurent aussi sur les photos.',
   shopLeCreusetFonduePaonLabel: 'Service à décor Paon',
