@@ -1,0 +1,53 @@
+{
+  "route": "en/guides/vintage-le-creuset-25-dimensions.html",
+  "specimens": [
+    {
+      "id": "enzo-mari-mama-oval-cocotte-le-creuset-enamelled-c",
+      "label": "Mama oval cocotte",
+      "markText": "Round Le Creuset cartouche with size '25' and 'MADE IN FRANCE' cast into the base; size '25' cast inside the lid",
+      "lengthText": "Length approx. 30 cm handle to handle",
+      "mark": {
+        "file": "10.jpg",
+        "alt": "Cast 25 in the round cartouche of the Mama cocotte",
+        "sha256": "f3c11284788131b9be25536fa5cc64fe4f392c18db7fdd5b4c73fd7fe5e6f39f"
+      },
+      "tape": {
+        "file": "12.jpg",
+        "alt": "Tape placed across the handles of the Mama cocotte",
+        "sha256": "c10b67997a9c0c87c4606af25083c3ce090b1602a716aae06efa476443f71087"
+      }
+    },
+    {
+      "id": "raymond-loewy-la-coquelle-cocotte-le-creuset-ename",
+      "label": "La Coquelle cocotte",
+      "markText": "Size '25' and 'MADE IN FRANCE' cast into the ribbed base; numeral cast inside the lid; original knob fixed with two screws",
+      "lengthText": "Length approx. 29.5 cm handle to handle",
+      "mark": {
+        "file": "10.jpg",
+        "alt": "Cast 25 between the ribs of the Coquelle base",
+        "sha256": "c1a1051526222a31850e4a2a714daed04792e3245f10b6552ae5430281cddb02"
+      },
+      "tape": {
+        "file": "12.jpg",
+        "alt": "Tape placed across the winged handles of La Coquelle",
+        "sha256": "41dd20a6f3dc887952fa323b47f044ea8a8ce5c67947ce21a8ea14d1b2ddd80d"
+      }
+    },
+    {
+      "id": "enzo-mari-mama-oval-dish-le-creuset-enamelled-cast",
+      "label": "Mama shallow oval dish",
+      "markText": "Round Le Creuset cartouche with size '25' and 'MADE IN FRANCE' cast into the base",
+      "lengthText": "Length approx. 31.5 cm handle to handle",
+      "mark": {
+        "file": "08.jpg",
+        "alt": "Cast 25 in the round cartouche of the shallow Mama dish",
+        "sha256": "a6cd882f96e7aa1a8fe074002fb1a051b785fa30f6f1c35caf90dfa5f9f28387"
+      },
+      "tape": {
+        "file": "05.jpg",
+        "alt": "Tape placed across the handles of the shallow Mama dish",
+        "sha256": "901c0c4c9fe2ed929f97252e30d6ae212d65fcdff4a5654c88c622b691c53029"
+      }
+    }
+  ]
+}

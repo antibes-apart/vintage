@@ -46,6 +46,8 @@ const i18n = require('./i18n.js');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
 const NL_GUIDE = require('./guide-pilot.json');
+const SIZE_GUIDE = require('./guide-size-pilot.json');
+const {renderSizePilot} = require('./scripts/render-size-pilot.js');
 
 /* ─── Guide registry ─── */
 // Order here is the display order on the Collector's Guides index.
@@ -636,10 +638,14 @@ function renderGuideIndexCards(code, base) {
     // under their pillar's card, per the registry's `parent` field. Sits
     // outside the card's own <a> to avoid nesting anchors.
     const children = GUIDES.filter(g => g.parent === guide.strKey);
-    const relatedHTML = children.length ? `
+    const showSizePilot = code === 'en' && guide.strKey === 'guideLeCreuset';
+    const sizePilotLink = showSizePilot ? '<a href="../../' + escapeAttr(SIZE_GUIDE.route) + '">Vintage Le Creuset marked 25: dimensions</a>' : '';
+    const relatedLinks = children.map(c => '<a href="' + c.file + '">' + (i18n[code][c.strKey + 'CardTitle'] || i18n[code][c.strKey + 'H1'] || '') + '</a>');
+    if (sizePilotLink) relatedLinks.push(sizePilotLink);
+    const relatedHTML = relatedLinks.length ? `
             <div class="guide-index-card-related">
               <span class="guide-index-card-related-label">${relatedLabel}</span>
-              ${children.map(c => `<a href="${c.file}">${i18n[code][`${c.strKey}CardTitle`] || i18n[code][`${c.strKey}H1`] || ''}</a>`).join(' &middot; ')}
+              ${relatedLinks.join(' &middot; ')}
             </div>` : '';
     return `        <article class="guide-index-card">
           <a class="guide-index-card-link" href="${guide.file}">
@@ -765,3 +771,11 @@ const nlGuide = tpl(NL_GUIDE.template).replace('{{nlPilotCanonical}}', SITE_URL 
 const nlOut = path.join(__dirname, NL_GUIDE.route);
 fs.mkdirSync(path.dirname(nlOut), { recursive: true });
 fs.writeFileSync(nlOut, nlGuide);
+
+// One standalone English pilot, deliberately without an FR alternate.
+const sizeOut = path.join(__dirname, SIZE_GUIDE.route);
+const sizeTemplate = tpl('guides/le-creuset-size-pilot.html')
+  .replace('{{nav}}', () => substitute(renderNav('../', '', '../curatedselection', 'guides'), i18n.en));
+const sizeHtml = renderSizePilot(__dirname, SIZE_GUIDE, sizeTemplate);
+fs.mkdirSync(path.dirname(sizeOut), {recursive: true});
+fs.writeFileSync(sizeOut, sizeHtml);
