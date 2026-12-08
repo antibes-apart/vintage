@@ -8,13 +8,13 @@
   <meta name="robots" content="noindex">
   <link rel="canonical" href="{{canonical}}">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css?v=27">
   <style>
     *{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:#26221e;font:1rem/1.55 system-ui,sans-serif}
     main,footer{width:min(100%,74rem);margin:auto;padding:2rem clamp(1rem,4vw,3rem)}
     h1{font:600 clamp(2rem,4vw,3.8rem)/1.08 Georgia,serif;max-width:23ch;margin:.4ch 0 .55ch}
     h2{font:600 1.4rem/1.2 Georgia,serif;margin:0 0 .5rem}p{max-width:69ch}
     a{color:#734222;text-underline-offset:.2em;overflow-wrap:anywhere}a:focus-visible{outline:2px solid #734222;outline-offset:3px}
-    .guide-breadcrumb{font-size:.875rem}.guide-breadcrumb ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.45rem}.guide-breadcrumb li+li::before{content:"›";margin-right:.45rem}.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0}
     article{min-width:0;background:#fffaf4;border:1px solid #d6c9b9;border-radius:.65rem;padding:1rem}.size-value{font-size:1.55rem;font-weight:650;margin:0}
     article p:not(.size-value){margin:.35rem 0 .75rem}.size-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
     figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f7f3ed;border-radius:.25rem}figcaption{font-size:.85rem;margin:.35rem 0}
@@ -24,6 +24,7 @@
   </style>
 </head>
 <body>
+  {{nav}}
   <main>
     <nav class="guide-breadcrumb" aria-label="Breadcrumb"><ol>
       <li><a href="../index.html">Cook &amp; Collect</a></li>

@@ -774,6 +774,8 @@ fs.writeFileSync(nlOut, nlGuide);
 
 // One standalone English pilot, deliberately without an FR alternate.
 const sizeOut = path.join(__dirname, SIZE_GUIDE.route);
-const sizeHtml = renderSizePilot(__dirname, SIZE_GUIDE, tpl('guides/le-creuset-size-pilot.html'));
+const sizeTemplate = tpl('guides/le-creuset-size-pilot.html')
+  .replace('{{nav}}', () => substitute(renderNav('../', '', '../curatedselection', 'guides'), i18n.en));
+const sizeHtml = renderSizePilot(__dirname, SIZE_GUIDE, sizeTemplate);
 fs.mkdirSync(path.dirname(sizeOut), {recursive: true});
 fs.writeFileSync(sizeOut, sizeHtml);
