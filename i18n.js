@@ -268,7 +268,7 @@ const en = {
 
   guideChampagneS9Heading: 'Collecting French Champagne Barware Today',
   guideChampagneBuyerSection: "",
-  guideChampagneS9P1: 'French champagne buckets remain approachable to collect and easy to live with. They suit a considered interior, work as serving objects, and reward the collector who reads materials and marks carefully rather than trusting a name alone. As a category they sit naturally alongside French copperware and other objects of the table.',
+  guideChampagneS9P1: 'French champagne buckets remain approachable to collect and easy to live with. They suit a considered interior, work as serving objects, and reward the collector who reads materials and marks carefully rather than trusting a name alone. As a category they sit naturally alongside French copperware and other objects of the table. If you plan to use the bucket, measure your bottle at its widest point. Ask for the bucket’s narrowest inside width and usable depth, and allow room for ice.',
   guideChampagneS9CtaText: 'Explore our curated Champagne & Barware selection.',
 
   // Image alt text
