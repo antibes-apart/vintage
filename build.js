@@ -86,6 +86,7 @@ function compareNumbers(a, b) {
 }
 
 function isLeCreuset(item) {
+  if (item.catalogBrand) return item.catalogBrand === 'le-creuset';
   const haystack = `${item.id} ${item.title}`.toLowerCase();
   return haystack.includes('le-creuset') || /\ble\s*creuset\b/.test(haystack);
 }
@@ -156,11 +157,16 @@ function scanItems() {
       ...otherImages.map(f => `items/${folder.name}/${f}`)
     ];
 
+    if (info.catalogBrand !== undefined && !['le-creuset', 'cousances'].includes(info.catalogBrand)) {
+      throw new Error(`Invalid catalogBrand for ${folder.name}`);
+    }
+
     const baseItem = {
       id: folder.name,
       title: info.title || folder.name,
       price: info.price || '',
       description: info.description || '',
+      ...(info.catalogBrand ? {catalogBrand: info.catalogBrand} : {}),
       sold: info.sold === true
     };
 
@@ -187,7 +193,7 @@ function scanItems() {
       ...(info.designerAttribution === 'unverified' ? {designerAttribution: 'unverified'} : {}),
       category: manualCategory || detectCategory(baseItem),
       sortPriority: parseSortPriority(info.sortPriority),
-      sortBucket: getBucket({id: folder.name, title: info.title || folder.name}),
+      sortBucket: getBucket(baseItem),
       cover: cover ? `items/${folder.name}/${cover}` : (allImages[0] || null),
       images: allImages
     };
@@ -736,9 +742,12 @@ function renderItemGrid(itemList, strings, base, collectionBase, showSoldBadge, 
 function itemHaystack(item) {
   return `${item.id} ${item.title}`.toLowerCase();
 }
-const isCousances = item => /cousances/.test(itemHaystack(item));
+const isCousances = item => item.catalogBrand
+  ? item.catalogBrand === 'cousances'
+  : /cousances/.test(itemHaystack(item));
 const isDesignerPiece = item => item.designerAttribution !== 'unverified' && /enzo[\s-]*mari|la[\s-]*mama|loewy|coquelle/.test(itemHaystack(item));
 function brandKey(item) {
+  if (item.catalogBrand) return item.catalogBrand;
   const h = itemHaystack(item);
   if (/cousances/.test(h)) return 'cousances';
   if (isLeCreuset(item)) return 'le-creuset';
