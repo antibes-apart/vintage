@@ -36,7 +36,8 @@ function renderSizePilot(root, pilot, template) {
       photo(s.mark, 'Base mark') + photo(s.tape, 'Tape position') + '</div>' +
       '<a href="' + specimen + '">View this ' + esc(s.label) + '</a></article>';
   });
-  return template.replace('{{canonical}}', () => SITE + '/' + route)
+  return template.replace('  <meta name="robots" content="noindex">\n', '')
+    .replace('{{canonical}}', () => SITE + '/' + route)
     .replace('{{cards}}', () => cards.join('\n'));
 }
 
