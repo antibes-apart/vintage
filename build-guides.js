@@ -792,13 +792,23 @@ fs.writeFileSync(nlOut, nlGuide);
 const sizeOut = path.join(__dirname, SIZE_GUIDE.route);
 const sizeTemplate = tpl('guides/le-creuset-size-pilot.html')
   .replace('{{nav}}', () => substitute(renderNav('../', '', '../curatedselection', 'guides'), i18n.en));
-const sizeHtml = renderSizePilot(__dirname, SIZE_GUIDE, sizeTemplate);
 fs.mkdirSync(path.dirname(sizeOut), {recursive: true});
-fs.writeFileSync(sizeOut, sizeHtml);
 
 // One English buying guide; it is not an alternate of the French shop section.
 const fondueOut = path.join(__dirname, FONDUE_GUIDE.route);
 const fondueTemplate = tpl('guides/fondue-pilot.html')
   .replace('{{nav}}', () => substitute(renderNav('../', '', '../curatedselection', 'guides'), i18n.en));
 fs.mkdirSync(path.dirname(fondueOut), { recursive: true });
-fs.writeFileSync(fondueOut, renderFondueGuide(__dirname, FONDUE_GUIDE, fondueTemplate));
+const legacyGuideOutputs = new Map([
+  [SIZE_GUIDE.route, renderSizePilot(__dirname, SIZE_GUIDE, sizeTemplate)],
+  [FONDUE_GUIDE.route, renderFondueGuide(__dirname, FONDUE_GUIDE, fondueTemplate)]
+]);
+// The switch is limited to these two existing routes. Legacy is an emergency rollback.
+const programmaticMode = process.env.CC_PSEO_GUIDE_MODE ?? 'release';
+const controlledGuideOutputs = programmaticMode === 'legacy' ? legacyGuideOutputs :
+  require('./scripts/pseo/public-guide-build.cjs').integrate(__dirname, {
+    sizeConfig: SIZE_GUIDE, fondueConfig: FONDUE_GUIDE, sizeTemplate, fondueTemplate,
+    legacy: legacyGuideOutputs, mode: programmaticMode
+  });
+fs.writeFileSync(sizeOut, controlledGuideOutputs.get(SIZE_GUIDE.route));
+fs.writeFileSync(fondueOut, controlledGuideOutputs.get(FONDUE_GUIDE.route));
