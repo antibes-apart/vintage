@@ -1,0 +1,11 @@
+.copper-selector [hidden] { display: none; }
+.copper-selector-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: .75rem; align-items: end; margin: 1rem 0; }
+.copper-selector-form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.copper-selector-form input,
+.copper-selector-form select,
+.copper-selector-form button { box-sizing: border-box; display: block; min-height: 44px; width: 100%; padding: .5rem; border: 1px solid currentColor; border-radius: .25rem; font: inherit; background: #fffaf3; color: #372b20; }
+.copper-selector-form button { color: #fff; background: #783b26; cursor: pointer; }
+.copper-selector-form :focus-visible,
+.copper-selector summary:focus-visible { outline: 2px solid #783b26; outline-offset: 3px; }
+.copper-selector details { margin-top: 1rem; }
+.copper-selector summary { cursor: pointer; }
