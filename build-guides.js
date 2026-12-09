@@ -836,7 +836,16 @@ const frSizeFooter = substitute(FOOTER, {...i18n.fr,
 for (const row of approvedFrSizeGuides) {
   const out = path.join(__dirname, row.route);
   fs.mkdirSync(path.dirname(out), {recursive: true});
-  fs.writeFileSync(out, frSizeGuides.render(row, tpl('guides/programmatic-size.fr.html'), {
+  const guideHtml = frSizeGuides.render(row, tpl('guides/programmatic-size.fr.html'), {
     nav: frSizeNav, footer: frSizeFooter, preview: frSizeMode === 'preview'
-  }));
+  });
+  const cards = require('./scripts/pseo/mixed-piece-cards.cjs');
+  const cardMode = cards.mode();
+  const cardConfig = require('./scripts/pseo/mixed-piece-cards.json');
+  let outputHtml = guideHtml;
+  if (cardMode !== 'off' && cardConfig.route === row.route) {
+    outputHtml = cards.mount(guideHtml, cards.getRows(__dirname, cardConfig.pieces, cardConfig.locale), cardConfig.locale,
+      {preview: cardMode === 'preview' && frSizeMode === 'release'});
+  }
+  fs.writeFileSync(out, outputHtml);
 }

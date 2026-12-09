@@ -1864,7 +1864,11 @@ if (fs.existsSync(fonduePilotConfig)) {
 
 // Minimal build-only fixtures do not carry the verified French size-guide sources.
 if (fs.existsSync(path.join(__dirname, 'scripts/pseo/size-guides-fr.json'))) {
+  const cardPreview = fs.existsSync(path.join(__dirname, 'scripts/pseo/mixed-piece-cards.json')) &&
+    require('./scripts/pseo/mixed-piece-cards.cjs').mode() === 'preview' ?
+    require('./scripts/pseo/mixed-piece-cards.json').route : null;
   for (const route of require('./scripts/pseo/size-guides-fr.cjs').routesForSitemap(__dirname)) {
+    if (route === cardPreview) continue; // Private noindex page: never put it in a preview sitemap.
     const url = SITE_URL + '/' + route;
     if (sitemapUrls.includes(url)) throw new Error('French size guide collides with existing sitemap: ' + route);
     sitemapUrls.push(url);
