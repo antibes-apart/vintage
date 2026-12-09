@@ -51,6 +51,10 @@ const FONDUE_GUIDE = require('./guide-fondue-pilot.json');
 const { renderFondueGuide } = require('./scripts/render-fondue-guide.js');
 const {renderSizePilot} = require('./scripts/render-size-pilot.js');
 
+const frSizeGuides = require('./scripts/pseo/size-guides-fr.cjs');
+const frSizeMode = frSizeGuides.mode();
+const approvedFrSizeGuides = frSizeMode === 'off' ? [] : frSizeGuides.prepare(__dirname);
+
 /* ─── Guide registry ─── */
 // Order here is the display order on the Collector's Guides index.
 const GUIDES = [
@@ -647,6 +651,10 @@ function renderGuideIndexCards(code, base) {
     if (showSizePilot) {
       relatedLinks.push('<a href="../../' + escapeAttr(FONDUE_GUIDE.route) + '">Vintage Le Creuset fondue sets: buyer checklist</a>');
     }
+    if (code === 'fr' && guide.strKey === 'guideCastIron') {
+      relatedLinks.push(...approvedFrSizeGuides.map(row =>
+        '<a href="' + escapeAttr(path.basename(row.route)) + '">' + escapeAttr(row.title) + ' : marquages et mesures</a>'));
+    }
     const relatedHTML = relatedLinks.length ? `
             <div class="guide-index-card-related">
               <span class="guide-index-card-related-label">${relatedLabel}</span>
@@ -684,6 +692,10 @@ function buildGuideIndex(locale) {
     .replace('{{guideIndexCards}}', renderGuideIndexCards(locale.code, base))
     .replace('</main>', `<p class="guide-index-intro"><a href="../../${NL_GUIDE.route}" lang="nl" hreflang="nl">Cousances Doufeu herkennen en kiezen</a> (${locale.code === 'fr' ? 'en néerlandais' : 'in Dutch'})</p></main>`)
     .replace('</body>', `  ${trackScriptTag(base)}\n</body>`);
+
+  if (locale.code === 'fr' && frSizeMode === 'preview') {
+    html = html.replace('</head>', '  <meta name="robots" content="noindex,nofollow">\n</head>');
+  }
 
   const ctx = {
     ...strings,
@@ -812,3 +824,19 @@ const controlledGuideOutputs = programmaticMode === 'legacy' ? legacyGuideOutput
   });
 fs.writeFileSync(sizeOut, controlledGuideOutputs.get(SIZE_GUIDE.route));
 fs.writeFileSync(fondueOut, controlledGuideOutputs.get(FONDUE_GUIDE.route));
+
+
+// Reviewed French size guides stay monolingual until a real translation exists.
+// The language switch leads to the guide hubs; it does not declare hreflang.
+const frSizeNav = substitute(renderNav('../',
+  renderLangSwitch('fr', '../../en/guides/index.html', '../../fr/guides/index.html'),
+  '../curated-selection.html', 'guides'), i18n.fr);
+const frSizeFooter = substitute(FOOTER, {...i18n.fr,
+  legalHref: '../mentions-legales.html', privacyHref: '../privacy.html'});
+for (const row of approvedFrSizeGuides) {
+  const out = path.join(__dirname, row.route);
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  fs.writeFileSync(out, frSizeGuides.render(row, tpl('guides/programmatic-size.fr.html'), {
+    nav: frSizeNav, footer: frSizeFooter, preview: frSizeMode === 'preview'
+  }));
+}

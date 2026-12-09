@@ -1,0 +1,11 @@
+[
+  {
+    "makerId":"cousances", "makerLabel":"Cousances", "mark":"24", "locale":"fr", "markets":["FR","BE"],
+    "shopPath":"../shop/vintage-cousances.html",
+    "evidenceSignal":"gsc:2026-09-30/2026-12-07:cocotte en fonte cousances 24",
+    "specimens":[
+      {"id":"cousances-cast-iron-dutch-oven-no-24-made-in-franc","issue":43,"label":"La cocotte jaune","surface":"lid","markPhoto":["2.jpg","b31f62a281daa244d8ee4d9ce58884ab7261cffbc40ae18b76a89b69d507d862"],"tapePhoto":["7.jpg","046ec79e1f7695e07d3ca1d8649c4aff377ac3adbf57fd05e3963f8ec31b960d"],"range":[24,25]},
+      {"id":"vintage-cousances-cast-iron-dutch-oven-no-24-rare-","issue":46,"label":"La cocotte crème","surface":"base","markPhoto":["6.jpg","a80e26da7f02dafd43d598dd3a8af90b3cea1a14afd17f63ad71e16cc3e17db6"],"tapePhoto":["3.jpg","0513ed261f1ff13f377e9cce4cae7fd7c71cba8f546ba1c1253fdad730124a5b"],"range":[24,25]}
+    ]
+  }
+]

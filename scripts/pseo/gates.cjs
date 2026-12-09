@@ -25,8 +25,11 @@ function decide(x, verifiedClaimIds) {
     new Set(active.map(s => s.id)).size === active.length, "SPECIMEN_REF");
   for (const s of active) {
     for (const m of s.measurements) need(
-      ["body-length","length-including-handles","inner-rim-width","lid-seat-width","usable-depth"].includes(m.kind) &&
-      Number.isFinite(m.value) && m.value > 0 && m.unit === "cm" &&
+      ["body-length","length-including-handles","inner-rim-width","lid-seat-width","usable-depth","opening-rim-span"].includes(m.kind) &&
+      ((m.range===undefined && Number.isFinite(m.value) && m.value > 0)||
+       (m.kind==="opening-rim-span" && m.approximate===true && m.value===undefined &&
+        Array.isArray(m.range)&&m.range.length===2&&m.range.every(x=>Number.isFinite(x)&&x>0)&&m.range[1]>m.range[0])) &&
+      m.unit === "cm" &&
       typeof m.approximate === "boolean" && Boolean(m.sourceRef), "TYPED_MEASUREMENT");
     for (const k of s.marks) need(typeof k.text === "string" && k.text.length > 0 &&
       ["lid","base","handle","other"].includes(k.surface) && Boolean(k.sourceRef), "MARK_PROVENANCE");

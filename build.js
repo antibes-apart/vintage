@@ -1862,6 +1862,15 @@ if (fs.existsSync(fonduePilotConfig)) {
   sitemapUrls.push(SITE_URL + '/' + require(fonduePilotConfig).route);
 }
 
+// Minimal build-only fixtures do not carry the verified French size-guide sources.
+if (fs.existsSync(path.join(__dirname, 'scripts/pseo/size-guides-fr.json'))) {
+  for (const route of require('./scripts/pseo/size-guides-fr.cjs').routesForSitemap(__dirname)) {
+    const url = SITE_URL + '/' + route;
+    if (sitemapUrls.includes(url)) throw new Error('French size guide collides with existing sitemap: ' + route);
+    sitemapUrls.push(url);
+  }
+}
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
