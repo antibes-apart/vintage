@@ -12,16 +12,19 @@ const SIZE_PATH=mark=>"/en/guides/vintage-le-creuset-"+mark+"-dimensions.html";
 const defaults={mode:"catalogue",owners:[{intentId:"size:le-creuset:25",locale:"en",path:SIZE_PATH("25")}],
   occupied:[],signals:{}};
 
-function groupSize(specimens) {
+const legacySizeProfile = {makerId:"le-creuset",locale:"en",markets:["INTL"],
+  comparisonKind:sizeKind,surfaces:["base"],sourceNamespace:"vintage:selection"};
+function groupSize(specimens, profile=legacySizeProfile) {
   const groups=new Map();
   const ids=new Set();
   for(const s of specimens) {
     if(ids.has(s.id))throw Error("Duplicate specimen");
     ids.add(s.id);
     // Keep the adapter's verified scope; do not infer maker from title or UID.
-    if(s.makerId!=="le-creuset" || !/^vintage:selection:[a-z0-9-]+$/.test(s.id))continue;
-    const marks=[...new Set(s.marks.filter(m=>m.surface==="base"&&/^[1-9][0-9]{0,2}$/.test(m.text)).map(m=>m.text))];
-    const cm=s.measurements.filter(m=>m.kind===sizeKind);
+    if(s.makerId!==profile.makerId||!s.id.startsWith(profile.sourceNamespace+":")||
+      !/^[a-z0-9-]+$/.test(s.id.slice(profile.sourceNamespace.length+1)))continue;
+    const marks=[...new Set(s.marks.filter(m=>profile.surfaces.includes(m.surface)&&/^[1-9][0-9]{0,2}$/.test(m.text)).map(m=>m.text))];
+    const cm=s.measurements.filter(m=>m.kind===profile.comparisonKind);
     if(marks.length!==1||cm.length!==1)continue;
     const key=marks[0];
     if(!groups.has(key))groups.set(key,[]);
@@ -48,19 +51,21 @@ function build(input, cfg=defaults) {
   if(!["catalogue","fixture"].includes(cfg.mode))throw Error("Unexpected build mode");
   const fixture=cfg.mode==="fixture";
   const jobs=[], rejected=[];
-  for(const [mark,specimens] of [...groupSize(input.specimens)].sort(([a],[b])=>sort(a,b))) {
-    const intentId="size:le-creuset:"+mark, locale="en";
-    const own=cfg.owners.find(r=>r.intentId===intentId&&r.locale===locale);
-    const signal=cfg.signals[intentId]??null;
-    const page={locale,markets:["INTL"],intentId,path:own?.path??SIZE_PATH(mark),mode:own?"reuse":"new",
-       family:"size",makerId:"le-creuset",markKey:mark,comparisonKind:sizeKind,claimIds:[],
-       specimenIds:specimens.map(s=>s.id)};
-    // No archival assertions or live offers consumed by this renderer.
-    const result=decide({version:input.version,page,opportunity:{intentId,locale,
-        distinctIntent:signal?.distinctIntent===true,signalRef:signal?.sourceRef??null},
-        routeOwners:cfg.owners,specimens,offers:[]},new Set());
-    jobs.push({page,result,specimens});
-    if(!result.previewAccepted)rejected.push({intentId,errors:result.errors});
+  for(const profile of [legacySizeProfile,...(cfg.sizeProfiles??[])]) {
+    for(const [mark,specimens] of [...groupSize(input.specimens,profile)].sort(([a],[b])=>sort(a,b))) {
+      const locale=profile.locale, intentId="size:"+profile.makerId+":"+mark;
+      const own=cfg.owners.find(r=>r.intentId===intentId&&r.locale===locale);
+      const signal=cfg.signals[intentId]??null;
+      const page={locale,markets:profile.markets,intentId,path:own?.path??(profile.pathForMark?.(mark)??SIZE_PATH(mark)),mode:own?"reuse":"new",
+         family:"size",makerId:profile.makerId,markKey:mark,comparisonKind:profile.comparisonKind,claimIds:[],
+         specimenIds:specimens.map(s=>s.id)};
+      // No archival assertions or live offers consumed by this renderer.
+      const result=decide({version:input.version,page,opportunity:{intentId,locale,
+          distinctIntent:signal?.distinctIntent===true,signalRef:signal?.sourceRef??null},
+          routeOwners:cfg.owners,specimens,offers:[]},new Set());
+      jobs.push({page,result,specimens});
+      if(!result.previewAccepted)rejected.push({intentId,errors:result.errors});
+    }
   }
   for(const adapter of cfg.extensions??[]) {
     for(const job of adapter(input,cfg)) {

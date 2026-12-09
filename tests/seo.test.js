@@ -148,6 +148,7 @@ test('shop collection pages list only available pieces and link to existing page
 });
 
 test('guide product sections show only matching available pieces, or a fallback link', () => {
+  const documentedSizeGuides = new Map(require('../scripts/pseo/size-guides-fr.cjs').prepare(root).map(row => [row.route, row.c.shopPath]));
   const available = new Map(items.filter(i => !i.sold).map(i => [i.id, i]));
   for (const code of ['en', 'fr']) {
     for (const file of fs.readdirSync(path.join(root, code, 'guides'))) {
@@ -167,6 +168,10 @@ test('guide product sections show only matching available pieces, or a fallback 
       if ([require('../guide-size-pilot.json').route, require('../guide-fondue-pilot.json').route].includes(`${code}/guides/${file}`)) {
         assert.doesNotMatch(html, /<script/, 'standalone editorial pilot does not add tracking');
         assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html"/);
+      } else if (documentedSizeGuides.has(`${code}/guides/${file}`)) {
+        assert.equal(ids.length, 0, 'documented photographs are not current offers');
+        assert.ok(section[0].includes('href="' + documentedSizeGuides.get(`${code}/guides/${file}`) + '"'));
+        assert.doesNotMatch(html, /<script/, 'programmatic reference guide does not add tracking');
       } else {
         assert.match(html, /js\/track\.js\?v=2/, file);
       }
