@@ -1857,6 +1857,10 @@ const sizePilotConfig = path.join(__dirname, 'guide-size-pilot.json');
 if (fs.existsSync(sizePilotConfig)) {
   sitemapUrls.push(SITE_URL + '/' + require(sizePilotConfig).route);
 }
+const fonduePilotConfig = path.join(__dirname, 'guide-fondue-pilot.json');
+if (fs.existsSync(fonduePilotConfig)) {
+  sitemapUrls.push(SITE_URL + '/' + require(fonduePilotConfig).route);
+}
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

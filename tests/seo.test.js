@@ -164,7 +164,7 @@ test('guide product sections show only matching available pieces, or a fallback 
       if (!ids.length) assert.match(section[0], /guide-shop-empty/, file);
       if (/le-creuset/.test(file)) ids.forEach(id => assert.match(available.get(id).title.toLowerCase(), /le creuset/, file));
       if (/copper|dehillerin|mauviel|lecellier/.test(file)) ids.forEach(id => assert.equal(available.get(id).category, 'Copper', file));
-      if (`${code}/guides/${file}` === require('../guide-size-pilot.json').route) {
+      if ([require('../guide-size-pilot.json').route, require('../guide-fondue-pilot.json').route].includes(`${code}/guides/${file}`)) {
         assert.doesNotMatch(html, /<script/, 'standalone editorial pilot does not add tracking');
         assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html"/);
       } else {

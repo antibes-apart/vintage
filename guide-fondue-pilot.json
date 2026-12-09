@@ -1,0 +1,65 @@
+{
+  "route": "en/guides/vintage-le-creuset-fondue-sets.html",
+  "title": "Vintage Le Creuset fondue sets: what to check before you buy",
+  "description": "Compare three photographed vintage Le Creuset fondue sets and learn what to check on the model label, stand, grate and accessories before buying.",
+  "models": [
+    {
+      "id": "vintage-le-creuset-fondue-bourguignonne-set-6420-c",
+      "name": "6420 Harmonic",
+      "found": "The box in this example bears the number 6420 and DÉCOR HARMONIC.",
+      "limitation": "That label does not prove that the accessories now in the box came with it.",
+      "sources": [
+        [
+          "Box with 6420 and Harmonic marks",
+          "17.jpg"
+        ],
+        [
+          "Stand and grate as photographed",
+          "10.jpg"
+        ],
+        [
+          "Manufacturer’s illustration for comparison",
+          "19.jpg"
+        ]
+      ],
+      "alt": "Box showing the 6420 label and Décor Harmonic wording",
+      "caption": "The label identifies the box reference; verify accessories separately."
+    },
+    {
+      "id": "vintage-le-creuset-paon-fondue-set-made-in-france",
+      "name": "Paon pattern",
+      "found": "This photographed example shows an orange-and-brown pattern and a matching divided plate in the group.",
+      "limitation": "The close-up mark belongs to the plate. It does not by itself identify the pot or establish its original accessories.",
+      "sources": [
+        [
+          "Photographed Paon group",
+          "cover.jpg"
+        ],
+        [
+          "Mark on the plate",
+          "13.jpg"
+        ]
+      ],
+      "alt": "Orange-and-brown Paon set and matching divided plates",
+      "caption": "Check each piece for its own mark, even if the colours match."
+    },
+    {
+      "id": "vintage-le-creuset-fondue-set-complete-cast-iron-o",
+      "name": "Boxed example with a tall stand",
+      "found": "The photograph shows a tall stand. A separate photograph shows the lettering on a wooden fork case.",
+      "limitation": "The name on the case does not name a model for the pot or prove the forks came with that pot.",
+      "sources": [
+        [
+          "The photographed tall stand",
+          "10.jpg"
+        ],
+        [
+          "Lettering on the wooden case",
+          "11.jpg"
+        ]
+      ],
+      "alt": "Tall stand and central circular element",
+      "caption": "Ask to see this assembly separately from the pot and the fork case."
+    }
+  ]
+}
