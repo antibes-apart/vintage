@@ -47,6 +47,8 @@ const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
 const NL_GUIDE = require('./guide-pilot.json');
 const SIZE_GUIDE = require('./guide-size-pilot.json');
+const FONDUE_GUIDE = require('./guide-fondue-pilot.json');
+const { renderFondueGuide } = require('./scripts/render-fondue-guide.js');
 const {renderSizePilot} = require('./scripts/render-size-pilot.js');
 
 /* ─── Guide registry ─── */
@@ -642,6 +644,9 @@ function renderGuideIndexCards(code, base) {
     const sizePilotLink = showSizePilot ? '<a href="../../' + escapeAttr(SIZE_GUIDE.route) + '">Vintage Le Creuset marked 25: dimensions</a>' : '';
     const relatedLinks = children.map(c => '<a href="' + c.file + '">' + (i18n[code][c.strKey + 'CardTitle'] || i18n[code][c.strKey + 'H1'] || '') + '</a>');
     if (sizePilotLink) relatedLinks.push(sizePilotLink);
+    if (showSizePilot) {
+      relatedLinks.push('<a href="../../' + escapeAttr(FONDUE_GUIDE.route) + '">Vintage Le Creuset fondue sets: buyer checklist</a>');
+    }
     const relatedHTML = relatedLinks.length ? `
             <div class="guide-index-card-related">
               <span class="guide-index-card-related-label">${relatedLabel}</span>
@@ -790,3 +795,10 @@ const sizeTemplate = tpl('guides/le-creuset-size-pilot.html')
 const sizeHtml = renderSizePilot(__dirname, SIZE_GUIDE, sizeTemplate);
 fs.mkdirSync(path.dirname(sizeOut), {recursive: true});
 fs.writeFileSync(sizeOut, sizeHtml);
+
+// One English buying guide; it is not an alternate of the French shop section.
+const fondueOut = path.join(__dirname, FONDUE_GUIDE.route);
+const fondueTemplate = tpl('guides/fondue-pilot.html')
+  .replace('{{nav}}', () => substitute(renderNav('../', '', '../curatedselection', 'guides'), i18n.en));
+fs.mkdirSync(path.dirname(fondueOut), { recursive: true });
+fs.writeFileSync(fondueOut, renderFondueGuide(__dirname, FONDUE_GUIDE, fondueTemplate));
