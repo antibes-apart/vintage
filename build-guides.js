@@ -719,6 +719,17 @@ GUIDES.forEach(guide => {
       .replace('{{footer}}', FOOTER)
       .replace('{{guideHead}}', renderGuideHead(guide, locale.code, strings, guide.strKey));
 
+    if (guide.strKey === 'guideCopper') {
+      const showSelector = locale.code === 'en';
+      html = html
+        .replace('{{copperSelectorHead}}', () => showSelector
+          ? `\n  <link rel="stylesheet" href="${base}css/copper-mark-selector.css">\n  <script src="${base}js/copper-mark-selector.js" defer></script>`
+          : '')
+        .replace('{{copperSelectorBody}}', () => showSelector
+          ? '\n\n' + tpl('guides/copper-mark-selector.html').trimEnd()
+          : '');
+    }
+
     // Shared figure component — see renderFigure() above.
     html = renderFigures(html, base);
     html = insertGuideShop(html, renderGuideShop(guide, locale.code, strings, rootPrefix, base, curatedHref));
