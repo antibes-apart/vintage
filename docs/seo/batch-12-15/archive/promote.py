@@ -27,7 +27,7 @@ def authorized(policy, catalogue_sha, limit, start=1):
     return (policy.get("schema")=="cc.archive-rights/1" and policy.get("decision")=="first-party-only"
             and policy.get("receipt") and policy.get("catalogue_sha256")==catalogue_sha
             and policy.get("positions")==list(range(start,limit+1))
-            and set(policy.get("permissions",()))=={"original-photos","original-descriptions"}
+            and set(policy.get("permissions",())) in ({"original-photos"}, {"original-photos","original-descriptions"})
             and set(policy.get("excluded_classes",()))=={"third-party","unknown-origin","buyer-data"})
 def pick(gallery,spec,excludes,preview=False):
     byseq={p["seq"]:p for p in gallery}; results=[]; seen=set(); roles=set()

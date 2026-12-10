@@ -133,7 +133,7 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 117 | 12 | COMPLETED | All 1,218 have distinct sequence dispositions; no new exact public identity association. Previous 9 promoted and 41 held preserved. |
 | 118 | 12 | PARTIAL | Shared renderer tested with two real additions in private (four FR/EN routes). No arbitrary indexable filters, no production pagination expansion. |
 | 119 | 12 | PARTIAL | Targeted scope, image role, canonical, archive label, hubs and sitemap checks passed. CI/browser release regression and new cohort eligibility not complete. |
-| 120 | 12 | BLOCKED | No production promotion for lots 51–1,218; scope of first-party media authorization and eligible cohort review outstanding. |
+| 120 | 12 | BLOCKED | Two specimens prepared using owner-approved first-party photos (four FR/EN routes; six photos, twelve optimized files). All 94 repository unit tests passed. Upload to public GitHub and grouped production release await audience/release approval. |
 | 121 | 13 | PARTIAL | Offline graph of 18 published records; 39 typed entities, 39 edges; automated projection not connected to production family builds. |
 | 122 | 13 | PARTIAL | Maker/type candidate grouping works; legacy catalogue grouping is not a maker assertion. 66 lead combinations are not 66 eligible landing pages. |
 | 123 | 13 | PARTIAL | Automijoteur joined to a documented object; existing La Mama, Coquelle and Futura routes not replaced by weak variants. |
