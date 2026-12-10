@@ -1,0 +1,86 @@
+{
+  "verified": 12,
+  "new": 3,
+  "modules": 9,
+  "sitemap_and_hubs": "pass",
+  "rows": [
+    {
+      "route": "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+        "it": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html"
+      }
+    },
+    {
+      "route": "/en/guides/vintage-french-champagne-buckets.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+      "module": "champagne-en-compare"
+    },
+    {
+      "route": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html",
+      "module": "check-cousances-24"
+    },
+    {
+      "route": "/fr/guides/cocotte-nomar-identification.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/cocotte-nomar-identification.html",
+      "alternates": {}
+    },
+    {
+      "route": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/e-dehillerin-copper-cookware.html",
+      "module": "distinguish-dehillerin"
+    },
+    {
+      "route": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/european-enamelled-cast-iron-makers.html",
+      "module": "identify-staub-warmer"
+    },
+    {
+      "route": "/fr/guides/lecellier-cuivralec.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/lecellier-cuivralec.html",
+      "module": "distinguish-lecellier"
+    },
+    {
+      "route": "/fr/guides/vintage-french-champagne-buckets.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html",
+      "module": "champagne-fr-compare"
+    },
+    {
+      "route": "/fr/guides/vintage-french-copper-cookware.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-french-copper-cookware.html",
+      "module": "copper-check-lining"
+    },
+    {
+      "route": "/fr/guides/vintage-le-creuset.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-le-creuset.html",
+      "module": "compare-model-shapes"
+    },
+    {
+      "route": "/it/guides/secchiello-champagne-vintage-marchi.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html",
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+        "it": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html"
+      }
+    },
+    {
+      "route": "/nl/guides/cousances-doufeu.html",
+      "status": 200,
+      "canonical": "https://cookandcollect.eu/nl/guides/cousances-doufeu.html",
+      "module": "select-doufeu-cover"
+    }
+  ]
+}

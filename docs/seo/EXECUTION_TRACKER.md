@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batches 05 and 06 were executed with scoped holds. Batch 07 prepared the first production-compatible release in [draft PR #136](https://github.com/antibes-apart/vintage/pull/136): 3 eligible new routes and 9 existing modules in a verification build, no production changes and empty release allowlist. Step 70 awaits separate authorization. [Steps 61–100 supplied by the architect](MASTER_EXECUTION_PLAN_61_100.md).
+Batch 07 complete: [first archive-driven release](https://github.com/antibes-apart/vintage/actions/runs/48641778142) verified live: 3 newly published URLs and 9 existing guides enriched. See [production evidence](batch-07/PRODUCTION_RELEASE.md) and [steps 61–100 supplied by the architect](MASTER_EXECUTION_PLAN_61_100.md). Batch 05/06 holds and search measurement constraints remain recorded below. Next pending: Step 71, not started.
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -75,4 +75,4 @@ Batches 05 and 06 were executed with scoped holds. Batch 07 prepared the first p
 | 67 | 07 | COMPLETED | FR Nomar passed the verification build with distinct cocotte vs fondue intent and first-party archive references; Fontignac held as overlapping the current owner. |
 | 68 | 07 | COMPLETED | DE and IT passed production-shaped build with reciprocal alternates; ES and PT remain local noindex with market copy review pending. No new BE duplicate. |
 | 69 | 07 | COMPLETED | 91 local unit tests + 24 Chromium mobile/desktop checks. Verified complete production-shaped artifact twice with byte-identical result; Both [GitHub CI jobs passed](https://github.com/antibes-apart/vintage/actions/runs/48639762361) on draft PR #136. |
-| 70 | 07 | BLOCKED | No owner approval to activate or deploy. Allowlist empty; no merge or deployment. Three new candidates and nine owner modules verified in a private local build. |
+| 70 | 07 | COMPLETED | Owner-approved PR #136 deployed on GitHub Pages run 48641778142. Verified live HTTP 200 on 3 new routes and 9 existing owner modules, sitemap and hub links, canonical tags and reciprocal DE/IT; Google indexation not verified. |
