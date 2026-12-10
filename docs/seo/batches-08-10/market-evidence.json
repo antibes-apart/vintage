@@ -1,0 +1,216 @@
+{
+  "asOf": "2026-12-10",
+  "sourcePlan": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+  "windows": {
+    "gscMarkets": "2026-09-30/2026-12-04; whole property, not each candidate",
+    "gscCopper": "2026-09-30/2026-12-07; all markets visible site query scope",
+    "googleAds": "saved DataForSEO Google Ads batch on 2026-12-06; local monthly estimates, not direct predictions"
+  },
+  "directCopperEvidence": {
+    "cluster": {
+      "impressions": 96,
+      "clicks": 0
+    },
+    "liningQuestion": {
+      "impressions": 32,
+      "clicks": 0,
+      "averagePosition": 20.9,
+      "exactQueryNotSupplied": true
+    }
+  },
+  "decisionRule": "Rank is for the next scoped content action, not overall market value. No saved locale-volume cell is exact demand for the new lining routes. Existing ownership, translation QA, delivery feasibility and actual engagement remain gates. No new API spend.",
+  "list": [
+    {
+      "rank": 1,
+      "market": "NL/nl",
+      "countryGsc": {
+        "clicks": 8,
+        "impressions": 269
+      },
+      "savedSeeds": [
+        {
+          "query": "Franse koperen pannen",
+          "monthly": 10,
+          "scope": "family only"
+        },
+        {
+          "query": "Cousances braadpan",
+          "monthly": 70,
+          "scope": "unrelated to copper; existing Dutch owner"
+        },
+        {
+          "query": "vintage champagnekoeler",
+          "monthly": 20,
+          "scope": "other family"
+        }
+      ],
+      "candidate": "preview qualified; Dutch copper buyer check; no competing local owner observed",
+      "source": "https://www.marktplaats.nl/l/antiek-en-kunst/q/franse%2Bkoperen%2Bpannen/"
+    },
+    {
+      "rank": 2,
+      "market": "DE/de",
+      "countryGsc": {
+        "clicks": 13,
+        "impressions": 327
+      },
+      "savedSeeds": [
+        {
+          "query": "Mauviel Kupfertopf",
+          "monthly": 90,
+          "scope": "proxy; mixes new and vintage"
+        },
+        {
+          "query": "champagnerkühler vintage",
+          "monthly": 110,
+          "scope": "broad champagne family; existing DE guide"
+        }
+      ],
+      "candidate": "preview qualified; localized used-copper lining criteria, not a generic Mauviel retailer page",
+      "source": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+      "publicObservations": [
+        "https://www.kleinanzeigen.de/s-kunst/alte-kupferpfanne/k0c240",
+        "https://www.kleinanzeigen.de/s-anzeige/kupfertopf-frankreich-28-cm-sehr-guter-zustand-sammlerstueck/3541068386-86-9187"
+      ]
+    },
+    {
+      "rank": 3,
+      "market": "PT/pt",
+      "countryGsc": {
+        "clicks": 4,
+        "impressions": 84
+      },
+      "savedSeeds": [
+        {
+          "query": "tacho de cobre antigo",
+          "monthly": 40,
+          "scope": "proxy; decorative/culinary/scrap intent may mix"
+        },
+        {
+          "query": "Le Creuset vintage",
+          "monthly": 10,
+          "scope": "unrelated to copper"
+        }
+      ],
+      "candidate": "preview qualified only; compare decorative purchase versus intended cooking and validate flow before promotion; exact query demand unverified",
+      "source": "https://www.olx.pt/ads/q-tacho-cobre-antigo/",
+      "publicObservations": [
+        "https://www.olx.pt/moveis-casa-e-jardim/utilidades-e-decoracao/q-tacho-cobre-antigo/",
+        "https://www.olx.pt/equipamentos-e-ferramentas/equipamento-de-hotelaria-e-restauracao/q-tacho-cobre-antigo/"
+      ]
+    },
+    {
+      "rank": 4,
+      "market": "FR/fr",
+      "countryGsc": {
+        "clicks": 61,
+        "impressions": 2362
+      },
+      "savedSeeds": [
+        {
+          "query": "cocotte le creuset occasion",
+          "monthly": 210
+        },
+        {
+          "query": "cocotte cousances doufeu",
+          "monthly": 140
+        },
+        {
+          "query": "seau à champagne veuve clicquot",
+          "monthly": 170
+        },
+        {
+          "query": "seau à champagne vintage",
+          "monthly": 70
+        }
+      ],
+      "candidate": "reuse existing copper guide and maker modules; no extra French lining route",
+      "owner": "https://cookandcollect.eu/fr/guides/vintage-french-copper-cookware.html"
+    },
+    {
+      "rank": 5,
+      "market": "international/en",
+      "countryGsc": null,
+      "savedSeeds": [],
+      "candidate": "reuse English copper guide and maker modules; no English-local DataForSEO estimate; all-market GSC lining signal is not EN-specific evidence",
+      "owner": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html"
+    },
+    {
+      "rank": 6,
+      "market": "IT/it",
+      "countryGsc": {
+        "clicks": 4,
+        "impressions": 142
+      },
+      "savedSeeds": [
+        {
+          "query": "secchiello champagne vintage",
+          "monthly": 170,
+          "scope": "broad champagne, existing IT guide"
+        },
+        {
+          "query": "Veuve Clicquot bucket (saved label)",
+          "monthly": 30,
+          "scope": "family subset; label paraphrased"
+        },
+        {
+          "query": "vintage Le Creuset cocotte (saved label)",
+          "monthly": 10,
+          "scope": "unrelated"
+        }
+      ],
+      "candidate": "hold standalone copper candidate: useful translation drafted, but no direct Italian copper demand and priority is existing barware owner",
+      "owner": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html"
+    },
+    {
+      "rank": 7,
+      "market": "BE/nl+fr",
+      "countryGsc": {
+        "clicks": 12,
+        "impressions": 287
+      },
+      "savedSeeds": [
+        {
+          "query": "Dutch Cousances/Doufeu (saved label)",
+          "monthly": 10
+        },
+        {
+          "query": "Dutch vintage cooler (saved label)",
+          "monthly": 10
+        },
+        {
+          "query": "French used Le Creuset cocotte (saved label)",
+          "monthly": 20
+        },
+        {
+          "query": "French vintage champagne bucket (saved label)",
+          "monthly": 10
+        }
+      ],
+      "candidate": "serve French existing and shared Dutch candidate where appropriate; no BE duplicate route. Belgian copper-specific retinning vocabulary is an aftercare proxy, not a sales estimate.",
+      "source": "https://falkculinair.com/nl/vertinnen-oude-koperen-potten-en-pannen"
+    },
+    {
+      "rank": 8,
+      "market": "ES/es",
+      "countryGsc": {
+        "clicks": 3,
+        "impressions": 169
+      },
+      "savedSeeds": [
+        {
+          "query": "Veuve Clicquot ice bucket (saved label)",
+          "monthly": 20
+        },
+        {
+          "query": "second-hand Le Creuset cocotte (saved label)",
+          "monthly": 10
+        }
+      ],
+      "candidate": "hold standalone copper candidate: localized wording proofread, no copper-specific query signal; existing Spanish champagne draft should be resolved rather than cloning its buyer checks",
+      "source": "https://www.todocoleccion.net/coleccionismo/cubitera-moet-chandon~x604367302"
+    }
+  ],
+  "candidateMatrixKeys": "No strict assignment: the inspection compares tin-lined and unlined records, including a tinned sauté pan which is not the exact saucepan/tin-lined matrix key. Matrix membership was not inferred.",
+  "review": "Writer localized proofreading only, no independent native review. ES specifically contrasts 'cazo' and 'sartén honda'; PT compares decorative interest versus intended cooking. PT is a preview candidate only. ES and IT drafts are excluded from rows.json pending evidence and independent review as required."
+}

@@ -2,8 +2,8 @@
 const path=require("node:path"),fs=require("node:fs"),os=require("node:os"),assert=require("node:assert/strict"),{test}=require("node:test");
 const {knownCanon}=require("../../scripts/pseo/archive-release/build.cjs");
 const {stage}=require("../../scripts/pseo/archive-release/stage-pages.cjs");
-const available=require("../../scripts/pseo/archive-release/standalone.json");
-const modules=require("../../scripts/pseo/archive-release/batch-modules.json");
+const {standalone:available,modules:allModules}=require("../../scripts/pseo/archive-release/release-input.cjs").catalog();
+const modules=[...new Map([...allModules].reverse().map(x=>[x.owner,x])).values()];
 const A="https://cookandcollect.eu";
 function register({root,read,policy}){
  const approved=new Set(policy.approvedRoutes), newRows=available.filter(x=>approved.has(x.route));
@@ -13,7 +13,7 @@ function register({root,read,policy}){
  test("active release writes every approved guide exactly once, and no held guide",()=>{
   assert.equal(approved.size,policy.approvedRoutes.length);
   assert(newRows.length+activeModules.length===approved.size);
-  assert(!newRows.some(x=>policy.deferredLocales.includes(x.locale)));
+  assert(!newRows.some(x=>policy.deferredLocales.includes(x.locale)&&x.editorialReviewed!==true));
   for(const p of available){
    if(!approved.has(p.route)){
     assert.equal(occurrences(p.route),0);

@@ -3,6 +3,9 @@ const fs=require("node:fs"),path=require("node:path"),engine=require("../engine.
 const {decide}=require("./eligibility.cjs");
 const {BASE,insert,standalone,indexLinks,esc}=require("./view.cjs");
 const policy=require("./release-policy.json"), specs=require("./batch-modules.json"), standaloneInputs=require("./standalone.json"), vetted=require("./reviewed-projection.json");
+const {catalog}=require("./release-input.cjs");
+const {combine,graph}=require("./reviewed-cohorts.cjs");
+const {resolver}=require("./commerce.cjs");
 const ROUTE=/^\/(en|fr|nl|de|it|es|pt)\/guides\/[a-z0-9][a-z0-9-]*\.html$/;
 const LINK=/^\/(en|fr|nl|de|it|es|pt)\/(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.html$/;
 const ID=/^[a-z0-9][a-z0-9-]{0,100}$/;
@@ -35,6 +38,11 @@ function verifiedRoutes(root,sitemapXml){
   return Boolean(h&&canon.length===1&&canon[0]===BASE+q&&!robots(h));
  };
  const possible=new Set(canonical);
+ const c=catalog();
+ for(const row of c.authored){
+  possible.add(row.route);for(const l of row.links)possible.add(l.path);
+  for(const e of row.evidence)if(e.kind==="first-party"&&e.source.startsWith(BASE+"/"))possible.add(e.source.slice(BASE.length));
+ }
  for(const o of vetted.objects)possible.add(o.sourcePath);
  for(const row of standaloneInputs)for(const l of row.links)possible.add(l.path);
  for(const row of specs){possible.add(row.owner);for(const l of row.references??[])possible.add(l);}
@@ -84,7 +92,7 @@ function makeRows(root,registry,jobs){
   const admissions=jobs.filter(j=>!j.errors.length&&j.page.familyId===s.admissionFamily&&(!s.admissionKey||j.page.familyKey===s.admissionKey));
   rows.push({...s,admission:admissions[0]?.archiveAdmission,hasUtility:s.hasUtility&&admissions.length>0});
  }
- return freezeRows(rows);
+ return freezeRows(combine(rows,catalog().authored));
 }
 function prepare(root,{mode="armed",settings=policy}={}){
  if(!["armed","verify","preview"].includes(mode)||settings.schema!=="cc.archive.release-policy/1"||!Array.isArray(settings.approvedRoutes)||!Array.isArray(settings.deferredLocales))throw Error("Invalid archive release configuration");
@@ -104,7 +112,7 @@ function prepare(root,{mode="armed",settings=policy}={}){
      fs.existsSync(siteFile(root,clean))||(old!==null&&!(managed(old,r.intentId)&&knownCanon(old)[0]===BASE+r.route))))reasons.push("ROUTE_OCCUPIED_OR_ALIAS");
   if(r.links.some(x=>!registry.verified(x.path))||r.evidence.some(x=>x.kind==="first-party"&&(!x.source.startsWith(BASE+"/")||!registry.verified(x.source.slice(BASE.length)))))reasons.push("REFERENCE_NOT_VERIFIED");
   if(r.mode==="new"&&(!Array.isArray(r.sections)||r.sections.length<2||new Set(r.sections.map(s=>s.title)).size!==r.sections.length))reasons.push("MISSING_DISTINCT_BUYER_GUIDANCE");
-  const deferred=r.mode==="new"&&settings.deferredLocales.includes(r.locale);
+  const deferred=r.mode==="new"&&settings.deferredLocales.includes(r.locale)&&r.editorialReviewed!==true;
   const state=reasons.length?"blocked":deferred?"review-only":"eligible";
   const selected=mode==="preview" ? !reasons.length : state==="eligible"&&(mode==="verify"||approved.has(r.route));
   if(approved.has(r.route)&&state!=="eligible")throw Error("Approved candidate fails current policy: "+r.route+" "+reasons.join(","));
@@ -115,19 +123,22 @@ function prepare(root,{mode="armed",settings=policy}={}){
 function build(root,opts={}){
  const x=prepare(root,opts), {roster,xml,mode}=x;
  const publish=mode!=="preview";
- const active=roster.filter(r=>r.selected), newRows=active.filter(r=>r.mode==="new");
+ const mapStock=resolver(JSON.parse(readLocal(root,"/manifest.json")??"{}"));
+ const annotate=r=>r.evidenceIds||r.linkedIntents?{...r,links:r.links.map(l=>({...l,stock:mapStock(l.path)}))}:r;
+ const active=roster.filter(r=>r.selected).map(annotate), newRows=active.filter(r=>r.mode==="new");
+ const related=graph(active);
  const config={...engine.defaults,extensions:[()=>newRows.map(r=>({page:{path:r.route,locale:r.locale,intentId:r.intentId,mode:"new",family:"archive-release"},result:{previewAccepted:true,releaseAllowed:false,sitemapWriteAllowed:false}}))],
   renderers:{"archive-release":({page})=>{
    const r=newRows.find(y=>y.route===page.path);
    const alts=publish&&r.cluster?newRows.filter(y=>y.cluster===r.cluster):[];
    const guide=x.registry.verified("/fr/guides/vintage-le-creuset.html")?readLocal(root,"/fr/guides/vintage-le-creuset.html"):null;
    const nav=guide?.match(/<body\b[^>]*>\s*(<nav>[\s\S]*?<\/nav>)/i)?.[1]?.replace(/href="index\.html"/g,'href="/fr/guides/"').replace(/<li class="lang-switch">[\s\S]*?<\/li>/i,"");
-   return standalone(r,alts,{index:publish,nativeNav:{fr:nav}});
+   return standalone(r,alts,{index:publish,nativeNav:{fr:nav},related:publish&&r.evidenceIds?related[r.route]:[]});
   }}};
  const generated=engine.build({version:"CC-PSEO/1",mode:"private-preview-input",specimens:[]},config);
  const artifacts=new Map(generated.files.map(f=>["/"+f.path.replace(/^pages\//,""),f.html]));
  for(const r of active.filter(r=>r.mode==="module")){
-  const prev=readLocal(root,r.route);let next=insert(prev,r,publish&&r.intentId==="identify-staub-warmer"?newRows.filter(a=>a.admissionKey==="nomar"):[]);
+  const prev=readLocal(root,r.route);let next=insert(prev,r,publish?[...(r.intentId==="identify-staub-warmer"?newRows.filter(a=>a.admissionKey==="nomar"):[]),...(r.evidenceIds&&r.evidenceIds.length?related[r.route]:[])].filter((x,i,all)=>all.findIndex(q=>q.route===x.route)===i):[]);
   if(!publish)next=next.replace("</head>",'<meta name="robots" content="noindex,nofollow"></head>');
   artifacts.set(r.route,next);
  }
@@ -141,7 +152,7 @@ function build(root,opts={}){
  }
  const manifest={schema:"cc.archive.release-manifest/2",mode,rows:roster.map(r=>({route:r.route,canonical:BASE+r.route,existingOwner:r.mode==="module"?r.route:null,locale:r.locale,mode:r.mode,state:r.state,reasons:r.reasons,
   plannedIndex:r.selected&&publish?(r.mode==="new"?"index":"preserve"):"not-in-release",selected:r.selected,coverage:r.admission??null,
-  evidenceKinds:[...new Set(r.evidence.filter(e=>e.reviewed).map(e=>e.kind))].sort(),related:r.links.map(m=>m.path),intentId:r.intentId,
+  evidenceKinds:[...new Set(r.evidence.filter(e=>e.reviewed).map(e=>e.kind))].sort(),related:r.links.map(m=>m.path),linkedFromData:r.selected&&publish?(related[r.route]??[]).map(x=>x.route):[],intentId:r.intentId,family:r.family??r.admissionFamily??null,step:r.step??null,linkedIntents:r.linkedIntents??null,
   alternates:r.selected&&publish&&r.cluster?newRows.filter(a=>a.cluster===r.cluster).map(a=>({locale:a.locale,path:a.route})):[]}))};
  return {artifacts,manifest};
 }
@@ -159,7 +170,7 @@ if(require.main===module){
  if(mode!=="armed"&&process.env.GITHUB_ACTIONS==="true")throw Error("Local verification modes cannot run in Pages pipelines");
  if(mode==="armed"){
   const approved=new Set(policy.approvedRoutes);
-  for(const r of standaloneInputs)
+  for(const r of catalog().standalone)
    if(!approved.has(r.route)&&managed(readLocal(root,r.route),r.intentId))
     throw Error("Stale archive verification artifact must not enter production: "+r.route);
  }

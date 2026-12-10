@@ -1,18 +1,30 @@
 {
   "schema": "cc.archive.release-policy/1",
   "approvedRoutes": [
+    "/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
     "/de/guides/champagnerkuehler-vintage-stempel.html",
     "/en/guides/vintage-french-champagne-buckets.html",
+    "/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+    "/fr/guides/chauffe-plat-staub-bougies-identification.html",
     "/fr/guides/cocotte-cousances-24-dimensions.html",
     "/fr/guides/cocotte-nomar-identification.html",
     "/fr/guides/e-dehillerin-copper-cookware.html",
     "/fr/guides/european-enamelled-cast-iron-makers.html",
+    "/fr/guides/french-design-decorative-objects.html",
+    "/fr/guides/le-creuset-dating-guide.html",
     "/fr/guides/lecellier-cuivralec.html",
+    "/fr/guides/mauviel-vintage-copper-cookware.html",
+    "/fr/guides/pieces-service-fondue-le-creuset-vintage.html",
+    "/fr/guides/poincons-seau-champagne-christofle-minerve.html",
+    "/fr/guides/publicite-le-creuset-1959-tostador-arlequin-dou-feu.html",
     "/fr/guides/vintage-french-champagne-buckets.html",
     "/fr/guides/vintage-french-copper-cookware.html",
     "/fr/guides/vintage-le-creuset.html",
+    "/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
     "/it/guides/secchiello-champagne-vintage-marchi.html",
-    "/nl/guides/cousances-doufeu.html"
+    "/nl/guides/cousances-doufeu.html",
+    "/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+    "/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
   ],
   "deferredLocales": [
     "es",

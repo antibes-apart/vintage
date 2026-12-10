@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": [
+    {"id":"industriemuseum","kind":"institution","publisher":"Industriemuseum Gent","url":"https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset"},
+    {"id":"mad-cgt","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/seau-a-champagne/627a8bed3edd95462248292e"},
+    {"id":"mad-tetard","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/seau-a-champagne/627a8bda3edd95462246a1a6"},
+    {"id":"mad-coquelle","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/collections/627a8b8a3edd95462240bb07"},
+    {"id":"pompidou-coquelle","kind":"institution","publisher":"Centre Pompidou","url":"https://www.centrepompidou.fr/fr/ressources/oeuvre/cAbqA7"}
+  ],
+  "pages": [
+    {"id":"re00001","sourceId":"industriemuseum","type":"period-advertisement","locator":"RE00001 : datum, objectnaam et description"},
+    {"id":"mad-47152","sourceId":"mad-cgt","type":"museum-object","locator":"Inv. 47152 : Création, Utilisation/destination, Inscriptions"},
+    {"id":"mad-25027","sourceId":"mad-tetard","type":"museum-object","locator":"Inv. 25027 : Création et Inscriptions"},
+    {"id":"mad-987-619","sourceId":"mad-coquelle","type":"museum-object","locator":"Inv. 987.619 : Inscriptions et Mesures"},
+    {"id":"am-2002-1-23","sourceId":"pompidou-coquelle","type":"museum-object","locator":"Inv. AM 2002-1-23 : Informations détaillées"}
+  ],
+  "claims": [
+    {"id":"ad-kind-date","pageId":"re00001","type":"document-date","scope":"document-only","confidence":"high","reviewed":true,"text":"L’Industriemuseum de Gand date la publicité Le Creuset RE00001 de 1959. C’est une annonce publicitaire, pas un catalogue complet."},
+    {"id":"ad-names","pageId":"re00001","type":"document-inscription","scope":"document-only","confidence":"high","reviewed":true,"text":"La notice répertorie les mentions Gril Tostador, Casserole, Série Arlequin, Dou Feu et Fond Régulateur."},
+    {"id":"cgt-marks","pageId":"mad-47152","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Sur le seau du service du Normandie (inv. 47152), le musée distingue le sigle CGT, gravé pour la compagnie commanditaire, de CHRISTOFLE sous le seau et du poinçon d’orfèvre carré aux initiales CC et à la balance."},
+    {"id":"tetard-marks","pageId":"mad-25027","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Sur le seau dessiné par Valéry Bizouard (inv. 25027), la notice distingue le poinçon argent à tête de Minerve sur la panse et le pied du losange TFres sous la pièce, poinçon d’orfèvre de Tétard Frères."},
+    {"id":"coquelle-mad-mark","pageId":"mad-987-619","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Pour sa Coquelle inv. 987.619, le Musée des Arts Décoratifs relève l’inscription « Le Creuset made in France » et des dimensions de 32 cm de longueur, 21 cm de largeur et 15 cm de profondeur."},
+    {"id":"coquelle-pompidou-measure","pageId":"am-2002-1-23","type":"specimen-measurement","scope":"specimen-only","confidence":"high","reviewed":true,"text":"La notice d’une autre Coquelle, inv. AM 2002-1-23 au Centre Pompidou, donne 16 × 32 × 22 cm et 3,5 litres. Ce sont les données de cette notice, pas des dimensions ou une contenance de référence pour toute Coquelle."}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "cc.reviewed-cohort-impact/1",
+  "previousDigest": "9e8c5cf94e64e0f56ee5abfb832fdb72aff1bdafffbc4f9adb11f9c333c9f635",
+  "nextDigest": "caee4767953a888ebc4e1c65e294b7349eb1a4eb44a719493f03f9d49f472ddf",
+  "content": {
+    "created": [],
+    "updated": [
+      "/fr/guides/pieces-service-fondue-le-creuset-vintage.html"
+    ],
+    "removed": [],
+    "unchanged": [
+      "/fr/guides/chauffe-plat-staub-bougies-identification.html",
+      "/fr/guides/french-design-decorative-objects.html",
+      "/fr/guides/le-creuset-dating-guide.html",
+      "/fr/guides/mauviel-vintage-copper-cookware.html"
+    ]
+  },
+  "eligible": {
+    "created": [
+      "/fr/guides/pieces-service-fondue-le-creuset-vintage.html"
+    ],
+    "updated": [],
+    "removed": [],
+    "unchanged": [
+      "/fr/guides/chauffe-plat-staub-bougies-identification.html",
+      "/fr/guides/french-design-decorative-objects.html",
+      "/fr/guides/le-creuset-dating-guide.html",
+      "/fr/guides/mauviel-vintage-copper-cookware.html"
+    ]
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "schema": "cc.reviewed-cohort/1",
+  "records": [
+    {
+      "mode": "new",
+      "step": 93,
+      "family": "copper-lining-buyer-check",
+      "intentId": "copper-lining-buyers-check-nl",
+      "route": "/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+      "locale": "nl",
+      "market": "NL/nl",
+      "cluster": "copper-lining-buyer-check",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Vintage koperen pannen: vertind of onvertind?",
+      "description": "Zo controleer je de binnenkant en het etiket van een oude Franse koperen pan voordat je hem koopt.",
+      "sections": [
+        {
+          "title": "Kijk verder dan de merknaam",
+          "body": "De E. Dehillerin-sauteerpan is aan de binnenkant vertind; de productfiche toont plaatselijke slijtage. Twee originele etiketten bij de Cuivralec-steelpannenset dragen de woorden «sans étamage»: zonder vertinning verkocht. Dat zegt iets over de pannen met die etiketten, niet over iedere pan van het merk of een eventuele latere behandeling."
+        },
+        {
+          "title": "Welke foto’s vraag je bij tweedehands koop?",
+          "body": "Vraag om een foto bij daglicht van de bodem aan de binnenkant, van de zijwand en van de bovenrand. Laat oude etiketten afzonderlijk fotograferen en vraag bij welke pan ze horen. Een zilverkleurige binnenkant of een merkstempel bewijst op zichzelf niet dat de pan vertind is."
+        },
+        {
+          "title": "Neem eventueel opnieuw vertinnen mee in je vergelijking",
+          "body": "Wil je de pan gebruiken om te koken? Vergelijk naast de vraagprijs ook de verzendkosten en laat bij twijfel de binnenkant beoordelen. Vraag zo nodig vooraf een prijsopgave voor herstel; een advertentie met alleen «koperen pan» zegt daar niets over."
+        }
+      ],
+      "links": [
+        {
+          "label": "Vertinde E. Dehillerin-sauteerpan (Engels)",
+          "path": "/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Cuivralec-set met Franse etiketten (Engels)",
+          "path": "/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Gids voor Frans koper (Engels)",
+          "path": "/en/guides/vintage-french-copper-cookware.html"
+        },
+        {
+          "label": "Verzendinformatie (Engels)",
+          "path": "/en/shipping.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "matrixKeys": [],
+      "editorialReviewed": true,
+      "tags": [
+        "copper",
+        "buyer-check",
+        "lining"
+      ]
+    },
+    {
+      "mode": "new",
+      "step": 93,
+      "family": "copper-lining-buyer-check",
+      "intentId": "copper-lining-buyers-check-de",
+      "route": "/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+      "locale": "de",
+      "market": "DE/de",
+      "cluster": "copper-lining-buyer-check",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Alte Kupferpfanne kaufen: verzinnt oder unverzinnt?",
+      "description": "Bei französischem Kupfergeschirr Innenfläche, alte Etiketten und mögliche Aufarbeitungskosten vergleichen.",
+      "sections": [
+        {
+          "title": "Innenbeschichtung statt nur Marke prüfen",
+          "body": "Die dokumentierte E.-Dehillerin-Sauteuse besitzt eine stellenweise abgenutzte Verzinnung. Bei den Cuivralec-Stielkasserollen tragen zwei erhaltene Etiketten den Hinweis „sans étamage“, also ohne Verzinnung verkauft. Der Hinweis gilt für die so gekennzeichneten Stücke; er sagt nichts über eine spätere Veränderung oder andere Töpfe der Marke aus."
+        },
+        {
+          "title": "Fotos beim Gebrauchtkauf anfordern",
+          "body": "Lassen Sie sich den Innenboden, die Innenwand und den Rand bei Tageslicht zeigen. Bitten Sie auch um eine Nahaufnahme eines Etiketts und fragen Sie, zu welchem Topf es gehört. Gewicht, Herstellerstempel und eine silbrige Oberfläche ersetzen keine Feststellung des Materials."
+        },
+        {
+          "title": "Den Gesamtpreis vergleichen",
+          "body": "Nennen Sie bei einer Versandanfrage nach Deutschland den genauen Artikel und die Postleitzahl. Wenn Sie das Stück zum Kochen kaufen möchten und die Innenfläche unklar ist, lassen Sie diese vor der Nutzung prüfen. Rechnen Sie mögliche Aufarbeitung und Versand getrennt ein."
+        }
+      ],
+      "links": [
+        {
+          "label": "Verzinnte E.-Dehillerin-Sauteuse (Englisch)",
+          "path": "/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Cuivralec-Kasserollen mit Originaletiketten (Englisch)",
+          "path": "/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Sammlerleitfaden für französisches Kupfer (Englisch)",
+          "path": "/en/guides/vintage-french-copper-cookware.html"
+        },
+        {
+          "label": "Versandinformationen (Englisch)",
+          "path": "/en/shipping.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "matrixKeys": [],
+      "editorialReviewed": true,
+      "tags": [
+        "copper",
+        "buyer-check",
+        "lining"
+      ]
+    },
+    {
+      "mode": "new",
+      "step": 94,
+      "family": "copper-lining-buyer-check",
+      "intentId": "copper-lining-buyers-check-pt",
+      "route": "/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html",
+      "locale": "pt",
+      "market": "PT/pt",
+      "cluster": "copper-lining-buyer-check",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Tacho de cobre antigo: estanhado ou sem estanho?",
+      "description": "Distinga uma peça decorativa de uma compra para a cozinha e saiba o que verificar no interior de um tacho antigo.",
+      "sections": [
+        {
+          "title": "Uma cor não identifica o revestimento",
+          "body": "A frigideira alta E. Dehillerin está documentada com interior estanhado, com desgaste em alguns pontos. Já o conjunto de caçarolas Cuivralec conserva dois rótulos com «sans étamage»: foram vendidas sem estanhagem. O rótulo não permite generalizar a todos os tachos Cuivralec nem determinar se uma peça foi alterada entretanto."
+        },
+        {
+          "title": "O que fotografar antes de fechar a compra",
+          "body": "Peça fotografias à luz do dia do fundo interior, da parede e do rebordo. Se houver rótulos, confirme a que tacho pertencem. Se o anúncio se destinar a decoração, não suponha que o tacho está pronto para cozinhar; peça uma avaliação quando não souber qual é o revestimento."
+        },
+        {
+          "title": "Pedir o preço final para Portugal",
+          "body": "Indique o código postal e a peça exata para obter o preço de envio. Se a compra for para uso culinário, compare o total, incluindo eventuais custos de avaliação ou restauro, e não deduza um custo fixo a partir da página de condições de envio."
+        }
+      ],
+      "links": [
+        {
+          "label": "Frigideira alta E. Dehillerin estanhada (em inglês)",
+          "path": "/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Caçarolas Cuivralec com rótulos (em inglês)",
+          "path": "/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Guia de cobre francês (em inglês)",
+          "path": "/en/guides/vintage-french-copper-cookware.html"
+        },
+        {
+          "label": "Informações de envio (em inglês)",
+          "path": "/en/shipping.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "matrixKeys": [],
+      "editorialReviewed": true,
+      "tags": [
+        "copper",
+        "buyer-check",
+        "lining"
+      ]
+    },
+    {
+      "mode": "new",
+      "step": 94,
+      "family": "copper-lining-buyer-check",
+      "intentId": "copper-lining-buyers-check-es",
+      "route": "/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+      "locale": "es",
+      "market": "ES/es",
+      "cluster": "copper-lining-buyer-check",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Cazo de cobre antiguo: ¿estañado o sin estañar?",
+      "description": "Qué mirar en el interior de un cazo de cobre vintage y qué fotos pedir antes de comprarlo.",
+      "sections": [
+        {
+          "title": "El sello comercial no indica el revestimiento",
+          "body": "La sartén honda E. Dehillerin del catálogo tiene el interior estañado y presenta desgaste en algunas zonas. En el juego de cazos Cuivralec se conservan dos etiquetas que dicen «sans étamage», es decir, vendidos sin estañar. Esa indicación se refiere a esas piezas cuando se vendieron, no a toda la marca ni a posibles tratamientos posteriores."
+        },
+        {
+          "title": "Comprueba el cazo, no solo el anuncio",
+          "body": "Pide fotos con luz natural del fondo interior, la pared y el borde. Si el vendedor muestra una etiqueta antigua, comprueba a qué pieza corresponde. El peso, el sello o el color plateado por sí solos no bastan para identificar el interior."
+        },
+        {
+          "title": "Compara el precio con el estado real",
+          "body": "Si quieres usarlo en la cocina y el revestimiento no está identificado, hazlo revisar antes de usarlo. Para una compra con envío a España, indica el código postal y pregunta por el coste total, y separa el presupuesto de restauración si fuera necesario."
+        }
+      ],
+      "links": [
+        {
+          "label": "Sartén honda E. Dehillerin estañada (en inglés)",
+          "path": "/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Juego de cazos Cuivralec con etiquetas (en inglés)",
+          "path": "/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Guía del cobre francés (en inglés)",
+          "path": "/en/guides/vintage-french-copper-cookware.html"
+        },
+        {
+          "label": "Información de envío (en inglés)",
+          "path": "/en/shipping.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "matrixKeys": [],
+      "editorialReviewed": true,
+      "tags": [
+        "copper",
+        "buyer-check",
+        "lining"
+      ]
+    },
+    {
+      "mode": "new",
+      "step": 94,
+      "family": "copper-lining-buyer-check",
+      "intentId": "copper-lining-buyers-check-it",
+      "route": "/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+      "locale": "it",
+      "market": "IT/it",
+      "cluster": "copper-lining-buyer-check",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Casseruola di rame vintage: stagnata o non stagnata?",
+      "description": "Confronta l’interno e le etichette originali di due esempi francesi prima di scegliere una casseruola di rame usata.",
+      "sections": [
+        {
+          "title": "Due esempi, due finiture",
+          "body": "Il tegame E. Dehillerin è documentato con un rivestimento interno in stagno che presenta segni di usura localizzati. Due etichette originali della batteria Cuivralec recano invece «sans étamage», cioè venduta senza stagnatura. È un’indicazione sulle singole pentole così etichettate, non su tutta la produzione né su eventuali interventi successivi."
+        },
+        {
+          "title": "Le foto che servono",
+          "body": "Chiedi un’immagine nitida del fondo interno, della parete e del bordo. Se c’è un’etichetta, verifica a quale pezzo appartiene. Il colore argenteo o il solo marchio non identificano con certezza il rivestimento."
+        },
+        {
+          "title": "Verifica prima di acquistare per cucinare",
+          "body": "Se il rivestimento è incerto, fallo controllare prima di usare la pentola. Per la consegna in Italia, chiedi il totale indicando articolo e CAP; confronta separatamente l’eventuale spesa di ripristino."
+        }
+      ],
+      "links": [
+        {
+          "label": "Tegame E. Dehillerin stagnato (in inglese)",
+          "path": "/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Batteria Cuivralec con etichette (in inglese)",
+          "path": "/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Guida al rame francese (in inglese)",
+          "path": "/en/guides/vintage-french-copper-cookware.html"
+        },
+        {
+          "label": "Informazioni sulla spedizione (in inglese)",
+          "path": "/en/shipping.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "matrixKeys": [],
+      "editorialReviewed": true,
+      "tags": [
+        "copper",
+        "buyer-check",
+        "lining"
+      ]
+    }
+  ],
+  "observations": []
+}
