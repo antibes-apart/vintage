@@ -106,3 +106,14 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 98 | 10 | PARTIAL | Reusable evaluation joins reviewed evidence and exact saved search observations; a live autonomous discovery loop is not active. |
 | 99 | 10 | COMPLETED | Five localized copper pages deployed in grouped production run 48647508146 with no misleading equivalents. |
 | 100 | 10 | PARTIAL | Real 6420 observation validated through shared generation, authorized deployment and 13 live URL checks. Automatic raw ingest and post-release measurement not yet verified. |
+
+| 101 | 11 | PARTIAL | Main XML live 200, 246 canonical-origin entries, no redirect, robots allowed; Google's live fetch succeeded and one resubmission acknowledged. Sitemaps processing status still pending resolution. |
+| 102 | 11 | COMPLETED | Owner confirmed publication of original photography and descriptions; this release applies to original first-party material only in positions 1–50. No buyer or uncertain third-party content. |
+| 103 | 11 | PARTIAL | All 1,218 lots have private dispositions; match screening against 9 existing records and 55 reachable primary photo hashes, plus visual checks. No exact public identity established; never merge on resemblance. |
+| 104 | 11 | COMPLETED | Minimal existing archive record contract reused, with supported visual evidence, bilingual content, no private auction data, unknown attributes omitted. |
+| 105 | 11 | COMPLETED | Authoritative archive builder renders promoted objects through the existing shared template; local first-party media delivery added without a new site. |
+| 106 | 11 | COMPLETED | 33 reviewed photographs selected by distinct view roles and verified source hash, rewritten as 66 WebP variants; EXIF not carried. |
+| 107 | 11 | COMPLETED | Collection authorization, scoped evidence, duplicate review, per-record and photo byte pinning, staged withdrawal regression. |
+| 108 | 11 | COMPLETED | Processed lots 1–50 in stable catalogue order; 9 admitted, 41 held with reasons and no exact existing-object enrichments. |
+| 109 | 11 | COMPLETED | Generated and staged 18 FR+EN pages in existing archives; independent validation of discovery, canonicals, archive-only presentation, 94 local unit checks. |
+| 110 | 11 | IN_PROGRESS | Groups validated in production-shaped staging; live authorization requires eligible scope, all required GitHub checks and confirmed Pages deploy. No live claim yet. |
