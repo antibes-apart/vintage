@@ -115,5 +115,5 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 106 | 11 | COMPLETED | 33 reviewed photographs selected by distinct view roles and verified source hash, rewritten as 66 WebP variants; EXIF not carried. |
 | 107 | 11 | COMPLETED | Collection authorization, scoped evidence, duplicate review, per-record and photo byte pinning, staged withdrawal regression. |
 | 108 | 11 | COMPLETED | Processed lots 1–50 in stable catalogue order; 9 admitted, 41 held with reasons and no exact existing-object enrichments. |
-| 109 | 11 | COMPLETED | Generated and staged 18 FR+EN pages in existing archives; independent validation of discovery, canonicals, archive-only presentation, 94 local unit checks. |
-| 110 | 11 | IN_PROGRESS | Groups validated in production-shaped staging; live authorization requires eligible scope, all required GitHub checks and confirmed Pages deploy. No live claim yet. |
+| 109 | 11 | COMPLETED | Generated and staged 18 FR+EN pages; 38 archive sitemap entries total, 66 media variants, correct canonicals and non-sale state; 94 local unit checks and both PR checks passed. |
+| 110 | 11 | BLOCKED | [PR #139](https://github.com/antibes-apart/vintage/pull/139), approved source head `9d445614097f938713b2a10fc4c9bea87ab6823a`, [both CI jobs passed](https://github.com/antibes-apart/vintage/actions/runs/48656233218). Production merge rejected pending explicit approval for this exact PR/deployment. No merge or live release. |
