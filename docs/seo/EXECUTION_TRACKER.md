@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batches 01, 03 and 04 complete. Batch 02 step 18 remains partially blocked for automatic semantic view coverage. Next pending: **Step 41**, when the owner starts Batch 05. See [Batch 04 preview and architecture checkpoint](batch-04/BATCH04.md).
+Batches 05 and 06 were executed in order, and all independent work continued past holds. Validated 18 private previews (17 distinct owner entries, 6 proposed new URLs), with no production writes. Steps 44, 48, 50 and 59 retain scoped holds. See [French cohort](batch-05/BATCH05.md), [international and automation checkpoint](batch-06/BATCH06.md), [release manifest](batch-06/RELEASE_MANIFEST.json), and [ranked next work](batch-06/NEXT_BACKLOG.json). Next actionable work: integrate the existing FR modules through the authoritative site build; then stage Nomar as the first net-new FR release.
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -46,23 +46,23 @@ Batches 01, 03 and 04 complete. Batch 02 step 18 remains partially blocked for a
 | 38 | 04 | COMPLETED | Same-locale relation and source links generated from typed entity graph; verified route/source binding. |
 | 39 | 04 | COMPLETED | Metadata, canonicals, breadcrumbs, proposed sitemap decisions and persistent zero-stock drafts; no live writes. |
 | 40 | 04 | COMPLETED | Five private previews across four templates; actual archive source/addition changes output, plus grouped 37-check checkpoint. |
-| 41 | 05 | PENDING | Generate the highest-priority Le Creuset model and collection cohort, including supported La Mama and Coquelle variants. |
-| 42 | 05 | PENDING | Generate the highest-priority Cousances and Doufeu cohort, including relevant models, marked sizes and identification pages. |
-| 43 | 05 | PENDING | Generate the highest-priority Staub, Nomar, Fontignac and Invicta cohort using resolved manufacturer and collection relationships. |
-| 44 | 05 | PENDING | Generate designer-driven page families, including Enzo Mari, Raymond Loewy and additional supported designers. |
-| 45 | 05 | PENDING | Generate supported fondue, grill, food warmer, fish cookware and other specialized cookware families across brands. |
-| 46 | 05 | PENDING | Generate champagne and ice-bucket page families, including supported Champagne houses, manufacturers, materials and designs. |
-| 47 | 05 | PENDING | Generate supported copper cookware, ceramics, tableware and other commercially relevant vintage categories. |
-| 48 | 05 | PENDING | Generate supported colour, size, shape, marking and historical variation cohorts across the entire archive. |
-| 49 | 05 | PENDING | Generate documented individual archive pages where they offer distinct identification, historical or collecting value. Integrate them with the relevant parent families. |
-| 50 | 05 | PENDING | Validate the generated cohorts and publish eligible pages in grouped releases. Record all newly published URLs, improved existing URLs, excluded candidates and reasons. |
-| 51 | 06 | PENDING | Build a reusable localization layer for all eligible page families, using locale-specific terminology rather than literal translations. |
-| 52 | 06 | PENDING | Expand priority French and English page families based on actual search intent and commercial relevance. |
-| 53 | 06 | PENDING | Expand Dutch page families targeting Netherlands and Belgium. |
-| 54 | 06 | PENDING | Expand German page families based on validated opportunities. |
-| 55 | 06 | PENDING | Expand Italian page families, including relevant champagne and cookware opportunities. |
-| 56 | 06 | PENDING | Expand Spanish and Portuguese page families. |
-| 57 | 06 | PENDING | Integrate localized purchasing information, relevant available inventory, shipping information and enquiry or purchase calls to action. |
-| 58 | 06 | PENDING | Implement incremental archive ingestion. New objects must automatically enrich relevant existing pages and enable justified new pages. |
-| 59 | 06 | PENDING | Implement cohort-level Search Console monitoring for impressions, clicks, indexation, CTR, search queries and commercial engagement. |
-| 60 | 06 | PENDING | Produce the next ranked execution backlog using actual dataset coverage and SEO performance. Include additional scalable families, unpublished justified candidates and expansion opportunities. |
+| 41 | 05 | COMPLETED | Reusable La Mama/Coquelle module on the existing FR guide, 108 archive model leads; additional variants held. |
+| 42 | 05 | COMPLETED | Cousances 24 existing-owner preview; reusable Doufeu buyer module retained under the existing NL owner. |
+| 43 | 05 | COMPLETED | Nomar/Fontignac new drafts carried forward; Staub warmer owner module rendered; Invicta held. |
+| 44 | 05 | BLOCKED | Model comparison works. Standalone designer family is held for corroborated attribution and a distinct intent; no duplicate model URL. |
+| 45 | 05 | COMPLETED | Staub warmer recognition module rendered; existing fondue owner retained. Grill/fish extensions remain held. |
+| 46 | 05 | COMPLETED | FR Champagne house/manufacturer evidence module retained; locale variants in Batch 06; no duplicate FR owner. |
+| 47 | 05 | COMPLETED | Existing copper, E. Dehillerin and Lecellier/Cuivralec owner modules; ceramics/tableware excluded until buyer intent and evidence distinguish them. |
+| 48 | 05 | BLOCKED | Used verified shape/mark cues in existing modules; no distinct scalable colour/history or size grid currently qualifies. |
+| 49 | 05 | COMPLETED | Two archive mirrors preserve existing archive canonicals and never present pieces as offers. |
+| 50 | 05 | BLOCKED | Validated 11 FR previews. No production change: authoritative site build integration, release eligibility and scoped production approval outstanding. |
+| 51 | 06 | COMPLETED | Shared compiler, localized terminology, commerce profiles and a fail-closed locale/owner contract. |
+| 52 | 06 | COMPLETED | FR/EN champagne module previews preserve both existing owners; select one FR review variant. |
+| 53 | 06 | COMPLETED | Existing Dutch Doufeu guide gets one private buyer module for NL and Dutch-speaking BE; no separate duplicate. |
+| 54 | 06 | COMPLETED | One private German Champagne guide; generic demand is only a proxy. |
+| 55 | 06 | COMPLETED | One private Italian Champagne guide using the same evidence and a local buyer path; not yet published. |
+| 56 | 06 | COMPLETED | One ES and one PT private preview. ES proxy; PT exact demand unmeasured, both remain exploratory. |
+| 57 | 06 | COMPLETED | Localized links to existing listings, collection and shipping; no invented prices or unverified availability. Actual feed not connected. |
+| 58 | 06 | COMPLETED | Private paired archive ingest and automatic rerender mode; 1,218 real lots, 403 keys, identical replay no-op; no live data changes. |
+| 59 | 06 | BLOCKED | Read-only collector and reporting code passed 13 tests; actual collection pending verified OAuth runner access. Index and engagement independently sourced. |
+| 60 | 06 | COMPLETED | Ranked machine-readable follow-on backlog based on 405 observed opportunities and saved search data, linked to release decisions. |

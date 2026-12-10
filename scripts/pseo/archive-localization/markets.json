@@ -1,0 +1,30 @@
+{
+  "profiles":{
+    "fr":{"countries":["FR","BE"],"shipping":"/fr/shipping.html","market":"France et Belgique francophone","cta":"Voir les pièces documentées","shippingLabel":"Voir la livraison (FR)","buyer":"Consultez la fiche pour la disponibilité. Demandez les frais et les options de livraison en indiquant le pays et le code postal."},
+    "en":{"countries":["INTL"],"shipping":"/en/shipping.html","market":"International","cta":"Browse documented pieces","shippingLabel":"Shipping information (EN)","buyer":"Check the item listing for availability. For delivery options and a quote, provide your country and postcode."},
+    "nl":{"countries":["NL","BE"],"shipping":"/en/shipping.html","market":"Nederland en Nederlandstalig België","cta":"Bekijk de Cousances-collectie (EN)","shippingLabel":"Verzendinformatie (EN)","buyer":"Controleer per stuk of het nog te koop is. Vermeld Nederland of België en je postcode voor een verzendvoorstel."},
+    "de":{"countries":["DE"],"shipping":"/en/shipping.html","market":"Deutschland","cta":"Dokumentierte Stücke ansehen (EN)","shippingLabel":"Versandinformationen (EN)","buyer":"Die Verfügbarkeit steht auf der jeweiligen Artikelseite. Für Versandoptionen und Kosten bitte Land und Postleitzahl angeben."},
+    "it":{"countries":["IT"],"shipping":"/en/shipping.html","market":"Italia","cta":"Vedi gli esemplari documentati (EN)","shippingLabel":"Informazioni sulla spedizione (EN)","buyer":"Controlla la disponibilità nella scheda del prodotto. Per verificare modalità e costi di spedizione, indica Paese e CAP."},
+    "es":{"countries":["ES"],"shipping":"/en/shipping.html","market":"España","cta":"Ver las piezas documentadas (EN)","shippingLabel":"Información de envío (EN)","buyer":"Consulta la disponibilidad en la ficha. Para confirmar opciones y gastos de envío, indica país y código postal."},
+    "pt":{"countries":["PT"],"shipping":"/en/shipping.html","market":"Portugal","cta":"Ver as peças documentadas (EN)","shippingLabel":"Informações de envio (EN)","buyer":"Consulta a disponibilidade na ficha. Para confirmar as opções e o custo de envio, indica o país e o código postal."}
+  },
+  "topics":{
+    "champagne-vessel":{
+      "supportedBy":"champagne-house-module",
+      "commerce":{"fr":"/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html","default":"/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"},
+      "locales":{
+        "fr":["seaux-champagne-vintage","Seaux à champagne vintage : logo ou fabricant ?","Avant d’acheter un seau à champagne, distinguez le logo de la maison et l’estampille sous le pied.","/fr/guides/vintage-french-champagne-buckets.html","Logo de la maison","Estampille","La marque du fabricant n’est pas établie sur cette fiche.","Le logo identifie la maison affichée, pas nécessairement le fabricant.","Exemples documentés"],
+        "en":["vintage-champagne-bucket-marks","Vintage champagne buckets: house logos and maker’s marks","When buying a vintage champagne bucket, check the base for a maker’s stamp rather than relying on the house logo.","/en/guides/vintage-french-champagne-buckets.html","House name on the object","Maker’s stamp","The item record does not establish a maker.","A house logo identifies the name displayed, not necessarily the maker.","Documented examples"],
+        "de":["champagnerkuehler-vintage-stempel","Vintage-Champagnerkühler: Logo und Herstellerstempel","Beim Kauf eines alten Champagnerkühlers das Logo des Champagnerhauses und den Stempel am Boden getrennt prüfen.",null,"Name auf dem Kühler","Herstellerstempel","Aus der Objektbeschreibung geht kein Hersteller hervor.","Das Logo nennt das Champagnerhaus, nicht unbedingt den Hersteller.","Dokumentierte Stücke"],
+        "it":["secchiello-champagne-vintage-marchi","Secchielli da champagne vintage: logo e marchio del produttore","Prima di acquistare un secchiello vintage, confronta il logo della maison con l’eventuale punzone sotto la base.",null,"Nome riportato sul secchiello","Marchio sotto la base","La scheda non identifica il produttore.","Il logo indica la maison riportata, non necessariamente chi ha prodotto il secchiello.","Esemplari documentati"],
+        "es":["cubiteras-champan-vintage-marcas","Cubiteras de champán vintage: logotipo y marca del fabricante","Antes de comprar una cubitera vintage, comprueba si además del logotipo de la casa hay un sello en la base.",null,"Nombre visible en la cubitera","Sello del fabricante","La ficha no identifica al fabricante.","El logotipo indica la casa que figura en la pieza, no necesariamente quién la fabricó.","Piezas documentadas"],
+        "pt":["baldes-champanhe-vintage-marcas","Baldes de champanhe vintage: logótipo e marca do fabricante","Antes de comprar um balde antigo, distingue o logótipo da casa de champanhe de uma eventual marca na base.",null,"Nome visível no balde","Marca do fabricante","A ficha não identifica o fabricante.","O logótipo indica a casa identificada na peça, não necessariamente quem a fabricou.","Peças documentadas"]
+      }
+    },
+    "doufeu-buying":{
+      "commerce":{"default":"/en/shop/vintage-cousances.html"},
+      "locales":{"nl":["cousances-doufeu","Vintage Cousances Doufeu kopen: controleer het deksel","Vraag om foto’s van de boven- en onderkant van het deksel. Controleer of het vlak aansluit op de pan.","/nl/guides/cousances-doufeu.html","Cousances Doufeu","Onderkant van het deksel","De markering alleen bewijst niet dat een los deksel past.","Vergelijk de modelkenmerken in de bestaande gids.","Gedocumenteerde voorbeelden"]},
+      "sources":["/en/collection/le-creuset-cousances-doufeu-cast-iron-cocotte.html","/en/collection/cousances-doufeu-cast-iron-casserole-brown-made-in.html"]
+    }
+  }
+}

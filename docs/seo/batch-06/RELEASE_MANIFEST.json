@@ -1,0 +1,283 @@
+{
+  "schema": "cc.release-manifest/1",
+  "review_artifacts": 18,
+  "review_ownership_entries": 17,
+  "new_candidates": 6,
+  "production_pages_published": 0,
+  "production_pages_updated": 0,
+  "indexing_of_preview_urls": null,
+  "owner_rows": [
+    {
+      "path": "/fr/guides/vintage-french-champagne-buckets.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/vintage-french-champagne-buckets.html",
+      "intent": "archive:champagne-house-module:champagne-vessel",
+      "live_change": "none",
+      "alternate_preview": "batch06/reference-only; keep Batch 05 single owner"
+    },
+    {
+      "path": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "intent": "archive:cousances-24-number:cousances-size24",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/archive/cousances-set-of-five-shaded-red-enamelled-saucepans-2d330f.html",
+      "mode": "archive-mirror-only",
+      "preview": "/fr/guides/preview-cousances-owned-archive-cousances-set-archive.html",
+      "intent": "archive:cousances-owned-archive:cousances-set-archive",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "intent": "archive:dehillerin-mark:dehillerin-mark-reference",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/vintage-le-creuset.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/vintage-le-creuset.html",
+      "intent": "archive:design-comparison:designer-model-compare",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/cocotte-fontignac-identification.html",
+      "mode": "new-fr-candidate",
+      "preview": "/fr/guides/cocotte-fontignac-identification.html",
+      "intent": "archive:identify-cast-iron:fontignac",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/cocotte-nomar-identification.html",
+      "mode": "new-fr-candidate",
+      "preview": "/fr/guides/cocotte-nomar-identification.html",
+      "intent": "archive:identify-cast-iron:nomar",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/lecellier-cuivralec.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/lecellier-cuivralec.html",
+      "intent": "archive:lecellier-roles:lecellier-mark-reference",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/vintage-french-copper-cookware.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/vintage-french-copper-cookware.html",
+      "intent": "archive:lining-module:copper-lining-comparison-sample",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+      "mode": "archive-mirror-only",
+      "preview": "/fr/guides/archive-fiche-nomar-archive-oval.html",
+      "intent": "archive:owned-archive:nomar-archive-oval",
+      "live_change": "none"
+    },
+    {
+      "path": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "mode": "existing-module",
+      "preview": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "intent": "archive:staub-candle-warmers:staub-warmer-reference",
+      "live_change": "none"
+    },
+    {
+      "path": "/en/guides/vintage-french-champagne-buckets.html",
+      "mode": "existing-localized-module",
+      "preview": "/en/guides/vintage-french-champagne-buckets.html",
+      "intent": "champagne-vessel",
+      "live_change": "none",
+      "markets": [
+        "INTL"
+      ]
+    },
+    {
+      "path": "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "mode": "new-localized-candidate",
+      "preview": "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "intent": "champagne-vessel",
+      "live_change": "none",
+      "markets": [
+        "DE"
+      ]
+    },
+    {
+      "path": "/it/guides/secchiello-champagne-vintage-marchi.html",
+      "mode": "new-localized-candidate",
+      "preview": "/it/guides/secchiello-champagne-vintage-marchi.html",
+      "intent": "champagne-vessel",
+      "live_change": "none",
+      "markets": [
+        "IT"
+      ]
+    },
+    {
+      "path": "/es/guides/cubiteras-champan-vintage-marcas.html",
+      "mode": "new-localized-candidate",
+      "preview": "/es/guides/cubiteras-champan-vintage-marcas.html",
+      "intent": "champagne-vessel",
+      "live_change": "none",
+      "markets": [
+        "ES"
+      ]
+    },
+    {
+      "path": "/pt/guides/baldes-champanhe-vintage-marcas.html",
+      "mode": "new-localized-candidate",
+      "preview": "/pt/guides/baldes-champanhe-vintage-marcas.html",
+      "intent": "champagne-vessel",
+      "live_change": "none",
+      "markets": [
+        "PT"
+      ]
+    },
+    {
+      "path": "/nl/guides/cousances-doufeu.html",
+      "mode": "existing-localized-module",
+      "preview": "/nl/guides/cousances-doufeu.html",
+      "intent": "doufeu-buying",
+      "live_change": "none",
+      "markets": [
+        "NL",
+        "BE"
+      ]
+    }
+  ],
+  "suggested_release_groups": [
+    [
+      "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "/fr/guides/vintage-le-creuset.html"
+    ],
+    [
+      "/fr/guides/cocotte-nomar-identification.html"
+    ],
+    [
+      "/fr/guides/cocotte-fontignac-identification.html"
+    ],
+    [
+      "/nl/guides/cousances-doufeu.html"
+    ],
+    [
+      "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "/it/guides/secchiello-champagne-vintage-marchi.html"
+    ]
+  ],
+  "blocked_by": [
+    "authoritative build integration with live owner parity and alias test",
+    "independent production-scope evidence and media permissions",
+    "explicit owner production approval"
+  ],
+  "preview_monitor_definition": {
+    "schema_version": 1,
+    "cohort_id": "cc-archive-cohort-preview",
+    "property": "sc-domain:cookandcollect.eu",
+    "pages": [
+      {
+        "url": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+        "locale": "de",
+        "family": "new-localized-candidate",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+        "locale": "en",
+        "family": "existing-localized-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/es/guides/cubiteras-champan-vintage-marcas.html",
+        "locale": "es",
+        "family": "new-localized-candidate",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/archive/cousances-set-of-five-shaded-red-enamelled-saucepans-2d330f.html",
+        "locale": "fr",
+        "family": "archive-mirror-only",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+        "locale": "fr",
+        "family": "archive-mirror-only",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/cocotte-fontignac-identification.html",
+        "locale": "fr",
+        "family": "new-fr-candidate",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/cocotte-nomar-identification.html",
+        "locale": "fr",
+        "family": "new-fr-candidate",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/e-dehillerin-copper-cookware.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/european-enamelled-cast-iron-makers.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/lecellier-cuivralec.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/vintage-french-copper-cookware.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/fr/guides/vintage-le-creuset.html",
+        "locale": "fr",
+        "family": "existing-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html",
+        "locale": "it",
+        "family": "new-localized-candidate",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/nl/guides/cousances-doufeu.html",
+        "locale": "nl",
+        "family": "existing-localized-module",
+        "status": "preview"
+      },
+      {
+        "url": "https://cookandcollect.eu/pt/guides/baldes-champanhe-vintage-marcas.html",
+        "locale": "pt",
+        "family": "new-localized-candidate",
+        "status": "preview"
+      }
+    ]
+  }
+}

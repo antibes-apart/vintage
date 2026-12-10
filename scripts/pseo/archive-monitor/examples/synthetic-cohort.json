@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "cohort_id": "test",
+  "property": "sc-domain:cookandcollect.eu",
+  "pages": [
+    {
+      "url": "https://cookandcollect.eu/fr/guides/test-26.html",
+      "status": "live_indexable",
+      "locale": "fr",
+      "family": "size",
+      "released_on": "2026-10-12"
+    },
+    {
+      "url": "https://cookandcollect.eu/en/guides/test-26.html",
+      "status": "live_indexable",
+      "locale": "en",
+      "family": "size",
+      "released_on": "2026-12-03"
+    },
+    {
+      "url": "https://cookandcollect.eu/nl/guides/test-26.html",
+      "status": "preview",
+      "locale": "nl",
+      "family": "size"
+    }
+  ]
+}

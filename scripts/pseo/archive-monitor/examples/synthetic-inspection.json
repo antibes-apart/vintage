@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "property": "sc-domain:cookandcollect.eu",
+  "source": "google-url-inspection",
+  "pages": {
+    "https://cookandcollect.eu/fr/guides/test-26.html": {
+      "inspected_at": "2026-12-10T09:00:00-08:00",
+      "verdict": "PASS",
+      "coverage_state": "Synthetic example only",
+      "google_canonical": "https://cookandcollect.eu/fr/guides/test-26.html"
+    }
+  }
+}

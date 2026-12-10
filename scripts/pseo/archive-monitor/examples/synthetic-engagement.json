@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "synthetic-engagement",
+  "windows": {
+    "current": [
+      "2026-12-01",
+      "2026-12-07"
+    ],
+    "previous": [
+      "2026-11-24",
+      "2026-11-30"
+    ]
+  },
+  "time_zone": "America/Los_Angeles",
+  "pages": {
+    "https://cookandcollect.eu/fr/guides/test-26.html": {
+      "current": {
+        "guide_to_shop_clicks": 2,
+        "qualified_enquiries": 0
+      }
+    }
+  }
+}

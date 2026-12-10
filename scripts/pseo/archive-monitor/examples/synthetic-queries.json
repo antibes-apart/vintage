@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "cohort_id": "test",
+  "property": "sc-domain:cookandcollect.eu",
+  "time_zone": "America/Los_Angeles",
+  "type": "web",
+  "data_state": "final",
+  "windows": {
+    "current": [
+      "2026-12-01",
+      "2026-12-07"
+    ],
+    "previous": [
+      "2026-11-24",
+      "2026-11-30"
+    ]
+  },
+  "source": "synthetic-query-fixture",
+  "review_receipt": "offline-fixture",
+  "dimensions": [
+    "query"
+  ],
+  "pages": {
+    "https://cookandcollect.eu/fr/guides/test-26.html": {
+      "current": {
+        "page_equals": "https://cookandcollect.eu/fr/guides/test-26.html",
+        "rows": [
+          {
+            "keys": [
+              "fictional 26 mark search"
+            ],
+            "clicks": 0,
+            "impressions": 3,
+            "position": 11
+          }
+        ]
+      }
+    }
+  }
+}
