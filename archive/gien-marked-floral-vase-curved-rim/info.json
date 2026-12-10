@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lip dips across the broad decorated face. From above, the opening is oval rather than circular.",
+      "fr": "Le bord s’abaisse au milieu de la grande face décorée. Vue d’en haut, l’ouverture est ovale et non ronde."
+    },
+    {
+      "en": "The underside reads Gien next to a small coloured device. Check the mark under a comparable vase rather than relying on the floral motif alone.",
+      "fr": "Le dessous porte la marque Gien à côté d’un petit motif coloré. Pour comparer un vase similaire, regardez la marque du dessous plutôt que le seul décor floral."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Compare the flower-and-bird decoration, dipped rim and Gien mark underneath.",
+    "title": "Gien-marked floral vase with a curved rim"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Comparez le décor aux fleurs et à l’oiseau, le bord incurvé et la marque Gien sous le vase.",
+    "title": "Vase floral marqué Gien à bord incurvé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Flower-and-bird decoration on the pale body",
+        "fr": "Décor aux fleurs et à l’oiseau sur le fond clair"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Gien mark on the underside",
+        "fr": "Marque Gien sous le vase"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Oval opening with a curved rim",
+        "fr": "Ouverture ovale à bord incurvé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gien-marked-floral-vase-curved-rim/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gien-marked-floral-vase-curved-rim"
+}
