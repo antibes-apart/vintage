@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batches 05 and 06 were executed in order, and all independent work continued past holds. Validated 18 private previews (17 distinct owner entries, 6 proposed new URLs), with no production writes. Steps 44, 48, 50 and 59 retain scoped holds. See [French cohort](batch-05/BATCH05.md), [international and automation checkpoint](batch-06/BATCH06.md), [release manifest](batch-06/RELEASE_MANIFEST.json), and [ranked next work](batch-06/NEXT_BACKLOG.json). Next actionable work: integrate the existing FR modules through the authoritative site build; then stage Nomar as the first net-new FR release.
+Batches 05 and 06 were executed with scoped holds. Batch 07 prepared the first production-compatible release in [draft PR #136](https://github.com/antibes-apart/vintage/pull/136): 3 eligible new routes and 9 existing modules in a verification build, no production changes and empty release allowlist. Step 70 awaits separate authorization. [Steps 61–100 supplied by the architect](MASTER_EXECUTION_PLAN_61_100.md).
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -66,3 +66,13 @@ Batches 05 and 06 were executed in order, and all independent work continued pas
 | 58 | 06 | COMPLETED | Private paired archive ingest and automatic rerender mode; 1,218 real lots, 403 keys, identical replay no-op; no live data changes. |
 | 59 | 06 | BLOCKED | Read-only collector and reporting code passed 13 tests; actual collection pending verified OAuth runner access. Index and engagement independently sourced. |
 | 60 | 06 | COMPLETED | Ranked machine-readable follow-on backlog based on 405 observed opportunities and saved search data, linked to release decisions. |
+| 61 | 07 | COMPLETED | Integration branch pinned to current main while reusing archived projection and engine from the previous checkpoint; no repeated extraction. |
+| 62 | 07 | COMPLETED | Executable evidence policy; tests distinguish approved facts/images, distinct intent and ownership from available stock or known demand. |
+| 63 | 07 | COMPLETED | Authoritative npm build now includes the archive engine; both Pages and catalogue workflows use it. Publication allowlist remains empty. |
+| 64 | 07 | COMPLETED | Production-compatible deterministic manifest with owner, canonical, locale, policy reason, supporting evidence and related routes. |
+| 65 | 07 | COMPLETED | Verified private production-shaped sitemap, guide hubs, breadcrumbs, internal discovery and safe artifact staging, without modifying live output. |
+| 66 | 07 | COMPLETED | Integrated nine additive owner modules in the verification build. Original owner bytes outside inserted section and original canonical retained. |
+| 67 | 07 | COMPLETED | FR Nomar passed the verification build with distinct cocotte vs fondue intent and first-party archive references; Fontignac held as overlapping the current owner. |
+| 68 | 07 | COMPLETED | DE and IT passed production-shaped build with reciprocal alternates; ES and PT remain local noindex with market copy review pending. No new BE duplicate. |
+| 69 | 07 | COMPLETED | 91 local unit tests + 24 Chromium mobile/desktop checks. Verified complete production-shaped artifact twice with byte-identical result; CI running on draft PR #136. |
+| 70 | 07 | BLOCKED | No owner approval to activate or deploy. Allowlist empty; no merge or deployment. Three new candidates and nine owner modules verified in a private local build. |
