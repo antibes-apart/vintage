@@ -29,6 +29,14 @@ This refinement is a component proof, **not the programmatic SEO strategy**. Nex
 - **Next engineering deliverable, not an article:** one shared identification template and deterministic route manifest from reviewed data. Generate an isolated noindex cohort without hardcoding per-page routes. Test an added source-linked row on an existing qualifying key (only affected page changes), qualifying a fresh key (route appears), and removal/invalidation (candidate withdrawn or noindexed; no change to any live URL). Also check deterministic rebuild hashes, canonical/internal links and exclusion from preview sitemap.
 - One physical example can be useful with strong evidence; two listing leads are not a release rule. No indexation of seller-only tags, near duplicates, implausible attribution or unlicensed photos. Keep secondary details optional; omit them rather than block useful eligible pages. Public release still separate.
 
+### Implemented preview — model × mark
+
+The read-only archive scan now exports all 25 model × mark candidates as aggregate data only. The shared engine renders **two data-driven noindex pages** using independently checked first-party observations: [Coquelle 45](https://cookandcollect.eu/items/rare-vintage-le-creuset-raymond-loewy-coquelle-n45/4.jpg), raised between ribs of the vessel base, and [La Mama 29](https://cookandcollect.eu/items/vintage-le-creuset-la-mama-dish-by-enzo-mari-size-/9.jpg), in a circular mark on the shallow oval dish base. The other 23 remain seller leads; the existing size 25 owner is protected. No inference of centimeters, age, fit, capacity, or current stock. No Catawiki images or text were exported.
+
+Preview gates and 11 targeted tests passed, including six existing guide parity tests. With no change to the template or a route list, a new observation changes only its own preview, a newly qualifying key gets a new route and a revoked key disappears from private output. Deterministic output; independent archive-vs-product link labels, no public sitemap or live writes. Keep synthetic test cases separate from the real cohort.
+
+Next priority is not another bespoke page: verify exact intent/owner coverage and rights for these two candidates, then add a second independently supported observation or new key **only as data** (next promising Doufeu/Automijoteur/Futura lead if non-overlapping). Compare both pages' distinct usefulness to existing collection/guide routes. Prepare a scoped approval only if actual topic support and differentiation justify publication. Continue from this checkpoint without repeating the 1,218-lot audit.
+
 **Next execution queue and stop conditions**
 
 1. Align the full normalized data with Identify Agent and verified site evidence. Build minimal sources/roles/links projection from the existing contracts, and keep seller language original but private. Retain the broader analyst taxonomy and improve ambiguity resolution in priority cohorts, not all lots at once.
