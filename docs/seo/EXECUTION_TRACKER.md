@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batch 01 complete. Next pending: **Step 11**, when the owner starts Batch 02. See [Batch 01 implementation and test notes](batch-01/BATCH01.md).
+Batch 01 complete. Batch 02 run finished; full automatic semantic view classification (step 18) is blocked, but the useful sample and full representative pass are in the private SQLite. Next independent pending: **Step 21**, when the owner starts Batch 03. See [Batch 01](batch-01/BATCH01.md) and [Batch 02](batch-02/BATCH02.md).
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -16,16 +16,16 @@ Batch 01 complete. Next pending: **Step 11**, when the owner starts Batch 02. Se
 | 08 | 01 | COMPLETED | 1,186 classified category leads; 32 held as uncertain or unknown. |
 | 09 | 01 | COMPLETED | Lot records separated from 21 listing-declared object placeholders across eight lots, plus set/accessory and unknown states. |
 | 10 | 01 | COMPLETED | Private normalized JSONL, private photo index, aggregate brand/category coverage; reproducible with checked-in rules. |
-| 11 | 02 | PENDING | Extract model and collection names, starting with La Mama, Coquelle, Doufeu and automatically discovered additional models. |
-| 12 | 02 | PENDING | Extract designer relationships, including Enzo Mari, Raymond Loewy and other designers found in the complete dataset. |
-| 13 | 02 | PENDING | Extract dimensions, capacities, weights and marked size numbers. Store these as separate attributes. |
-| 14 | 02 | PENDING | Extract product colours and finishes, preserving uncertainty between visual colour and official historical colour names. |
-| 15 | 02 | PENDING | Extract shape, material, handle type, lid type, construction and manufacturing characteristics. |
-| 16 | 02 | PENDING | Extract inscriptions, manufacturer markings, country-of-origin markings and other identification clues. |
-| 17 | 02 | PENDING | Build a batch image-analysis pipeline using the existing identify-agent capabilities. Prioritize representative photos instead of processing every image with an expensive vision model. |
-| 18 | 02 | PENDING | Classify useful photographic views: overview, interior, underside, lid, maker's mark, measurements and condition details. |
-| 19 | 02 | PENDING | Run visual enrichment across the complete archive in manageable batches, storing intermediate results and avoiding repeated processing. |
-| 20 | 02 | PENDING | Generate an enriched archive database with attribute-level provenance and confidence, including explicit unknown values. |
+| 11 | 02 | COMPLETED | 182 lots with a model/collection lead; 3 new explicit provisional labels. |
+| 12 | 02 | COMPLETED | 157 lots with designer reference and explicit attribution/association distinction. |
+| 13 | 02 | COMPLETED | 58 dimension, 2 capacity, 3 weight; 305 marked or named-size leads qualified by source. |
+| 14 | 02 | COMPLETED | 219 colour-family, 823 finish and 10 possible historic colour-name lots; no factory claim. |
+| 15 | 02 | COMPLETED | Shape, material, handles, lids and construction retained as separate candidate attributes. |
+| 16 | 02 | COMPLETED | Maker, number, country marking and general origin separated and linked to provenance. |
+| 17 | 02 | COMPLETED | Offline representative scanner and typed output using Identify Agent contracts; remote semantic API not called. |
+| 18 | 02 | BLOCKED | 47 real photographs reviewed across 7 useful photo roles; 2 OCR candidates. Full automatic semantic classification is blocked: available offline OCR cannot identify components; unknown views remain unknown. |
+| 19 | 02 | COMPLETED | 1,218 of 1,218 representative lots passed; 1,242 images analyzed; verified cache reused without new OCR. |
+| 20 | 02 | COMPLETED | Private, attributable SQLite snapshot with 22 attributes per lot and explicit unknown state. |
 | 21 | 03 | PENDING | Calculate actual entity counts and attribute combinations across the entire normalized archive. |
 | 22 | 03 | PENDING | Discover scalable brand × product type page families. |
 | 23 | 03 | PENDING | Discover brand × model, model × size and brand × marked-size page families. |

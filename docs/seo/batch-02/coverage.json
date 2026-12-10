@@ -1,0 +1,156 @@
+{
+  "lots": 1218,
+  "components": 21,
+  "images": 21602,
+  "views": 22358,
+  "attributes": 26796,
+  "observations": 8760,
+  "vision_records": 1287,
+  "lots_with_visual_records": 1218,
+  "attribute_coverage": {
+    "model_collection": {
+      "unknown": 1036,
+      "lead_present": 182,
+      "ambiguous": 0
+    },
+    "designer": {
+      "unknown": 1061,
+      "lead_present": 157,
+      "ambiguous": 0
+    },
+    "dimension": {
+      "unknown": 1160,
+      "lead_present": 58,
+      "ambiguous": 0
+    },
+    "capacity": {
+      "unknown": 1216,
+      "lead_present": 2,
+      "ambiguous": 0
+    },
+    "weight": {
+      "unknown": 1215,
+      "lead_present": 3,
+      "ambiguous": 0
+    },
+    "mark_token": {
+      "unknown": 913,
+      "lead_present": 305,
+      "ambiguous": 0
+    },
+    "colour_family": {
+      "unknown": 999,
+      "lead_present": 219,
+      "ambiguous": 0
+    },
+    "historical_colour_name": {
+      "unknown": 1208,
+      "lead_present": 10,
+      "ambiguous": 0
+    },
+    "finish": {
+      "unknown": 395,
+      "lead_present": 823,
+      "ambiguous": 0
+    },
+    "shape": {
+      "unknown": 1166,
+      "lead_present": 52,
+      "ambiguous": 0
+    },
+    "material": {
+      "unknown": 73,
+      "lead_present": 1145,
+      "ambiguous": 0
+    },
+    "handle_type": {
+      "unknown": 1208,
+      "lead_present": 10,
+      "ambiguous": 0
+    },
+    "lid_type": {
+      "unknown": 1215,
+      "lead_present": 3,
+      "ambiguous": 0
+    },
+    "construction": {
+      "unknown": 1206,
+      "lead_present": 12,
+      "ambiguous": 0
+    },
+    "maker_mark": {
+      "unknown": 1137,
+      "lead_present": 81,
+      "ambiguous": 0
+    },
+    "origin_mark": {
+      "unknown": 1204,
+      "lead_present": 14,
+      "ambiguous": 0
+    },
+    "origin_claim": {
+      "unknown": 1010,
+      "lead_present": 208,
+      "ambiguous": 0
+    },
+    "identification_clue": {
+      "unknown": 669,
+      "lead_present": 549,
+      "ambiguous": 0
+    },
+    "photographic_view": {
+      "unknown": 1214,
+      "lead_present": 4,
+      "ambiguous": 0
+    },
+    "manufacturer": {
+      "unknown": 95,
+      "lead_present": 869,
+      "ambiguous": 254
+    },
+    "category": {
+      "unknown": 11,
+      "lead_present": 1198,
+      "ambiguous": 9
+    },
+    "object_composition": {
+      "unknown": 962,
+      "lead_present": 255,
+      "ambiguous": 1
+    }
+  },
+  "reviewed_assets": 47,
+  "reviewed_labels": 61,
+  "text_coverage": {
+    "model_collection": 182,
+    "designer": 157,
+    "dimension": 58,
+    "capacity": 2,
+    "weight": 3,
+    "mark_token": 305,
+    "colour_family": 219,
+    "historical_colour_name": 10,
+    "finish": 823,
+    "shape": 52,
+    "material": 1145,
+    "handle_type": 10,
+    "lid_type": 3,
+    "construction": 12,
+    "maker_mark": 81,
+    "origin_mark": 14,
+    "origin_claim": 208,
+    "identification_clue": 548
+  },
+  "provisional_label_discoveries": 3,
+  "visual_scan": {
+    "lots": 1218,
+    "primary_analyzed": 1218,
+    "assets_analyzed": 1242,
+    "supplementary_analyzed": 24,
+    "candidate_views_by_kind": {
+      "maker_mark_detail": 2
+    },
+    "lots_with_allowed_cues": 2,
+    "output_sha256": "5b2514976fb213d2add28c7644c8701faef36727d4a679a00a280dbdeda8f225"
+  }
+}
