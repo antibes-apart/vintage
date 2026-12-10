@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The short side handles spread out into flat ends; the lid has a small raised central knob. Handle shape is a stronger comparison cue than colour alone.",
+      "fr": "Les petites poignées s’évasent en extrémités plates ; le couvercle a un petit bouton central surélevé. La forme des poignées est un meilleur indice de comparaison que la couleur seule."
+    },
+    {
+      "en": "The yellow-green exterior contrasts with a pale interior and a dark circular area on the underside. These colours describe this photographed specimen, not a factory colour name.",
+      "fr": "L’extérieur jaune-vert contraste avec l’intérieur clair et la zone circulaire sombre du fond. Ces couleurs décrivent l’exemplaire photographié, pas une teinte de catalogue."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Compare the handles, pale interior and dark base inset of this photographed archive specimen.",
+    "title": "Round yellow-green cocotte with flat-ended handles"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Comparez les poignées, l’intérieur clair et le fond sombre de cet exemplaire d’archive.",
+    "title": "Cocotte ronde jaune-vert à poignées plates"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow-green round cocotte with its lid on",
+        "fr": "Cocotte ronde jaune-vert avec son couvercle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale interior of the body and underside of lid",
+        "fr": "Intérieur clair de la cuve et revers du couvercle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark circular inset on the underside",
+        "fr": "Fond à zone circulaire sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Profile of a short flat-ended handle",
+        "fr": "Profil d’une poignée courte à extrémité plate"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-chartreuse-cocotte-flat-ended-handles"
+}

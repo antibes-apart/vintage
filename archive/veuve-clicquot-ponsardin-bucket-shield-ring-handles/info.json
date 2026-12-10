@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The shield on the front identifies the named Champagne house. Each side has a hanging ring; the label is not a maker’s stamp.",
+      "fr": "L’écusson de façade indique la maison de champagne. Chaque côté est muni d’un anneau mobile ; cette étiquette n’est pas un poinçon de fabricant."
+    },
+    {
+      "en": "The photographs show the underside and interior separately. No manufacturer is assigned here from the front label or from unclear traces underneath.",
+      "fr": "Les photographies distinguent le dessous et l’intérieur. Aucun fabricant n’est attribué à partir de l’écusson ou de traces peu lisibles sous le seau."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Photographed champagne bucket with a shield label, swinging ring handles and a separate underside view.",
+    "title": "Veuve Clicquot Ponsardin bucket with shield and ring handles"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Seau à champagne photographié : écusson, poignées mobiles en anneau et vue du dessous.",
+    "title": "Seau Veuve Clicquot Ponsardin à écusson et anneaux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Metallic bucket with Veuve Clicquot Ponsardin shield",
+        "fr": "Seau métallique à écusson Veuve Clicquot Ponsardin"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Ring handle and attachment on the side",
+        "fr": "Anneau et sa fixation sur le côté"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "View of the underside of the bucket",
+        "fr": "Vue du dessous du seau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Interior and lower circular recess",
+        "fr": "Intérieur et creux circulaire inférieur"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "veuve-clicquot-ponsardin-bucket-shield-ring-handles"
+}

@@ -1,5 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
+const { stageSpecimens }=require("./stage-specimens.cjs");
 const policy=require("./release-policy.json"), {catalog}=require("./release-input.cjs");
 const topFile=/^(?:[a-zA-Z0-9-]+\.html|CNAME|robots\.txt|sitemap(?:-archive)?\.xml|manifest\.json|legacy-redirects\.json|[a-zA-Z0-9-]+\.(?:png|ico|svg))$/;
 const basedirs={css:/\.css$/i,fonts:/\.(?:woff2?|ttf|otf)$/i,img:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg|ico)$/i,js:/\.js$/i,items:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i,selection:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i};
@@ -20,6 +21,7 @@ function stage(source,destination,settings=policy){
   if(e.isDirectory()&&Object.hasOwn(basedirs,e.name))walk(e.name,basedirs[e.name]);
   if(e.isDirectory()&&locale.test(e.name))walk(e.name,/\.html$/i);
  }
+ stageSpecimens(root,p);
  const locPaths=[];
  for(const a of ["/sitemap.xml","/sitemap-archive.xml"]){
   if(!p.has(a)){if(a==="/sitemap.xml")throw Error("No built sitemap for Pages");continue;}

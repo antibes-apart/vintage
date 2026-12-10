@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The ribs run parallel across the dark cooking face. Two opposed lips interrupt the round rim; the smaller helper grip sits opposite the long handle.",
+      "fr": "Les stries parallèles traversent la face de cuisson sombre. Deux becs opposés interrompent le bord rond ; la petite prise est à l’opposé du long manche."
+    },
+    {
+      "en": "The underside is orange with a circular impression. Use this underside view alongside the rim and handle shapes; the impression alone does not date the pan.",
+      "fr": "Le dessous orange porte une empreinte circulaire. Comparez cette vue avec le bord et les poignées : l’empreinte seule ne date pas la poêle."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Photographed round grill pan with parallel ribs, opposed pouring lips and an orange underside.",
+    "title": "Orange round grill pan with two pouring lips"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Poêle-gril photographiée : stries parallèles, becs verseurs opposés et dessous orange.",
+    "title": "Poêle-gril ronde orange à deux becs verseurs"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round grill pan with two projecting handles",
+        "fr": "Poêle-gril ronde à deux prises"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Overhead view of black ribs and the pouring lips",
+        "fr": "Vue du dessus des stries noires et des becs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Orange underside with circular impression",
+        "fr": "Dessous orange avec empreinte circulaire"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-round-ribbed-pan-twin-pouring-lips"
+}

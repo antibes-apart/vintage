@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The diagonal ribs end at flatter corners beside the two open corner grips. Compare the grips as well as the rib direction when identifying a similar plate.",
+      "fr": "Les stries diagonales s’arrêtent près des deux prises d’angle ajourées. Pour reconnaître une plaque similaire, comparez les prises autant que le sens des stries."
+    },
+    {
+      "en": "The underside has a cross-braced grid, unlike the diagonal pattern on the cooking face. The two sides are not interchangeable identification views.",
+      "fr": "Le dessous présente un quadrillage, différent des stries de la face de cuisson. Ces deux vues montrent des indices différents."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Archive specimen with two corner grips, diagonal cooking ribs and a cross-braced underside.",
+    "title": "Rectangular grill plate with diagonal ribs"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Exemplaire d’archive : deux prises d’angle, stries diagonales et quadrillage sous la plaque.",
+    "title": "Plaque-gril rectangulaire à stries diagonales"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Full view of the rectangular ribbed grill plate",
+        "fr": "Vue d’ensemble de la plaque-gril rectangulaire striée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Underside with cross-braced grid",
+        "fr": "Dessous au quadrillage de renfort"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Open corner grip and diagonal ribs",
+        "fr": "Prise d’angle ajourée et stries diagonales"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-grill-plate-diagonal-ribs/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rectangular-grill-plate-diagonal-ribs"
+}

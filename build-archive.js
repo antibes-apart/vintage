@@ -94,7 +94,9 @@ function size(value, field) {
 }
 function imageKey(value, field, slug) {
   const pattern = new RegExp(`^archive/${slug}/[a-z0-9][a-z0-9._-]*\\.(jpe?g|webp)$`);
-  if (typeof value !== 'string' || !pattern.test(value)) fail(field, `must be a photo key under archive/${slug}/`);
+  const local = new RegExp(`^img/archive-specimens/${slug}/view-[1-5](-small)?\\.webp$`);
+  if (typeof value !== 'string' || !(pattern.test(value) || local.test(value)))
+    fail(field, `must be a photo key for archive/${slug}`);
 }
 
 /** Checks one record; `folder` is its folder name. Throws with the failing field named. */
@@ -294,12 +296,16 @@ function availableFor(object, forSale) {
   const sameBrand = forSale.filter(SHOP_BRAND[object.brand]);
   const sameCategory = forSale.filter(item => item.category === object.category && !sameBrand.includes(item));
   const picked = [...sameBrand, ...sameCategory];
-  return (picked.length ? picked : forSale).slice(0, MAX_RELATED);
+  return (picked.length || isPromoted(object) ? picked : forSale).slice(0, MAX_RELATED);
 }
 
 /* ─── Pages ─── */
 
-const photoUrl = (imageBase, key) => `${imageBase}${key}`;
+const localMedia = key => key.startsWith('img/archive-specimens/');
+const isPromoted = object => object.photos.some(photo => localMedia(photo.key));
+const photoUrl = (imageBase, key) => localMedia(key)
+  ? (imageBase === DEFAULT_IMAGE_BASE ? `${SITE_URL}/${key}` : `/${key}`)
+  : `${imageBase}${key}`;
 
 function gallery(object, langCode, imageBase) {
   const photos = object.photos;
@@ -385,8 +391,12 @@ function objectPage(object, lang, ctx) {
         </table>
       </section>` : '';
   const guide = BRAND_GUIDE[object.brand];
-  const guideLink = guide ? `
-        <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/${guide.file}">${s[guide.label]}</a></p>` : '';
+  const champagne = isPromoted(object) && object.category === 'Ice Buckets';
+  const fallback = isPromoted(object) ? `
+        <p class="archive-guide-link"><a href="../index.html">${s.archiveAvailableAll}</a></p>` : '';
+  const guideLink = champagne ? `
+        <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/vintage-french-champagne-buckets.html">${lang.code === 'fr' ? 'Guide des seaux à champagne' : 'Champagne bucket guide'}</a></p>` : guide ? `
+        <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/${guide.file}">${s[guide.label]}</a></p>` : fallback;
   const similar = ctx.similarFor(object);
   const similarBlock = similar.length ? `
     <section class="archive-similar" aria-labelledby="archive-similar-title">
@@ -406,7 +416,8 @@ function objectPage(object, lang, ctx) {
   return `<!DOCTYPE html>
 <html lang="${lang.code}">
 ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_description, canonical, enUrl, frUrl,
-    image: photoUrl(ctx.imageBase, object.photos[0].key), data: [article, breadcrumb]})}
+    image: photoUrl(ctx.imageBase, object.photos[0].key), data: [article, breadcrumb]})
+      .replace('</head>', isPromoted(object) ? `  <meta name="cc-archive-specimen" content="${object.slug}">\n</head>` : '</head>')}
 <body data-page="collection-item">
   ${parts.nav}
   <main class="archive-page">
@@ -585,10 +596,10 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   }
 
   // Only pieces Cook & Collect sells directly ("directSale": false pieces are not for sale here).
-  const forSale = (manifest.items || []).filter(item => !item.sold && !item.hidden && item.directSale !== false);
+  const forSale = (manifest.items || []).filter(item => !item.sold && !item.reserved && !item.hidden && item.directSale !== false);
   const similarFor = object => {
     const others = withPage.filter(o => o.slug !== object.slug);
-    const sameBrand = others.filter(o => o.brand === object.brand);
+    const sameBrand = others.filter(o => o.brand === object.brand && (object.brand !== 'other' || !isPromoted(object)));
     const sameCategory = others.filter(o => o.category === object.category && !sameBrand.includes(o));
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);
   };
