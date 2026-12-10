@@ -1,8 +1,8 @@
 # Programmatic SEO execution tracker
 
-Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
+Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, PARTIAL, BLOCKED. Publish only under existing production approval rules.
 
-Batch 07 complete: [first archive-driven release](https://github.com/antibes-apart/vintage/actions/runs/48641778142) verified live: 3 newly published URLs and 9 existing guides enriched. See [production evidence](batch-07/PRODUCTION_RELEASE.md) and [steps 61–100 supplied by the architect](MASTER_EXECUTION_PLAN_61_100.md). Batch 05/06 holds and search measurement constraints remain recorded below. Next pending: Step 71, not started.
+Batches 08–10 verified live in [one grouped production run](https://github.com/antibes-apart/vintage/actions/runs/48647508146): 9 new guides and 4 existing guides enriched. [Complete 71–100 release record](batch-08-10/PRODUCTION_RELEASE.md). Batch 07 baseline was 3 new and 9 existing. Actual Google indexation, fresh performance and remaining partial work are recorded below.
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -76,3 +76,33 @@ Batch 07 complete: [first archive-driven release](https://github.com/antibes-apa
 | 68 | 07 | COMPLETED | DE and IT passed production-shaped build with reciprocal alternates; ES and PT remain local noindex with market copy review pending. No new BE duplicate. |
 | 69 | 07 | COMPLETED | 91 local unit tests + 24 Chromium mobile/desktop checks. Verified complete production-shaped artifact twice with byte-identical result; Both [GitHub CI jobs passed](https://github.com/antibes-apart/vintage/actions/runs/48639762361) on draft PR #136. |
 | 70 | 07 | COMPLETED | Owner-approved PR #136 deployed on GitHub Pages run 48641778142. Verified live HTTP 200 on 3 new routes and 9 existing owner modules, sitemap and hub links, canonical tags and reciprocal DE/IT; Google indexation not verified. |
+| 71 | 08 | COMPLETED | Re-evaluated 405 saved keys; 411 output rows including independently reviewed intents. Search signals never grant publication eligibility. |
+| 72 | 08 | PARTIAL | Preserved maker/type owners. Fontignac overlaps an existing article and listing; standalone held. |
+| 73 | 08 | PARTIAL | Retained model owners; the earlier La Mama/Coquelle comparison is not duplicated. Coquelle reference enriched under step 85. |
+| 74 | 08 | COMPLETED | Separated nominal sizes, component marks and measurements in existing FR guide. Generic lid route held for overlap. |
+| 75 | 08 | PARTIAL | Added colour/finish documentation to existing guide without naming unsupported factory colours. |
+| 76 | 08 | PARTIAL | Applied reusable shape/material checks to actual cohorts; overlapping permutations held. |
+| 77 | 08 | COMPLETED | Two new FR guides: Le Creuset fondue replacement components and Staub candle-warmer identification. |
+| 78 | 08 | COMPLETED | Longwy backstamp and Mauviel producer-mark modules on existing FR owners. |
+| 79 | 08 | COMPLETED | Validated approved route ownership, sitemap, navigation, safe evidence boundaries and equivalent hreflang. |
+| 80 | 08 | COMPLETED | Batch 08: two new FR guides and three existing guides enriched in grouped production run 48647508146. |
+| 81 | 09 | PARTIAL | 1,218 lots assessed privately; zero novel exact identities qualified. Reuse nine existing public records across 18 canonical routes. |
+| 82 | 09 | PARTIAL | Indexed 60 existing responsive pairs and reused reviewed view roles. No rights-cleared new archive photographs. |
+| 83 | 09 | COMPLETED | Added exact-purpose identity and media authorization registry; tests prevent rights bypass and mismatched derivative metadata. |
+| 84 | 09 | COMPLETED | New FR Champagne institutional guide distinguishes commissioner, manufacturer and silver marks without universal inference. |
+| 85 | 09 | PARTIAL | Coquelle two-museum comparison enriched existing FR Le Creuset owner; no overlapping designer hub. |
+| 86 | 09 | COMPLETED | Historical loader validates linked source, document page, claim, confidence, scopes and revocation before rendering. |
+| 87 | 09 | COMPLETED | New FR 1959 Le Creuset advertisement reader; date of document is not production date. |
+| 88 | 09 | COMPLETED | Published specimen-scoped comparison and practical component checks without claiming verified fit or interchangeability. |
+| 89 | 09 | COMPLETED | Typed relationships select related live same-language destinations without confusing broader guides with equivalent translations. |
+| 90 | 09 | COMPLETED | Batch 09: two new FR guides and one existing FR guide enriched in grouped production run 48647508146. |
+| 91 | 10 | COMPLETED | Ranked seven countries plus EN with historical direct/proxy evidence separated from actual exact-intent proof. |
+| 92 | 10 | PARTIAL | FR gained four new guides across the grouped release. Existing EN owners preserved; no new duplicative EN route. |
+| 93 | 10 | COMPLETED | NL and DE copper buyer pages live; Dutch shared with Belgium rather than duplicating URLs. |
+| 94 | 10 | COMPLETED | IT, ES, PT localized copper buyer pages live. ES/PT Champagne remains excluded. |
+| 95 | 10 | COMPLETED | Reads explicit static catalogue states where known; archive never for sale; no unverified live availability or shipping prices. |
+| 96 | 10 | PARTIAL | A real reviewed 6420 observation admitted the fondue route; one-route change, identical replay. No unattended raw ingest. |
+| 97 | 10 | PARTIAL | Read-only GSC CSV export fallback and real historical XLSX baseline verified. Live OAuth runner, indexation and post-release results unverified. |
+| 98 | 10 | PARTIAL | Reusable evaluation joins reviewed evidence and exact saved search observations; a live autonomous discovery loop is not active. |
+| 99 | 10 | COMPLETED | Five localized copper pages deployed in grouped production run 48647508146 with no misleading equivalents. |
+| 100 | 10 | PARTIAL | Real 6420 observation validated through shared generation, authorized deployment and 13 live URL checks. Automatic raw ingest and post-release measurement not yet verified. |

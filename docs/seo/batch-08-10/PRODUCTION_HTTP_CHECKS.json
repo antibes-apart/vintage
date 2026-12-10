@@ -1,0 +1,197 @@
+{
+  "verified": 13,
+  "new": 9,
+  "modules": 4,
+  "sitemap_and_hubs": "pass",
+  "rows": [
+    {
+      "route": "/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+      "mode": "new",
+      "locale": "de",
+      "step": 93,
+      "intentId": "copper-lining-buyers-check-de",
+      "family": "copper-lining-buyer-check",
+      "canonical": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+      "httpStatus": 200,
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+        "es": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+        "it": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "nl": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+        "pt": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
+      }
+    },
+    {
+      "route": "/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+      "mode": "new",
+      "locale": "es",
+      "step": 94,
+      "intentId": "copper-lining-buyers-check-es",
+      "family": "copper-lining-buyer-check",
+      "canonical": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+      "httpStatus": 200,
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+        "es": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+        "it": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "nl": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+        "pt": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
+      }
+    },
+    {
+      "route": "/fr/guides/chauffe-plat-staub-bougies-identification.html",
+      "mode": "new",
+      "locale": "fr",
+      "step": 77,
+      "intentId": "fr-identifier-chauffe-plat-bougies-staub",
+      "family": "staub-warmer-fit",
+      "canonical": "https://cookandcollect.eu/fr/guides/chauffe-plat-staub-bougies-identification.html",
+      "httpStatus": 200,
+      "alternates": {}
+    },
+    {
+      "route": "/fr/guides/french-design-decorative-objects.html",
+      "mode": "module",
+      "locale": "fr",
+      "step": 78,
+      "intentId": "fr-longwy-mark-date-check",
+      "family": "ceramics-marking",
+      "canonical": "https://cookandcollect.eu/fr/guides/french-design-decorative-objects.html",
+      "httpStatus": 200,
+      "alternates": {
+        "en": "https://cookandcollect.eu/en/guides/french-design-decorative-objects.html",
+        "fr": "https://cookandcollect.eu/fr/guides/french-design-decorative-objects.html",
+        "x-default": "https://cookandcollect.eu/en/guides/french-design-decorative-objects.html"
+      }
+    },
+    {
+      "route": "/fr/guides/le-creuset-dating-guide.html",
+      "mode": "module",
+      "locale": "fr",
+      "step": 75,
+      "intentId": "fr-creuset-colour-finish-documentation",
+      "family": "colour-finish-observation",
+      "canonical": "https://cookandcollect.eu/fr/guides/le-creuset-dating-guide.html",
+      "httpStatus": 200,
+      "alternates": {
+        "en": "https://cookandcollect.eu/en/guides/le-creuset-dating-guide.html",
+        "fr": "https://cookandcollect.eu/fr/guides/le-creuset-dating-guide.html",
+        "x-default": "https://cookandcollect.eu/en/guides/le-creuset-dating-guide.html"
+      }
+    },
+    {
+      "route": "/fr/guides/mauviel-vintage-copper-cookware.html",
+      "mode": "module",
+      "locale": "fr",
+      "step": 78,
+      "intentId": "fr-copper-mauviel-stamp-roles",
+      "family": "copper-punch-provenance",
+      "canonical": "https://cookandcollect.eu/fr/guides/mauviel-vintage-copper-cookware.html",
+      "httpStatus": 200,
+      "alternates": {
+        "en": "https://cookandcollect.eu/en/guides/mauviel-vintage-copper-cookware.html",
+        "fr": "https://cookandcollect.eu/fr/guides/mauviel-vintage-copper-cookware.html",
+        "x-default": "https://cookandcollect.eu/en/guides/mauviel-vintage-copper-cookware.html"
+      }
+    },
+    {
+      "route": "/fr/guides/pieces-service-fondue-le-creuset-vintage.html",
+      "mode": "new",
+      "locale": "fr",
+      "step": 77,
+      "intentId": "fr-fondue-le-creuset-pieces-remplacement",
+      "family": "fondue-parts-identification",
+      "canonical": "https://cookandcollect.eu/fr/guides/pieces-service-fondue-le-creuset-vintage.html",
+      "httpStatus": 200,
+      "alternates": {}
+    },
+    {
+      "route": "/fr/guides/poincons-seau-champagne-christofle-minerve.html",
+      "mode": "new",
+      "locale": "fr",
+      "step": 84,
+      "intentId": "champagne-poincon-commission-fr",
+      "family": "maker-mark-evidence",
+      "canonical": "https://cookandcollect.eu/fr/guides/poincons-seau-champagne-christofle-minerve.html",
+      "httpStatus": 200,
+      "alternates": {}
+    },
+    {
+      "route": "/fr/guides/publicite-le-creuset-1959-tostador-arlequin-dou-feu.html",
+      "mode": "new",
+      "locale": "fr",
+      "step": 87,
+      "intentId": "le-creuset-1959-advert-document-fr",
+      "family": "historical-feature",
+      "canonical": "https://cookandcollect.eu/fr/guides/publicite-le-creuset-1959-tostador-arlequin-dou-feu.html",
+      "httpStatus": 200,
+      "alternates": {}
+    },
+    {
+      "route": "/fr/guides/vintage-le-creuset.html",
+      "mode": "module",
+      "locale": "fr",
+      "step": 85,
+      "intentId": "coquelle-two-museum-records-fr",
+      "family": "designer-model",
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-le-creuset.html",
+      "httpStatus": 200,
+      "alternates": {
+        "en": "https://cookandcollect.eu/en/guides/vintage-le-creuset.html",
+        "fr": "https://cookandcollect.eu/fr/guides/vintage-le-creuset.html",
+        "x-default": "https://cookandcollect.eu/en/guides/vintage-le-creuset.html"
+      }
+    },
+    {
+      "route": "/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+      "mode": "new",
+      "locale": "it",
+      "step": 94,
+      "intentId": "copper-lining-buyers-check-it",
+      "family": "copper-lining-buyer-check",
+      "canonical": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+      "httpStatus": 200,
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+        "es": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+        "it": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "nl": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+        "pt": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
+      }
+    },
+    {
+      "route": "/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+      "mode": "new",
+      "locale": "nl",
+      "step": 93,
+      "intentId": "copper-lining-buyers-check-nl",
+      "family": "copper-lining-buyer-check",
+      "canonical": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+      "httpStatus": 200,
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+        "es": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+        "it": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "nl": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+        "pt": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
+      }
+    },
+    {
+      "route": "/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html",
+      "mode": "new",
+      "locale": "pt",
+      "step": 94,
+      "intentId": "copper-lining-buyers-check-pt",
+      "family": "copper-lining-buyer-check",
+      "canonical": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html",
+      "httpStatus": 200,
+      "alternates": {
+        "de": "https://cookandcollect.eu/de/guides/alte-kupferpfanne-verzinnt-oder-unverzinnt.html",
+        "es": "https://cookandcollect.eu/es/guides/cazo-cobre-antiguo-estanado-o-sin-estanar.html",
+        "it": "https://cookandcollect.eu/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "nl": "https://cookandcollect.eu/nl/guides/vintage-koperen-pannen-vertind-of-onvertind.html",
+        "pt": "https://cookandcollect.eu/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html"
+      }
+    }
+  ]
+}
