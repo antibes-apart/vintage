@@ -1,0 +1,110 @@
+{
+  "schema": "CC-BATCH05-LEDGER/1",
+  "preview_only": true,
+  "prior_renderings": 5,
+  "additional_renderings": 6,
+  "total_renderings": 11,
+  "new_candidates_total": 2,
+  "new_candidates_added": 0,
+  "production_writes": 0,
+  "admitted": [
+    {
+      "intent": "cousances-24-number",
+      "preview_route": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "retained_canonical": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "decision": "private-existing-owner-module",
+      "buyer_question": "Distinguer le numéro affiché des mesures nécessaires au remplacement.",
+      "why_not_new_url": "Le guide français 24 existe et est, dans la vérification enregistrée, en HTTP 200 avec canonique identique. Ne pas répéter des cartes déjà présentes.",
+      "private_archive_support": 1,
+      "admission_basis": "normalized-archive-support",
+      "production_eligible": false
+    },
+    {
+      "intent": "cousances-owned-archive",
+      "preview_route": "/fr/guides/preview-cousances-owned-archive-cousances-set-archive.html",
+      "retained_canonical": "/fr/archive/cousances-set-of-five-shaded-red-enamelled-saucepans-2d330f.html",
+      "decision": "private-existing-archive-mirror",
+      "buyer_question": "Rendre accessible l’exemple documenté de cinq casseroles et ses marques de corps.",
+      "why_not_new_url": "La fiche d’archive publique reste seule canonique. Aucun lien d’achat pour l’objet archivé.",
+      "private_archive_support": 0,
+      "admission_basis": "reviewed-first-party-only",
+      "production_eligible": false
+    },
+    {
+      "intent": "dehillerin-mark",
+      "preview_route": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "retained_canonical": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "decision": "private-existing-owner-module",
+      "buyer_question": "Distinguer le nom de maison de la mention du pays.",
+      "why_not_new_url": "Deux références de première main. Aucun lot strictement qualifié par les deux critères; module uniquement, pas de signal d’échelle.",
+      "private_archive_support": 0,
+      "admission_basis": "first-party-anchor-only",
+      "production_eligible": false
+    },
+    {
+      "intent": "design-comparison",
+      "preview_route": "/fr/guides/vintage-le-creuset.html",
+      "retained_canonical": "/fr/guides/vintage-le-creuset.html",
+      "decision": "private-existing-owner-module",
+      "buyer_question": "Reconnaître les lignes La Mama et La Coquelle par la silhouette.",
+      "why_not_new_url": "Le guide Le Creuset existant est le propriétaire de la comparaison; pas de nouveau guide général.",
+      "private_archive_support": 108,
+      "admission_basis": "normalized-archive-support",
+      "production_eligible": false
+    },
+    {
+      "intent": "lecellier-roles",
+      "preview_route": "/fr/guides/lecellier-cuivralec.html",
+      "retained_canonical": "/fr/guides/lecellier-cuivralec.html",
+      "decision": "private-existing-owner-module",
+      "buyer_question": "Lire le nom L. Lecellier et la gamme Cuivralec sans les transformer en deux fabricants.",
+      "why_not_new_url": "Deux références de première main. Aucun lot strictement qualifié par les deux critères; module uniquement, pas de signal d’échelle.",
+      "private_archive_support": 0,
+      "admission_basis": "first-party-anchor-only",
+      "production_eligible": false
+    },
+    {
+      "intent": "staub-candle-warmers",
+      "preview_route": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "retained_canonical": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "decision": "private-existing-owner-module",
+      "buyer_question": "Différencier un support à bougies d’un brûleur à fondue et d’un dessous-de-plat.",
+      "why_not_new_url": "Le guide des fabricants possède déjà le contexte. Pas de nouvelle URL sans demande distincte.",
+      "private_archive_support": 10,
+      "admission_basis": "normalized-archive-support",
+      "production_eligible": false
+    }
+  ],
+  "held": [
+    {
+      "intent": "le-creuset-mark-26",
+      "decision": "hold-new-url",
+      "reason": "Six pistes textuelles explicites ne fixent ni le composant marqué ni les cotes comparables; conserver les preuves déjà revues dans leur aperçu séparé."
+    },
+    {
+      "intent": "full-model-mark-grid",
+      "decision": "hold-new-url",
+      "reason": "Un groupe d’annonces ou une combinaison de tags ne valide pas plusieurs objets, une cote ni une intention distincte. Éviter les routes proches du guide Le Creuset."
+    },
+    {
+      "intent": "champagne-house-split",
+      "decision": "hold-new-url",
+      "reason": "Une maison n’est pas le fabricant; pas d’intention distincte démontrée au-delà du guide et du produit existants."
+    },
+    {
+      "intent": "staub-warmer-standalone",
+      "decision": "hold-new-url",
+      "reason": "Dix pistes archive mesurées pour la famille, mais aucune demande autonome vérifiée. Tester d’abord le module propriétaire."
+    },
+    {
+      "intent": "french-copper-maker-only-from-auction-label",
+      "decision": "hold-new-url",
+      "reason": "Un libellé vendeur ou « Made in France » ne confirme pas le fabricant; ne pas relier cela à une collection commerciale."
+    },
+    {
+      "intent": "price-and-valuation",
+      "decision": "hold",
+      "reason": "Données transactionnelles vérifiées indisponibles. L’archive objet ne sert pas à reconstruire des prix."
+    }
+  ]
+}
