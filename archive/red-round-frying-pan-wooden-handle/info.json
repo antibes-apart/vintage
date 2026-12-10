@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round pan has a smooth dark cooking face rather than grill ribs. The wooden grip is fitted onto a red stem.",
+      "fr": "La poêle ronde a une face de cuisson sombre et lisse, sans stries de gril. La prise en bois est montée sur une tige rouge."
+    },
+    {
+      "en": "The underside has a dark central disc with a red border. The base and the handle junction are both useful views when comparing seemingly similar pans.",
+      "fr": "Le dessous présente un disque central sombre entouré de rouge. Le fond et la jonction du manche sont utiles pour comparer deux poêles qui se ressemblent."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Photographed pan showing a smooth dark interior, wooden handle grip and contrasting base.",
+    "title": "Red round frying pan with wooden handle"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Poêle photographiée : intérieur sombre lisse, prise en bois et fond contrasté.",
+    "title": "Poêle ronde rouge à manche en bois"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Red round pan with wooden handle",
+        "fr": "Poêle ronde rouge à manche en bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Smooth dark cooking surface",
+        "fr": "Surface de cuisson sombre et lisse"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Circular dark base bordered by red",
+        "fr": "Fond circulaire sombre bordé de rouge"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Transition from the red shaft to the wooden grip",
+        "fr": "Jonction entre la tige rouge et la prise en bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-round-frying-pan-wooden-handle"
+}

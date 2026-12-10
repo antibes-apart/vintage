@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The two side arms flank a fluted bell. The open triangular turning grip is a separate shape cue to compare with other lever corkscrews.",
+      "fr": "Les deux bras latéraux encadrent une cloche cannelée. La prise de rotation triangulaire et ajourée est un indice pour comparer d’autres tire-bouchons à leviers."
+    },
+    {
+      "en": "The underside image shows the worm emerging from the bell. The side view shows the shaft separately, without establishing the age or exact maker.",
+      "fr": "La vue du dessous montre la mèche qui sort de la cloche. La vue latérale montre la tige, sans établir l’âge ni le fabricant exact."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Archive corkscrew with two arms, a fluted lower bell and an open triangular turning grip.",
+    "title": "Lever corkscrew with fluted bell and open loop"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Tire-bouchon d’archive à deux bras, cloche cannelée et poignée de rotation triangulaire ajourée.",
+    "title": "Tire-bouchon à leviers, cloche cannelée et anneau ouvert"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Lever corkscrew with open top loop and fluted bell",
+        "fr": "Tire-bouchon à leviers avec anneau ouvert et cloche cannelée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Detail of the open triangular grip",
+        "fr": "Détail de la prise triangulaire ajourée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Underside of the bell with projecting screw",
+        "fr": "Dessous de la cloche avec la mèche visible"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side view of the shaft and mechanism",
+        "fr": "Vue latérale de la tige et du mécanisme"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/lever-corkscrew-fluted-bell-open-loop/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "lever-corkscrew-fluted-bell-open-loop"
+}

@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The basin is rectangular with rounded corners, a pale interior and a brown exterior. The two short sides carry metal loops rather than integral side grips.",
+      "fr": "La cuve rectangulaire a des angles arrondis, un intérieur clair et un extérieur brun. Les petits côtés portent des anneaux métalliques plutôt que des prises intégrées."
+    },
+    {
+      "en": "The close-up shows the points where the loop attaches to the dish. Compare this attachment with the other end when checking a similar specimen.",
+      "fr": "Le gros plan montre les points de fixation de l’anneau sur le plat. Comparez-les à l’autre extrémité pour examiner un exemplaire similaire."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Archive baking dish with a pale interior and separate loop handles mounted at its short ends.",
+    "title": "Brown rectangular baking dish with loop handles"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Plat d’archive à intérieur clair et poignées en anneau rapportées aux extrémités.",
+    "title": "Plat rectangulaire brun à poignées en anneau"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular dish with a pale interior and front loop handle",
+        "fr": "Plat rectangulaire à intérieur clair avec poignée en anneau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Brown underside with two loop handles",
+        "fr": "Dessous brun avec les deux poignées en anneau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side attachment of the loop handle",
+        "fr": "Fixation latérale de la poignée en anneau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "brown-rectangular-baking-dish-loop-handles"
+}

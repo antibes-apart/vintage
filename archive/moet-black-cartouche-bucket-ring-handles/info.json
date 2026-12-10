@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The front has a black Moët cartouche with a red detail. Horizontal bands circle the lower body; the side attachment carries a round swinging ring.",
+      "fr": "La façade porte un cartouche noir Moët avec un détail rouge. Des bandes horizontales font le tour du bas du corps ; la fixation latérale porte un anneau rond mobile."
+    },
+    {
+      "en": "The underside and the interior provide separate comparison views. The front cartouche does not establish a manufacturer or production period.",
+      "fr": "Le dessous et l’intérieur offrent deux vues de comparaison distinctes. Le cartouche de façade n’établit ni le fabricant ni la période de production."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Photographed Moët bucket with black cartouche, lower horizontal bands and ring handles.",
+    "title": "Moët bucket with black cartouche and ring handles"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Seau Moët photographié avec cartouche noir, bandes horizontales basses et poignées en anneau.",
+    "title": "Seau Moët à cartouche noir et poignées en anneau"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Moët bucket with black cartouche and red detail",
+        "fr": "Seau Moët à cartouche noir et détail rouge"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side ring handle and horizontal bands",
+        "fr": "Poignée latérale en anneau et bandes horizontales"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Underside and circular base edge",
+        "fr": "Dessous et bord circulaire du fond"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Interior of the bucket",
+        "fr": "Intérieur du seau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-black-cartouche-bucket-ring-handles/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "moet-black-cartouche-bucket-ring-handles"
+}
