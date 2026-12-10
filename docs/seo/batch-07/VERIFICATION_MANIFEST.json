@@ -1,0 +1,375 @@
+{
+  "schema": "cc.archive.release-manifest/2",
+  "mode": "verify",
+  "rows": [
+    {
+      "route": "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "canonical": "https://cookandcollect.eu/de/guides/champagnerkuehler-vintage-stempel.html",
+      "existingOwner": null,
+      "locale": "de",
+      "mode": "new",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "index",
+      "selected": true,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/en/shipping.html"
+      ],
+      "intentId": "ch-vessel-marking-de",
+      "alternates": [
+        {
+          "locale": "de",
+          "path": "/de/guides/champagnerkuehler-vintage-stempel.html"
+        },
+        {
+          "locale": "it",
+          "path": "/it/guides/secchiello-champagne-vintage-marchi.html"
+        }
+      ]
+    },
+    {
+      "route": "/en/guides/vintage-french-champagne-buckets.html",
+      "canonical": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+      "existingOwner": "/en/guides/vintage-french-champagne-buckets.html",
+      "locale": "en",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/laurent-perrier-champagne-cooler-stainless-steel-i.html",
+        "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      ],
+      "intentId": "champagne-en-compare",
+      "alternates": []
+    },
+    {
+      "route": "/es/guides/cubiteras-champan-vintage-marcas.html",
+      "canonical": "https://cookandcollect.eu/es/guides/cubiteras-champan-vintage-marcas.html",
+      "existingOwner": null,
+      "locale": "es",
+      "mode": "new",
+      "state": "review-only",
+      "reasons": [
+        "LOCALIZED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "plannedIndex": "not-in-release",
+      "selected": false,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/en/shipping.html"
+      ],
+      "intentId": "ch-vessel-marking-es",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html",
+      "existingOwner": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 1,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/cousances-cast-iron-dutch-oven-no-24-made-in-franc.html",
+        "/fr/collection/vintage-cousances-cast-iron-dutch-oven-no-24-rare-.html"
+      ],
+      "intentId": "check-cousances-24",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/cocotte-nomar-identification.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/cocotte-nomar-identification.html",
+      "existingOwner": null,
+      "locale": "fr",
+      "mode": "new",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "index",
+      "selected": true,
+      "coverage": {
+        "lots": 3,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+        "/fr/archive/nomar-cast-iron-fondue-set-with-floral-motif-c719f0.html",
+        "/fr/guides/european-enamelled-cast-iron-makers.html"
+      ],
+      "intentId": "nomar-identification-cocotte-ou-fondue-fr",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/e-dehillerin-copper-cookware.html",
+      "existingOwner": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 0,
+        "basis": "first-party-anchor-only"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+        "/fr/collection/vintage-copper-pan-made-in-france-brass-handle-pro.html"
+      ],
+      "intentId": "distinguish-dehillerin",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/european-enamelled-cast-iron-makers.html",
+      "existingOwner": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 10,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/staub-cast-iron-tealight-food-warmer-vintage-19701.html",
+        "/fr/collection/staub-cast-iron-tealight-holder-plate-warmer-rare.html"
+      ],
+      "intentId": "identify-staub-warmer",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/lecellier-cuivralec.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/lecellier-cuivralec.html",
+      "existingOwner": "/fr/guides/lecellier-cuivralec.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 0,
+        "basis": "first-party-anchor-only"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+        "/fr/collection/vintage-copper-pan-made-in-france-brass-handle-pro.html"
+      ],
+      "intentId": "distinguish-lecellier",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/vintage-french-champagne-buckets.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html",
+      "existingOwner": "/fr/guides/vintage-french-champagne-buckets.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/laurent-perrier-champagne-cooler-stainless-steel-i.html",
+        "/fr/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      ],
+      "intentId": "champagne-fr-compare",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/vintage-french-copper-cookware.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-french-copper-cookware.html",
+      "existingOwner": "/fr/guides/vintage-french-copper-cookware.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 8,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+        "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+      ],
+      "intentId": "copper-check-lining",
+      "alternates": []
+    },
+    {
+      "route": "/fr/guides/vintage-le-creuset.html",
+      "canonical": "https://cookandcollect.eu/fr/guides/vintage-le-creuset.html",
+      "existingOwner": "/fr/guides/vintage-le-creuset.html",
+      "locale": "fr",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "lots": 108,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/fr/collection/raymond-loewy-la-coquelle-cocotte-le-creuset-ename.html",
+        "/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html"
+      ],
+      "intentId": "compare-model-shapes",
+      "alternates": []
+    },
+    {
+      "route": "/it/guides/secchiello-champagne-vintage-marchi.html",
+      "canonical": "https://cookandcollect.eu/it/guides/secchiello-champagne-vintage-marchi.html",
+      "existingOwner": null,
+      "locale": "it",
+      "mode": "new",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "index",
+      "selected": true,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/en/shipping.html"
+      ],
+      "intentId": "ch-vessel-marking-it",
+      "alternates": [
+        {
+          "locale": "de",
+          "path": "/de/guides/champagnerkuehler-vintage-stempel.html"
+        },
+        {
+          "locale": "it",
+          "path": "/it/guides/secchiello-champagne-vintage-marchi.html"
+        }
+      ]
+    },
+    {
+      "route": "/nl/guides/cousances-doufeu.html",
+      "canonical": "https://cookandcollect.eu/nl/guides/cousances-doufeu.html",
+      "existingOwner": "/nl/guides/cousances-doufeu.html",
+      "locale": "nl",
+      "mode": "module",
+      "state": "eligible",
+      "reasons": [],
+      "plannedIndex": "preserve",
+      "selected": true,
+      "coverage": {
+        "basis": "first-party-anchor-only",
+        "lots": 0
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/le-creuset-cousances-doufeu-cast-iron-cocotte.html",
+        "/en/collection/cousances-doufeu-cast-iron-casserole-brown-made-in.html"
+      ],
+      "intentId": "select-doufeu-cover",
+      "alternates": []
+    },
+    {
+      "route": "/pt/guides/baldes-champanhe-vintage-marcas.html",
+      "canonical": "https://cookandcollect.eu/pt/guides/baldes-champanhe-vintage-marcas.html",
+      "existingOwner": null,
+      "locale": "pt",
+      "mode": "new",
+      "state": "review-only",
+      "reasons": [
+        "LOCALIZED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "plannedIndex": "not-in-release",
+      "selected": false,
+      "coverage": {
+        "lots": 49,
+        "basis": "normalized-archive-support"
+      },
+      "evidenceKinds": [
+        "first-party"
+      ],
+      "related": [
+        "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/en/shipping.html"
+      ],
+      "intentId": "ch-vessel-marking-pt",
+      "alternates": []
+    }
+  ]
+}

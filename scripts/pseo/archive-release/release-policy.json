@@ -1,0 +1,21 @@
+{
+  "schema": "cc.archive.release-policy/1",
+  "approvedRoutes": [
+    "/de/guides/champagnerkuehler-vintage-stempel.html",
+    "/en/guides/vintage-french-champagne-buckets.html",
+    "/fr/guides/cocotte-cousances-24-dimensions.html",
+    "/fr/guides/cocotte-nomar-identification.html",
+    "/fr/guides/e-dehillerin-copper-cookware.html",
+    "/fr/guides/european-enamelled-cast-iron-makers.html",
+    "/fr/guides/lecellier-cuivralec.html",
+    "/fr/guides/vintage-french-champagne-buckets.html",
+    "/fr/guides/vintage-french-copper-cookware.html",
+    "/fr/guides/vintage-le-creuset.html",
+    "/it/guides/secchiello-champagne-vintage-marchi.html",
+    "/nl/guides/cousances-doufeu.html"
+  ],
+  "deferredLocales": [
+    "es",
+    "pt"
+  ]
+}

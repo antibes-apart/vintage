@@ -49,9 +49,8 @@ jobs:
           ENQUIRY_TURNSTILE_SITE_KEY: ${{ vars.ENQUIRY_TURNSTILE_SITE_KEY }}
           ANALYTICS_API_BASE: ${{ vars.ANALYTICS_API_BASE }}
         run: |
-          node build.js
-          node build-guides.js
-          node build-archive.js
+          npm run build
+          node scripts/pseo/archive-release/stage-pages.cjs "$RUNNER_TEMP/cc-pages"
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
@@ -64,7 +63,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ steps.package.outputs.name }}
-          path: "."
+          path: ${{ runner.temp }}/cc-pages
 
   deploy:
     if: github.ref == 'refs/heads/main'

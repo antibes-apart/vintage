@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node build.js && node build-guides.js && node build-archive.js",
+    "build": "node build.js && node build-guides.js && node build-archive.js && node scripts/pseo/archive-release/build.cjs",
     "build:app": "node build.js",
     "build:guides": "node build-guides.js",
     "build:archive": "node build-archive.js",
