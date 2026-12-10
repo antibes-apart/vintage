@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batch 01 complete. Batch 02 run finished; full automatic semantic view classification (step 18) is blocked, but the useful sample and full representative pass are in the private SQLite. Next independent pending: **Step 21**, when the owner starts Batch 03. See [Batch 01](batch-01/BATCH01.md) and [Batch 02](batch-02/BATCH02.md).
+Batches 01 and 03 complete. Batch 02 step 18 remains partially blocked for automatic semantic view coverage. Next pending: **Step 31**, when the owner starts Batch 04. See [Batch 03 shortlist, market evidence and reproducibility](batch-03/BATCH03.md).
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -26,16 +26,16 @@ Batch 01 complete. Batch 02 run finished; full automatic semantic view classific
 | 18 | 02 | BLOCKED | 47 real photographs reviewed across 7 useful photo roles; 2 OCR candidates. Full automatic semantic classification is blocked: available offline OCR cannot identify components; unknown views remain unknown. |
 | 19 | 02 | COMPLETED | 1,218 of 1,218 representative lots passed; 1,242 images analyzed; verified cache reused without new OCR. |
 | 20 | 02 | COMPLETED | Private, attributable SQLite snapshot with 22 attributes per lot and explicit unknown state. |
-| 21 | 03 | PENDING | Calculate actual entity counts and attribute combinations across the entire normalized archive. |
-| 22 | 03 | PENDING | Discover scalable brand × product type page families. |
-| 23 | 03 | PENDING | Discover brand × model, model × size and brand × marked-size page families. |
-| 24 | 03 | PENDING | Discover brand × colour, model × colour, shape and material page families. |
-| 25 | 03 | PENDING | Discover designer, collection, maker's mark and historical identification page families. |
-| 26 | 03 | PENDING | Discover cross-brand comparison, lid identification, model variation and replacement-part opportunities. |
-| 27 | 03 | PENDING | Discover specialized opportunities outside Le Creuset, including champagne accessories, copper cookware, ceramics, tableware and other archive categories. |
-| 28 | 03 | PENDING | Combine the candidate page inventory with Search Console, existing DataForSEO research and relevant external search results. Distinguish measured demand from unmeasured opportunities. |
-| 29 | 03 | PENDING | Map all candidates against existing Cook & Collect routes. Identify opportunities requiring a new page versus improvements to an existing page. |
-| 30 | 03 | PENDING | Produce a ranked, machine-readable opportunity matrix containing supported entities, potential page count, demand, commercial value, evidence, competition and implementation complexity. |
+| 21 | 03 | COMPLETED | Recomputed entity/feature distributions for all 1,218 enriched archive lots. |
+| 22 | 03 | COMPLETED | 66 maker × type keys from observed same-lot support. |
+| 23 | 03 | COMPLETED | Separated brand/model, size labels and explicit seller marks; zero model+explicit mark in this strict projection, prior verified preview evidence retained. |
+| 24 | 03 | COMPLETED | Mapped colour, shape, finish and material combinations without inferring color codes or construction. |
+| 25 | 03 | COMPLETED | Designer roles, origin/maker mark and construction cohorts; no unsupported dating. |
+| 26 | 03 | COMPLETED | Two supported proposed cross-maker comparisons; no evidence-backed lid fit, so that class stays held. |
+| 27 | 03 | COMPLETED | Champagne house/vessel, construction-based copper, ceramics, tableware and specialized cookware mapped. |
+| 28 | 03 | COMPLETED | Joined saved GSC and DataForSEO with qualitative current public sources, distinguishing 6 directly measured, 28 proxy, 371 unmeasured. |
+| 29 | 03 | COMPLETED | Mapped against 254 sitemap URLs and directly verified 31 selected canonicals. 13 existing modules, 2 private new candidates; 390 held. |
+| 30 | 03 | COMPLETED | Ranked aggregate JSON/CSV and reproducible implementation, with evidence, commercial/effort and route flags. |
 | 31 | 04 | PENDING | Extend the existing shared generator to consume normalized archive entities and page-family configurations. |
 | 32 | 04 | PENDING | Implement a reusable entity landing-page template supporting brands, models, designers, categories and collections. |
 | 33 | 04 | PENDING | Implement a reusable attribute landing-page template supporting sizes, colours, shapes, materials and meaningful combinations. |

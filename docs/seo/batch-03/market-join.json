@@ -1,0 +1,583 @@
+{
+  "schema": "cc.market-join/1",
+  "as_of": "2026-12-10",
+  "provenance": {
+    "plan": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+    "gsc": "Saved Search Console Web checkpoints only; impressions, clicks and positions are site-reported observations, not market demand. Exact regex non-reporting does not prove zero demand.",
+    "dataforseo": "Saved 2026-12-06 Google Ads batch via DataForSEO; estimated monthly local-market searches, not current rankings, exact traffic forecasts or GSC impressions. No new call.",
+    "public": "2026-12-10 public search samples, qualitative. Marketplace and dealer pages establish visible competition, terminology or assortment, not historical attribution, paid prices, sales or true rank. Owned routes are ownership evidence only, not independent demand."
+  },
+  "signals": [
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-07",
+      "impressions": 918,
+      "clicks": 13,
+      "visible_query_rows": 81,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_cluster",
+      "group": "cousances-doufeu",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": [
+        "maker-type/cousances/cocotte-dutch-oven",
+        "model/doufeu"
+      ],
+      "force_scope": "family_proxy"
+    },
+    {
+      "source": "gsc",
+      "market": "all; FR-language query",
+      "window": "2026-09-30/2026-12-07",
+      "query": "cocotte en fonte cousances 24",
+      "impressions": 36,
+      "clicks": 0,
+      "average_position": 7.1,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_query",
+      "group": "cousances-doufeu",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "maker-type-size-label/cousances/cocotte-dutch-oven/24"
+    },
+    {
+      "source": "dataforseo",
+      "market": "FR/fr",
+      "query": "cocotte cousances doufeu",
+      "monthly_estimate": 140,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "cousances-doufeu",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "model/doufeu"
+    },
+    {
+      "source": "dataforseo",
+      "market": "NL/nl",
+      "query": "Cousances braadpan",
+      "monthly_estimate": 70,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "cousances-doufeu",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "maker-type/cousances/cocotte-dutch-oven"
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-08",
+      "query": "Le Creuset + standalone 26",
+      "impressions": 60,
+      "clicks": 0,
+      "average_position": 21.8,
+      "visible_query_rows": 20,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_cluster",
+      "group": "le-creuset-size-model",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "maker-type-size-label/le-creuset/cocotte-dutch-oven/26"
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-08",
+      "query": "Coquelle + 45 OR La Mama + 29 (either order) OR Automijoteur",
+      "status": "no_data_returned",
+      "reliability": "reported_non_observation_only",
+      "source_scope": "direct_combined_regex",
+      "group": "le-creuset-size-model",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": [
+        "model/automijoteur",
+        "model/coquelle",
+        "model/la-mama"
+      ],
+      "force_scope": "not_observed"
+    },
+    {
+      "source": "dataforseo",
+      "market": "FR/fr",
+      "query": "cocotte le creuset occasion",
+      "monthly_estimate": 210,
+      "reliability": "vendor_estimate",
+      "source_scope": "proxy_for_any_specific_size_or_model",
+      "group": "le-creuset-size-model",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "maker-type/le-creuset/cocotte-dutch-oven"
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-07",
+      "query": "Nomar",
+      "impressions": 116,
+      "clicks": 4,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_maker_cluster_proxy_for_subtype",
+      "group": "nomar-fontignac",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "maker-type/nomar/cocotte-dutch-oven",
+      "force_scope": "family_proxy"
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-07",
+      "query": "Fontignac",
+      "impressions": 187,
+      "clicks": 0,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_maker_cluster_proxy_for_subtype",
+      "group": "nomar-fontignac",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "maker-type/fontignac/cocotte-dutch-oven",
+      "force_scope": "family_proxy"
+    },
+    {
+      "source": "gsc",
+      "market": "all; FR-language query",
+      "window": "2026-09-30/2026-12-07",
+      "query": "cocotte en fonte fontignac",
+      "impressions": 66,
+      "clicks": 0,
+      "average_position": 20.2,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_query",
+      "group": "nomar-fontignac",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "maker-type/fontignac/cocotte-dutch-oven",
+      "force_scope": "family_proxy",
+      "note": "Exact phrase for the product category, not explicitly the proposed identification-intent guide."
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-08",
+      "query": "Automijoteur",
+      "status": "no_data_returned",
+      "reliability": "reported_non_observation_only",
+      "source_scope": "included_in_combined_regex_only",
+      "group": "nomar-fontignac",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "model/automijoteur",
+      "force_scope": "not_observed"
+    },
+    {
+      "source": "gsc",
+      "market": "all; EN page",
+      "window": null,
+      "impressions": 26,
+      "clicks": 0,
+      "average_position": 5.92,
+      "reliability": "reported_page_scope_window_unknown",
+      "source_scope": "direct_page_prior_checkpoint_window_not_stated",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "FR/fr",
+      "query": "seau à champagne veuve clicquot",
+      "monthly_estimate": 170,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "champagne-house-vessel/veuve-clicquot/champagne-wine-cooler",
+      "force_scope": "family_proxy",
+      "note": "House-level demand; not necessarily vintage, a specific variant, or an identification intent."
+    },
+    {
+      "source": "dataforseo",
+      "market": "FR/fr",
+      "query": "seau à champagne vintage",
+      "monthly_estimate": 70,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "NL/nl",
+      "query": "vintage champagnekoeler",
+      "monthly_estimate": 20,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "BE/nl",
+      "query": "Dutch vintage cooler",
+      "monthly_estimate": 10,
+      "reliability": "vendor_estimate_label_paraphrased_in_plan",
+      "source_scope": "direct_family_query_saved_label",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "BE/fr",
+      "query": "French vintage champagne bucket",
+      "monthly_estimate": 10,
+      "reliability": "vendor_estimate_label_paraphrased_in_plan",
+      "source_scope": "direct_family_query_saved_label",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "DE/de",
+      "query": "champagnerkühler vintage",
+      "monthly_estimate": 110,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "IT/it",
+      "query": "secchiello champagne vintage",
+      "monthly_estimate": 170,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "champagne-house-vessel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "IT/it",
+      "query": "Veuve Clicquot bucket",
+      "monthly_estimate": 30,
+      "reliability": "vendor_estimate_label_paraphrased_in_plan",
+      "source_scope": "direct_family_query_saved_label",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "champagne-house-vessel/veuve-clicquot/champagne-wine-cooler",
+      "force_scope": "family_proxy",
+      "note": "House-level demand; not necessarily vintage, a specific variant, or an identification intent."
+    },
+    {
+      "source": "dataforseo",
+      "market": "ES/es",
+      "query": "Veuve Clicquot ice bucket",
+      "monthly_estimate": 20,
+      "reliability": "vendor_estimate_label_paraphrased_in_plan",
+      "source_scope": "direct_family_query_saved_label",
+      "group": "champagne-house-vessel",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "candidate_key": "champagne-house-vessel/veuve-clicquot/champagne-wine-cooler",
+      "force_scope": "family_proxy",
+      "note": "House-level demand; not necessarily vintage, a specific variant, or an identification intent."
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-07",
+      "impressions": 96,
+      "clicks": 0,
+      "reliability": "high_for_reported_site_scope",
+      "source_scope": "direct_family_cluster",
+      "group": "copper-material-form",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "families": [
+        "copper-maker-type",
+        "copper-type-finish"
+      ]
+    },
+    {
+      "source": "gsc",
+      "market": "all",
+      "window": "2026-09-30/2026-12-07",
+      "query": "tin-lining question (checkpoint label)",
+      "impressions": 32,
+      "clicks": 0,
+      "average_position": 20.9,
+      "reliability": "high_for_reported_site_scope_exact_phrase_not_supplied",
+      "source_scope": "direct_buyer_question",
+      "group": "copper-material-form",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "candidate_key": "copper-type-finish/saucepan/tin-lined"
+    },
+    {
+      "source": "dataforseo",
+      "market": "NL/nl",
+      "query": "Franse koperen pannen",
+      "monthly_estimate": 10,
+      "reliability": "vendor_estimate",
+      "source_scope": "direct_family_query",
+      "group": "copper-material-form",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "copper-maker-type",
+        "copper-type-finish"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "DE/de",
+      "query": "Mauviel Kupfertopf",
+      "monthly_estimate": 90,
+      "reliability": "vendor_estimate",
+      "source_scope": "proxy_vintage_intent_new_product_may_dominate",
+      "group": "copper-material-form",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "copper-maker-type",
+        "copper-type-finish"
+      ],
+      "keys": [
+        "mauviel"
+      ]
+    },
+    {
+      "source": "dataforseo",
+      "market": "PT/pt",
+      "query": "tacho de cobre antigo",
+      "monthly_estimate": 40,
+      "reliability": "vendor_estimate",
+      "source_scope": "proxy_culinary_intent_decorative_or_scrap_may_mix",
+      "group": "copper-material-form",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "as_of": "2026-12-06",
+      "families": [
+        "copper-maker-type",
+        "copper-type-finish"
+      ]
+    },
+    {
+      "source": "gsc",
+      "query": "fondue cluster",
+      "impressions": 130,
+      "clicks": 1,
+      "window": "2026-09-30/2026-12-07",
+      "market": "all",
+      "candidate_key": "special-type/fondue",
+      "force_scope": "family_proxy",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "source_scope": "broader_cluster"
+    },
+    {
+      "source": "gsc",
+      "query": "La Mama/Enzo cluster",
+      "impressions": 86,
+      "clicks": 2,
+      "window": "2026-09-30/2026-12-07",
+      "market": "all",
+      "candidate_key": "model/la-mama",
+      "force_scope": "family_proxy",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "source_scope": "broader_cluster"
+    },
+    {
+      "source": "gsc",
+      "query": "Coquelle/Loewy cluster",
+      "impressions": 13,
+      "clicks": 0,
+      "window": "2026-09-30/2026-12-07",
+      "market": "all",
+      "candidate_key": "model/coquelle",
+      "force_scope": "family_proxy",
+      "source_record": "https://github.com/antibes-apart/vintage/blob/docs/archive-growth-plan/IMPLEMENTATION_PLAN.md",
+      "source_scope": "broader_cluster"
+    }
+  ],
+  "qualitative": {
+    "cousances-doufeu": {
+      "competition_description": "Visible specialist and broad resale competition.",
+      "source_samples": [
+        {
+          "url": "https://bumashop.fr/produit/cocotte-ronde-avec-couvercle-cousances-orange-taille-24/",
+          "market": "FR/fr",
+          "scope": "direct_competitor_24",
+          "reliability": "specialist_listing"
+        },
+        {
+          "url": "https://www.leboncoin.fr/ck/arts_de_la_table/cocotte-cousances/p-5",
+          "market": "FR/fr",
+          "scope": "direct_family_competition",
+          "reliability": "resale_category"
+        }
+      ],
+      "action": "Use existing size/model and NL buyer routes for matching intent. Only a separate documented marking or fit decision warrants a new canonical; never infer cm from a model mark."
+    },
+    "le-creuset-size-model": {
+      "competition_description": "Modern official size tables, resale and specific product ownership dominate the sampled intent.",
+      "source_samples": [
+        {
+          "url": "https://www.lecreuset.fr/fr_FR/le-guide-ultime-des-tailles-d-ustensiles-de-cuisine/cap0219.html",
+          "market": "FR/fr",
+          "scope": "proxy_modern_sizing_competition",
+          "reliability": "primary_manufacturer_modern_ranges_only"
+        },
+        {
+          "url": "https://cookandcollect.eu/en/guides/vintage-le-creuset-25-dimensions.html",
+          "market": "EN",
+          "scope": "owned_comparison_route",
+          "reliability": "owned_route_only"
+        }
+      ],
+      "action": "Keep LC26 and exact designer-mark route previews private where a product already owns transaction or no independent decision exists. Treat modern capacities as a comparison only, not evidence for vintage models."
+    },
+    "nomar-fontignac": {
+      "competition_description": "Marketplace-heavy; separate photographed maker/model identification can be distinct, not another undifferentiated maker guide.",
+      "source_samples": [
+        {
+          "url": "https://latelier-imparfait.fr/cuisine/cocotte-en-fonte-nomar-modele-35.html",
+          "market": "FR/fr",
+          "scope": "direct_nomar_listing",
+          "reliability": "dealer_listing_market_only"
+        },
+        {
+          "url": "https://www.leboncoin.fr/ck/arts_de_la_table/cocotte-fonte-fontignac",
+          "market": "FR/fr",
+          "scope": "direct_fontignac_cocotte_competition",
+          "reliability": "resale_category"
+        },
+        {
+          "url": "https://cookandcollect.eu/en/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+          "market": "EN",
+          "scope": "exact_subtype_owned_route",
+          "reliability": "owned_item_observation_not_demand"
+        },
+        {
+          "url": "https://www.catawiki.com/en/l/107552966-nomar-group-staub-paul-bocuse-casserole-dish-automijoteur-cast-iron",
+          "market": "international/en",
+          "scope": "exact_subtype_market_competition",
+          "reliability": "seller_attribution_not_verified"
+        },
+        {
+          "url": "https://cookandcollect.eu/fr/guides/european-enamelled-cast-iron-makers.html",
+          "market": "FR/fr",
+          "scope": "owned_maker_context",
+          "reliability": "owned_route_only"
+        }
+      ],
+      "action": "Prioritize Fontignac buyer-reference cohort over exact Automijoteur demand claim; preserve marks, shape and lid-position evidence, check route conflict. No endorsement, date or maker association inferred from a title."
+    },
+    "champagne-house-vessel": {
+      "competition_description": "Shop, reseller, and brand-owned competition; house versus manufacturer is a material source of buyer confusion.",
+      "source_samples": [
+        {
+          "url": "https://www.christofle.com/eu_fr/seau-a-champagne-argenterie-vintage-b0424004w.html",
+          "market": "FR/fr",
+          "scope": "proxy_discrete_premium_vintage_vessel_competition",
+          "reliability": "primary_retailer_own_item"
+        },
+        {
+          "url": "https://www.1stdibs.com/fr/meubles/arts-de-la-table/seaux-%C3%A0-vin-et-champagne/seau-%C3%A0-champagne-veuve-cliquot-en-plastique-de-couleur-orange-france-20%C3%A8me-si%C3%A8cle/id-f_35306382/",
+          "market": "FR/fr",
+          "scope": "direct_orange_veuve_clicquot_listing",
+          "reliability": "dealer_listing_market_only"
+        },
+        {
+          "url": "https://www.catawiki.com/de/l/106245556-moet-chandon-argit-meaux-champagnerkuhler-aluminium",
+          "market": "DE/de",
+          "scope": "direct_brand_vessel_competition",
+          "reliability": "seller_attribution_not_verified"
+        },
+        {
+          "url": "https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html",
+          "market": "FR/fr",
+          "scope": "owned_collector_route",
+          "reliability": "owned_route_only"
+        }
+      ],
+      "action": "Strong multi-market family-level signal, not exact house × vessel demand. Group marked specimens by branded variants, do not convert house logos or seller labels into maker attribution, and avoid competing with existing product or guide."
+    },
+    "copper-material-form": {
+      "competition_description": "A photographed stamp index and strong existing maker guides are present; focus on a material/form decision, not a duplicated maker history.",
+      "source_samples": [
+        {
+          "url": "https://www.vintagefrenchcopper.com/identifying-vintage-copper-cookware/identify-copper-stamps/store-stamps-index/",
+          "market": "international/en",
+          "scope": "direct_identification_competition",
+          "reliability": "specialist_firsthand_archive_not_market_volume"
+        },
+        {
+          "url": "https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html",
+          "market": "EN",
+          "scope": "owned_hub",
+          "reliability": "owned_route_only"
+        },
+        {
+          "url": "https://cookandcollect.eu/en/curatedselection",
+          "market": "EN",
+          "scope": "owned_commercial_section",
+          "reliability": "owned_route_only"
+        }
+      ],
+      "action": "Preview reusable cookware form × observable lining or manufacturer/retailer mark where answer differs from existing maker/hub pages; state uncertain material and route buyers to appropriate current stock."
+    },
+    "ceramics-emile-henry": {
+      "competition_description": "Resale offers broad brand/ovenware results; exact marked series and shape may be a distinct hypothesis, not measured demand.",
+      "source_samples": [
+        {
+          "url": "https://www.ebay.fr/b/Assiettes-et-plats-de-service-de-table-Emile-Henry/45503/bn_7117457068",
+          "market": "FR/fr",
+          "scope": "proxy_brand_category_competition",
+          "reliability": "resale_category"
+        },
+        {
+          "url": "https://www.vintagefrenchcopper.com/wp-content/uploads/2019/04/Food-Service-Catalog2017.pdf#page=6",
+          "market": "international",
+          "scope": "direct_catalog_family_evidence_not_demand",
+          "reliability": "manufacturer_catalog_reproduction_hosted_by_third_party; do_not_date_individual_specimens"
+        },
+        {
+          "url": "https://cookandcollect.eu/fr/collection/emile-henry-gastron-ceramic-plate-made-in-france-y.html",
+          "market": "FR/fr",
+          "scope": "exact_series_owned_product",
+          "reliability": "owned_route_only"
+        }
+      ],
+      "action": "Build evidence-ready form × mark candidates from photographed marks and catalog-backed identifiers; prioritization is exploratory until direct query evidence or a clear buyer question. Do not designate a Catawiki listing as a primary historical source."
+    }
+  },
+  "market_cautions": {
+    "FR": "First candidate locale; use verified French product and guide owners.",
+    "NL/BE-nl": "Dutch Doufeu tests existing owner. General vintage barware evidence is a proxy.",
+    "BE-fr": "Share FR content only if fulfilment and intent align. No automatic BE duplicate.",
+    "DE/IT": "Existing vintage champagne seeds for localization validation. No exact variant demand inferred.",
+    "ES": "Brand-level barware estimate is a proxy; validate intent before localization.",
+    "PT": "Copper search may be ornamental or scrap; validate cookware intent.",
+    "EN": "Existing owner routes and English guide source evidence; no local English vendor volumes in saved batch."
+  }
+}

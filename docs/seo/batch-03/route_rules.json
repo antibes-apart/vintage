@@ -1,0 +1,125 @@
+{
+  "parents": {
+    "maker":["/en/guides/european-enamelled-cast-iron-makers.html","/fr/guides/european-enamelled-cast-iron-makers.html"],
+    "cousances":["/en/shop/vintage-cousances.html","/fr/shop/vintage-cousances.html","/nl/guides/cousances-doufeu.html","/fr/guides/cocotte-cousances-24-dimensions.html"],
+    "size":["/en/guides/vintage-le-creuset-25-dimensions.html","/en/guides/le-creuset-dating-guide.html"],
+    "le-creuset":["/en/guides/vintage-le-creuset.html","/fr/guides/vintage-le-creuset.html"],
+    "model":["/en/guides/vintage-le-creuset.html","/en/guides/european-enamelled-cast-iron-makers.html"],
+    "materials":["/en/guides/vintage-french-copper-cookware.html","/en/guides/european-enamelled-cast-iron-makers.html"],
+    "copper":["/en/guides/vintage-french-copper-cookware.html","/fr/guides/vintage-french-copper-cookware.html","/en/guides/mauviel-vintage-copper-cookware.html"],
+    "ceramics":["/en/guides/french-design-decorative-objects.html","/fr/guides/french-design-decorative-objects.html"],
+    "designer":["/en/guides/vintage-le-creuset.html","/en/shop/designer-cookware.html","/fr/shop/designer-cookware.html"],
+    "mark":["/en/guides/le-creuset-dating-guide.html","/en/guides/european-enamelled-cast-iron-makers.html"],
+    "special":["/en/guides/vintage-le-creuset-fondue-sets.html"],
+    "champagne":["/en/guides/vintage-french-champagne-buckets.html","/fr/guides/vintage-french-champagne-buckets.html"]
+  },
+  "exact": {
+    "maker-type/fontignac/cocotte-dutch-oven":{
+      "decision":"new_candidate","site_anchor_only":true,"competition":"high","proposed":"/fr/guides/cocotte-fonte-fontignac-identification.html",
+      "related":["/fr/guides/european-enamelled-cast-iron-makers.html","/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html"],
+      "reason":"Private candidate: how to identify a marked Fontignac cocotte and distinguish stock from examples. Preserve the existing commercial URL. No strict archive maker/category match for this pair; sort genuine additional observations before shipping."
+    },
+    "maker-type/nomar/cocotte-dutch-oven":{
+      "decision":"new_candidate","competition":"moderate","proposed":"/fr/guides/cocotte-nomar-identification.html",
+      "related":["/fr/guides/european-enamelled-cast-iron-makers.html","/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html","/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html","https://cookandcollect.eu/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html"],
+      "reason":"Private preview: photographed round and oval clued examples, not generic manufacturer history or endorsement; separate general maker demand from Automijoteur exact demand."
+    },
+    "model/doufeu":{
+      "decision":"improve_existing","competition":"high","owners":["/nl/guides/cousances-doufeu.html"],
+      "related":["/fr/guides/cocotte-cousances-24-dimensions.html","/fr/shop/vintage-cousances.html","/en/shop/vintage-cousances.html"],
+      "public_evidence":["https://cookandcollect.eu/nl/guides/cousances-doufeu.html","https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html"],
+      "reason":"Keep Dutch Doufeu model owner. French Cousances 24 is a related but distinct size owner; do not make a clone."
+    },
+    "maker-type/cousances/cocotte-dutch-oven":{
+      "decision":"improve_existing","competition":"high","owners":["/fr/shop/vintage-cousances.html","/en/shop/vintage-cousances.html"],
+      "related":["/fr/guides/cocotte-cousances-24-dimensions.html","/nl/guides/cousances-doufeu.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html"],
+      "reason":"Available and archived cards on existing commercial owners; retain separate size-intent guide."
+    },
+    "maker-type-size-label/cousances/cocotte-dutch-oven/24":{
+      "decision":"improve_existing","site_anchor_only":true,"competition":"high","owners":["/fr/guides/cocotte-cousances-24-dimensions.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/cocotte-cousances-24-dimensions.html"],
+      "reason":"Existing FR measurement decision. Update only from reviewed same-axis records; no duplicate."
+    },
+    "maker-type/le-creuset/cocotte-dutch-oven":{
+      "decision":"improve_existing","competition":"high","owners":["/en/shop/vintage-le-creuset.html","/fr/shop/vintage-le-creuset.html"],
+      "related":["/en/guides/vintage-le-creuset.html","/fr/guides/vintage-le-creuset.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/vintage-le-creuset.html"],
+      "reason":"Existing category owns transaction. Use separate data-driven identification modules for relevant marks."
+    },
+    "maker-type-size-label/le-creuset/cocotte-dutch-oven/26":{
+      "decision":"hold_for_intent_review","competition":"high",
+      "owners":["/en/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html","/fr/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html"],
+      "related":["/en/guides/vintage-le-creuset-25-dimensions.html","/en/guides/le-creuset-dating-guide.html"],
+      "public_evidence":["https://cookandcollect.eu/en/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html"],
+      "reason":"Prior Search Console shows mainly product/legacy URL impressions. Keep the existing private 26 draft noindex; no measured seating width or verified fit."
+    },
+    "model/la-mama":{
+      "decision":"improve_existing","competition":"high","owners":["/en/guides/vintage-le-creuset.html","/fr/guides/vintage-le-creuset.html"],
+      "related":["/en/shop/designer-cookware.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/vintage-le-creuset.html"],
+      "reason":"Generate reusable model identification module in current parent; use case-specific standalone page only after differentiating variants and demand."
+    },
+    "model/coquelle":{
+      "decision":"improve_existing","competition":"high","owners":["/en/guides/vintage-le-creuset.html","/fr/guides/vintage-le-creuset.html"],
+      "related":["/en/shop/designer-cookware.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/vintage-le-creuset.html"],
+      "reason":"General origin/model currently overlaps shared vintage guide; improve from sourced evidence rather than resume 45 duplicate."
+    },
+    "model/automijoteur":{
+      "decision":"hold_for_intent_review","competition":"moderate",
+      "related":["/en/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html","/fr/guides/european-enamelled-cast-iron-makers.html"],
+      "public_evidence":["https://cookandcollect.eu/en/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"],
+      "reason":"Reuse as a comparison observation only. No visible exact query in combined GSC filter; no automatic attribution to Nomar/Staub."
+    },
+    "special-type/fondue":{
+      "decision":"improve_existing","competition":"moderate","owners":["/en/guides/vintage-le-creuset-fondue-sets.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/vintage-le-creuset-fondue-sets.html"],
+      "reason":"Existing site-owner for Le Creuset fondue subset; serve that subset as a parity benchmark, not redirect every brand here."
+    },
+    "champagne-house-vessel/veuve-clicquot/champagne-wine-cooler":{
+      "decision":"improve_existing","competition":"high","owners":["/fr/guides/vintage-french-champagne-buckets.html","/en/guides/vintage-french-champagne-buckets.html"],
+      "related":["/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html","https://cookandcollect.eu/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"],
+      "reason":"Generate house-type card grid inside owned guide first; compare fit and house logo vs maker, no product duplication or image rights inferred. DE/IT signals are generic category, not specific vintage Veuve variants."
+    },
+    "champagne-house-vessel/laurent-perrier/ice-bucket":{
+      "decision":"improve_existing","competition":"moderate","owners":["/fr/guides/vintage-french-champagne-buckets.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html"],
+      "reason":"Use the existing Taittinger/Laurent-Perrier marking comparison as owner; don't equate house and maker."
+    },
+    "copper-type-finish/saucepan/tin-lined":{
+      "decision":"improve_existing","competition":"high","owners":["/en/guides/vintage-french-copper-cookware.html","/fr/guides/vintage-french-copper-cookware.html"],
+      "related":["/en/guides/mauviel-vintage-copper-cookware.html","/en/guides/e-dehillerin-copper-cookware.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html"],
+      "reason":"Template for buyer decisions based on verified lining and photos, not ways of dating patina. Start on existing hub to avoid duplication."
+    },
+    "copper-maker-type/mauviel/saucepan":{
+      "decision":"improve_existing","competition":"high","owners":["/en/guides/mauviel-vintage-copper-cookware.html","/fr/guides/mauviel-vintage-copper-cookware.html"],
+      "public_evidence":["https://cookandcollect.eu/en/guides/mauviel-vintage-copper-cookware.html"],
+      "reason":"Existing maker route wins. German saved keyword may mean new products."
+    },
+    "ceramics-maker-type/emile-henry/baking-dish":{
+      "decision":"hold_for_intent_review","competition":"moderate",
+      "related":["/fr/guides/french-design-decorative-objects.html","/fr/collection/emile-henry-gastron-ceramic-plate-made-in-france-y.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/collection/emile-henry-gastron-ceramic-plate-made-in-france-y.html"],
+      "reason":"Six baking-dish archive leads; existing Gastron plate is a related item, not proof of these baking dishes' series. No measured query in the saved sample. Keep in discovery queue."
+    },
+    "ceramics-maker-type/longwy/plate-tableware":{
+      "decision":"improve_existing","competition":"unmeasured","owners":["/fr/guides/french-design-decorative-objects.html","/en/guides/french-design-decorative-objects.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/french-design-decorative-objects.html"],
+      "reason":"Existing design guide has a Longwy section, so generate an evidence/card module rather than a new route. This is exploratory demand, not measured."
+    },
+    "cross-maker-same-type/cousances/le-creuset/cocotte-dutch-oven":{
+      "decision":"improve_existing","competition":"moderate","owners":["/fr/guides/european-enamelled-cast-iron-makers.html","/en/guides/european-enamelled-cast-iron-makers.html"],
+      "public_evidence":["https://cookandcollect.eu/fr/guides/european-enamelled-cast-iron-makers.html"],
+      "reason":"Existing cross-maker guide and archive have asymmetrical support; don't equate two maker names on seller labels."
+    },
+    "cross-maker-same-type/nomar/staub/cocotte-dutch-oven":{
+      "decision":"hold_for_intent_review","competition":"unmeasured","related":["/fr/guides/european-enamelled-cast-iron-makers.html"],
+      "reason":"Compare marks and physical form only, without drawing corporate/ownership conclusions. Exact comparison demand unmeasured."
+    }
+  }
+}

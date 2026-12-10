@@ -1,0 +1,729 @@
+{
+  "schema": "cc.opportunities.summary/1",
+  "private_matrix_count": 405,
+  "archive_keys": 403,
+  "family_counts": [
+    {
+      "family": "ceramics-maker-type",
+      "entity_keys": 17,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 39,
+      "keys_with_2_plus_lots": 6,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "identify_or_buy_ceramics",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/en/guides/french-design-decorative-objects.html",
+        "/fr/guides/french-design-decorative-objects.html"
+      ],
+      "hold_count": 16
+    },
+    {
+      "family": "champagne-house-vessel",
+      "entity_keys": 9,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 24,
+      "keys_with_2_plus_lots": 4,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "house_vs_maker_or_fit",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 2,
+      "existing_owner_paths": [
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/fr/guides/vintage-french-champagne-buckets.html"
+      ],
+      "hold_count": 7
+    },
+    {
+      "family": "copper-maker-type",
+      "entity_keys": 6,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 10,
+      "keys_with_2_plus_lots": 2,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "identify_copper_construction",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/en/guides/mauviel-vintage-copper-cookware.html",
+        "/fr/guides/mauviel-vintage-copper-cookware.html"
+      ],
+      "hold_count": 5
+    },
+    {
+      "family": "copper-type-finish",
+      "entity_keys": 9,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 11,
+      "keys_with_2_plus_lots": 4,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "lining_or_condition",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/en/guides/vintage-french-copper-cookware.html",
+        "/fr/guides/vintage-french-copper-cookware.html"
+      ],
+      "hold_count": 8
+    },
+    {
+      "family": "cross-maker-same-type",
+      "entity_keys": 2,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 381,
+      "keys_with_2_plus_lots": 2,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "compare_makers_same_item_type",
+      "commercial_fit": 3,
+      "implementation_effort": 3,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/en/guides/european-enamelled-cast-iron-makers.html",
+        "/fr/guides/european-enamelled-cast-iron-makers.html"
+      ],
+      "hold_count": 1
+    },
+    {
+      "family": "designer",
+      "entity_keys": 5,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 136,
+      "keys_with_2_plus_lots": 3,
+      "keys_with_5_plus_lots": 3,
+      "recipe": "designer_reference",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 5
+    },
+    {
+      "family": "designer-model",
+      "entity_keys": 5,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 114,
+      "keys_with_2_plus_lots": 4,
+      "keys_with_5_plus_lots": 4,
+      "recipe": "designer_reference",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 5
+    },
+    {
+      "family": "historical-feature",
+      "entity_keys": 2,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 10,
+      "keys_with_2_plus_lots": 2,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "construction_identification",
+      "commercial_fit": 2,
+      "implementation_effort": 3,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 2
+    },
+    {
+      "family": "lid-seat-measurement",
+      "entity_keys": 0,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 0,
+      "keys_with_2_plus_lots": 0,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "replacement_lid_measurement",
+      "commercial_fit": 3,
+      "implementation_effort": 3,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 0
+    },
+    {
+      "family": "lid-type",
+      "entity_keys": 2,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 3,
+      "keys_with_2_plus_lots": 1,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "identify_lid_style",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 2
+    },
+    {
+      "family": "maker-colour",
+      "entity_keys": 39,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 128,
+      "keys_with_2_plus_lots": 16,
+      "keys_with_5_plus_lots": 7,
+      "recipe": "colour_reference",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 39
+    },
+    {
+      "family": "maker-mark-evidence",
+      "entity_keys": 11,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 81,
+      "keys_with_2_plus_lots": 8,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "mark_identification",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 11
+    },
+    {
+      "family": "maker-model",
+      "entity_keys": 9,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 135,
+      "keys_with_2_plus_lots": 7,
+      "keys_with_5_plus_lots": 4,
+      "recipe": "model_identification",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 9
+    },
+    {
+      "family": "maker-origin-mark",
+      "entity_keys": 4,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 10,
+      "keys_with_2_plus_lots": 1,
+      "keys_with_5_plus_lots": 1,
+      "recipe": "mark_identification",
+      "commercial_fit": 1,
+      "implementation_effort": 3,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 4
+    },
+    {
+      "family": "maker-seller-mark",
+      "entity_keys": 1,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 1,
+      "keys_with_2_plus_lots": 0,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "mark_identification",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 1
+    },
+    {
+      "family": "maker-type",
+      "entity_keys": 66,
+      "site_anchors_without_archive_lots": 1,
+      "lots": 806,
+      "keys_with_2_plus_lots": 33,
+      "keys_with_5_plus_lots": 12,
+      "recipe": "existing_collection_or_buying_guide",
+      "commercial_fit": 3,
+      "implementation_effort": 1,
+      "potential_private_new_candidates": 2,
+      "existing_module_candidates": 2,
+      "existing_owner_paths": [
+        "/en/shop/vintage-cousances.html",
+        "/en/shop/vintage-le-creuset.html",
+        "/fr/shop/vintage-cousances.html",
+        "/fr/shop/vintage-le-creuset.html"
+      ],
+      "hold_count": 63
+    },
+    {
+      "family": "maker-type-shape",
+      "entity_keys": 12,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 29,
+      "keys_with_2_plus_lots": 6,
+      "keys_with_5_plus_lots": 2,
+      "recipe": "choose_form",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 12
+    },
+    {
+      "family": "maker-type-size-label",
+      "entity_keys": 48,
+      "site_anchors_without_archive_lots": 1,
+      "lots": 205,
+      "keys_with_2_plus_lots": 19,
+      "keys_with_5_plus_lots": 12,
+      "recipe": "model_measurement",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/fr/guides/cocotte-cousances-24-dimensions.html"
+      ],
+      "hold_count": 48
+    },
+    {
+      "family": "model",
+      "entity_keys": 11,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 179,
+      "keys_with_2_plus_lots": 8,
+      "keys_with_5_plus_lots": 5,
+      "recipe": "model_identification",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 3,
+      "existing_owner_paths": [
+        "/en/guides/vintage-le-creuset.html",
+        "/fr/guides/vintage-le-creuset.html",
+        "/nl/guides/cousances-doufeu.html"
+      ],
+      "hold_count": 8
+    },
+    {
+      "family": "model-colour",
+      "entity_keys": 14,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 30,
+      "keys_with_2_plus_lots": 8,
+      "keys_with_5_plus_lots": 1,
+      "recipe": "colour_reference",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 14
+    },
+    {
+      "family": "model-explicit-seller-mark",
+      "entity_keys": 0,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 0,
+      "keys_with_2_plus_lots": 0,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "mark_identification",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 0
+    },
+    {
+      "family": "model-size-label",
+      "entity_keys": 7,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 54,
+      "keys_with_2_plus_lots": 3,
+      "keys_with_5_plus_lots": 1,
+      "recipe": "model_measurement",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 7
+    },
+    {
+      "family": "model-variation",
+      "entity_keys": 3,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 3,
+      "keys_with_2_plus_lots": 0,
+      "keys_with_5_plus_lots": 0,
+      "recipe": "distinguish_form_or_component",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 3
+    },
+    {
+      "family": "special-type",
+      "entity_keys": 6,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 42,
+      "keys_with_2_plus_lots": 6,
+      "keys_with_5_plus_lots": 4,
+      "recipe": "specialized_buying_guide",
+      "commercial_fit": 3,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 1,
+      "existing_owner_paths": [
+        "/en/guides/vintage-le-creuset-fondue-sets.html"
+      ],
+      "hold_count": 5
+    },
+    {
+      "family": "tableware-maker-type",
+      "entity_keys": 15,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 28,
+      "keys_with_2_plus_lots": 7,
+      "keys_with_5_plus_lots": 1,
+      "recipe": "identify_or_buy_tableware",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 15
+    },
+    {
+      "family": "type-finish",
+      "entity_keys": 35,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 806,
+      "keys_with_2_plus_lots": 19,
+      "keys_with_5_plus_lots": 13,
+      "recipe": "choose_material_or_construction",
+      "commercial_fit": 2,
+      "implementation_effort": 2,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 35
+    },
+    {
+      "family": "type-material",
+      "entity_keys": 65,
+      "site_anchors_without_archive_lots": 0,
+      "lots": 1119,
+      "keys_with_2_plus_lots": 35,
+      "keys_with_5_plus_lots": 19,
+      "recipe": "choose_material_or_construction",
+      "commercial_fit": 3,
+      "implementation_effort": 1,
+      "potential_private_new_candidates": 0,
+      "existing_module_candidates": 0,
+      "existing_owner_paths": [],
+      "hold_count": 65
+    }
+  ],
+  "route_decisions": {
+    "improve_existing": 13,
+    "new_candidate": 2,
+    "hold_for_intent_review": 390
+  },
+  "demand_status": {
+    "measured_direct": 6,
+    "measured_proxy_only": 28,
+    "not_measured": 371
+  },
+  "active_candidates": [
+    {
+      "key": "maker-type/le-creuset/cocotte-dutch-oven",
+      "decision": "improve_existing",
+      "score": 53,
+      "archive_lots": 355,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/en/shop/vintage-le-creuset.html",
+        "/fr/shop/vintage-le-creuset.html"
+      ],
+      "related": [
+        "/en/guides/vintage-le-creuset.html",
+        "/fr/guides/vintage-le-creuset.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "model/doufeu",
+      "decision": "improve_existing",
+      "score": 53,
+      "archive_lots": 38,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/nl/guides/cousances-doufeu.html"
+      ],
+      "related": [
+        "/fr/guides/cocotte-cousances-24-dimensions.html",
+        "/fr/shop/vintage-cousances.html",
+        "/en/shop/vintage-cousances.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "champagne-house-vessel/veuve-clicquot/champagne-wine-cooler",
+      "decision": "improve_existing",
+      "score": 49,
+      "archive_lots": 8,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/en/guides/vintage-french-champagne-buckets.html",
+        "/fr/guides/vintage-french-champagne-buckets.html"
+      ],
+      "related": [
+        "/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "copper-type-finish/saucepan/tin-lined",
+      "decision": "improve_existing",
+      "score": 48,
+      "archive_lots": 3,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/en/guides/vintage-french-copper-cookware.html",
+        "/fr/guides/vintage-french-copper-cookware.html"
+      ],
+      "related": [
+        "/en/guides/mauviel-vintage-copper-cookware.html",
+        "/en/guides/e-dehillerin-copper-cookware.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "maker-type/nomar/cocotte-dutch-oven",
+      "decision": "new_candidate",
+      "score": 48,
+      "archive_lots": 3,
+      "demand_status": "measured_proxy_only",
+      "owners": [],
+      "related": [
+        "/fr/guides/european-enamelled-cast-iron-makers.html",
+        "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html",
+        "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"
+      ],
+      "proposed": "/fr/guides/cocotte-nomar-identification.html",
+      "ready_to_publish": false
+    },
+    {
+      "key": "special-type/fondue",
+      "decision": "improve_existing",
+      "score": 48,
+      "archive_lots": 6,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/en/guides/vintage-le-creuset-fondue-sets.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "champagne-house-vessel/laurent-perrier/ice-bucket",
+      "decision": "improve_existing",
+      "score": 47,
+      "archive_lots": 5,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/fr/guides/vintage-french-champagne-buckets.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "model/coquelle",
+      "decision": "improve_existing",
+      "score": 46,
+      "archive_lots": 19,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/en/guides/vintage-le-creuset.html",
+        "/fr/guides/vintage-le-creuset.html"
+      ],
+      "related": [
+        "/en/shop/designer-cookware.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "model/la-mama",
+      "decision": "improve_existing",
+      "score": 46,
+      "archive_lots": 89,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/en/guides/vintage-le-creuset.html",
+        "/fr/guides/vintage-le-creuset.html"
+      ],
+      "related": [
+        "/en/shop/designer-cookware.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "copper-maker-type/mauviel/saucepan",
+      "decision": "improve_existing",
+      "score": 43,
+      "archive_lots": 4,
+      "demand_status": "measured_proxy_only",
+      "owners": [
+        "/en/guides/mauviel-vintage-copper-cookware.html",
+        "/fr/guides/mauviel-vintage-copper-cookware.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "maker-type/cousances/cocotte-dutch-oven",
+      "decision": "improve_existing",
+      "score": 43,
+      "archive_lots": 1,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/en/shop/vintage-cousances.html",
+        "/fr/shop/vintage-cousances.html"
+      ],
+      "related": [
+        "/fr/guides/cocotte-cousances-24-dimensions.html",
+        "/nl/guides/cousances-doufeu.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "cross-maker-same-type/cousances/le-creuset/cocotte-dutch-oven",
+      "decision": "improve_existing",
+      "score": 42,
+      "archive_lots": 356,
+      "demand_status": "not_measured",
+      "owners": [
+        "/en/guides/european-enamelled-cast-iron-makers.html",
+        "/fr/guides/european-enamelled-cast-iron-makers.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "ceramics-maker-type/longwy/plate-tableware",
+      "decision": "improve_existing",
+      "score": 37,
+      "archive_lots": 4,
+      "demand_status": "not_measured",
+      "owners": [
+        "/en/guides/french-design-decorative-objects.html",
+        "/fr/guides/french-design-decorative-objects.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "maker-type-size-label/cousances/cocotte-dutch-oven/24",
+      "decision": "improve_existing",
+      "score": 33,
+      "archive_lots": 0,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/fr/guides/cocotte-cousances-24-dimensions.html"
+      ],
+      "related": [],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "maker-type/fontignac/cocotte-dutch-oven",
+      "decision": "new_candidate",
+      "score": 32,
+      "archive_lots": 0,
+      "demand_status": "measured_proxy_only",
+      "owners": [],
+      "related": [
+        "/fr/guides/european-enamelled-cast-iron-makers.html",
+        "/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html"
+      ],
+      "proposed": "/fr/guides/cocotte-fonte-fontignac-identification.html",
+      "ready_to_publish": false
+    },
+    {
+      "key": "model/automijoteur",
+      "decision": "hold_for_intent_review",
+      "score": 27,
+      "archive_lots": 19,
+      "demand_status": "not_measured",
+      "owners": [],
+      "related": [
+        "/en/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+        "/fr/guides/european-enamelled-cast-iron-makers.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "ceramics-maker-type/emile-henry/baking-dish",
+      "decision": "hold_for_intent_review",
+      "score": 21,
+      "archive_lots": 6,
+      "demand_status": "not_measured",
+      "owners": [],
+      "related": [
+        "/fr/guides/french-design-decorative-objects.html",
+        "/fr/collection/emile-henry-gastron-ceramic-plate-made-in-france-y.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    },
+    {
+      "key": "maker-type-size-label/le-creuset/cocotte-dutch-oven/26",
+      "decision": "hold_for_intent_review",
+      "score": 20,
+      "archive_lots": 1,
+      "demand_status": "measured_direct",
+      "owners": [
+        "/en/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html",
+        "/fr/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html"
+      ],
+      "related": [
+        "/en/guides/vintage-le-creuset-25-dimensions.html",
+        "/en/guides/le-creuset-dating-guide.html"
+      ],
+      "proposed": null,
+      "ready_to_publish": false
+    }
+  ],
+  "independent_release_count": 0,
+  "blocked_classes": {
+    "replacement_fit": "No verified compatibility evidence. Typed lid-seat measurements, if any, are leads only.",
+    "dating": "No verified production-period coverage in Batch 02. Do not generate date facet routes.",
+    "valuation": "No prices collected. Do not offer valuations from this dataset."
+  }
+}
