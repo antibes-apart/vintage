@@ -21,6 +21,14 @@ Integrated the shared Cousances decision aid into three isolated snapshots of cu
 
 This refinement is a component proof, **not the programmatic SEO strategy**. Next full work block: extend the reusable engine with a genuine normalized model × type/mark family (start La Mama, Coquelle, Doufeu, Automijoteur or size 26 where actual distinct buyer intent is shown). Verify one useful route against existing owner coverage and show that a new evidence record updates a rendered preview without a code edit. Treat final source-port of Cousances as a scoped release chore; no further general audit or visual polish at the expense of the 70% archive-driven priority. No main push, deployment or write to live data.
 
+### Independent Instant review 02 — first actual programmatic family
+
+**Decision: model × marking**, with the vessel and surface (lid, base, body) retained in evidence, not inferred from a number. The archive profile found **25 candidate keys, 17 supported by at least two listing leads**, not 17 verified pages or measured queries. This family is narrower than maker × type × numeric mark (84 keys), does not need dimensions for every page, and avoids the ambiguity of assigning a champagne house as maker. Existing edits remain secondary.
+
+- Starting themes are La Mama, Coquelle, Doufeu, Nomar Automijoteur and Futura. These are hypotheses; real candidate intents must have a normalized key, useful sourced answer and no conflict with the current routes. Prioritize La Mama and Coquelle for triage where backing differs; cross-check Doufeu against current guide and Cousances 24 owners. No keyword-level demand claimed; Cousances/Doufeu and Nomar Search Console clusters justify research, not publishing all mark combinations.
+- **Next engineering deliverable, not an article:** one shared identification template and deterministic route manifest from reviewed data. Generate an isolated noindex cohort without hardcoding per-page routes. Test an added source-linked row on an existing qualifying key (only affected page changes), qualifying a fresh key (route appears), and removal/invalidation (candidate withdrawn or noindexed; no change to any live URL). Also check deterministic rebuild hashes, canonical/internal links and exclusion from preview sitemap.
+- One physical example can be useful with strong evidence; two listing leads are not a release rule. No indexation of seller-only tags, near duplicates, implausible attribution or unlicensed photos. Keep secondary details optional; omit them rather than block useful eligible pages. Public release still separate.
+
 **Next execution queue and stop conditions**
 
 1. Align the full normalized data with Identify Agent and verified site evidence. Build minimal sources/roles/links projection from the existing contracts, and keep seller language original but private. Retain the broader analyst taxonomy and improve ambiguity resolution in priority cohorts, not all lots at once.
