@@ -25,6 +25,7 @@ function register({root,read,policy}){
    assert.equal(occurrences(p.route),1);
    assert(!/name="robots"[^>]*noindex/i.test(html));
    assert(!/data-cc-stock="available"|schema\.org\/Offer|catawiki\.com/i.test(html));
+   assert.match(html, /<section class="guide-references" aria-label="[^"]+"><p>[^<]+<\/p><ul>[\s\S]*?<\/ul><\/section>\s*<(?:aside|section)/, 'reference list uses the shared guide text column, separate from the collection');
    const hub=read(p.locale==="fr"?"/fr/guides/index.html":"/en/guides/index.html");
    assert(hub.includes('href="'+p.route+'"'));
   }
