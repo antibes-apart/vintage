@@ -17,7 +17,9 @@ function body(row){
  const t=language[row.locale];
  const li=row.links.map(r=>'<li>'+link(r,row.locale)+'</li>').join('');
  const blocks=row.sections.map((s,i)=>'<section class="guide-section" aria-labelledby="'+row.intentId+'-part-'+i+'"><h'+(row.mode==="module"?"3":"2")+' id="'+row.intentId+'-part-'+i+'">'+esc(s.title)+'</h'+(row.mode==="module"?"3":"2")+'><p>'+esc(s.body)+'</p></section>').join('');
- return blocks+(li?'<p>'+esc(t.sources)+'</p><ul>'+li+'</ul>':'');
+ if(!li)return blocks;
+ const refs='<p>'+esc(t.sources)+'</p><ul>'+li+'</ul>';
+ return blocks+(row.mode==="new"?'<section class="guide-references" aria-label="'+esc(t.sources)+'">'+refs+'</section>':refs);
 }
 function standalone(row,alts,opts){
  const {locale}=row, t=language[locale],native=locale==="fr"?"fr":"en";
