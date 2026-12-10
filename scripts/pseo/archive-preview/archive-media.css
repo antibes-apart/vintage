@@ -1,0 +1,9 @@
+.pseo-object-cards,.pseo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1rem}
+.pseo-gallery__item,.pseo-object-card{margin:0;padding:.6rem;min-width:0;border:1px solid #dfe5e0;border-radius:.65rem}
+.pseo-object-card{position:relative;padding-block-start:2.55rem}
+.pseo-gallery img,.pseo-object-card img{display:block;width:100%;height:auto;border-radius:.35rem}
+.pseo-object-card__status{position:absolute;inset-block-start:.55rem;inset-inline-end:.55rem;padding:.2rem .55rem;border-radius:.5rem;background:#edf0ee;color:#263c30;font-weight:650;font-size:.85rem}
+.pseo-object-card[data-state=available] .pseo-object-card__status{color:#145142;background:#dbf0e5}
+.pseo-object-card[data-state=reserved] .pseo-object-card__status{color:#634a00;background:#fff2c6}
+.pseo-object-card[data-state=sold] .pseo-object-card__status{color:#563927;background:#f2e7dc}
+.pseo-object-card[data-state=archive] .pseo-object-card__status{color:#354773;background:#e8eefb}

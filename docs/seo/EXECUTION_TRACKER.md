@@ -2,7 +2,7 @@
 
 Use the [fixed master execution plan](MASTER_EXECUTION_PLAN.md). Execute only the batch requested, in step order, without hourly scheduling. Status values: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. Publish only under existing production approval rules.
 
-Batches 01 and 03 complete. Batch 02 step 18 remains partially blocked for automatic semantic view coverage. Next pending: **Step 31**, when the owner starts Batch 04. See [Batch 03 shortlist, market evidence and reproducibility](batch-03/BATCH03.md).
+Batches 01, 03 and 04 complete. Batch 02 step 18 remains partially blocked for automatic semantic view coverage. Next pending: **Step 41**, when the owner starts Batch 05. See [Batch 04 preview and architecture checkpoint](batch-04/BATCH04.md).
 
 | Step | Batch | Status | Deliverable / pending work |
 | --- | --- | --- | --- |
@@ -36,16 +36,16 @@ Batches 01 and 03 complete. Batch 02 step 18 remains partially blocked for autom
 | 28 | 03 | COMPLETED | Joined saved GSC and DataForSEO with qualitative current public sources, distinguishing 6 directly measured, 28 proxy, 371 unmeasured. |
 | 29 | 03 | COMPLETED | Mapped against 254 sitemap URLs and directly verified 31 selected canonicals. 13 existing modules, 2 private new candidates; 390 held. |
 | 30 | 03 | COMPLETED | Ranked aggregate JSON/CSV and reproducible implementation, with evidence, commercial/effort and route flags. |
-| 31 | 04 | PENDING | Extend the existing shared generator to consume normalized archive entities and page-family configurations. |
-| 32 | 04 | PENDING | Implement a reusable entity landing-page template supporting brands, models, designers, categories and collections. |
-| 33 | 04 | PENDING | Implement a reusable attribute landing-page template supporting sizes, colours, shapes, materials and meaningful combinations. |
-| 34 | 04 | PENDING | Implement a reusable identification and comparison template driven by documented attributes and evidence. |
-| 35 | 04 | PENDING | Implement a reusable documented archive-object template with stable identifiers and URLs. |
-| 36 | 04 | PENDING | Implement automatic archive gallery selection, image optimization, relevant image alt text and reusable image references. Publish only assets authorized for use. |
-| 37 | 04 | PENDING | Implement available-product and archived-object cards. Available objects link to commercial listings; unavailable objects link to archive records. |
-| 38 | 04 | PENDING | Implement automatic internal linking between brands, models, variants, designers, categories, identification resources and commercial listings. |
-| 39 | 04 | PENDING | Implement automated metadata, canonical URLs, appropriate structured data, breadcrumbs, sitemap inclusion and permanent zero-stock landing pages. |
-| 40 | 04 | PENDING | Generate a private preview cohort across multiple page families. Demonstrate that adding an archive record or configuration automatically enriches or creates relevant pages without dedicated per-page code. |
+| 31 | 04 | COMPLETED | Shared engine reads a normalized archive support projection; first-party reviewed data and explicit fallback control candidate admissions. |
+| 32 | 04 | COMPLETED | Shared entity template for typed brand/model/designer/category/collection groups. |
+| 33 | 04 | COMPLETED | Shared attribute template; preview shows comparable copper lining evidence. |
+| 34 | 04 | COMPLETED | Shared identification/comparison template with exact first-party observation linkage. |
+| 35 | 04 | COMPLETED | Stable public archive object references and preserved archive canonical in private preview. |
+| 36 | 04 | COMPLETED | Rights-allowlisted galleries and 17 private/reused responsive files, alt text and no marketplace media. |
+| 37 | 04 | COMPLETED | Shared status cards; tested five states. Real cohort uses unknown/archive without verified stock. |
+| 38 | 04 | COMPLETED | Same-locale relation and source links generated from typed entity graph; verified route/source binding. |
+| 39 | 04 | COMPLETED | Metadata, canonicals, breadcrumbs, proposed sitemap decisions and persistent zero-stock drafts; no live writes. |
+| 40 | 04 | COMPLETED | Five private previews across four templates; actual archive source/addition changes output, plus grouped 37-check checkpoint. |
 | 41 | 05 | PENDING | Generate the highest-priority Le Creuset model and collection cohort, including supported La Mama and Coquelle variants. |
 | 42 | 05 | PENDING | Generate the highest-priority Cousances and Doufeu cohort, including relevant models, marked sizes and identification pages. |
 | 43 | 05 | PENDING | Generate the highest-priority Staub, Nomar, Fontignac and Invicta cohort using resolved manufacturer and collection relationships. |

@@ -1,0 +1,308 @@
+{
+  "entities": [
+    {
+      "id": "nomar",
+      "kind": "maker",
+      "label": "Nomar"
+    },
+    {
+      "id": "fontignac",
+      "kind": "maker",
+      "label": "Fontignac"
+    },
+    {
+      "id": "cast-iron-reference",
+      "kind": "category",
+      "label": "Cocottes en fonte émaillée"
+    },
+    {
+      "id": "round",
+      "kind": "shape",
+      "label": "Ronde"
+    },
+    {
+      "id": "oval",
+      "kind": "shape",
+      "label": "Ovale"
+    },
+    {
+      "id": "automijoteur",
+      "kind": "model",
+      "label": "Automijoteur"
+    },
+    {
+      "id": "archive-pilot",
+      "kind": "collection",
+      "label": "Pièces documentées"
+    },
+    {
+      "id": "champagne-vessel",
+      "kind": "category",
+      "label": "Seaux à champagne"
+    },
+    {
+      "id": "veuve-clicquot",
+      "kind": "house",
+      "label": "Veuve Clicquot"
+    },
+    {
+      "id": "taittinger",
+      "kind": "house",
+      "label": "Taittinger"
+    },
+    {
+      "id": "laurent-perrier",
+      "kind": "house",
+      "label": "Laurent-Perrier"
+    },
+    {
+      "id": "guy-degrenne",
+      "kind": "maker",
+      "label": "Guy Degrenne"
+    },
+    {
+      "id": "copper",
+      "kind": "material",
+      "label": "Cuivre"
+    },
+    {
+      "id": "tinned",
+      "kind": "finish",
+      "label": "Étamé"
+    },
+    {
+      "id": "untinned",
+      "kind": "finish",
+      "label": "Sans étamage selon l’étiquette"
+    },
+    {
+      "id": "saucepan",
+      "kind": "category",
+      "label": "Casseroles et sauteuses"
+    },
+    {
+      "id": "e-dehillerin",
+      "kind": "maker",
+      "label": "E. Dehillerin"
+    },
+    {
+      "id": "lecellier",
+      "kind": "maker",
+      "label": "L. Lecellier"
+    }
+  ],
+  "objects": [
+    {
+      "id": "nomar-round-floral",
+      "label": "Cocotte ronde Nomar au décor floral",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "round"
+      ],
+      "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html",
+      "photo": {
+        "path": "/items/vintage-nomar-cast-iron-cocotte-rare-round-french-/cover.jpg",
+        "purpose": "overview",
+        "alt": "Cocotte ronde Nomar jaune, avec couvercle et décor floral"
+      },
+      "facts": [
+        [
+          "Forme",
+          "Ronde, avec deux anses latérales."
+        ],
+        [
+          "Décor",
+          "Motif floral sur le corps jaune. Le motif seul ne permet pas de confirmer la marque."
+        ]
+      ]
+    },
+    {
+      "id": "nomar-oval-floral",
+      "label": "Cocotte ovale Nomar au décor floral",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "oval"
+      ],
+      "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-french-enamel.html",
+      "photo": {
+        "path": "/items/vintage-nomar-cast-iron-cocotte-rare-french-enamel/cover.jpg",
+        "purpose": "overview",
+        "alt": "Cocotte ovale Nomar au corps jaune et décor floral"
+      },
+      "facts": [
+        [
+          "Forme",
+          "Ovale. Le profil de l’ouverture la distingue de la pièce ronde."
+        ],
+        [
+          "Décor",
+          "Motif floral apparent ; vérifier le dessous du corps et du couvercle indépendamment."
+        ]
+      ]
+    },
+    {
+      "id": "nomar-archive-oval",
+      "label": "Automijoteur ovale Nomar en noir mat",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "oval",
+        "automijoteur",
+        "archive-pilot"
+      ],
+      "sourcePath": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+      "facts": [
+        [
+          "Marquage",
+          "La fiche documente « 31 » sur le couvercle. Ce numéro seul ne démontre ni l’ajustement ni la capacité."
+        ],
+        [
+          "Forme",
+          "Cocotte ovale ; l’archive indique une longueur d’environ 31 cm pour l’exemplaire."
+        ]
+      ],
+      "photo": {
+        "path": "https://images.cookandcollect.eu/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad/1-259157c9-1600.jpg",
+        "purpose": "overview",
+        "alt": "Cocotte ovale noir mat avec couvercle à gradins et poignée ajourée, vue de face",
+        "variant": "https://images.cookandcollect.eu/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad/1-5584dbd9-800.jpg"
+      }
+    },
+    {
+      "id": "fontignac-oval-cream",
+      "label": "Cocotte Fontignac ovale à intérieur crème",
+      "entityIds": [
+        "fontignac",
+        "cast-iron-reference",
+        "oval"
+      ],
+      "sourcePath": "/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html",
+      "photo": {
+        "path": "/items/cocotte-fontignac-vintage-31-cm-fonte-maille/cover.jpg",
+        "purpose": "overview",
+        "alt": "Cocotte Fontignac ovale crème avec deux anses ouvertes"
+      },
+      "facts": [
+        [
+          "Couvercle",
+          "La fiche montre des reliefs sous le couvercle ; ce détail seul ne suffit pas à attribuer un fabricant."
+        ],
+        [
+          "Ouverture",
+          "Environ 31 × 24–25 cm hors anses, d’après les photos de la fiche. Ce ne sont ni des cotes officielles ni les mesures d’assise d’un couvercle de remplacement."
+        ]
+      ]
+    },
+    {
+      "id": "champagne-veuve",
+      "label": "Seau orange Veuve Clicquot Ponsardin",
+      "entityIds": [
+        "champagne-vessel",
+        "veuve-clicquot"
+      ],
+      "sourcePath": "/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+      "photo": {
+        "path": "/selection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr/cover.jpg",
+        "purpose": "overview",
+        "alt": "Seau à champagne orange avec logo Veuve Clicquot Ponsardin"
+      },
+      "facts": [
+        [
+          "Maison",
+          "Veuve Clicquot Ponsardin figure sur cet exemplaire. Un logo ne suffit pas à identifier le fabricant."
+        ]
+      ]
+    },
+    {
+      "id": "champagne-taittinger",
+      "label": "Seau Taittinger estampillé Guy Degrenne",
+      "entityIds": [
+        "champagne-vessel",
+        "taittinger",
+        "guy-degrenne"
+      ],
+      "sourcePath": "/fr/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+      "photo": {
+        "path": "/selection/taittinger-champagne-bucket-guy-degrenne-stainless/cover.jpg",
+        "purpose": "overview",
+        "alt": "Seau à champagne Taittinger en acier inoxydable"
+      },
+      "facts": [
+        [
+          "Maison",
+          "Taittinger figure sur la plaque extérieure."
+        ],
+        [
+          "Fabricant",
+          "La fiche documente l’estampille Guy Degrenne sous la base."
+        ]
+      ]
+    },
+    {
+      "id": "champagne-laurent-perrier",
+      "label": "Seau à champagne Laurent-Perrier",
+      "entityIds": [
+        "champagne-vessel",
+        "laurent-perrier"
+      ],
+      "sourcePath": "/fr/collection/laurent-perrier-champagne-cooler-stainless-steel-i.html",
+      "photo": {
+        "path": "/selection/laurent-perrier-champagne-cooler-stainless-steel-i/cover.jpg",
+        "purpose": "overview",
+        "alt": "Seau à champagne Laurent-Perrier en acier inoxydable"
+      },
+      "facts": [
+        [
+          "Maison",
+          "Laurent-Perrier est le nom présent sur la pièce ; fabricant non identifié dans la fiche."
+        ]
+      ]
+    },
+    {
+      "id": "copper-dehillerin-tinned",
+      "label": "Sauteuse E. Dehillerin en cuivre étamé",
+      "entityIds": [
+        "copper",
+        "tinned",
+        "saucepan",
+        "e-dehillerin"
+      ],
+      "sourcePath": "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+      "photo": {
+        "path": "/selection/e-dehillerin-copper-saute-pan-29-cm-paris-france/cover.jpg",
+        "purpose": "overview",
+        "alt": "Sauteuse française E. Dehillerin en cuivre"
+      },
+      "facts": [
+        [
+          "Revêtement déclaré",
+          "La fiche décrit l’intérieur comme étamé. Pour l’achat, demander une photo nette de l’intérieur plutôt que juger sur la patine extérieure."
+        ]
+      ]
+    },
+    {
+      "id": "copper-lecellier-untinned",
+      "label": "Casseroles L. Lecellier « Cuivralec »",
+      "entityIds": [
+        "copper",
+        "untinned",
+        "saucepan",
+        "lecellier"
+      ],
+      "sourcePath": "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+      "photo": {
+        "path": "/selection/l-lecellier-cuivralec-graduated-copper-saucepans/cover.jpg",
+        "purpose": "overview",
+        "alt": "Casseroles en cuivre Cuivralec emboîtées avec étiquette d’origine"
+      },
+      "facts": [
+        [
+          "Mention sur l’étiquette",
+          "La fiche transcrit « sans étamage » sur les étiquettes conservées. Cela décrit la façon dont ces pièces ont été vendues, pas leur état d’usage actuel."
+        ]
+      ]
+    }
+  ]
+}

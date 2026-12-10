@@ -1,0 +1,85 @@
+[
+  {
+    "id": "identify-cast-iron",
+    "kind": "identification",
+    "locale": "fr",
+    "pathPrefix": "/fr/guides/cocotte-",
+    "pathSuffix": "-identification",
+    "entityKind": "maker",
+    "requiredEntityIds": [
+      "cast-iron-reference"
+    ],
+    "minObjects": 1,
+    "description": "Comparer {count} exemple(s) documenté(s), la forme et les indices à vérifier.",
+    "archiveRule": {
+      "groupBy": "manufacturer",
+      "where": {
+        "category": [
+          "cocotte-dutch-oven"
+        ]
+      },
+      "minimumLots": 1,
+      "firstPartyFallback": [
+        "fontignac"
+      ]
+    }
+  },
+  {
+    "id": "champagne-house-module",
+    "kind": "entity",
+    "locale": "fr",
+    "pathPrefix": "/fr/guides/maisons-de-champagne-",
+    "requiredEntityIds": [
+      "champagne-vessel"
+    ],
+    "ownerPath": "/fr/guides/vintage-french-champagne-buckets.html",
+    "minObjects": 2,
+    "title": "Seaux à champagne : distinguer la maison du fabricant",
+    "description": "Comparer les logos et les marques de fabrication sur des seaux documentés.",
+    "archiveRule": {
+      "where": {
+        "category": [
+          "champagne-wine-cooler",
+          "ice-bucket"
+        ]
+      },
+      "minimumLots": 1
+    }
+  },
+  {
+    "id": "lining-module",
+    "kind": "attribute",
+    "locale": "fr",
+    "pathPrefix": "/fr/guides/cuivre-revetement-",
+    "requiredEntityIds": [
+      "copper"
+    ],
+    "ownerPath": "/fr/guides/vintage-french-copper-cookware.html",
+    "minObjects": 2,
+    "title": "Cuivre : distinguer le revêtement intérieur",
+    "description": "Comparer deux exemples français documentés : cuivre étamé et ensemble vendu sans étamage.",
+    "archiveRule": {
+      "where": {
+        "material": [
+          "copper"
+        ],
+        "category": [
+          "saucepan"
+        ]
+      },
+      "minimumLots": 1
+    }
+  },
+  {
+    "id": "owned-archive",
+    "kind": "archive-object",
+    "locale": "fr",
+    "pathPrefix": "/fr/guides/archive-fiche-",
+    "requiredEntityIds": [
+      "archive-pilot"
+    ],
+    "minObjects": 1,
+    "title": "Fiche d’archive : {entity}",
+    "description": "Identifier la pièce par ses caractéristiques observées, sans l’annoncer en vente."
+  }
+]
