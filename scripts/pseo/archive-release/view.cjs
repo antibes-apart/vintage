@@ -34,7 +34,8 @@ function standalone(row,alts,opts){
  '<link rel="canonical" href="'+canonical+'">'+heads+'<link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/favicon.svg">'+
  '<script type="application/ld+json">'+json({'@context':'https://schema.org','@graph':[{'@type':'WebPage',url:canonical,name:row.title,inLanguage:locale,description:row.description},{'@type':'BreadcrumbList',itemListElement:crumbs}]})+'</script></head><body data-page="guide" class="guide-page">'+
  nav+'<main><article class="guide"><header class="guide-header"><nav class="guide-breadcrumb" aria-label="'+esc(t.guide)+'"><ol><li><a href="'+guide+'">'+esc(t.catalogue)+'</a></li><li aria-current="page">'+esc(row.title)+'</li></ol></nav>'+
- '<h1 class="guide-title">'+esc(row.title)+'</h1><p class="guide-subtitle">'+esc(row.description)+'</p></header>'+body(row)+also+'</article></main>'+
+ '<h1 class="guide-title">'+esc(row.title)+'</h1><p class="guide-subtitle">'+esc(row.description)+'</p></header>'+body(row)+also+
+ '<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="archive-shop-heading"><h2 id="archive-shop-heading">'+esc(t.shop)+'</h2><p class="guide-shop-links"><a href="'+home+'" hreflang="'+native+'">'+esc(t.shop)+'</a></p></section></article></main>'+
  '<footer><p>Cook &amp; Collect · <a href="/'+native+'/privacy.html">'+esc(t.privacy)+'</a></p></footer></body></html>\n';
 }
 function insert(html,row,childLinks=[]){

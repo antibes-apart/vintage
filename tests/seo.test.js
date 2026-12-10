@@ -9,6 +9,10 @@ const SITE = 'https://cookandcollect.eu';
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const manifest = JSON.parse(read('manifest.json'));
 const items = manifest.items;
+const archiveReleasePolicy = require('../scripts/pseo/archive-release/release-policy.json');
+const archiveReleaseRows = require('../scripts/pseo/archive-release/standalone.json')
+  .filter(row => archiveReleasePolicy.approvedRoutes.includes(row.route));
+const archiveReleaseByUrl = new Map(archiveReleaseRows.map(row => [SITE + row.route, row]));
 
 // Public URL → file in the repository (GitHub Pages rules used by the site).
 function fileFor(url) {
@@ -48,6 +52,19 @@ test('hreflang annotations are reciprocal and point at self-canonical pages', ()
   for (const url of sitemapUrls) {
     const html = read(fileFor(url));
     const alternates = hreflangsOf(html);
+    const archiveRow = archiveReleaseByUrl.get(url);
+    if (archiveRow) {
+      const peers = archiveRow.cluster ? archiveReleaseRows.filter(row => row.cluster === archiveRow.cluster) : [];
+      const expected = peers.length > 1 ? Object.fromEntries(peers.map(row => [row.locale, SITE + row.route])) : {};
+      assert.deepEqual(alternates, expected, `${url} approved translation cluster`);
+      for (const [lang, peer] of Object.entries(expected)) {
+        const other = read(fileFor(peer));
+        assert.equal(canonicalOf(other), peer);
+        assert.deepEqual(hreflangsOf(other), expected);
+        assert.match(other, new RegExp(`<html lang="${lang}"`));
+      }
+      continue;
+    }
     if (!Object.keys(alternates).length) continue;
     assert.ok(alternates.en && alternates.fr && alternates['x-default'], `${url} has en/fr/x-default`);
     assert.ok(Object.values(alternates).includes(url), `${url} lists itself`);
@@ -172,6 +189,10 @@ test('guide product sections show only matching available pieces, or a fallback 
         assert.equal(ids.length, 0, 'documented photographs are not current offers');
         assert.ok(section[0].includes('href="' + documentedSizeGuides.get(`${code}/guides/${file}`) + '"'));
         assert.doesNotMatch(html, /<script/, 'programmatic reference guide does not add tracking');
+      } else if (archiveReleaseByUrl.has(`${SITE}/${code}/guides/${file}`)) {
+        assert.equal(ids.length, 0, 'archive guides do not imply stock');
+        assert.match(section[0], new RegExp(`href="/${code}/"`), 'canonical collection fallback');
+        assert.doesNotMatch(html, /js\/track\.js/, 'archive reference adds no tracking');
       } else {
         assert.match(html, /js\/track\.js\?v=2/, file);
       }

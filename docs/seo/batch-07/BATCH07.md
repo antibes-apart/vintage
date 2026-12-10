@@ -1,6 +1,6 @@
 # Cook & Collect archive engine, steps 61–70
 
-Base: Vintage main b0df38b73. Reviewed archive adapter and typed scope from checkpoint 33fae83b5c5 reused without importing raw orders, data or photos. The integration branch is **not deployed**. The production route allowlist in release-policy.json is empty. Do not equate merging an inert engineering change with approving any publication.
+Base: Vintage main b0df38b73. Reviewed archive adapter and typed scope from checkpoint 33fae83b5c5 reused without importing raw orders, data or photos. The first cohort is owner-approved subject to green checks on the activated configuration. Activation is scoped to the three listed pages and nine existing modules. No previews, ES/PT candidates, Fontignac page or archive wrappers are included. Deployment and live evidence are recorded in the execution tracker.
 
 ## Integration and verification
 
@@ -12,7 +12,7 @@ Base: Vintage main b0df38b73. Reviewed archive adapter and typed scope from chec
 - Verified additive insertion into nine existing destination guides with original content and canonical intact. Known shop or product availability is never inferred; product links say availability must be checked and archive links are explicitly marked not for sale. No product, archive, live API, database or production content was changed in this execution.
 - Verified: grouped unit suite, two viewport checks for 12 selected pages, and independent scoped review of code, archive observations, exact Champagne stamp and DE/IT alternate relationship. Hosted CI must pass before any activation.
 
-## Activation scope eligible in the local build (not approved)
+## Owner-approved activation scope (subject to passing tests)
 
 | New guide | Locale | Evidence |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Nine existing owners are in the verification manifest. Original route URLs and p
 ## Reproduce
 
 From a clean disposable checkout on this branch:
-1. Run npm run build and npm run test:unit. The empty approval list emits none of the new paths.
+1. Run npm run build and npm run test:unit. The emergency empty approval list emits none of the new paths; the approved path list enables only the reviewed cohort.
 2. Run node scripts/pseo/archive-release/build.cjs --verify in that disposable checkout; it simulates indexable output without authorizing it. Optional --preview instead produces noindex HTML without sitemap/index entries. These modes are blocked inside GitHub Actions. CC_ARCHIVE_MANIFEST may point outside the publish tree.
 3. Production CI runs npm run build and stages normally with node scripts/pseo/archive-release/stage-pages.cjs FRESH_EXTERNAL_DIRECTORY. The stage script refuses to package verification-only output. Only a separate owner-approved diff may activate the exact paths. Rebuild from clean source for rollback, never deploy a staging copy.
-4. Following a later authorized deployment, record action run, HTTP status, rendered content, sitemap, canonical and public links in the tracker. Step 70 remains blocked pending production approval.
+4. Following a later authorized deployment, record action run, HTTP status, rendered content, sitemap, canonical and public links in the tracker. Step 70 is complete only after live evidence is recorded, not after merge alone.

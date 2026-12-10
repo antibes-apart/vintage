@@ -3,6 +3,8 @@ const path=require("node:path"),fs=require("node:fs"),os=require("node:os"),asse
 const {build,prepare,save,knownCanon}=require("../scripts/pseo/archive-release/build.cjs");
 const policy=require("../scripts/pseo/archive-release/release-policy.json");
 const root=path.resolve(__dirname,".."), read=p=>fs.readFileSync(path.join(root,p),"utf8");
+if(policy.approvedRoutes.length){require("./support/archive-release-active.cjs").register({root,read,policy});}
+else {
 const review=build(root,{mode:"verify"}), preview=build(root,{mode:"preview"});
 const rendered=review.manifest.rows.filter(r=>r.selected), releases=rendered.filter(x=>x.mode==="new");
 const A="https://cookandcollect.eu";
@@ -112,3 +114,5 @@ test("private verification output is deterministic; it does not mark its routes 
  assert.deepEqual(next.manifest,review.manifest);
  assert.deepEqual([...next.artifacts],[...review.artifacts]);
 });
+
+}
