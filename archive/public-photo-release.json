@@ -29,6 +29,64 @@
       ],
       "record_sha256": "f0cd5d0d3f40cd027965402339e4c9f80bd3ad59d80cb01af4ba04519db78c2e"
     },
+    "copper-kettle-blue-white-grip-riveted-brackets": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-1-small.webp",
+          "sha256": "5cd302e8d99b1a84d556e4d31d679a0646fd363335079b47c6463eb0715181f2"
+        },
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-1.webp",
+          "sha256": "870c7fbf77c19986da6c07595376e7f3799e7f2682a4cd19e5fa9818ebcd1004"
+        },
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-2-small.webp",
+          "sha256": "08064b494a5d0cd789428a6fb581219bfff834789cbc3edc9e7b7ceb32efa229"
+        },
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-2.webp",
+          "sha256": "f500082dfbeec364307b0103b9494b4d509b47ee27739267ba524ffbb507a4ab"
+        },
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-3-small.webp",
+          "sha256": "7d5607c4d984c9a6e36f057421ffac72a90eea190c2848ee4486d59e2143dea5"
+        },
+        {
+          "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-3.webp",
+          "sha256": "4772579bbef7a64a78396e903a63df928e87d0f1298395f2b71abc22ccc1891c"
+        }
+      ],
+      "record_sha256": "4021d99fc7d6d4e20c5c354ef95b4ae2aef5acab6bc58581b4a6bd97c4a8b3e6"
+    },
+    "gien-marked-floral-vase-curved-rim": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-1-small.webp",
+          "sha256": "277832c61556b2b713988c263dbd125f6569ca6f5ab750422fc65542c1d7028c"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-1.webp",
+          "sha256": "f4d6906024bb7407ee2d4284e8616658a0e6c02fc7c4068e1363308a401850af"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2-small.webp",
+          "sha256": "1bb8730b931f1a12e9489618aa85ac2cf47216c1800e85d845c89439d47561e3"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2.webp",
+          "sha256": "fb4549d6aa227dd2c25de256ff9ff519d7ed7a7c793a2d7006b604f0058e4391"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-3-small.webp",
+          "sha256": "55def75a61e335546d1b819cc94bb23f8ad453fb15d6bd6e5125b30d4731e0c8"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-3.webp",
+          "sha256": "0c24acb5eb8162687218ca6a7bd6f8f16ca982cbd2d3b8b686785ed62cbf24c6"
+        }
+      ],
+      "record_sha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38"
+    },
     "lever-corkscrew-fluted-bell-open-loop": {
       "assets": [
         {

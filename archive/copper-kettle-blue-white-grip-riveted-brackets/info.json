@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The overhead handle pivots at a bracket fixed with two visible rivets. Compare the bracket shape as well as the colour of the grip.",
+      "fr": "L’anse pivote sur une attache dont deux rivets sont visibles. Comparez la forme de cette attache autant que la couleur de la prise."
+    },
+    {
+      "en": "The inside is shown separately from the warm-coloured exterior; the photograph does not establish the lining material or current suitability for use.",
+      "fr": "L’intérieur est visible séparément de l’extérieur cuivré ; cette photographie ne permet pas de confirmer la matière du revêtement ni l’aptitude actuelle à l’usage."
+    }
+  ],
+  "brand": "copper",
+  "category": "Copper",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece as photographed; no current condition or functional assessment is implied.",
+    "intro": [
+      "Photographed specimen from the Cook & Collect archive. Not available for purchase."
+    ],
+    "meta_description": "Compare the riveted handle brackets, blue-and-white grip and separate interior view.",
+    "title": "Copper kettle with a blue-and-white grip"
+  },
+  "fr": {
+    "condition": "Les images documentent cet exemplaire au moment de la prise de vue ; elles ne certifient ni son état actuel ni son fonctionnement.",
+    "intro": [
+      "Exemplaire photographié des archives Cook & Collect. Non disponible à la vente."
+    ],
+    "meta_description": "Comparez les attaches rivetées, la prise bleu et blanc et la vue intérieure.",
+    "title": "Bouilloire en cuivre à poignée bleu et blanc"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Copper kettle with lid, spout and overhead handle",
+        "fr": "Bouilloire en cuivre avec couvercle, bec et anse"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Riveted bracket at the handle pivot",
+        "fr": "Attache rivetée à l’articulation de l’anse"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Interior and blue-and-white overhead grip",
+        "fr": "Intérieur et prise bleu et blanc"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "copper-kettle-blue-white-grip-riveted-brackets"
+}
