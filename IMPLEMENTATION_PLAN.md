@@ -1,5 +1,79 @@
 # Implementation plan — SEO and conversion
 
+## Active Growth Plan — archive-driven programmatic SEO (10 December 2026)
+
+This section supersedes earlier SEO priorities where they conflict. Allocation remains **70% programmatic / 15% existing SEO and conversion / 15% international**. Success is qualified traffic, relevant direct enquiries and sales, not the number of pages generated.
+
+**Private foundation:** 1,218 catalogued Catawiki lots, 1,198 original descriptions and 22,358 gallery references (21,602 distinct image hashes). Those are lot records, not deduplicated physical specimens. The [archive profile and opportunity matrix](docs/seo/archive-opportunity-matrix.md) records 17 attribute dimensions, 19 types and 28 candidate family calculations. Counts are evidence leads, not verified dates, market volumes or permission to publish photos.
+
+**Implemented in Cloud preview:** A read-only archive adapter ran on the real dataset through the existing shared generator's extension hooks (merged PR [#133](https://github.com/antibes-apart/vintage/pull/133)). Strict taxonomy resolved 533 rows into 23 brand × type intents; 685 remain outside this precision-first pass. 15 were assigned this pass to existing guide owners, five require more evidence and three noindex validation pages rendered (Le Creuset kettle, Le Creuset plate and Staub baking dish). Those three are integration proofs, not approved landing pages. Nine Node tests and the projection checks passed; the two existing approved guide outputs remained byte-identical. No site or production data changed.
+
+**Next execution queue and stop conditions**
+
+1. Align the full normalized data with Identify Agent and verified site evidence. Build minimal sources/roles/links projection from the existing contracts, and keep seller language original but private. Retain the broader analyst taxonomy and improve ambiguity resolution in priority cohorts, not all lots at once.
+2. First staged release cohort: existing Cousances FR/EN/NL and champagne owner-route enrichment; Le Creuset 26 as the first distinct URL if an evidence-backed measurement/identification answer clears the existing-route check. If blocked, ship nothing for that URL and advance to the Nomar/Fontignac subtype or an otherwise underserved copper buyer decision. Keep size 25 and fondue as verified migration/parity benchmarks. Use actual distinct intent and *verified* supply/demand to choose new URLs, not a calendar quota.
+3. Review rights, routes, copy, proper card status and verified stock/links; run targeted preview checks, then consolidated release regression. Request owner approval for production as required. Monitor verified live changes using Search Console and existing first-party enquiry attribution, without manufacturing outcomes or requiring manual exports.
+4. Proceed through the prioritized matrix. Add new markets only when local buyer wording and fulfilment fit. Use locale shared between compatible regions (for example FR/FR-BE and NL/NL-BE) without invented country variants.
+
+**Operations:** reuse the hourly Paris-time SEO automation; do not restart Catawiki import or routine status reports. Never overlap integration writers. Record actual completed results and the next open action. No spending, further DataForSEO credits, banked Codex resets, unapproved production deployment/main push, permission changes or live database operations.
+
+## Demand, existing URLs and seven-market rollout
+
+Signals are from the already-saved 6 Dec DataForSEO Google Ads batch and the latest verified Search Console web checkpoint (30 Sep–7 Dec 2026), not a new export. Google Ads estimates per month are not Cook & Collect impressions; the same query may overlap clusters; no current standing or visibility may be inferred for an unreported query. No additional DataForSEO calls. Competition ratings are qualitative SERP/intent observations, not measured keyword difficulty.
+
+| Signal | Current evidence | Page decision |
+|---|---|---|
+| Cousances/Doufeu | GSC 918 impressions/13 clicks (81 visible queries); “cocotte en fonte cousances 24” 36/0, pos. 7.1 | Expand current FR/EN guides or collection when intent matches. Start with existing Cousances 24 cards and the live [Dutch pilot](https://cookandcollect.eu/nl/guides/cousances-doufeu.html), not an extra generic Doufeu URL. Do not equate markings and diameters. |
+| Le Creuset size/marks | GSC size 26 cluster 37 impressions/0 clicks; exact “le creuset 26” 16/0, pos. 21.3; “le creuset 26 dutch oven” 8/0, pos. 10.6 | Use [size 25 EN](https://cookandcollect.eu/en/guides/vintage-le-creuset-25-dimensions.html) as parity benchmark. First new-size candidate is 26, conditional on trustworthy differentiating facts, existing-owner overlap and separately scoped parts/axes. Do not auto-index all sizes. |
+| Fondue and shaped models | GSC fondue 130/1; La Mama/Enzo 86/2; Coquelle/Loewy 13/0 | Enrich the [existing fondue guide](https://cookandcollect.eu/en/guides/vintage-le-creuset-fondue-sets.html). Model/variant identifiers may deserve distinct reference routes only when the collector task differs from the [existing Le Creuset hub](https://cookandcollect.eu/en/guides/vintage-le-creuset.html). |
+| Nomar and Fontignac | GSC Nomar 116/4; Fontignac 187/0 (exact “cocotte en fonte fontignac” 66/0, pos. 20.2) | High commercial relevance. Use maker/type cohorts and observable construction/marks; no Paul Bocuse endorsement or undocumented dating. Check existing maker guides and listings first. |
+| Copper | GSC mixed copper cluster 96/0; tin-lining question 32/0, pos. 20.9. Prior GSC English copper guide 28/0, English Mauviel 65/0 (different window). | Reuse [copper hub](https://cookandcollect.eu/en/guides/vintage-french-copper-cookware.html) and existing [Mauviel](https://cookandcollect.eu/en/guides/mauviel-vintage-copper-cookware.html), [Dehillerin](https://cookandcollect.eu/en/guides/e-dehillerin-copper-cookware.html) and [Lecellier/Cuivralec](https://cookandcollect.eu/en/guides/lecellier-cuivralec.html) owner routes. A true product-type decision aid can differ (e.g. tinned copper saucepan construction). Generic makers and new-product listings are existing competition. |
+| Champagne buckets | Prior GSC EN guide 26/0 pos. 5.92; strongest cross-border discovery in paid dataset. | Enrich [FR champagne guide](https://cookandcollect.eu/fr/guides/vintage-french-champagne-buckets.html) and its EN equivalent with a data-driven house × object-type module. House branding is not a maker stamp. A Veuve Clicquot collector URL needs a decision aid beyond shop listing/history. Marketplace catalogue competition is substantial. |
+
+| Market/language | Selected existing local estimates/month; GSC country clicks/impressions where supplied (30 Sep–4 Dec, whole property) | Action |
+|---|---|---|
+| France / fr | Le Creuset used cocotte 210; Cousances Doufeu 140; Veuve Clicquot champagne bucket 170; vintage champagne bucket 70. GSC 61/2,362. | First FR stock-aware modules, site-owned intent preferred. |
+| Netherlands / nl | Cousances braadpan 70; vintage champagnekoeler 20; Franse koperen pannen 10. GSC 8/269. | Enrich existing Dutch Cousances content, then test barware if validated. |
+| Belgium / nl + fr | Dutch Cousances/Doufeu and vintage cooler each 10; French used Le Creuset cocotte 20 and vintage champagne bucket 10. GSC 12/287. | Shared relevant NL and FR routes, not automatic BE clones; language/shipping clarity. |
+| Germany / de | Vintage Champagnerkühler 110; Mauviel Kupfertopf 90 (may be new); used Le Creuset roaster 30. GSC 13/327. | Localized vintage-barware preview first, then copper if the vintage SERP and sales promise fit. |
+| Italy / it | Vintage champagne bucket 170; Veuve Clicquot bucket 30; vintage Le Creuset cocotte 10. GSC 4/142. | Strongest barware localization experiment along with DE; verify shipping and margin before release. |
+| Spain / es | Veuve Clicquot ice bucket 20; second-hand Le Creuset cocotte 10. GSC 3/169. | Narrow barware pilot after content and fulfilment validate. |
+| Portugal / pt | Tacho de cobre antigo 40 (may be scrap/decoration); Le Creuset vintage 10. GSC 4/84. | Copper buyer-intent test, conditional, no automatic Portuguese taxonomies. |
+| International / en | No English-local DataForSEO cell in research batch; existing English guide GSC evidence. | Shared source language for reference modules plus FR; localize winning intent, not every variant. |
+
+**Test cohort order:** (1) enrich existing Cousances FR/EN and Dutch owner routes with archive-derived evidence/card candidates; (2) reuse the Le Creuset 25/fondue path and build the distinct size 26 preview, not production; (3) generate a logically separate champagne-house or Nomar/Fontignac buyer-reference candidate where data clears the bar; fallback is the existing copper/Champagne owner routes if the new URL decision is not justified. For an update-only candidate, land the preview as a protected diff, never a competing canonical. Each candidate ties a collector question to an honest available/archived state and relevant enquiry or collection.
+## Architecture and implementation contract
+
+**Source of truth and trust boundary.** The private catalogue is the input, not a storefront database: read the revision-pinned SQLite file with a read-only connection; the HTML is a verification surface. Preserve the seller description and Catawiki lot ID as private source records. Never ship SQLite, raw text, order exports, owner-only endpoints, storage keys or unreleased photos in Git, build output or sitemap. Archive status means documented, not in stock. No sale/valuation claims: this archive deliberately excludes transaction prices and buyer/order data.
+
+| Layer | Responsibility | Contract |
+|---|---|---|
+| Raw/archive | Stable external lot ID, URL, source revision, original text, media refs | Immutable private snapshot; hashes, schema/version, idempotent append; a listing can be a set, and relistings do not prove separate objects. |
+| Normalize | Canonical physical object, model, maker, retailer, designer, sponsoring brand; type, form, material, finish, measured attributes and exact markings | IDs separate from display labels; many-to-many role-specific entities; aliases such as Coussances → Cousances, Le Cellier/Cuivralec relationship explicit. Do not equate style or resemblance with maker. Keep component counts and lid/base identity separately. |
+| Evidence | Assertion with subject, predicate, value/unit, part/location, source pointer and level: observed / documented / seller-reported / inferred / conflict / unknown | Map verified catalogue facts to Identify Agent evidence and claim-level provenance; raw product marketing text generates leads only. Optional attributes remain null; conflict is reviewable and never silently promoted. |
+| Photographs | Content hash, metadata-stripped image, original-to-variant relation, purpose (mark/profile/construction), rights scope | Private by default; move only explicitly eligible rights-cleared WebPs to public archive media; use lazy variants and meaningful alt text. Photo object joins support multiple pages. Existing identify-agent separates private `EVIDENCE_IMAGES` from public `ARCHIVE_IMAGES`; no schema changes or live reads needed for pilot. |
+| Candidate projection | `family, intentId, locale, entityIds, evidenceIds, eligibleSampleIds, existingCanonical, demandRef, usefulAnswer, relatedIds, status` | Read-only offline export, new opportunities do not publish on discovery. Stable key includes intent + locale, not title or mutable stock. Exclude overlapping intent and nearly identical example/query sets. Reuse an existing canonical where it answers the intent. |
+| Website | Import only an allowlisted, rights-cleared, versioned projection into `vintage/scripts/pseo` and use the extension hook; not a new production renderer | Preserve parity for #133's existing two EN guides; reuse build, stock flags, locales and sitemap. Generate metadata and visible breadcrumbs from normalized data. Guides use Article/BreadcrumbList or ItemList only when shown; Product/Offer only existing true inventory and price data. No false revenue promise. |
+
+**Commercial cards:** Available → verified same-language product URL; Reserved/Sold → permanent product URL with truthful badge and no available offer; Archive → specific documented archive example, never purchase CTA; external Catawiki examples remain private unless cleared for publication. Place badge upper right. Render candidate-level links to a same-family collection/enquiry even when stock is zero. Canonicals remain persistent and hreflang is reciprocal only between real equivalents; test localized intent before producing translations. Never publish faceted/filter combinations as independent indexable URLs by default.
+
+### Engineering brief (hand to Kiro or low-cost Codex Cloud when needed)
+
+| Order | Task / owner boundary | Acceptance |
+|---|---|---|
+| 1 | Archive adapter, normalize to candidate inputs, profile unknowns and evidence; offline in staging | Read-only SQLite; reproduce 1,218 source records, separate lot from physical item; ingest twice yields same IDs; source snapshot diff is explicit; duplicate lot/set cases tested. |
+| 2 | Evidence registry adapter in identify-agent staging; keep claim IDs, confidence, defensive public export | Supplier vs maker, style vs designer, catalogue printing date vs production period, number vs measured axis or capacity; no seller narrative, private photos or secrets in output. Crosswalk existing claims rather than inventing a second D1. |
+| 3 | Register reusable vintage family extensions (commercial type/maker, model reference, size/mark) under shared engine | Fixture with same Cousances 16 on an oval cocotte and a round saucepan never groups them or promises lid fit, width or capacity. New qualifying evidence joins existing page without code. At least one real-data private preview; production parity for existing guides. |
+| 4 | Add inventory/media projection and site links | Available/reserved/sold/archive/zero-stock tests. No offers on archives. Keep persistent collection and editorial guidance at zero stock; no sitemap route for preview. Verify exact live/archive links without publishing. |
+| 5 | Publication package and monitoring | Deliver supported count, eligible count, candidates rejected with reasons, canonical diff and targeted tests. Review real evidence, consent/rights and demand scope before approval. Draft new routes vs updates separately. No push to main, live D1 changes or deployment without approval. |
+
+**Checks before any publishing:** one stable canonical per real intent, locale not merely translated title, nonempty distinct decision aid (dimensions, construction or buyer checks), at least one verifiable useful fact, proper ownership/role, no unsupported photo claims, responsive layout, link/sitemap consistency and honest availability. Photos and two specimens are not universal thresholds; a distinct demonstrably useful answer is. Reserve candidates shift forward when a family stalls. At meaningful release checkpoints run full regression; otherwise related tests and parity only.
+
+**Measurement:** track eligible/indexable, published and GSC-indexed separately; 7/28/56-day impressions, clicks, country/language, open rate from guide to product, begin/submit enquiry and confirmed direct orders where available. No guaranteed 500/1,000/5,000/10,000 click milestones. Prioritize commercially qualified clicks and conversion over URL volume. No background import, new DataForSEO spend, paid tooling or banked resets.
+
+---
+
+
 Living status of the SEO and conversion work for cookandcollect.eu, based on the Search Console
 export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, average position 12.2,
 77 of 119 clicks on mobile). **Keep this file up to date** (see AGENTS.md).
