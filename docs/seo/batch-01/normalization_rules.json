@@ -1,0 +1,41 @@
+{
+  "version": "cc.archive.normalization/1",
+  "boilerplate": [
+    "carefully pack", "well packed", "shipping worldwide", "please see", "see (?:all |the )?photos", "les photos font partie", "emballe avec soin", "envoi soigne", "envoi rapide", "wordt zorgvuldig", "fotos maken deel", "do not hesitate", "n.??hesitez pas", "ideal (?:for|pour)", "all (?:other )?listings", "mes autres", "autres annonces", "my other", "see my", "other items", "depuis (?:19|18)\\d{2}", "since (?:19|18)\\d{2}", "reputation|renomme|reconnue? pour", "founded in|fonde en", "unmatched quality|great addition"
+  ],
+  "comparison": "(?:style|type|like|similar to|inspired by|dans le gout de|a la maniere de|im stil von|estilo|stile|zoals|in de stijl van)\\s+(?:de |du |van |of )?$",
+  "brand_noise": ["baking dish","casserole dish","casserole","oven pannen","braadpannen","cooking pot","pan","enamel","cast iron","belgium","france","made in france","unknown","unbranded","no brand","sans marque","aucune marque","geen merk","ohne marke"],
+  "unbranded": ["unbranded","no brand","sans marque","aucune marque","geen merk","ohne marke","senza marca","sin marca","sem marca"],
+  "category_skip": ["enamel","ceramic","cast iron","iron cast wrought","copper","copper brass","metal","steel stainless","stoneware","silver plated","plastic","glass","porcelain","made in france"],
+  "category_aliases": {
+    "Cocotte / Dutch oven":["casserole dish","casserole","cocotte","dutch oven","braadpan","braadpannen","gusseisen brater","daubiere","staub cocotte"],
+    "Baking dish":["baking dish","oven dish","oven pannen","plat a four","plat au four","gratin dish","ovenschotel","plats a four"],
+    "Saucepan":["saucepan","saucepans","casserole a manche","poelon","sauteuse","feuertopf mit stiel"],
+    "Frying pan / skillet":["pan","frying pan","skillet","poele","bakpan","crepiere","skillet pan"],
+    "Fondue":["fondue","fondue set","service a fondue","caquelon","caquelons"],
+    "Champagne / wine cooler":["champagne cooler","champagne bucket","seau a champagne","seau de champagne","champagnekoeler","champagnerkuhler","wine cooler","secchiello champagne","cubiteras champagne","balde champanhe"],
+    "Ice bucket":["ice bucket","ice cooler","seau a glace","ijsemmer","eiseimer"],
+    "Food warmer":["hot plate","candle warmer","food warmer","tealight holder","tea light holder","chauffe plat","rechaud","tafelstoof","schotelwarmer"],
+    "Cookware set":["cooking pot set","cooking pot sets","cookware set","set de casseroles","set de cocottes","set of pans","battery de cuisine","batterie de cuisine"],
+    "Plate / tableware":["plate","plates","tableware","bowl","assiette","assiettes","dinnerware","table service"],
+    "Serving dish / tray":["serving dish","serving tray","tray","plateau","plat de service"],
+    "Grill / grill plate":["rare grill","grill","grill plate","grill pan","grilladou","plaque striee"],
+    "Trivet":["trivet","dessous de plat","sottopentola"],
+    "Kettle / teapot":["kettle","teapot","bouilloire","theiere","fluitketel"],
+    "Coffee & tea service":["coffee service","coffee set","tea service","tea set","cafetiere"],
+    "Terrine":["terrine","terrines"],
+    "Cocotte / cooking pot (unspecified)":["cooking pot","pot","faitout","marmite","kookpot"],
+    "Seasoning & cutlery":["cutlery","couverts","poivrier","saliere","knife rest"],
+    "Bar accessory":["cocktail shaker","wine accessory","corkscrew","tire bouchon","screwpull"],
+    "Figurine / decor":["figurine","vase","decor","sculpture"],
+    "Cookware accessory":["lid","couvercle","deksel","deckel","coperchio","tapa","tampa","handle","poignee","manche"]
+  },
+  "foreign_aliases": {
+    "Cocotte / Dutch oven":"gussbrater|schmortopf|cocotte|braadpan(?:nen)?|stoofpot|cocotte in ghisa|olla (?:de|en) hierro fundido|panela de ferro fundido",
+    "Baking dish":"plat (?:a|au|de) four|ovenschotel|auflaufform|ofenschale|pirofila|fuente de horno|travessa de forno",
+    "Saucepan":"poelons?|casserole a manche|stielkasserolle|steelpan|pentolino|cazo|caçarola",
+    "Frying pan / skillet":"bakpan|koekenpan|bratpfanne|padella|sarten|frigideira",
+    "Cookware accessory":"deksel|deckel|coperchio|tapa|tampa|couvercles?",
+    "Champagne / wine cooler":"champagne[ -]?koelers?|champagnerkuhler|secchiello (?:da |per )?champagne|cubitera de champan|balde de champanhe"
+  }
+}

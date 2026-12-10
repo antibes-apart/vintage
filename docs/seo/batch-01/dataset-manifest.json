@@ -1,0 +1,79 @@
+{
+  "schema": "cc.private.archive-manifest/1",
+  "sources": {
+    "Catalog.html": {
+      "from": "Cook-Collect-1218-actualizare-galerii-66.zip",
+      "sha256": "655f5c9418470ca9e50ee597f81fb60265f1d73fb55c25b5d244f31d68e13fcf"
+    },
+    "catalogue.sqlite3": {
+      "from": "Cook-Collect-1218-actualizare-galerii-66.zip",
+      "sha256": "9f139e5e8abd9fdca9a76cc7a35bc055bc85fcbb57a8cbe07728a6a6448a979a"
+    }
+  },
+  "archive_packages": [
+    {
+      "name": "Cook-Collect-Arhiva-380-loturi.zip",
+      "size_bytes": 526271061,
+      "sha256": "5763f0d16ad8eb688f186e4bbbcac5869db2d34b8d286a56631a79e5f78bd803",
+      "photo_members": 6874
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-381-580.zip",
+      "size_bytes": 268232192,
+      "sha256": "e9febf76c23690364c709d405a973337e015a5dfa74ba1c97faac4ef56230d53",
+      "photo_members": 3391
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-581-700.zip",
+      "size_bytes": 199375148,
+      "sha256": "dbdf0f8a5f5591c50db6e416db32bf5c2f4b6fd48fe19f59bcaf2110b6028160",
+      "photo_members": 2339
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-701-800.zip",
+      "size_bytes": 109252371,
+      "sha256": "49a94d1e34639d17a6230a0c5bb4803bc24e9ab9415c6be8609786f9a7716799",
+      "photo_members": 1538
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-801-900.zip",
+      "size_bytes": 126595182,
+      "sha256": "37dbea38258d3fabe648657345f482857d3f133d50252a05fb5f453752218772",
+      "photo_members": 1507
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-901-1050.zip",
+      "size_bytes": 161542503,
+      "sha256": "c8528fe6496a001043c3eec8d3ceea12679a8f45bbbcbb8a629f9179729694e8",
+      "photo_members": 2400
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-1051-1200.zip",
+      "size_bytes": 104221063,
+      "sha256": "ecb54d51efe6cecedd30d49002a3fa2a5ca9249bed70a5f9a2578bf93ff4d71f",
+      "photo_members": 2199
+    },
+    {
+      "name": "Cook-Collect-Mise-a-jour-1201-1218.zip",
+      "size_bytes": 12492489,
+      "sha256": "654c847a3b757d3e3498c7bc2432fd338c4c209eb77667b7543d3b36e7c62fb5",
+      "photo_members": 181
+    },
+    {
+      "name": "Cook-Collect-1218-actualizare-galerii-66.zip",
+      "size_bytes": 89913436,
+      "sha256": "997b3232ab0306fc27d8797c760265d902c26bf4b5c626bb599bb5540fe2d393",
+      "photo_members": 1239
+    }
+  ],
+  "total_packages": 9,
+  "lots": 1218,
+  "descriptions": 1198,
+  "gallery_associations": 22358,
+  "distinct_referenced_image_hashes": 21602,
+  "verified_referenced_image_hashes": 21602,
+  "gallery_min": 6,
+  "unreferenced_members_unique": 66,
+  "duplicate_photo_members": 0,
+  "publication": "private-only"
+}

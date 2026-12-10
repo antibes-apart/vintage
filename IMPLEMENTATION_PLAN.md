@@ -1,5 +1,7 @@
 # Implementation plan — SEO and conversion
 
+> **Current execution:** use the [fixed 60-step master plan](docs/seo/MASTER_EXECUTION_PLAN.md) and [GitHub execution tracker](docs/seo/EXECUTION_TRACKER.md). New batches start on owner command. Prior hourly workflow and the checkpoints below are historical context, not the execution queue.
+
 ## Active Growth Plan — archive-driven programmatic SEO (10 December 2026)
 
 This section supersedes earlier SEO priorities where they conflict. Allocation remains **70% programmatic / 15% existing SEO and conversion / 15% international**. Success is qualified traffic, relevant direct enquiries and sales, not the number of pages generated.
