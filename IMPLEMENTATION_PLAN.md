@@ -37,6 +37,14 @@ Preview gates and 11 targeted tests passed, including six existing guide parity 
 
 Next priority is not another bespoke page: verify exact intent/owner coverage and rights for these two candidates, then add a second independently supported observation or new key **only as data** (next promising Doufeu/Automijoteur/Futura lead if non-overlapping). Compare both pages' distinct usefulness to existing collection/guide routes. Prepare a scoped approval only if actual topic support and differentiation justify publication. Continue from this checkpoint without repeating the 1,218-lot audit.
 
+### Model × mark — live demand/owner check and real-data update
+
+Search Console, Web, 30 Sep–8 Dec 2026: a combined query regex for Coquelle+45, La Mama+29, either order, and Automijoteur returned no data. This reports visible site queries only; not proof of no market demand. Sampled public results lean toward individual listings/auctions. Coquelle 45 has a live product owner and only one verified specimen in this pipeline: keep the separate candidate private.
+
+La Mama 29 has an actual potential buyer distinction beyond its product page. Its shallow dish has 29 cast into the base; a related grey lidded Enzo Mari-attributed piece has photographed 29 marks on the base and underside of the lid. Kept the grey piece comparison-only, not a confirmed La Mama attribution or fit proof. Added that observation as data and regenerated: only La Mama 29 changed. Coquelle 45 stayed byte-identical; comparison-only evidence cannot create a route. 13 targeted tests passed, with no production writes or sitemap additions.
+
+Next: keep both previews noindex. If need a better first release opportunity, scope an evidence-led **Le Creuset 26** buyer-intent comparison (existing observed query signal) and compare product/guide ownership before nominating it. An alternative is a Nomar distinguishing buyer question with directly verified public evidence; do not infer demand for Automijoteur from Nomar overall. Never stall the data pipeline on unproved demand for a single mark.
+
 **Next execution queue and stop conditions**
 
 1. Align the full normalized data with Identify Agent and verified site evidence. Build minimal sources/roles/links projection from the existing contracts, and keep seller language original but private. Retain the broader analyst taxonomy and improve ambiguity resolution in priority cohorts, not all lots at once.
