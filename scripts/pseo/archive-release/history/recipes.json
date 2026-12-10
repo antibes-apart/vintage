@@ -1,0 +1,114 @@
+[
+  {
+    "step": 87,
+    "family": "historical-feature",
+    "matrixKeys": [
+      "historical-feature/le-creuset/heat-regulator"
+    ],
+    "mode": "new",
+    "intentId": "le-creuset-1959-advert-document-fr",
+    "route": "/fr/guides/publicite-le-creuset-1959-tostador-arlequin-dou-feu.html",
+    "locale": "fr",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Le Creuset en 1959 : lire la publicité Tostador, Arlequin et Dou Feu",
+    "description": "Un index de lecture de la publicité RE00001 : retrouver les noms d’époque et distinguer la date du document de celle d’une cocotte.",
+    "sections": [
+      {
+        "title": "Identifier le document",
+        "claimIds": [
+          "ad-kind-date"
+        ]
+      },
+      {
+        "title": "Retrouver les termes de la notice",
+        "claimIds": [
+          "ad-names"
+        ],
+        "guidance": "Si votre recherche part d’un nom vu dans une annonce, commencez par le terme d’époque : recherchez « Gril Tostador », « Série Arlequin » ou « Dou Feu » dans la notice. Comparez ensuite le profil et les marques de votre pièce à l’illustration d’origine dans la fiche du musée."
+      },
+      {
+        "title": "Ce que l’annonce ne permet pas de trancher",
+        "guidance": "L’annonce atteste que les termes figurent dans ce document daté. Elle ne donne ni l’année de lancement de chaque modèle ni l’année de fabrication de votre exemplaire. Un fond lisse ne suffit pas à dater une cocotte ; un régulateur, une forme ou une couleur ne suffisent pas non plus à identifier une pièce sans autres indices."
+      }
+    ],
+    "links": [
+      {
+        "label": "Comparer les autres indices de datation Le Creuset",
+        "path": "/fr/guides/le-creuset-dating-guide.html"
+      }
+    ]
+  },
+  {
+    "step": 84,
+    "family": "maker-mark-evidence",
+    "matrixKeys": [
+      "maker-mark-evidence/christofle"
+    ],
+    "mode": "new",
+    "intentId": "champagne-poincon-commission-fr",
+    "route": "/fr/guides/poincons-seau-champagne-christofle-minerve.html",
+    "locale": "fr",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Poinçons sur un seau à champagne : Christofle, CGT et Minerve",
+    "description": "Deux seaux de musée pour différencier le nom d’un commanditaire, le poinçon d’orfèvre et la marque de titre avant un achat.",
+    "sections": [
+      {
+        "title": "CGT et CHRISTOFLE : deux inscriptions, deux rôles",
+        "claimIds": [
+          "cgt-marks"
+        ],
+        "guidance": "Si la photo ne montre que le monogramme de face, demandez une vue nette du dessous. Relevez les lettres, le contour du poinçon et son symbole séparément."
+      },
+      {
+        "title": "Minerve et TFres : titre et orfèvre",
+        "claimIds": [
+          "tetard-marks"
+        ],
+        "guidance": "Photographiez aussi la paroi et le pied ; sur cet objet, les marques ne sont pas toutes sous le seau. Une tête indistincte ou un monogramme proche ne suffit pas à conclure au titre ou à l’identité de l’orfèvre."
+      },
+      {
+        "title": "Avant d’acheter un seau non identifié",
+        "guidance": "Comparez les inscriptions complètes, leur emplacement et la silhouette du seau à la notice de référence. Une seule marque ressemblante ne prouve ni le modèle, ni une provenance du paquebot, ni la composition du métal de votre pièce."
+      }
+    ],
+    "links": [
+      {
+        "label": "Voir le guide d’achat des seaux vintage",
+        "path": "/fr/guides/vintage-french-champagne-buckets.html"
+      }
+    ]
+  },
+  {
+    "step": 85,
+    "family": "designer-model",
+    "matrixKeys": [
+      "designer-model/raymond-loewy/coquelle"
+    ],
+    "mode": "module",
+    "intentId": "coquelle-two-museum-records-fr",
+    "route": "/fr/guides/vintage-le-creuset.html",
+    "locale": "fr",
+    "distinctIntent": false,
+    "hasUtility": true,
+    "title": "Deux Coquelles de musée : comparer le marquage et les mesures",
+    "description": "Deux notices pour vérifier ce que l’on peut comparer sans supposer la capacité ni l’interchangeabilité des couvercles.",
+    "sections": [
+      {
+        "title": "Deux spécimens documentés",
+        "claimIds": [
+          "coquelle-mad-mark",
+          "coquelle-pompidou-measure"
+        ],
+        "guidance": "Les notices n’emploient pas exactement les mêmes conventions de mesure. Pour comparer une annonce, demandez où la mesure a été prise et où se trouve l’inscription. N’extrapolez pas l’ajustement d’un couvercle à partir de la seule longueur."
+      }
+    ],
+    "links": [
+      {
+        "label": "Relire le guide de datation Le Creuset",
+        "path": "/fr/guides/le-creuset-dating-guide.html"
+      }
+    ]
+  }
+]

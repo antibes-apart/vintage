@@ -12,10 +12,23 @@ const language={
  pt:{guide:"Guias",sources:"Peças e fichas de referência",alternate:"Outros idiomas",shop:"Ver coleção (EN)",catalogue:"Guias em inglês",home:"Início",privacy:"Privacidade (EN)"}
 };
 const states={fr:["Fiche d’archive, pas à vendre","Disponibilité à vérifier"],en:["Archive reference, not for sale","Check availability"],nl:["Archiefstuk, niet te koop","Controleer beschikbaarheid"],de:["Archivstück, nicht im Verkauf","Verfügbarkeit prüfen"],it:["Scheda d’archivio, non in vendita","Verifica la disponibilità"],es:["Ficha de archivo, no está a la venta","Consulta disponibilidad"],pt:["Ficha de arquivo, não está à venda","Confirma a disponibilidade"]};
-const link=(r,locale)=>'<a href="'+esc(r.path)+'"'+(r.path.includes('/archive/')?' data-cc-stock="archive"':r.path.includes('/collection/')?' data-cc-stock="unconfirmed"':'')+'>'+esc(r.label)+'</a>'+(r.path.includes('/archive/')?' <small>'+esc(states[locale][0])+'</small>':r.path.includes('/collection/')?' <small>'+esc(states[locale][1])+'</small>':'');
+const special={
+ fr:{"sold":"Vendu","reserved":"Réservé","not-for-sale":"Pas en vente directe"},
+ en:{"sold":"Sold","reserved":"Reserved","not-for-sale":"Not for direct sale"},
+ nl:{"sold":"Verkocht","reserved":"Gereserveerd","not-for-sale":"Niet rechtstreeks te koop"},
+ de:{"sold":"Verkauft","reserved":"Reserviert","not-for-sale":"Nicht direkt erhältlich"},
+ it:{"sold":"Venduto","reserved":"Riservato","not-for-sale":"Non in vendita diretta"},
+ es:{"sold":"Vendido","reserved":"Reservado","not-for-sale":"No está a la venta directa"},
+ pt:{"sold":"Vendido","reserved":"Reservado","not-for-sale":"Não está à venda direta"}
+};
+const link=(r,locale)=>'<a href="'+esc(r.path)+'"'+(r.path.includes('/archive/')?' data-cc-stock="archive"':r.path.includes('/collection/')?' data-cc-stock="'+esc(r.stock||"unconfirmed")+'"':'')+'>'+esc(r.label)+'</a>'+(r.path.includes('/archive/')?' <small>'+esc(states[locale][0])+'</small>':r.path.includes('/collection/')?' <small>'+esc(special[locale][r.stock]??states[locale][1])+'</small>':'');
 function body(row){
  const t=language[row.locale];
- const li=row.links.map(r=>'<li>'+link(r,row.locale)+'</li>').join('');
+ const sourceRefs=Array.from(new Map((row.evidence??[]).filter(e=>e.reviewed&&e.kind!=="first-party"&&/^https:\/\//.test(e.source)).map(e=>[e.source,e])).values());
+ const citations=sourceRefs.map(e=>{const u=new URL(e.source);if(u.username||u.password||u.protocol!=="https:")return "";
+  return '<li><a href="'+esc(u.href)+'">'+esc(e.label||u.hostname)+'</a></li>';
+ }).join("");
+ const li=row.links.map(r=>'<li>'+link(r,row.locale)+'</li>').join('')+citations;
  const blocks=row.sections.map((s,i)=>'<section class="guide-section" aria-labelledby="'+row.intentId+'-part-'+i+'"><h'+(row.mode==="module"?"3":"2")+' id="'+row.intentId+'-part-'+i+'">'+esc(s.title)+'</h'+(row.mode==="module"?"3":"2")+'><p>'+esc(s.body)+'</p></section>').join('');
  if(!li)return blocks;
  const refs='<p>'+esc(t.sources)+'</p><ul>'+li+'</ul>';
@@ -36,7 +49,7 @@ function standalone(row,alts,opts){
  '<link rel="canonical" href="'+canonical+'">'+heads+'<link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/favicon.svg">'+
  '<script type="application/ld+json">'+json({'@context':'https://schema.org','@graph':[{'@type':'WebPage',url:canonical,name:row.title,inLanguage:locale,description:row.description},{'@type':'BreadcrumbList',itemListElement:crumbs}]})+'</script></head><body data-page="guide" class="guide-page">'+
  nav+'<main><article class="guide"><header class="guide-header"><nav class="guide-breadcrumb" aria-label="'+esc(t.guide)+'"><ol><li><a href="'+guide+'">'+esc(t.catalogue)+'</a></li><li aria-current="page">'+esc(row.title)+'</li></ol></nav>'+
- '<h1 class="guide-title">'+esc(row.title)+'</h1><p class="guide-subtitle">'+esc(row.description)+'</p></header>'+body(row)+also+
+ '<h1 class="guide-title">'+esc(row.title)+'</h1><p class="guide-subtitle">'+esc(row.description)+'</p></header>'+body(row)+also+(opts.related?.length?'<aside class="guide-references"><ul>'+opts.related.map(x=>'<li>'+link({path:x.route,label:x.title},locale)+'</li>').join('')+'</ul></aside>':'')+
  '<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="archive-shop-heading"><h2 id="archive-shop-heading">'+esc(t.shop)+'</h2><p class="guide-shop-links"><a href="'+home+'" hreflang="'+native+'">'+esc(t.shop)+'</a></p></section></article></main>'+
  '<footer><p>Cook &amp; Collect · <a href="/'+native+'/privacy.html">'+esc(t.privacy)+'</a></p></footer></body></html>\n';
 }

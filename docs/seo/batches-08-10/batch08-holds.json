@@ -1,0 +1,27 @@
+[
+  {
+    "intentId": "fr-fontignac-cocotte-type-vs-foundry",
+    "route": "/fr/guides/european-enamelled-cast-iron-makers.html",
+    "reason": "Existing FR makers guide already documents the visible features; no distinct buyer decision added."
+  },
+  {
+    "intentId": "fr-creuset-coquelle-source-scope",
+    "route": "/fr/guides/vintage-le-creuset.html",
+    "reason": "Merged into the two-institution Coquelle scope in Batch 09 to avoid duplicated information."
+  },
+  {
+    "intentId": "fr-creuset-model-compare-buyer",
+    "route": "/fr/guides/vintage-le-creuset.html",
+    "reason": "B07 currently owns La Mama vs Coquelle comparison; no duplicate insertion."
+  },
+  {
+    "intentId": "fr-lid-seat-measure-vintage-enamel-cocotte",
+    "route": "/fr/guides/mesurer-couvercle-cocotte-vintage.html",
+    "reason": "Cross-brand demand and distinct overlap not established; keep Cousances #24 and existing FR Nomar checks."
+  },
+  {
+    "intentId": "fr-champagne-house-maker-two-photos",
+    "route": "/fr/guides/vintage-french-champagne-buckets.html",
+    "reason": "FR Champagne B07 module already teaches underside vs interior photographs."
+  }
+]

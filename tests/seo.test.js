@@ -10,7 +10,7 @@ const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const manifest = JSON.parse(read('manifest.json'));
 const items = manifest.items;
 const archiveReleasePolicy = require('../scripts/pseo/archive-release/release-policy.json');
-const archiveReleaseRows = require('../scripts/pseo/archive-release/standalone.json')
+const archiveReleaseRows = require('../scripts/pseo/archive-release/release-input.cjs').catalog().standalone
   .filter(row => archiveReleasePolicy.approvedRoutes.includes(row.route));
 const archiveReleaseByUrl = new Map(archiveReleaseRows.map(row => [SITE + row.route, row]));
 

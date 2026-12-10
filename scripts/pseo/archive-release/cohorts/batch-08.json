@@ -1,0 +1,346 @@
+{
+  "schema": "cc.reviewed-cohort/1",
+  "records": [
+    {
+      "step": 74,
+      "matrixKeys": [
+        "maker-mark-evidence/le-creuset"
+      ],
+      "mode": "module",
+      "intentId": "fr-creuset-stamp-component-attribution",
+      "route": "/fr/guides/le-creuset-dating-guide.html",
+      "locale": "fr",
+      "distinctIntent": false,
+      "hasUtility": true,
+      "title": "Marque et emplacement : relever les indices séparément",
+      "description": "Une fiche de relevé pour distinguer le nom du fabricant, un symbole de moule et le composant marqué.",
+      "sections": [
+        {
+          "title": "Photographier le fond en entier",
+          "body": "Le guide décrit une inscription LE CREUSET moulée près du pied d’un exemplaire, distincte de la lettre en losange placée au centre. Photographiez d’abord l’ensemble du dessous, puis isolez chaque inscription. Notez si elle est moulée, frappée ou simplement imprimée, sans convertir une lettre en date."
+        },
+        {
+          "title": "Un relevé par composant",
+          "body": "Gardez des relevés distincts pour le couvercle, la cuve et le bouton. Si les marques se contredisent, conservez les deux relevés et indiquez que l’association d’origine n’est pas établie."
+        }
+      ],
+      "links": [
+        {
+          "label": "Comparer un cas par dimensions (en anglais)",
+          "path": "/en/guides/vintage-le-creuset-25-dimensions.html"
+        },
+        {
+          "label": "Comparer les formes du guide Le Creuset",
+          "path": "/fr/guides/vintage-le-creuset.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/guides/le-creuset-dating-guide.html",
+          "reviewed": true
+        }
+      ],
+      "family": "marking-workflow",
+      "tags": [
+        "le-creuset",
+        "identification"
+      ]
+    },
+    {
+      "step": 75,
+      "matrixKeys": [],
+      "mode": "module",
+      "intentId": "fr-creuset-colour-finish-documentation",
+      "route": "/fr/guides/le-creuset-dating-guide.html",
+      "locale": "fr",
+      "distinctIntent": false,
+      "hasUtility": true,
+      "title": "Émail vintage : comparer couleur, finition et éclairage",
+      "description": "Deux photos avec lumière comparable valent mieux qu’un nom de teinte attribué sans source.",
+      "sections": [
+        {
+          "title": "Photographier les surfaces séparément",
+          "body": "Le guide décrit la couleur et l’état de l’émail comme indices à relever, séparément des marques et de la construction. Prenez une vue en lumière diffuse, sans filtre, puis une seconde vue du côté le mieux conservé. Notez les différences entre le couvercle et la cuve. Un reflet cuivre ou bronze ne démontre ni le matériau du corps ni le nom officiel de la couleur."
+        },
+        {
+          "title": "Décrire avant de nommer",
+          "body": "Repérez le fini brillant ou mat sur des surfaces sèches. Si aucun catalogue ni aucune étiquette ne confirme le nom de teinte, gardez une description visuelle; n’en déduisez pas une année de fabrication."
+        }
+      ],
+      "links": [
+        {
+          "label": "Voir un exemple La Mama",
+          "path": "/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/guides/le-creuset-dating-guide.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html",
+          "reviewed": true
+        }
+      ],
+      "family": "colour-finish-observation",
+      "tags": [
+        "le-creuset",
+        "identification"
+      ]
+    },
+    {
+      "step": 78,
+      "matrixKeys": [
+        "copper-maker-type/mauviel/saucepan"
+      ],
+      "mode": "module",
+      "intentId": "fr-copper-mauviel-stamp-roles",
+      "route": "/fr/guides/mauviel-vintage-copper-cookware.html",
+      "locale": "fr",
+      "distinctIntent": false,
+      "hasUtility": true,
+      "title": "Cuivre Mauviel : lire la marque sans déduire le revêtement",
+      "description": "Séparez les inscriptions, l’épaisseur réelle et l’état du revêtement avant de sélectionner une pièce.",
+      "sections": [
+        {
+          "title": "Un indice à la fois",
+          "body": "La fiche du guide montre une marque Mauviel / Made in France sur une sauteuse de référence. Elle ne sert pas de preuve d’épaisseur ou de revêtement. Le guide documente une sauteuse de référence avec une inscription E. Dehillerin / Paris ; il distingue également les rôles que peuvent jouer deux noms distincts sur le même objet. Un second nom sur une pièce doit être expliqué par une source, pas automatiquement assimilé au fabricant, au détaillant ou à une gamme."
+        },
+        {
+          "title": "Trois éléments à demander",
+          "body": "Demandez un gros plan de la marque, une vue nette de l’intérieur et une vue de profil. Pour comparer une épaisseur, demandez comment et où elle a été mesurée : le rebord peut avoir une épaisseur locale différente de celle de la paroi."
+        }
+      ],
+      "links": [
+        {
+          "label": "Voir le guide E. Dehillerin",
+          "path": "/fr/guides/e-dehillerin-copper-cookware.html"
+        },
+        {
+          "label": "Revenir au guide des cuivres",
+          "path": "/fr/guides/vintage-french-copper-cookware.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/guides/mauviel-vintage-copper-cookware.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/guides/e-dehillerin-copper-cookware.html",
+          "reviewed": true
+        }
+      ],
+      "family": "copper-punch-provenance",
+      "tags": [
+        "copper",
+        "maker-mark"
+      ]
+    },
+    {
+      "step": 77,
+      "matrixKeys": [
+        "maker-type/staub/food-warmer"
+      ],
+      "mode": "new",
+      "intentId": "fr-identifier-chauffe-plat-bougies-staub",
+      "route": "/fr/guides/chauffe-plat-staub-bougies-identification.html",
+      "locale": "fr",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Chauffe-plat Staub à bougies : reconnaître le support avant d’acheter",
+      "description": "Deux exemples permettent de reconnaître un chauffe-plat à bougies et de vérifier s’il reçoit votre plat.",
+      "sections": [
+        {
+          "title": "Reconnaître le support",
+          "body": "La première fiche montre un support Staub en fonte qui reçoit des bougies sous le plat. La seconde fiche documente un support en fonte à trois emplacements pour bougies chauffe-plat. Un dessous-de-plat passif n’a pas à loger de source de chaleur. Pour un support à bougies, demandez une vue du dessous et comparez la disposition des logements; n’interprétez pas une ouverture comme une place de brûleur à fondue sans preuve."
+        },
+        {
+          "title": "Vérifier l’appui du plat",
+          "body": "Demandez la largeur de la surface d’appui et la distance entre les points de support. Comparez-les au fond de votre plat et vérifiez à froid que le plat s’appuie sans basculer. Un nombre de logements identique n’établit pas la compatibilité d’un autre accessoire."
+        },
+        {
+          "title": "Relire la marque à part",
+          "body": "Une ressemblance de forme ne suffit pas à identifier Staub. Demandez une photo de la marque et une description des pièces réellement incluses."
+        }
+      ],
+      "links": [
+        {
+          "label": "Comparer un support Staub en fonte",
+          "path": "/fr/collection/staub-cast-iron-tealight-food-warmer-vintage-19701.html"
+        },
+        {
+          "label": "Comparer le support à trois bougies",
+          "path": "/fr/collection/staub-cast-iron-tealight-holder-plate-warmer-rare.html"
+        },
+        {
+          "label": "Voir les fabricants de fonte émaillée",
+          "path": "/fr/guides/european-enamelled-cast-iron-makers.html"
+        },
+        {
+          "label": "Repères sur les fabricants de fonte émaillée",
+          "path": "/fr/guides/european-enamelled-cast-iron-makers.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/staub-cast-iron-tealight-food-warmer-vintage-19701.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/staub-cast-iron-tealight-holder-plate-warmer-rare.html",
+          "reviewed": true
+        }
+      ],
+      "family": "staub-warmer-fit",
+      "tags": [
+        "cast-iron",
+        "specialty-cookware",
+        "staub"
+      ]
+    },
+    {
+      "step": 77,
+      "matrixKeys": [
+        "special-type/fondue",
+        "maker-type/le-creuset/fondue"
+      ],
+      "mode": "new",
+      "intentId": "fr-fondue-le-creuset-pieces-remplacement",
+      "route": "/fr/guides/pieces-service-fondue-le-creuset-vintage.html",
+      "locale": "fr",
+      "distinctIntent": true,
+      "hasUtility": true,
+      "title": "Pièces pour service à fondue Le Creuset vintage : quoi mesurer avant de remplacer ?",
+      "description": "Identifiez la pièce manquante, relevez les dimensions d’appui et comparez séparément les marques du coffret, du caquelon et des accessoires.",
+      "sections": [
+        {
+          "title": "Identifier la pièce, pas seulement la référence de boîte",
+          "body": "Pour un accessoire vendu seul, demandez une photo de la pièce avec une règle. Le nom sur le coffret n’établit pas l’origine des accessoires ni la compatibilité du brûleur ou de la grille."
+        },
+        {
+          "title": "Comparer les points d’appui selon la pièce",
+          "body": "Caquelon : mesurez son diamètre d’appui et comparez-le à l’ouverture utile du support. Grille ou collerette : relevez la largeur entre les points où elle repose. Brûleur : comparez sa largeur extérieure ainsi que l’espace disponible sous le caquelon, sans essayer un montage instable ou un brûleur non identifié. Un support haut, comme dans notre troisième exemple, n’implique pas que la boîte à fourchettes appartienne à ce modèle. Le guide montre un service sur un support haut et une boîte à fourchettes séparée, dont l’inscription ne nomme pas le modèle du caquelon."
+        },
+        {
+          "title": "Pièce détachée ou service complet ?",
+          "body": "Le gros plan du groupe Paon documenté montre un marquage sur l’assiette ; cette photo ne suffit pas à identifier le caquelon. Sur une annonce dite complète, demandez tout le contenu en une seule photo avant de rechercher un accessoire. Pour une pièce isolée, faites confirmer son emplacement, ses dimensions et les marques sur cette pièce. Les mêmes motifs ou couleurs ne prouvent pas que les composants fonctionnent ensemble."
+        }
+      ],
+      "links": [
+        {
+          "label": "Référence 6420 Harmonic : voir le coffret",
+          "path": "/fr/collection/vintage-le-creuset-fondue-bourguignonne-set-6420-c.html"
+        },
+        {
+          "label": "Exemple Paon : comparer les composants",
+          "path": "/fr/collection/vintage-le-creuset-paon-fondue-set-made-in-france.html"
+        },
+        {
+          "label": "Guide des ensembles documentés (anglais)",
+          "path": "/en/guides/vintage-le-creuset-fondue-sets.html"
+        },
+        {
+          "label": "Voir la collection Le Creuset en fonte",
+          "path": "/fr/shop/vintage-le-creuset.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/en/guides/vintage-le-creuset-fondue-sets.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/vintage-le-creuset-fondue-bourguignonne-set-6420-c.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/vintage-le-creuset-paon-fondue-set-made-in-france.html",
+          "reviewed": true
+        },
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/collection/vintage-le-creuset-fondue-set-complete-cast-iron-o.html",
+          "reviewed": true
+        }
+      ],
+      "family": "fondue-parts-identification",
+      "tags": [
+        "le-creuset",
+        "identification"
+      ],
+      "entityKey": "le-creuset-harmonic-6420",
+      "decisionKey": "fondue-replacement-parts",
+      "requiresReviewedObservation": true
+    },
+    {
+      "step": 78,
+      "matrixKeys": [
+        "ceramics-maker-type/longwy/plate-tableware"
+      ],
+      "mode": "module",
+      "intentId": "fr-longwy-mark-date-check",
+      "route": "/fr/guides/french-design-decorative-objects.html",
+      "locale": "fr",
+      "distinctIntent": false,
+      "hasUtility": true,
+      "title": "Longwy : distinguer marque, mention d’origine et décor",
+      "description": "Pour un plat en faïence, comparez le revers autant que la scène peinte.",
+      "sections": [
+        {
+          "title": "Lire le revers avant le motif",
+          "body": "Le guide documente les mentions Peint Main, Made in France et Longwy sur des pièces examinées, sans les confondre avec une date. Relevez le texte exact et ses retours de ligne. Si le revers ne figure pas sur une annonce, demandez une photo avec lumière rasante et ne convertissez pas un décor similaire en attribution."
+        },
+        {
+          "title": "Documenter sans dater par défaut",
+          "body": "Un papillon, une scène d’hiver ou la mention Peint Main ne fournit pas une année de fabrication. Rattachez toute date à un document identifié et à une pièce comparable."
+        }
+      ],
+      "links": [
+        {
+          "label": "Comparer les méthodes de documentation photographique",
+          "path": "/fr/guides/european-enamelled-cast-iron-makers.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "first-party",
+          "source": "https://cookandcollect.eu/fr/guides/french-design-decorative-objects.html",
+          "reviewed": true
+        }
+      ],
+      "family": "ceramics-marking",
+      "tags": [
+        "maker-mark",
+        "ceramics"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "harmonic-6420-box-not-parts-fr",
+      "entityKey": "le-creuset-harmonic-6420",
+      "family": "fondue-parts-identification",
+      "locale": "fr",
+      "reviewed": true,
+      "title": "Exemple documenté : 6420 et Harmonic sur le coffret",
+      "body": "Le coffret de l’exemplaire du catalogue porte 6420 et Harmonic. Ce repère concerne l’ensemble documenté ; il ne suffit pas pour attribuer un accessoire isolé ni pour confirmer qu’un brûleur lui convient.",
+      "source": {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/fr/collection/vintage-le-creuset-fondue-bourguignonne-set-6420-c.html",
+        "reviewed": true
+      }
+    }
+  ]
+}

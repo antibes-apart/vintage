@@ -1,0 +1,15 @@
+{
+  "schema": "cc.reviewed-opportunity-loop/1",
+  "archiveMatrixRows": 405,
+  "summary": {
+    "existing-intent-owner-no-new-claim": 10,
+    "evidence-enrichment": 203,
+    "standalone-ready-for-build-review": 10,
+    "existing-owner-module-ready-for-build-review": 5,
+    "insufficient-scoped-utility": 183
+  },
+  "unmatchedMatrixKeys": [],
+  "exactPageMetricRows": 8,
+  "exactQueryEvidenceRows": 10,
+  "archiveMatrixScope": "405 saved rows; added text-only reviewed intents have no invented volume."
+}
