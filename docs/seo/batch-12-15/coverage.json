@@ -1,0 +1,94 @@
+{
+  "decoded_sample_occurrences": 3493,
+  "incremental_cache_reused": 0,
+  "new_public_records": 0,
+  "note": "All imagery and classification are private leads. Marking, rights, near matches, object count and page eligibility cannot be inferred. No publication.",
+  "phases": [
+    {
+      "by_disposition": {
+        "duplicate-review": 1,
+        "insufficient-structured-evidence": 2,
+        "private-candidate-needs-content-and-rights-review": 138,
+        "set-or-component-review": 9
+      },
+      "end": 200,
+      "lots": 150,
+      "start": 51,
+      "step": 111
+    },
+    {
+      "by_disposition": {
+        "duplicate-review": 10,
+        "insufficient-structured-evidence": 6,
+        "private-candidate-needs-content-and-rights-review": 165,
+        "set-or-component-review": 19
+      },
+      "end": 400,
+      "lots": 200,
+      "start": 201,
+      "step": 112
+    },
+    {
+      "by_disposition": {
+        "duplicate-review": 17,
+        "insufficient-structured-evidence": 2,
+        "private-candidate-needs-content-and-rights-review": 160,
+        "set-or-component-review": 21
+      },
+      "end": 600,
+      "lots": 200,
+      "start": 401,
+      "step": 113
+    },
+    {
+      "by_disposition": {
+        "duplicate-review": 18,
+        "insufficient-structured-evidence": 1,
+        "private-candidate-needs-content-and-rights-review": 163,
+        "set-or-component-review": 18
+      },
+      "end": 800,
+      "lots": 200,
+      "start": 601,
+      "step": 114
+    },
+    {
+      "by_disposition": {
+        "duplicate-review": 12,
+        "insufficient-structured-evidence": 11,
+        "private-candidate-needs-content-and-rights-review": 150,
+        "set-or-component-review": 27
+      },
+      "end": 1000,
+      "lots": 200,
+      "start": 801,
+      "step": 115
+    },
+    {
+      "by_disposition": {
+        "duplicate-review": 10,
+        "insufficient-structured-evidence": 10,
+        "private-candidate-needs-content-and-rights-review": 151,
+        "set-or-component-review": 47
+      },
+      "end": 1218,
+      "lots": 218,
+      "start": 1001,
+      "step": 116
+    }
+  ],
+  "processed_after_50": 1168,
+  "range_has_release_rights": false,
+  "recomputed_rows": 1218,
+  "rows": 1218,
+  "sample_requests_current_run": 3493,
+  "states": {
+    "duplicate-review": 68,
+    "insufficient-structured-evidence": 32,
+    "previously-held": 41,
+    "previously-published": 9,
+    "private-candidate-needs-content-and-rights-review": 927,
+    "set-or-component-review": 141
+  },
+  "unique_hash_validation_work": 3411
+}
