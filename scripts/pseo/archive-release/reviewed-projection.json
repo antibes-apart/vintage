@@ -1,0 +1,734 @@
+{
+  "version": "CC-ARCHIVE-PREVIEW/1",
+  "entities": [
+    {
+      "id": "nomar",
+      "kind": "maker",
+      "label": "Nomar"
+    },
+    {
+      "id": "fontignac",
+      "kind": "maker",
+      "label": "Fontignac"
+    },
+    {
+      "id": "cast-iron-reference",
+      "kind": "category",
+      "label": "Cocottes en fonte émaillée"
+    },
+    {
+      "id": "round",
+      "kind": "shape",
+      "label": "Ronde"
+    },
+    {
+      "id": "oval",
+      "kind": "shape",
+      "label": "Ovale"
+    },
+    {
+      "id": "automijoteur",
+      "kind": "model",
+      "label": "Automijoteur"
+    },
+    {
+      "id": "archive-pilot",
+      "kind": "collection",
+      "label": "Pièces documentées"
+    },
+    {
+      "id": "champagne-vessel",
+      "kind": "category",
+      "label": "Seaux à champagne"
+    },
+    {
+      "id": "veuve-clicquot",
+      "kind": "house",
+      "label": "Veuve Clicquot"
+    },
+    {
+      "id": "taittinger",
+      "kind": "house",
+      "label": "Taittinger"
+    },
+    {
+      "id": "laurent-perrier",
+      "kind": "house",
+      "label": "Laurent-Perrier"
+    },
+    {
+      "id": "guy-degrenne",
+      "kind": "maker",
+      "label": "Guy Degrenne"
+    },
+    {
+      "id": "copper",
+      "kind": "material",
+      "label": "Cuivre"
+    },
+    {
+      "id": "tinned",
+      "kind": "finish",
+      "label": "Étamé"
+    },
+    {
+      "id": "untinned",
+      "kind": "finish",
+      "label": "Sans étamage selon l’étiquette"
+    },
+    {
+      "id": "saucepan",
+      "kind": "category",
+      "label": "Casseroles et sauteuses"
+    },
+    {
+      "id": "e-dehillerin",
+      "kind": "maker",
+      "label": "E. Dehillerin"
+    },
+    {
+      "id": "lecellier",
+      "kind": "maker",
+      "label": "L. Lecellier"
+    },
+    {
+      "id": "la-mama",
+      "kind": "model",
+      "label": "La Mama"
+    },
+    {
+      "id": "coquelle",
+      "kind": "model",
+      "label": "La Coquelle"
+    },
+    {
+      "id": "le-creuset",
+      "kind": "maker",
+      "label": "Le Creuset"
+    },
+    {
+      "id": "designer-model-compare",
+      "kind": "intent",
+      "label": "Comparer deux lignes de design"
+    },
+    {
+      "id": "cousances",
+      "kind": "maker",
+      "label": "Cousances"
+    },
+    {
+      "id": "cousances-size24",
+      "kind": "intent",
+      "label": "Lire le numéro 24"
+    },
+    {
+      "id": "staub",
+      "kind": "maker",
+      "label": "Staub"
+    },
+    {
+      "id": "staub-warmer-reference",
+      "kind": "intent",
+      "label": "Chauffe-plats à bougie Staub"
+    },
+    {
+      "id": "dehillerin-mark-reference",
+      "kind": "intent",
+      "label": "Marque E. Dehillerin"
+    },
+    {
+      "id": "lining-comparison-sample",
+      "kind": "intent",
+      "label": "Exemples au revêtement documenté"
+    },
+    {
+      "id": "lecellier-mark-reference",
+      "kind": "intent",
+      "label": "Lire L. Lecellier et Cuivralec"
+    },
+    {
+      "id": "owner-archive-refs-phase2",
+      "kind": "collection",
+      "label": "Archives déjà documentées"
+    }
+  ],
+  "objects": [
+    {
+      "id": "nomar-round-floral",
+      "label": "Cocotte ronde Nomar au décor floral",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "round"
+      ],
+      "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Forme",
+          "value": "Ronde, avec deux anses latérales.",
+          "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html"
+        },
+        {
+          "label": "Décor",
+          "value": "Motif floral sur le corps jaune. Le motif seul ne permet pas de confirmer la marque.",
+          "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-round-french-.html"
+        }
+      ]
+    },
+    {
+      "id": "nomar-oval-floral",
+      "label": "Cocotte ovale Nomar au décor floral",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "oval"
+      ],
+      "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-french-enamel.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Forme",
+          "value": "Ovale. Le profil de l’ouverture la distingue de la pièce ronde.",
+          "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-french-enamel.html"
+        },
+        {
+          "label": "Décor",
+          "value": "Motif floral apparent ; vérifier le dessous du corps et du couvercle indépendamment.",
+          "sourcePath": "/fr/collection/vintage-nomar-cast-iron-cocotte-rare-french-enamel.html"
+        }
+      ]
+    },
+    {
+      "id": "nomar-archive-oval",
+      "label": "Automijoteur ovale Nomar en noir mat",
+      "entityIds": [
+        "nomar",
+        "cast-iron-reference",
+        "oval",
+        "automijoteur",
+        "archive-pilot"
+      ],
+      "sourcePath": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+      "state": "archive",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Marquage",
+          "value": "La fiche documente « 31 » sur le couvercle. Ce numéro seul ne démontre ni l’ajustement ni la capacité.",
+          "sourcePath": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"
+        },
+        {
+          "label": "Forme",
+          "value": "Cocotte ovale ; l’archive indique une longueur d’environ 31 cm pour l’exemplaire.",
+          "sourcePath": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"
+        }
+      ]
+    },
+    {
+      "id": "fontignac-oval-cream",
+      "label": "Cocotte Fontignac ovale à intérieur crème",
+      "entityIds": [
+        "fontignac",
+        "cast-iron-reference",
+        "oval"
+      ],
+      "sourcePath": "/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Couvercle",
+          "value": "La fiche montre des reliefs sous le couvercle ; ce détail seul ne suffit pas à attribuer un fabricant.",
+          "sourcePath": "/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html"
+        },
+        {
+          "label": "Ouverture",
+          "value": "Environ 31 × 24–25 cm hors anses, d’après les photos de la fiche. Ce ne sont ni des cotes officielles ni les mesures d’assise d’un couvercle de remplacement.",
+          "sourcePath": "/fr/collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html"
+        }
+      ]
+    },
+    {
+      "id": "champagne-veuve",
+      "label": "Seau orange Veuve Clicquot Ponsardin",
+      "entityIds": [
+        "champagne-vessel",
+        "veuve-clicquot"
+      ],
+      "sourcePath": "/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Maison",
+          "value": "Veuve Clicquot Ponsardin figure sur cet exemplaire. Un logo ne suffit pas à identifier le fabricant.",
+          "sourcePath": "/fr/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+        }
+      ]
+    },
+    {
+      "id": "champagne-taittinger",
+      "label": "Seau Taittinger estampillé Guy Degrenne",
+      "entityIds": [
+        "champagne-vessel",
+        "taittinger",
+        "guy-degrenne"
+      ],
+      "sourcePath": "/fr/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Maison",
+          "value": "Taittinger figure sur la plaque extérieure.",
+          "sourcePath": "/fr/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+        },
+        {
+          "label": "Fabricant",
+          "value": "La fiche documente l’estampille Guy Degrenne sous la base.",
+          "sourcePath": "/fr/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+        }
+      ]
+    },
+    {
+      "id": "champagne-laurent-perrier",
+      "label": "Seau à champagne Laurent-Perrier",
+      "entityIds": [
+        "champagne-vessel",
+        "laurent-perrier"
+      ],
+      "sourcePath": "/fr/collection/laurent-perrier-champagne-cooler-stainless-steel-i.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Maison",
+          "value": "Laurent-Perrier est le nom présent sur la pièce ; fabricant non identifié dans la fiche.",
+          "sourcePath": "/fr/collection/laurent-perrier-champagne-cooler-stainless-steel-i.html"
+        }
+      ]
+    },
+    {
+      "id": "copper-dehillerin-tinned",
+      "label": "Sauteuse E. Dehillerin en cuivre étamé",
+      "entityIds": [
+        "copper",
+        "tinned",
+        "saucepan",
+        "e-dehillerin",
+        "dehillerin-mark-reference",
+        "lining-comparison-sample"
+      ],
+      "sourcePath": "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Revêtement déclaré",
+          "value": "La fiche décrit l’intérieur comme étamé. Pour l’achat, demander une photo nette de l’intérieur plutôt que juger sur la patine extérieure.",
+          "sourcePath": "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        },
+        {
+          "label": "Attribution de la fiche",
+          "value": "Cette sauteuse est documentée par Cook & Collect comme une pièce E. Dehillerin. Demander une photo de la marque séparément du revêtement.",
+          "sourcePath": "/fr/collection/e-dehillerin-copper-saute-pan-29-cm-paris-france.html"
+        }
+      ]
+    },
+    {
+      "id": "copper-lecellier-untinned",
+      "label": "Casseroles L. Lecellier « Cuivralec »",
+      "entityIds": [
+        "copper",
+        "untinned",
+        "saucepan",
+        "lecellier",
+        "lecellier-mark-reference",
+        "lining-comparison-sample"
+      ],
+      "sourcePath": "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Mention sur l’étiquette",
+          "value": "La fiche transcrit « sans étamage » sur les étiquettes conservées. Cela décrit la façon dont ces pièces ont été vendues, pas leur état d’usage actuel.",
+          "sourcePath": "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        },
+        {
+          "label": "Nom de maison et gamme",
+          "value": "La fiche associe le nom L. Lecellier au nom Cuivralec sur cet ensemble. Ne pas traiter le nom de gamme comme un fabricant différent.",
+          "sourcePath": "/fr/collection/l-lecellier-cuivralec-graduated-copper-saucepans.html"
+        }
+      ]
+    },
+    {
+      "id": "lecreuset-la-mama-20",
+      "label": "Cocotte La Mama, format 20",
+      "entityIds": [
+        "le-creuset",
+        "la-mama",
+        "designer-model-compare"
+      ],
+      "sourcePath": "/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Silhouette",
+          "value": "Corps arrondi et poignées latérales pleines sur cet exemplaire.",
+          "sourcePath": "/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html"
+        },
+        {
+          "label": "Identification",
+          "value": "La fiche rapproche cette pièce de la ligne La Mama ; les poignées, le profil et les marques restent à contrôler sur une autre cocotte.",
+          "sourcePath": "/fr/collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html"
+        }
+      ]
+    },
+    {
+      "id": "lecreuset-coquelle-jade",
+      "label": "Cocotte La Coquelle jade",
+      "entityIds": [
+        "le-creuset",
+        "coquelle",
+        "designer-model-compare"
+      ],
+      "sourcePath": "/fr/collection/raymond-loewy-la-coquelle-cocotte-le-creuset-ename.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Silhouette",
+          "value": "Corps aux angles arrondis, anses en aile et prise ovale creuse sur le couvercle.",
+          "sourcePath": "/fr/collection/raymond-loewy-la-coquelle-cocotte-le-creuset-ename.html"
+        },
+        {
+          "label": "Identification",
+          "value": "La fiche associe cette forme à La Coquelle. La couleur seule ne distingue pas la ligne.",
+          "sourcePath": "/fr/collection/raymond-loewy-la-coquelle-cocotte-le-creuset-ename.html"
+        }
+      ]
+    },
+    {
+      "id": "cousances-round-24-a",
+      "label": "Cocotte Cousances ronde, n° 24",
+      "entityIds": [
+        "cousances",
+        "cousances-size24"
+      ],
+      "sourcePath": "/fr/collection/cousances-cast-iron-dutch-oven-no-24-made-in-franc.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Point de départ",
+          "value": "La fiche identifie un n° 24. Mesurer l’ouverture et l’assise si le but est de remplacer un couvercle.",
+          "sourcePath": "/fr/collection/cousances-cast-iron-dutch-oven-no-24-made-in-franc.html"
+        }
+      ]
+    },
+    {
+      "id": "cousances-round-24-b",
+      "label": "Autre cocotte Cousances, n° 24",
+      "entityIds": [
+        "cousances",
+        "cousances-size24"
+      ],
+      "sourcePath": "/fr/collection/vintage-cousances-cast-iron-dutch-oven-no-24-rare-.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Point de départ",
+          "value": "Cette seconde fiche annonce aussi un n° 24. Le numéro identique ne garantit pas des couvercles interchangeables.",
+          "sourcePath": "/fr/collection/vintage-cousances-cast-iron-dutch-oven-no-24-rare-.html"
+        }
+      ]
+    },
+    {
+      "id": "staub-warmer-tableside",
+      "label": "Chauffe-plat en fonte Staub",
+      "entityIds": [
+        "staub",
+        "staub-warmer-reference"
+      ],
+      "sourcePath": "/fr/collection/staub-cast-iron-tealight-food-warmer-vintage-19701.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Fonction documentée",
+          "value": "La fiche indique des bougies chauffe-plat placées sous le support. Ne pas traiter ce support comme un brûleur à fondue.",
+          "sourcePath": "/fr/collection/staub-cast-iron-tealight-food-warmer-vintage-19701.html"
+        }
+      ]
+    },
+    {
+      "id": "staub-warmer-three",
+      "label": "Support Staub à trois bougies",
+      "entityIds": [
+        "staub",
+        "staub-warmer-reference"
+      ],
+      "sourcePath": "/fr/collection/staub-cast-iron-tealight-holder-plate-warmer-rare.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Logements",
+          "value": "La fiche décrit trois emplacements pour bougies chauffe-plat. Compter les logements sur la pièce comparée.",
+          "sourcePath": "/fr/collection/staub-cast-iron-tealight-holder-plate-warmer-rare.html"
+        }
+      ]
+    },
+    {
+      "id": "copper-origin-only",
+      "label": "Poêle en cuivre, marquage d’origine",
+      "entityIds": [
+        "copper",
+        "dehillerin-mark-reference",
+        "lecellier-mark-reference"
+      ],
+      "sourcePath": "/fr/collection/vintage-copper-pan-made-in-france-brass-handle-pro.html",
+      "state": "unverified",
+      "photos": [],
+      "observations": [
+        {
+          "label": "Inscription",
+          "value": "La fiche signale « Made in France ». La mention du pays ne révèle pas à elle seule l’atelier.",
+          "sourcePath": "/fr/collection/vintage-copper-pan-made-in-france-brass-handle-pro.html"
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "identify-cast-iron",
+      "kind": "identification",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/cocotte-",
+      "pathSuffix": "-identification",
+      "entityKind": "maker",
+      "requiredEntityIds": [
+        "cast-iron-reference"
+      ],
+      "minObjects": 1,
+      "description": "Comparer {count} exemple(s) documenté(s), la forme et les indices à vérifier.",
+      "archiveRule": {
+        "groupBy": "manufacturer",
+        "where": {
+          "category": [
+            "cocotte-dutch-oven"
+          ]
+        },
+        "minimumLots": 1,
+        "firstPartyFallback": [
+          "fontignac"
+        ]
+      }
+    },
+    {
+      "id": "champagne-house-module",
+      "kind": "entity",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/maisons-de-champagne-",
+      "requiredEntityIds": [
+        "champagne-vessel"
+      ],
+      "ownerPath": "/fr/guides/vintage-french-champagne-buckets.html",
+      "minObjects": 2,
+      "title": "Seaux à champagne : distinguer la maison du fabricant",
+      "description": "Comparer les logos et les marques de fabrication sur des seaux documentés.",
+      "archiveRule": {
+        "where": {
+          "category": [
+            "champagne-wine-cooler",
+            "ice-bucket"
+          ]
+        },
+        "minimumLots": 1
+      }
+    },
+    {
+      "id": "lining-module",
+      "kind": "attribute",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/cuivre-revetement-",
+      "requiredEntityIds": [
+        "copper",
+        "lining-comparison-sample"
+      ],
+      "ownerPath": "/fr/guides/vintage-french-copper-cookware.html",
+      "minObjects": 2,
+      "title": "Cuivre : distinguer le revêtement intérieur",
+      "description": "Comparer deux exemples français documentés : cuivre étamé et ensemble vendu sans étamage.",
+      "archiveRule": {
+        "where": {
+          "material": [
+            "copper"
+          ],
+          "category": [
+            "saucepan"
+          ]
+        },
+        "minimumLots": 1
+      }
+    },
+    {
+      "id": "design-comparison",
+      "kind": "identification",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/preview-design-comparison",
+      "requiredEntityIds": [
+        "designer-model-compare"
+      ],
+      "minObjects": 2,
+      "title": "La Mama ou La Coquelle : comparer les formes",
+      "description": "Comparer corps, anses et prise de couvercle sans attribuer une cocotte d’après la couleur seule.",
+      "ownerPath": "/fr/guides/vintage-le-creuset.html",
+      "archiveRule": {
+        "where": {
+          "model_collection": [
+            "la-mama",
+            "coquelle"
+          ]
+        },
+        "minimumLots": 1
+      }
+    },
+    {
+      "id": "cousances-24-number",
+      "kind": "identification",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/preview-cousances-24-number",
+      "requiredEntityIds": [
+        "cousances-size24"
+      ],
+      "minObjects": 2,
+      "title": "Cousances n° 24 : vérifier avant de remplacer un couvercle",
+      "description": "Comparer les deux exemples documentés, puis mesurer l’ouverture et l’assise de la pièce à équiper.",
+      "ownerPath": "/fr/guides/cocotte-cousances-24-dimensions.html",
+      "archiveRule": {
+        "where": {
+          "manufacturer": [
+            "cousances"
+          ],
+          "category": [
+            "cocotte-dutch-oven"
+          ]
+        },
+        "minimumLots": 1
+      }
+    },
+    {
+      "id": "staub-candle-warmers",
+      "kind": "entity",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/preview-staub-candle-warmers",
+      "requiredEntityIds": [
+        "staub-warmer-reference"
+      ],
+      "minObjects": 2,
+      "title": "Reconnaître un chauffe-plat Staub à bougies",
+      "description": "Distinguer le support chauffant du dessous-de-plat et du brûleur à fondue, à partir de deux pièces documentées.",
+      "ownerPath": "/fr/guides/european-enamelled-cast-iron-makers.html",
+      "archiveRule": {
+        "where": {
+          "manufacturer": [
+            "staub"
+          ],
+          "category": [
+            "food-warmer"
+          ]
+        },
+        "minimumLots": 1
+      }
+    },
+    {
+      "id": "dehillerin-mark",
+      "kind": "attribute",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/preview-dehillerin-mark",
+      "requiredEntityIds": [
+        "dehillerin-mark-reference"
+      ],
+      "minObjects": 2,
+      "title": "Cuivre : distinguer une signature E. Dehillerin et une mention d’origine",
+      "description": "Deux exemples permettent de séparer la marque de la maison et le simple pays de fabrication.",
+      "ownerPath": "/fr/guides/e-dehillerin-copper-cookware.html",
+      "archiveRule": {
+        "where": {
+          "manufacturer": [
+            "e-dehillerin"
+          ],
+          "material": [
+            "copper"
+          ]
+        },
+        "minimumLots": 1,
+        "firstPartyFallback": [
+          "dehillerin-mark-reference"
+        ]
+      }
+    },
+    {
+      "id": "lecellier-roles",
+      "kind": "attribute",
+      "locale": "fr",
+      "pathPrefix": "/fr/guides/preview-lecellier-roles",
+      "requiredEntityIds": [
+        "lecellier-mark-reference"
+      ],
+      "minObjects": 2,
+      "title": "L. Lecellier et Cuivralec : reconnaître deux mentions liées",
+      "description": "Comparer les marques du lot documenté avec un cuivre identifiable seulement par son pays.",
+      "ownerPath": "/fr/guides/lecellier-cuivralec.html",
+      "archiveRule": {
+        "where": {
+          "manufacturer": [
+            "lecellier",
+            "l-lecellier",
+            "cuivralec"
+          ],
+          "material": [
+            "copper"
+          ]
+        },
+        "minimumLots": 1,
+        "firstPartyFallback": [
+          "lecellier-mark-reference"
+        ]
+      }
+    }
+  ],
+  "archiveSupport": {
+    "identify-cast-iron": {
+      "nomar": 3
+    },
+    "champagne-house-module": {
+      "champagne-vessel": 49
+    },
+    "lining-module": {
+      "copper-lining-comparison-sample": 8
+    },
+    "design-comparison": {
+      "designer-model-compare": 108
+    },
+    "cousances-24-number": {
+      "cousances-size24": 1
+    },
+    "staub-candle-warmers": {
+      "staub-warmer-reference": 10
+    },
+    "dehillerin-mark": {
+      "dehillerin-mark-reference": 0
+    },
+    "lecellier-roles": {
+      "lecellier-mark-reference": 0
+    }
+  }
+}

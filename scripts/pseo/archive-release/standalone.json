@@ -1,0 +1,318 @@
+[
+  {
+    "mode": "new",
+    "intentId": "nomar-identification-cocotte-ou-fondue-fr",
+    "route": "/fr/guides/cocotte-nomar-identification.html",
+    "locale": "fr",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Identifier une pièce Nomar en fonte : cocotte ou service à fondue ?",
+    "description": "Comparez deux pièces documentées : une cocotte ovale au couvercle marqué 31 et un caquelon floral. Relevez les indices utiles avant d’acheter un couvercle ou un accessoire.",
+    "sections": [
+      {
+        "title": "Quel exemplaire ressemble au vôtre ?",
+        "body": "Si votre pièce est une cocotte ovale avec un couvercle à gradins et une poignée à ouverture ronde, comparez le revers du couvercle à celui de notre automijoteur d’archive : il présente des nervures ondulées et un 31 en relief. La cuve de cet exemplaire mesure environ 31 cm de long hors poignées. Si votre pièce est ronde, porte un décor floral et repose sur un réchaud, comparez plutôt le service à fondue : notre exemplaire associe un caquelon à poignées plates, une collerette festonnée et un brûleur métallique. Ces indices orientent la comparaison, mais ne suffisent pas à attribuer une pièce non marquée."
+      },
+      {
+        "title": "Avant de remplacer une pièce",
+        "body": "Pour une cocotte, mesurez le rebord où le couvercle repose, dans les deux sens, et comparez son profil avec le dessous du couvercle proposé. Le 31 relevé dans nos archives ne prouve pas qu’un autre couvercle marqué 31 conviendra. Pour un caquelon, vérifiez séparément que la collerette s’appuie sur le rebord et que le caquelon repose bien à plat sur le socle. La présence de ces accessoires sur notre exemplaire ne garantit ni leur compatibilité avec une autre pièce, ni la composition d’origine de tous les services."
+      },
+      {
+        "title": "Que peut-on conclure du marquage ?",
+        "body": "Notez mot pour mot l’inscription et son emplacement : dessous du couvercle, fond de la cuve ou accessoire. Dans la fiche de la cocotte ovale, seul le 31 du couvercle est relevé. Ce chiffre ne permet pas de confirmer une signature, une date ou une contenance. Une ressemblance de décor, à elle seule, ne suffit pas non plus à identifier le fabricant."
+      }
+    ],
+    "links": [
+      {
+        "label": "Comparer la cocotte ovale : exemplaire d’archive",
+        "path": "/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html"
+      },
+      {
+        "label": "Comparer le service à fondue floral : exemplaire d’archive",
+        "path": "/fr/archive/nomar-cast-iron-fondue-set-with-floral-motif-c719f0.html"
+      },
+      {
+        "label": "Comparer les autres fabricants de cocottes en fonte émaillée",
+        "path": "/fr/guides/european-enamelled-cast-iron-makers.html"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/fr/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/fr/archive/nomar-cast-iron-fondue-set-with-floral-motif-c719f0.html",
+        "reviewed": true
+      }
+    ],
+    "admissionFamily": "identify-cast-iron",
+    "admissionKey": "nomar"
+  },
+  {
+    "mode": "new",
+    "intentId": "ch-vessel-marking-de",
+    "route": "/de/guides/champagnerkuehler-vintage-stempel.html",
+    "locale": "de",
+    "cluster": "champagne-vessel",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Vintage-Champagnerkühler: Logo und Herstellerstempel prüfen",
+    "description": "Champagnerkühler aus zweiter Hand prüfen: Was verraten Logo und Bodenstempel, woran erkennt man Gebrauchsspuren und passt die Flasche hinein?",
+    "sections": [
+      {
+        "title": "Anzeige und Bodenfoto abgleichen",
+        "body": "Ein Markenname im Angebot ist nicht automatisch der Hersteller des Kühlers. Beim orangefarbenen Veuve-Clicquot-Kühler stehen V.C.P. und Anker für das Champagnerhaus; ein Hersteller ist für dieses Exemplar nicht belegt. Beim dokumentierten Taittinger-Kühler trennt dagegen die Plakette „Champagne Taittinger“ das Haus vom Hersteller: Am Boden steht „GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE“. „Made in France“ allein nennt nur das Herstellungsland."
+      },
+      {
+        "title": "Vor dem Gebrauchtkauf drei Fotos anfordern",
+        "body": "Bitten Sie um ein Foto des Bodens, eine Innenaufnahme und eine Nahaufnahme beider Griffbefestigungen. Bei Metall lassen sich so Flecken und Kratzer vom Zustand der Griffe unterscheiden; bei einem transparenten Kunststoffkühler lohnt sich ein Blick auf Rand und Grifföffnungen. Die Farbe allein ist kein Beleg für das Material oder das Alter."
+      },
+      {
+        "title": "Passt die Flasche und lohnt sich der Versand?",
+        "body": "Vergleichen Sie die breiteste Stelle Ihrer Flasche mit der engsten Innenweite des Kühlers und lassen Sie Platz für Eis. Wenn Sie nach Deutschland bestellen möchten, nennen Sie bei Ihrer Anfrage die Lieferpostleitzahl und fragen Sie nach dem Gesamtpreis inklusive Versand. Die unten verlinkte Versandinformation ist auf Englisch; der konkrete Preis hängt von Stück und Zielort ab."
+      }
+    ],
+    "links": [
+      {
+        "label": "Orangefarbener Veuve-Clicquot-Kühler (Englisch)",
+        "path": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      },
+      {
+        "label": "Taittinger-Kühler mit Bodenstempel (Englisch)",
+        "path": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+      },
+      {
+        "label": "Sammlerleitfaden (Englisch)",
+        "path": "/en/guides/vintage-french-champagne-buckets.html"
+      },
+      {
+        "label": "Versandinformationen (Englisch)",
+        "path": "/en/shipping.html"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/shipping.html",
+        "reviewed": true
+      }
+    ],
+    "admissionFamily": "champagne-house-module"
+  },
+  {
+    "mode": "new",
+    "intentId": "ch-vessel-marking-it",
+    "route": "/it/guides/secchiello-champagne-vintage-marchi.html",
+    "locale": "it",
+    "cluster": "champagne-vessel",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Secchielli da champagne vintage: leggere logo e punzone",
+    "description": "Confronta due secchielli francesi e impara a distinguere la maison dal produttore prima di comprare un secchiello da champagne vintage.",
+    "sections": [
+      {
+        "title": "Leggere prima la targhetta, poi il fondo",
+        "body": "Nel secchiello Taittinger documentato, la targhetta identifica la maison, mentre sul fondo compare «GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE». Nel modello arancione Veuve Clicquot l’àncora e le iniziali V.C.P. identificano invece la maison: la scheda non documenta il produttore. Un punzone con il solo paese d’origine non equivale a una firma."
+      },
+      {
+        "title": "Secchiello, glacette o contenitore per il ghiaccio?",
+        "body": "Negli annunci questi termini possono indicare oggetti diversi. Se ti serve per una bottiglia, non basarti solo sul titolo o sul diametro esterno: chiedi la larghezza interna nel punto più stretto, l’altezza utile e una foto dell’interno. Confronta la misura con il diametro massimo della bottiglia e lascia spazio per il ghiaccio."
+      },
+      {
+        "title": "Chiedere le condizioni del pezzo e il totale",
+        "body": "Su un secchiello in metallo, controlla il fondo interno e l’attacco delle maniglie; su un modello in materiale sintetico, guarda da vicino il bordo e le zone intorno alle maniglie. Se la consegna è in Italia, chiedi un preventivo indicando il CAP e il pezzo esatto; disponibilità e spedizione vanno confermate, senza dedurle dalle foto del catalogo."
+      }
+    ],
+    "links": [
+      {
+        "label": "Secchiello arancione Veuve Clicquot (in inglese)",
+        "path": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      },
+      {
+        "label": "Secchiello Taittinger con punzone (in inglese)",
+        "path": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+      },
+      {
+        "label": "Guida per collezionisti (in inglese)",
+        "path": "/en/guides/vintage-french-champagne-buckets.html"
+      },
+      {
+        "label": "Informazioni sulla spedizione (in inglese)",
+        "path": "/en/shipping.html"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/shipping.html",
+        "reviewed": true
+      }
+    ],
+    "admissionFamily": "champagne-house-module"
+  },
+  {
+    "mode": "new",
+    "intentId": "ch-vessel-marking-es",
+    "route": "/es/guides/cubiteras-champan-vintage-marcas.html",
+    "locale": "es",
+    "cluster": "champagne-vessel",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Cubiteras de champán vintage: logotipo y sello del fabricante",
+    "description": "Distingue una marca de champán del sello del fabricante, comprueba el estado de la cubitera y pide las medidas antes de comprar.",
+    "sections": [
+      {
+        "title": "Qué dice una placa y qué no dice",
+        "body": "La placa de la cubitera Taittinger identifica a la casa de champán. En la base de ese ejemplar aparece además el sello de Guy Degrenne y la indicación INOX 18-8. En la cubitera naranja de Veuve Clicquot, las letras V.C.P. y el ancla identifican a la casa, pero la ficha no acredita quién fabricó el objeto. Un anuncio que solo dice «Made in France» tampoco identifica al fabricante."
+      },
+      {
+        "title": "Cubos para hielo y enfriadores de botella",
+        "body": "La palabra «cubitera» puede aludir a un recipiente para servir hielo o a uno pensado para enfriar una botella. Antes de decidir, pide una foto del interior, la anchura mínima y la altura interior. Compara la parte más ancha de tu botella y reserva margen para el hielo; las asas y el ancho exterior no resuelven esa duda."
+      },
+      {
+        "title": "Qué revisar en una compra de segunda mano",
+        "body": "Pide un primer plano del borde, las asas y la base. En el metal, fíjate en golpes y en las fijaciones; en una pieza sintética translúcida, observa si hay grietas visibles cerca de las asas. Si se envía a España, indica el código postal y pregunta por el importe total; no des por hecha ni la disponibilidad ni una tarifa fija."
+      }
+    ],
+    "links": [
+      {
+        "label": "Cubitera naranja Veuve Clicquot (en inglés)",
+        "path": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      },
+      {
+        "label": "Cubitera Taittinger con sello (en inglés)",
+        "path": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+      },
+      {
+        "label": "Guía de coleccionismo (en inglés)",
+        "path": "/en/guides/vintage-french-champagne-buckets.html"
+      },
+      {
+        "label": "Información de envío (en inglés)",
+        "path": "/en/shipping.html"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/shipping.html",
+        "reviewed": true
+      }
+    ],
+    "admissionFamily": "champagne-house-module"
+  },
+  {
+    "mode": "new",
+    "intentId": "ch-vessel-marking-pt",
+    "route": "/pt/guides/baldes-champanhe-vintage-marcas.html",
+    "locale": "pt",
+    "cluster": "champagne-vessel",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Baldes de champanhe vintage: distinguir logótipo e marca do fabricante",
+    "description": "Use a base, as medidas interiores e o estado das pegas para comparar baldes de champanhe vintage antes de comprar.",
+    "sections": [
+      {
+        "title": "Distinguir a casa de champanhe de quem fez a peça",
+        "body": "O balde Taittinger documentado tem a identificação da casa na placa e uma marca diferente na base: «GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE». No balde laranja Veuve Clicquot, as iniciais V.C.P. e a âncora remetem para a casa; não foi identificado um fabricante para este exemplar. A indicação do país de fabrico não substitui uma marca do fabricante."
+      },
+      {
+        "title": "Confirmar se é balde de gelo ou balde para garrafas",
+        "body": "Em anúncios em Portugal, «balde de gelo» pode designar também uma peça para servir cubos de gelo. Para arrefecer uma garrafa, peça a altura interior e a largura interior mínima, compare com o ponto mais largo da garrafa e conte com espaço para o gelo. Uma fotografia da base ajuda a ler a marca; uma do interior mostra a forma útil."
+      },
+      {
+        "title": "Verificar pegas, bordo e entrega",
+        "body": "Numa peça em segunda mão, peça fotografias próximas das pegas e do bordo, sobretudo se o corpo for de material sintético. Se comprar para Portugal, indique o código postal e pergunte pelo custo total da peça com envio. O guia de envio em inglês dá contexto, mas não confirma um preço nem a disponibilidade."
+      }
+    ],
+    "links": [
+      {
+        "label": "Balde laranja Veuve Clicquot (em inglês)",
+        "path": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      },
+      {
+        "label": "Balde Taittinger com marca na base (em inglês)",
+        "path": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+      },
+      {
+        "label": "Guia de colecionismo (em inglês)",
+        "path": "/en/guides/vintage-french-champagne-buckets.html"
+      },
+      {
+        "label": "Informações de envio (em inglês)",
+        "path": "/en/shipping.html"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/guides/vintage-french-champagne-buckets.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/shipping.html",
+        "reviewed": true
+      }
+    ],
+    "admissionFamily": "champagne-house-module"
+  }
+]

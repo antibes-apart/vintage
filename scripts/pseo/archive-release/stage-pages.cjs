@@ -1,0 +1,63 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const policy=require("./release-policy.json"), candidates=require("./standalone.json"), modules=require("./batch-modules.json");
+const topFile=/^(?:[a-zA-Z0-9-]+\.html|CNAME|robots\.txt|sitemap(?:-archive)?\.xml|manifest\.json|legacy-redirects\.json|[a-zA-Z0-9-]+\.(?:png|ico|svg))$/;
+const basedirs={css:/\.css$/i,fonts:/\.(?:woff2?|ttf|otf)$/i,img:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg|ico)$/i,js:/\.js$/i,items:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i,selection:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i};
+const locale=/^(?:en|fr|nl|de|it|es|pt)$/;
+function stage(source,destination,settings=policy){
+ const root=fs.realpathSync(source),out=path.resolve(destination);
+ if(out===root||out.startsWith(root+path.sep)||root.startsWith(out+path.sep)||fs.existsSync(out))throw Error("Pages staging needs a fresh directory outside the site tree");
+ const approved=new Set(settings.approvedRoutes), p=new Map();
+ const walk=(folder,filter)=>{
+  for (const e of fs.readdirSync(path.join(root,folder),{withFileTypes:true})){
+   const rel=path.join(folder,e.name);
+   if(e.isDirectory())walk(rel,filter);
+   else if(e.isFile()&&filter.test(e.name))p.set("/"+rel,rel);
+  }
+ };
+ for(const e of fs.readdirSync(root,{withFileTypes:true})){
+  if(e.isFile()&&topFile.test(e.name))p.set("/"+e.name,e.name);
+  if(e.isDirectory()&&Object.hasOwn(basedirs,e.name))walk(e.name,basedirs[e.name]);
+  if(e.isDirectory()&&locale.test(e.name))walk(e.name,/\.html$/i);
+ }
+ const locPaths=[];
+ for(const a of ["/sitemap.xml","/sitemap-archive.xml"]){
+  if(!p.has(a)){if(a==="/sitemap.xml")throw Error("No built sitemap for Pages");continue;}
+  for(const [,q] of fs.readFileSync(path.join(root,p.get(a)),"utf8").matchAll(/<loc>https:\/\/cookandcollect\.eu([^<]+)<\/loc>/g)){
+   const serving=q.endsWith("/")?q+"index.html":q;
+   if(!p.has(serving)&&!(!path.posix.extname(serving)&&(p.has(serving+".html")||p.has(serving+"/index.html"))))throw Error("Sitemap target missing from Pages staging: "+q);
+   if(a==="/sitemap.xml")locPaths.push(q);
+  }
+ }
+ for(const r of candidates){
+  const found=p.get(r.route);
+  if(approved.has(r.route)&&!found)throw Error("Missing approved output: "+r.route);
+  if(!found)continue;
+  const html=fs.readFileSync(path.join(root,found),"utf8");
+  const managed=html.includes('name="cc-archive-guide"');
+  if(managed&&!approved.has(r.route))throw Error("Unapproved archive guide would enter Pages: "+r.route);
+  if(approved.has(r.route)&&(!managed||!locPaths.includes(r.route)||/name="robots"[^>]*noindex/i.test(html)))
+   throw Error("Archive guide is not an indexable approved artifact: "+r.route);
+ }
+ for(const m of modules){
+  const f=p.get(m.owner);if(!f)continue;
+  const html=fs.readFileSync(path.join(root,f),"utf8");
+  if(html.includes('id="cc-archive-'+m.id+'"')!==approved.has(m.owner))throw Error("Archive module artifact does not match approval: "+m.owner);
+ }
+ for(const key of ["/en/guides/index.html","/fr/guides/index.html"]){
+  if(!p.has(key))continue;
+  const html=fs.readFileSync(path.join(root,p.get(key)),"utf8");
+  const block=html.match(/<ul[^>]*id="cc-archive-index"[\s\S]*?<\/ul>/);
+  if(block)for(const [,r] of block[0].matchAll(/href="([^"]+)"/g))if(!approved.has(r))throw Error("Unapproved archive discovery link: "+r);
+ }
+ fs.mkdirSync(out,{recursive:true});
+ for(const rel of p.values()){
+  const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);
+ }
+ return p.size;
+}
+if(require.main===module){
+ if(!process.argv[2])throw Error("Provide a fresh Pages staging directory");
+ console.log("Staged "+stage(process.cwd(),process.argv[2])+" public files.");
+}
+module.exports={stage};
