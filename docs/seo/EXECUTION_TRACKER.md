@@ -133,7 +133,7 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 117 | 12 | COMPLETED | All 1,218 have distinct sequence dispositions; no new exact public identity association. Previous 9 promoted and 41 held preserved. |
 | 118 | 12 | PARTIAL | Shared renderer tested with two real additions in private (four FR/EN routes). No arbitrary indexable filters, no production pagination expansion. |
 | 119 | 12 | PARTIAL | Targeted scope, image role, canonical, archive label, hubs and sitemap checks passed. CI/browser release regression and new cohort eligibility not complete. |
-| 120 | 12 | BLOCKED | Two specimens prepared using owner-approved first-party photos (four FR/EN routes; six photos, twelve optimized files). All 94 repository unit tests passed. Upload to public GitHub and grouped production release await audience/release approval. |
+| 120 | 12 | PARTIAL | First eligible later-range release: two specimens, four FR/EN URLs and six photographs, 12 responsive variants; remaining records are not publication-ready. [Live verification](batch-12-15/RELEASE_140.md). |
 | 121 | 13 | PARTIAL | Offline graph of 18 published records; 39 typed entities, 39 edges; automated projection not connected to production family builds. |
 | 122 | 13 | PARTIAL | Maker/type candidate grouping works; legacy catalogue grouping is not a maker assertion. 66 lead combinations are not 66 eligible landing pages. |
 | 123 | 13 | PARTIAL | Automijoteur joined to a documented object; existing La Mama, Coquelle and Futura routes not replaced by weak variants. |
@@ -159,8 +159,8 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 143 | 15 | PARTIAL | Existing NL and DE coverage verified; Netherlands/Dutch-speaking Belgium share locale. No new NL/DE archive-backed family published. |
 | 144 | 15 | PARTIAL | Existing IT, ES, PT coverage verified; 22 scoped locale associations and 41 unsupported/unreviewed slots across seven languages; no new locale rollout. |
 | 145 | 15 | PARTIAL | Local incremental replay reused 1,217 dispositions and recomputed one actual held-back record; unchanged run reused all 1,218. Unattended ingestion not wired. |
-| 146 | 15 | PARTIAL | Two actual source specimens exercised shared build: archive sitemap 38 → 40 → 42, two FR/EN hubs updated per addition, six related existing pages changed on the second. Private only. |
+| 146 | 15 | PARTIAL | Verified new real specimens in production through shared build: archive sitemap 38 → 42, both archive hubs updated. Automated unattended intake and unrelated commercial family delivery not yet verified. |
 | 147 | 15 | PARTIAL | Real approved historic GSC export replayed (234 clicks, 7,899 impressions). No current matched-cohort API/indexation measurement. |
 | 148 | 15 | PARTIAL | 18 instrumented guide routes and privacy-safe aggregation validated; no actual new events, attributable lead submissions or sales measured. |
 | 149 | 15 | BLOCKED | No eligible newly localized cohort to release. |
-| 150 | 15 | PARTIAL | Actual private corpus-to-object-to-bilingual-render verification and separate measurement replay; not a new end-to-end live release and measurement. |
+| 150 | 15 | PARTIAL | First phased archive-to-bilingual live release of two later-range specimens through shared build verified. No matched post-release Search Console/conversion measurement or automatic unattended intake. |

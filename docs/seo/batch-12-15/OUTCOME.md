@@ -23,3 +23,7 @@ Next release gate: establish the expanded first-party source scope and use a gro
 ### Subsequent go/no-go check
 
 The owner separately confirmed use of their own photography on Cook & Collect and permitted excerpts from their own marketplace descriptions if useful. No seller prose was needed for the two proposed specimens; all page copy is newly composed from observable details. First-party scope only, no buyer information and no third-party media. The authorized-photo pass admitted just two scoped records and twelve derived WebP files (six photographs, no original files). The authoritative build and all 94 repository unit tests passed with both records pinned. The project repository was verified public: GitHub upload and production release of these exact assets remain gated on explicit confirmation of that audience. No photo bytes, private paths or private content were uploaded to GitHub in this checkpoint.
+
+### Confirmed production follow-up
+
+[PR #140 and live verification](RELEASE_140.md) supersede the HOLD for the two individually reviewed specimens from this checkpoint. The two real additions are now live in EN/FR; all other private candidates remain outside this release.
