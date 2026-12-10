@@ -74,5 +74,5 @@ Batches 05 and 06 were executed with scoped holds. Batch 07 prepared the first p
 | 66 | 07 | COMPLETED | Integrated nine additive owner modules in the verification build. Original owner bytes outside inserted section and original canonical retained. |
 | 67 | 07 | COMPLETED | FR Nomar passed the verification build with distinct cocotte vs fondue intent and first-party archive references; Fontignac held as overlapping the current owner. |
 | 68 | 07 | COMPLETED | DE and IT passed production-shaped build with reciprocal alternates; ES and PT remain local noindex with market copy review pending. No new BE duplicate. |
-| 69 | 07 | COMPLETED | 91 local unit tests + 24 Chromium mobile/desktop checks. Verified complete production-shaped artifact twice with byte-identical result; CI running on draft PR #136. |
+| 69 | 07 | COMPLETED | 91 local unit tests + 24 Chromium mobile/desktop checks. Verified complete production-shaped artifact twice with byte-identical result; Both [GitHub CI jobs passed](https://github.com/antibes-apart/vintage/actions/runs/48639762361) on draft PR #136. |
 | 70 | 07 | BLOCKED | No owner approval to activate or deploy. Allowlist empty; no merge or deployment. Three new candidates and nine owner modules verified in a private local build. |
