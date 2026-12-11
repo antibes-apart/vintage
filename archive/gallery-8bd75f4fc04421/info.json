@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The rounded vessel has two loop grips and a floral motif. A dark domed lid and tall open support are visible.",
+      "fr": "Le récipient arrondi présente deux anses et un décor floral. Un couvercle sombre bombé et un support haut et ouvert sont visibles."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The rounded vessel has two loop grips and a floral motif. A dark domed lid and tall open support are visible."
+    ],
+    "meta_description": "Floral pot with a dark lid on a tall open support",
+    "title": "Floral pot with a dark lid on a tall open support"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Le récipient arrondi présente deux anses et un décor floral. Un couvercle sombre bombé et un support haut et ouvert sont visibles."
+    ],
+    "meta_description": "Récipient fleuri à couvercle sombre sur un support haut et ouvert",
+    "title": "Récipient fleuri à couvercle sombre sur un support haut et ouvert"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Floral pot with a dark lid on a tall open support",
+        "fr": "Récipient fleuri à couvercle sombre sur un support haut et ouvert"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-8bd75f4fc04421/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-8bd75f4fc04421/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-8bd75f4fc04421"
+}

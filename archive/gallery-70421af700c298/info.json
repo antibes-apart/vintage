@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The front dish has darker sides and a pale interior. A second long dish with yellow sides is visible behind it.",
+      "fr": "Le plat au premier plan a des bords sombres et un intérieur clair. Un second plat allongé à bords jaunes apparaît derrière."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The front dish has darker sides and a pale interior. A second long dish with yellow sides is visible behind it."
+    ],
+    "meta_description": "Two elongated shallow dishes viewed from the side",
+    "title": "Two elongated shallow dishes viewed from the side"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Le plat au premier plan a des bords sombres et un intérieur clair. Un second plat allongé à bords jaunes apparaît derrière."
+    ],
+    "meta_description": "Deux plats allongés et peu profonds vus de côté",
+    "title": "Deux plats allongés et peu profonds vus de côté"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two elongated shallow dishes viewed from the side",
+        "fr": "Deux plats allongés et peu profonds vus de côté"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/gallery-70421af700c298/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/gallery-70421af700c298/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-70421af700c298"
+}

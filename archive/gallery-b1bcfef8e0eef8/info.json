@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The handled vessel has a metal-toned rim around its opening. A separate brown object has a round openwork top. Forks are shown in front.",
+      "fr": "Le récipient à manche présente un rebord d’aspect métallique autour de son ouverture. Une pièce brune distincte porte un dessus rond ajouré. Des fourchettes sont présentées devant."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The handled vessel has a metal-toned rim around its opening. A separate brown object has a round openwork top. Forks are shown in front."
+    ],
+    "meta_description": "Brown handled vessel and round openwork piece",
+    "title": "Brown handled vessel and round openwork piece"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Le récipient à manche présente un rebord d’aspect métallique autour de son ouverture. Une pièce brune distincte porte un dessus rond ajouré. Des fourchettes sont présentées devant."
+    ],
+    "meta_description": "Récipient brun à manche et pièce ronde ajourée",
+    "title": "Récipient brun à manche et pièce ronde ajourée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Brown handled vessel and round openwork piece",
+        "fr": "Récipient brun à manche et pièce ronde ajourée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-b1bcfef8e0eef8/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-b1bcfef8e0eef8/view-1-small.webp",
+        "width": 322
+      },
+      "width": 643
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-b1bcfef8e0eef8"
+}

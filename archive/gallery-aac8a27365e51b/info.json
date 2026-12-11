@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "A rectangular dish and a narrower oval dish are both shown open, with red sides and pale interiors.",
+      "fr": "Un plat rectangulaire et un plat ovale plus étroit sont présentés ouverts, avec des bords rouges et des intérieurs clairs."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "A rectangular dish and a narrower oval dish are both shown open, with red sides and pale interiors."
+    ],
+    "meta_description": "Rectangular and oval red-sided dishes",
+    "title": "Rectangular and oval red-sided dishes"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Un plat rectangulaire et un plat ovale plus étroit sont présentés ouverts, avec des bords rouges et des intérieurs clairs."
+    ],
+    "meta_description": "Plats à bords rouges, rectangulaire et ovale",
+    "title": "Plats à bords rouges, rectangulaire et ovale"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular and oval red-sided dishes",
+        "fr": "Plats à bords rouges, rectangulaire et ovale"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/gallery-aac8a27365e51b/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/gallery-aac8a27365e51b/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-aac8a27365e51b"
+}
