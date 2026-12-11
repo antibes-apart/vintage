@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "brand": "le-creuset",
+      "category": "Baking & Serving Dishes",
+      "id": "le-creuset-baking-dishes",
+      "memberSlugs": [
+        "le-creuset-baking-dish-listed-ref-18-round-orange-concentric-u-469444550a",
+        "le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f",
+        "le-creuset-baking-dish-listed-ref-22-round-brown-broad-short-g-c62c1cfb4e",
+        "le-creuset-baking-dish-listed-ref-22-round-brown-circular-base-ff8b411291",
+        "le-creuset-baking-dish-listed-ref-22-round-brown-glossy-unders-538ffe4518",
+        "le-creuset-baking-dish-listed-ref-28-oval-brown-c91df17af5",
+        "le-creuset-baking-dish-listed-ref-28-oval-orange-d3101e18c5",
+        "le-creuset-baking-dish-listed-ref-30-round-blue-and-orange-dd569ab535",
+        "le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb",
+        "le-creuset-baking-dish-listed-ref-33-rectangular-dark-945946658b",
+        "le-creuset-baking-dish-listed-ref-33-rectangular-orange-61b0f11b0b",
+        "le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c",
+        "le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef",
+        "le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba",
+        "le-creuset-baking-dish-oval-cream-f5bef72411",
+        "le-creuset-baking-dish-oval-orange-compact-side-grips-dc0484e1f7",
+        "le-creuset-baking-dish-oval-orange-loop-side-grips-07757b8f4f",
+        "le-creuset-baking-dish-oval-orange-red-c2abcbbf85",
+        "le-creuset-baking-dish-rectangular-brown-elongated-basin-6a3cd4e483",
+        "le-creuset-baking-dish-rectangular-brown-open-loop-handle-7d2bf8334c",
+        "le-creuset-baking-dish-rectangular-yellow-159090b88b"
+      ],
+      "titles": {
+        "en": "Le Creuset baking dishes in the archive",
+        "fr": "Plats à four Le Creuset dans les archives"
+      }
+    }
+  ],
+  "version": 1
+}

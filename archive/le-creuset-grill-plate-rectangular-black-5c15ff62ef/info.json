@@ -1,0 +1,70 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: rectangular black cooking face; diagonal ridges and open corner grip.",
+      "fr": "Visible sur les photographies retenues : face de cuisson rectangulaire noire ; stries diagonales et prise d’angle ouverte."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset grill plate · rectangular · black. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset grill plate · rectangular · black — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset grill plate · rectangular · black"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Plaque-gril Le Creuset · rectangulaire · noir. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Plaque-gril Le Creuset · rectangulaire · noir : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Plaque-gril Le Creuset · rectangulaire · noir"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset grill plate · rectangular · black",
+        "fr": "Vue d’archive : Plaque-gril Le Creuset · rectangulaire · noir"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset grill plate · rectangular · black",
+        "fr": "Autre vue : Plaque-gril Le Creuset · rectangulaire · noir"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-grill-plate-rectangular-black-5c15ff62ef"
+}
