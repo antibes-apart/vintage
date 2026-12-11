@@ -369,6 +369,10 @@ function archiveCard(object, langCode, imageBase, href) {
         </a>`;
 }
 
+function themeHref(theme) {
+  return theme.landing ? theme.landing.route : `./#${theme.id}`;
+}
+
 function objectPage(object, lang, ctx) {
   const s = i18n[lang.code];
   const t = object[lang.code];
@@ -429,7 +433,7 @@ function objectPage(object, lang, ctx) {
   const fallback = isPromoted(object) ? `
         <p class="archive-guide-link"><a href="../index.html">${s.archiveAvailableAll}</a></p>` : '';
   const themeLinks = (ctx.themes || []).filter(g => g.memberSlugs.includes(object.slug)).map(g =>
-    `<p class="archive-guide-link"><a href="./#${g.id}">${esc(g.titles[lang.code])}</a></p>`).join('');
+    `<p class="archive-guide-link"><a href="${themeHref(g)}">${esc(g.titles[lang.code])}</a></p>`).join('');
   const guideLink = champagne ? `
         <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/vintage-french-champagne-buckets.html">${lang.code === 'fr' ? 'Guide des seaux à champagne' : 'Champagne bucket guide'}</a></p>` : guide ? `
         <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/${guide.file}">${s[guide.label]}</a></p>` : fallback;
@@ -494,6 +498,64 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
 `;
 }
 
+function landingPage(theme, lang, ctx) {
+  const code = lang.code;
+  const fr = code === 'fr';
+  const s = i18n[code];
+  const route = theme.landing.route;
+  const title = theme.titles[code];
+  const description = theme.landing.scope[code];
+  const enUrl = `${SITE_URL}/en/archive/${route}`;
+  const frUrl = `${SITE_URL}/fr/archive/${route}`;
+  const canonical = fr ? frUrl : enUrl;
+  const parts = chrome(lang, s, `../../en/archive/${route}`, `../../fr/archive/${route}`);
+  const data = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title,
+    description, url: canonical, inLanguage: code,
+    mainEntity: {'@type': 'ItemList', itemListElement: theme.objects.map((o, i) => ({
+      '@type': 'ListItem', position: i + 1, name: o[code].title, url: `${SITE_URL}/${code}/archive/${o.slug}.html`
+    }))}
+  };
+  const available = require('./scripts/pseo/archive-release/commerce.cjs')
+    .archiveAlternatives({category:theme.category,brand:'other'}, {items:ctx.catalogItems});
+  const alternatives = available.length ? `
+    <section class="archive-available">
+      <h2>${fr ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop'}</h2>
+      <div class="items-grid archive-grid">${available.map(a => shopCard(a, code)).join('')}</div>
+    </section>` : '';
+  return `<!DOCTYPE html>
+<html lang="${code}">
+${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl, frUrl,
+    image: photoUrl(ctx.imageBase, theme.objects[0].photos[0].key), data:[data]})}
+<body data-page="archive-hub">
+  ${parts.nav}
+  <main class="archive-page">
+    <nav class="breadcrumbs" aria-label="${fr ? 'Fil d’Ariane' : 'Breadcrumb'}"><ol>
+      <li><a href="../index.html">${s.navCollection}</a></li>
+      <li><a href="./">${s.archiveBreadcrumb}</a></li>
+      <li aria-current="page">${esc(title)}</li>
+    </ol></nav>
+    <h1 class="page-title">${esc(title)}</h1>
+    <p class="archive-hub-intro">${esc(description)}</p>
+    <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
+    <section class="archive-section">
+      <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
+      <p>${esc(theme.landing.compare[code])}</p>
+      <ul class="archive-findings">${theme.objects.filter(o=>o.archive_findings.length).map(o=>
+        `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>
+    </section>
+    <section class="archive-group">
+      <h2>${fr ? 'Galerie des pièces documentées' : 'Gallery of documented examples'}</h2>
+      <div class="items-grid archive-grid">${theme.objects.map(o => archiveCard(o, code, ctx.imageBase, `${o.slug}.html`)).join('')}</div>
+    </section>${alternatives}
+  </main>
+  ${parts.contact}
+  ${parts.footer}
+</body>
+</html>
+`;
+}
+
 function hubPage(lang, ctx) {
   const s = i18n[lang.code];
   const enUrl = `${SITE_URL}/en/archive/`;
@@ -545,7 +607,8 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     </ul>${ctx.themes.map(g => `
     <section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[lang.code])}</h2>
-      <p>${archiveOnly(lang.code)}</p>
+      <p>${archiveOnly(lang.code)}</p>${g.landing ?
+        `<p><a href="${g.landing.route}">${lang.code === 'fr' ? 'Voir le comparatif' : 'See the comparison'}</a></p>` : ''}
       <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
       </div>
     </section>`).join('')}${groups.map(g => `
@@ -562,7 +625,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
 `;
 }
 
-function sitemap(objects, imageBase) {
+function sitemap(objects, imageBase, themes = []) {
   const latest = objects.map(o => o.date_modified).sort().pop();
   const url = (loc, lastmod, images = []) => `  <url>
     <loc>${loc}</loc>
@@ -571,6 +634,8 @@ function sitemap(objects, imageBase) {
   </url>`;
   const entries = [
     ...LANGS.map(lang => url(`${SITE_URL}/${lang.code}/archive/`, latest)),
+    ...themes.filter(g=>g.landing).flatMap(g => LANGS.map(lang => url(
+      `${SITE_URL}/${lang.code}/archive/${g.landing.route}`, g.objects.map(o => o.date_modified).sort().pop()))),
     ...objects.flatMap(o => LANGS.map(lang => url(`${SITE_URL}/${lang.code}/archive/${o.slug}.html`, o.date_modified,
       o.photos.map(photo => photoUrl(imageBase, photo.key)))))
   ];
@@ -661,7 +726,11 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   if (!/^(https:\/\/[^/\s]+\/|\/)([^\s]*\/)?$/.test(imageBase)) {
     throw new Error('imageBase must be an https:// address or a path starting with "/", ending with "/"');
   }
-  const all = loadObjects(sourceDir);
+  const baseRecords = loadObjects(sourceDir);
+  const pinPath = path.join(sourceDir, 'public-photo-release.json');
+  const pinManifest = fs.existsSync(pinPath) ? JSON.parse(fs.readFileSync(pinPath, 'utf8')) : {objects:{}};
+  const {records: all} = require('./scripts/pseo/archive-release/identify-evidence.cjs')
+    .enrichArchive({sourceDir, outRoot, records: baseRecords, pinObjects: pinManifest.objects});
   const shopItems = new Map((manifest.items || []).map(item => [item.id, item]));
   const linked = new Map();
   for (const object of all) {
@@ -673,8 +742,6 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const withPage = all.filter(object => !linked.has(object.slug));
   const legacyThemes = loadThemes(sourceDir, all, linked);
   const graphPath = path.join(sourceDir, 'relationship-graph.json');
-  const pinPath = path.join(sourceDir, 'public-photo-release.json');
-  const pinManifest = fs.existsSync(pinPath) ? JSON.parse(fs.readFileSync(pinPath, 'utf8')) : {objects:{}};
   const themes = require('./scripts/pseo/archive-release/archive-graph.cjs')
     .projection(graphPath, all, linked, pinManifest.objects, BRANDS, CATEGORIES, legacyThemes);
 
@@ -704,11 +771,14 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     fs.mkdirSync(dir, {recursive: true});
     const langCtx = {...ctx, lightbox: fill(ctx.lightbox, i18n[lang.code])};
     fs.writeFileSync(path.join(dir, 'index.html'), hubPage(lang, langCtx));
+    for (const theme of themes.filter(g => g.landing)) {
+      fs.writeFileSync(path.join(dir, theme.landing.route), landingPage(theme, lang, langCtx));
+    }
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateArchiveGuideOwners(outRoot, themes);
-  fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase));
+  fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};
 }

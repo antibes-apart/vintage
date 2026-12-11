@@ -1,0 +1,52 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "The archive describes an oval shape.",
+      "fr": "La fiche décrit une forme ovale."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Terrines",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Le Creuset terrine · oval. Photographed archive specimen; not for sale.",
+    "title": "Le Creuset terrine · oval"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Terrine Le Creuset · ovale. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Terrine Le Creuset · ovale"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset terrine · oval",
+        "fr": "Vue d’archive : Terrine Le Creuset · ovale"
+      },
+      "height": 642,
+      "key": "img/archive-specimens/le-creuset-terrine-oval-d66e2026c5/view-1.webp",
+      "small": {
+        "height": 321,
+        "key": "img/archive-specimens/le-creuset-terrine-oval-d66e2026c5/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-terrine-oval-d66e2026c5"
+}

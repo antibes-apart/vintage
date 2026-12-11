@@ -1,0 +1,60 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Colour described as yellow; no factory colour name is established.",
+      "fr": "Couleur décrite comme jaune ; aucun nom commercial d’époque n’est établi."
+    },
+    {
+      "en": "Reference in the archive listing: 45 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 45 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Cocotte · yellow · listed ref. 45. Photographed archive specimen; not for sale.",
+    "title": "Cocotte · yellow · listed ref. 45"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Cocotte · jaune · réf. indiquée 45. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte · jaune · réf. indiquée 45"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Cocotte · yellow · listed ref. 45",
+        "fr": "Vue d’archive : Cocotte · jaune · réf. indiquée 45"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cocotte-yellow-listed-ref-45-de3efa9f23/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cocotte-yellow-listed-ref-45-de3efa9f23/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "cocotte-yellow-listed-ref-45-de3efa9f23"
+}

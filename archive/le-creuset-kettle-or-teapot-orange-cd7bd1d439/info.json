@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Colour described as orange; no factory colour name is established.",
+      "fr": "Couleur décrite comme orange ; aucun nom commercial d’époque n’est établi."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Le Creuset kettle or teapot · orange. Photographed archive specimen; not for sale.",
+    "title": "Le Creuset kettle or teapot · orange"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Bouilloire ou théière Le Creuset · orange. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Bouilloire ou théière Le Creuset · orange"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset kettle or teapot · orange",
+        "fr": "Vue d’archive : Bouilloire ou théière Le Creuset · orange"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/le-creuset-kettle-or-teapot-orange-cd7bd1d439/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/le-creuset-kettle-or-teapot-orange-cd7bd1d439/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-kettle-or-teapot-orange-cd7bd1d439"
+}

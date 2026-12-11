@@ -1,0 +1,56 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Colour described as yellow; no factory colour name is established.",
+      "fr": "Couleur décrite comme jaune ; aucun nom commercial d’époque n’est établi."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Saucepan · yellow. Photographed archive specimen; not for sale.",
+    "title": "Saucepan · yellow"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Casserole · jaune. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Casserole · jaune"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Saucepan · yellow",
+        "fr": "Vue d’archive : Casserole · jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/saucepan-yellow-7037dce7e0/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/saucepan-yellow-7037dce7e0/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "saucepan-yellow-7037dce7e0"
+}

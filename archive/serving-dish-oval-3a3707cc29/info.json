@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The archive describes an oval shape.",
+      "fr": "La fiche décrit une forme ovale."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Serving dish · oval. Photographed archive specimen; not for sale.",
+    "title": "Serving dish · oval"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Plat de service · ovale. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat de service · ovale"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Serving dish · oval",
+        "fr": "Vue d’archive : Plat de service · ovale"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/serving-dish-oval-3a3707cc29/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/serving-dish-oval-3a3707cc29/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "serving-dish-oval-3a3707cc29"
+}
