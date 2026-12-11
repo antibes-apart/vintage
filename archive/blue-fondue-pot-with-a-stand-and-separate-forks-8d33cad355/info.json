@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photo shows the pale interior, a short spout, the support and forks; these are photographed components, not a guarantee of completeness.",
+      "fr": "La photo montre l’intérieur clair, un bec court, le support et les fourchettes ; ce sont les éléments photographiés, sans garantie que le service soit complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Blue fondue pot with a stand and separate forks. Archive specimen, not for sale.",
+    "title": "Blue fondue pot with a stand and separate forks"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Caquelon bleu avec support et fourchettes séparées. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Caquelon bleu avec support et fourchettes séparées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue fondue pot with a stand and separate forks",
+        "fr": "Caquelon bleu avec support et fourchettes séparées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid combines a dark central knob and concentric ribs; the body has two open loop handles.",
+      "fr": "Le couvercle associe un bouton central sombre à des reliefs concentriques ; la cuve possède deux anses ajourées."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Orange lidded cocotte with concentric lid ribs. Archive specimen, not for sale.",
+    "title": "Orange lidded cocotte with concentric lid ribs"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Cocotte orange à couvercle à reliefs concentriques. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte orange à couvercle à reliefs concentriques"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Orange lidded cocotte with concentric lid ribs",
+        "fr": "Cocotte orange à couvercle à reliefs concentriques"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a"
+}

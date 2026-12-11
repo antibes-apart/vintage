@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photo documents the bowl and the underside of the lid as separate pieces; it does not establish interchangeability or an original pairing.",
+      "fr": "La photo documente la cuve et le dessous du couvercle séparément ; elle ne permet pas de confirmer leur interchangeabilité ni leur association d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Shallow dark pan with a separate domed lid. Archive specimen, not for sale.",
+    "title": "Shallow dark pan with a separate domed lid"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Poêle sombre peu profonde avec couvercle bombé séparé. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle sombre peu profonde avec couvercle bombé séparé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Shallow dark pan with a separate domed lid",
+        "fr": "Poêle sombre peu profonde avec couvercle bombé séparé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e"
+}

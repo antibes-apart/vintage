@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid has a dark round knob. A small secondary grip is visible at the side of the near-round body.",
+      "fr": "Le couvercle présente un bouton rond sombre. Une petite prise secondaire apparaît sur le côté du corps presque rond."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Pale yellow lidded pan with contrasting knob. Archive specimen, not for sale.",
+    "title": "Pale yellow lidded pan with contrasting knob"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Casserole jaune pâle à couvercle et bouton contrastant. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Casserole jaune pâle à couvercle et bouton contrastant"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Pale yellow lidded pan with contrasting knob",
+        "fr": "Casserole jaune pâle à couvercle et bouton contrastant"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9"
+}

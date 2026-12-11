@@ -1,0 +1,62 @@
+{
+  "archive_findings": [
+    {
+      "en": "The basin narrows at both ends; a pale working surface contrasts with the orange underside in the comparison view.",
+      "fr": "La cuve se resserre aux deux extrémités ; l’intérieur clair contraste avec le dessous orange visible sur la vue de comparaison."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Elongated pointed oven dish with pale interior. Archive specimen, not for sale.",
+    "title": "Elongated pointed oven dish with pale interior"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plat à four pointu et allongé, intérieur clair. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat à four pointu et allongé, intérieur clair"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Elongated pointed oven dish with pale interior",
+        "fr": "Plat à four pointu et allongé, intérieur clair"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Elongated pointed oven dish with pale interior",
+        "fr": "Plat à four pointu et allongé, intérieur clair"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "elongated-pointed-oven-dish-with-pale-interior-12a1d277a2"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid sits visibly recessed above the body, while the vessel and lid show separate side grips.",
+      "fr": "Le couvercle s’insère en creux au-dessus de la cuve ; le récipient et le couvercle présentent des prises distinctes."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Blue handled cocotte with recessed lid. Archive specimen, not for sale.",
+    "title": "Blue handled cocotte with recessed lid"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Cocotte bleue à anses et couvercle en creux. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte bleue à anses et couvercle en creux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue handled cocotte with recessed lid",
+        "fr": "Cocotte bleue à anses et couvercle en creux"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-handled-cocotte-with-recessed-lid-5711f2a13d/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-handled-cocotte-with-recessed-lid-5711f2a13d/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-handled-cocotte-with-recessed-lid-5711f2a13d"
+}

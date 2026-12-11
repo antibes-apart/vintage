@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The near-upright sides end in two loop handles; the lid has a raised tab, unlike a round knob.",
+      "fr": "Les parois presque verticales se terminent par deux anses ; le couvercle porte une languette relevée plutôt qu’un bouton rond."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Tall orange pot with two loop handles and fitted lid. Archive specimen, not for sale.",
+    "title": "Tall orange pot with two loop handles and fitted lid"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Pot orange haut à deux anses et couvercle ajusté. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Pot orange haut à deux anses et couvercle ajusté"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Tall orange pot with two loop handles and fitted lid",
+        "fr": "Pot orange haut à deux anses et couvercle ajusté"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87"
+}

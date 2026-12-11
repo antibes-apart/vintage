@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The long rectangular body has light-coloured end grips; the lid has an integrated grip and two small holes.",
+      "fr": "Le corps rectangulaire allongé comporte des prises claires aux extrémités ; le couvercle présente une prise intégrée et deux petits trous."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Narrow rectangular orange-brown lidded vessel. Archive specimen, not for sale.",
+    "title": "Narrow rectangular orange-brown lidded vessel"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Récipient rectangulaire étroit à couvercle brun orangé. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Récipient rectangulaire étroit à couvercle brun orangé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Narrow rectangular orange-brown lidded vessel",
+        "fr": "Récipient rectangulaire étroit à couvercle brun orangé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/narrow-rectangular-orange-brown-lidded-vessel-5372b42af1/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/narrow-rectangular-orange-brown-lidded-vessel-5372b42af1/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "narrow-rectangular-orange-brown-lidded-vessel-5372b42af1"
+}

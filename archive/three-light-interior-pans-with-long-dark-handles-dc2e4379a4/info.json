@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The three pieces share a comparable silhouette and long handles. They are documented together, without claiming their original retail grouping.",
+      "fr": "Les trois pièces ont une silhouette comparable et de longs manches. Elles sont documentées ensemble, sans affirmer qu’elles étaient vendues ensemble à l’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Three light-interior pans with long dark handles. Archive specimen, not for sale.",
+    "title": "Three light-interior pans with long dark handles"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Trois casseroles à intérieur clair et à longs manches sombres. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Trois casseroles à intérieur clair et à longs manches sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Three light-interior pans with long dark handles",
+        "fr": "Trois casseroles à intérieur clair et à longs manches sombres"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/three-light-interior-pans-with-long-dark-handles-dc2e4379a4/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/three-light-interior-pans-with-long-dark-handles-dc2e4379a4/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "three-light-interior-pans-with-long-dark-handles-dc2e4379a4"
+}

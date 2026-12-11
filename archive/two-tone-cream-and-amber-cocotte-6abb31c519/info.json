@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The amber colour is concentrated towards the base and upper lid; the pale handles and dark knob remain visible.",
+      "fr": "La teinte ambrée se concentre vers le fond et le dessus du couvercle ; les anses claires et le bouton sombre restent visibles."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Two-tone cream and amber cocotte. Archive specimen, not for sale.",
+    "title": "Two-tone cream and amber cocotte"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Cocotte bicolore crème et ambrée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte bicolore crème et ambrée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two-tone cream and amber cocotte",
+        "fr": "Cocotte bicolore crème et ambrée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-tone-cream-and-amber-cocotte-6abb31c519/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-tone-cream-and-amber-cocotte-6abb31c519/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-tone-cream-and-amber-cocotte-6abb31c519"
+}

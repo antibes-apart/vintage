@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The inner surface is reflective with a rounded transition into the sides; the handle has a contrasting golden colour.",
+      "fr": "La surface intérieure est réfléchissante avec une transition arrondie vers les bords ; le manche présente une teinte dorée contrastante."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Shallow pan with a reflective interior and long handle. Archive specimen, not for sale.",
+    "title": "Shallow pan with a reflective interior and long handle"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Poêle peu profonde à intérieur réfléchissant et manche long. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle peu profonde à intérieur réfléchissant et manche long"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Shallow pan with a reflective interior and long handle",
+        "fr": "Poêle peu profonde à intérieur réfléchissant et manche long"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c"
+}
