@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Reflective interior and high, slender handle.",
+      "fr": "Intérieur réfléchissant et manche haut et fin."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Reflective interior and high, slender handle."
+    ],
+    "meta_description": "Reflective interior and high, slender handle.",
+    "title": "Reflective interior and high, slender handle."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Intérieur réfléchissant et manche haut et fin."
+    ],
+    "meta_description": "Intérieur réfléchissant et manche haut et fin.",
+    "title": "Intérieur réfléchissant et manche haut et fin."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Reflective interior and high, slender handle.",
+        "fr": "Intérieur réfléchissant et manche haut et fin."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-e014ef8b9d2e3c/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-e014ef8b9d2e3c/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-e014ef8b9d2e3c"
+}

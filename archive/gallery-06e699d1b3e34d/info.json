@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Circular dark base and a long orange handle.",
+      "fr": "Fond sombre circulaire et long manche orange."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Circular dark base and a long orange handle."
+    ],
+    "meta_description": "Circular dark base and a long orange handle.",
+    "title": "Circular dark base and a long orange handle."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Fond sombre circulaire et long manche orange."
+    ],
+    "meta_description": "Fond sombre circulaire et long manche orange.",
+    "title": "Fond sombre circulaire et long manche orange."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Circular dark base and a long orange handle.",
+        "fr": "Fond sombre circulaire et long manche orange."
+      },
+      "height": 473,
+      "key": "img/archive-specimens/gallery-06e699d1b3e34d/view-1.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/gallery-06e699d1b3e34d/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-06e699d1b3e34d"
+}

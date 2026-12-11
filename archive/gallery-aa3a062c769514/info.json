@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Deep rectangular body with a pale interior.",
+      "fr": "Cuve rectangulaire profonde à intérieur clair."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Deep rectangular body with a pale interior."
+    ],
+    "meta_description": "Deep rectangular body with a pale interior.",
+    "title": "Deep rectangular body with a pale interior."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Cuve rectangulaire profonde à intérieur clair."
+    ],
+    "meta_description": "Cuve rectangulaire profonde à intérieur clair.",
+    "title": "Cuve rectangulaire profonde à intérieur clair."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Deep rectangular body with a pale interior.",
+        "fr": "Cuve rectangulaire profonde à intérieur clair."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-aa3a062c769514/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-aa3a062c769514/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-aa3a062c769514"
+}

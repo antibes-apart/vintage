@@ -91,13 +91,18 @@ test('explicit existing-owner mapping suppresses competing standalone, and equiv
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cc-archive-intent-'));
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
  const file=path.join(tmp,'graph.json');
+ const configWithoutGallery={...config};
+ delete configWithoutGallery.galleryOnly;
+ const fixtureObjects=pinhub();
+ const fixtureRecords=published.filter(x=>Object.hasOwn(fixtureObjects,x.slug)||!Object.hasOwn(pins,x.slug));
+ function pinhub(){return Object.fromEntries(Object.entries(pins).filter(([,p])=>!p.gallery_owner));}
  const eligible=config.owners.find(x=>x.id===slugs[0]);
- fs.writeFileSync(file,JSON.stringify({...config,owners:[{...eligible,guides:{fr:'existing.html',en:'existing.html'}}]}));
- const existing=get(file)[0];
+ fs.writeFileSync(file,JSON.stringify({...configWithoutGallery,owners:[{...eligible,guides:{fr:'existing.html',en:'existing.html'}}]}));
+ const existing=get(file,fixtureRecords,fixtureObjects)[0];
  assert.ok(existing.guides);
  assert.equal(existing.landing,undefined);
- fs.writeFileSync(file,JSON.stringify({...config,owners:[eligible,{...eligible,id:'duplicate-intent'}]}));
- assert.throws(()=>get(file),/Duplicate archive landing selector/);
- fs.writeFileSync(file,JSON.stringify({...config,owners:[eligible]}));
- assert.throws(()=>get(file,[...published,{slug:'reference-'+eligible.id}]),/collides with specimen route/);
+ fs.writeFileSync(file,JSON.stringify({...configWithoutGallery,owners:[eligible,{...eligible,id:'duplicate-intent'}]}));
+ assert.throws(()=>get(file,fixtureRecords,fixtureObjects),/Duplicate archive landing selector/);
+ fs.writeFileSync(file,JSON.stringify({...configWithoutGallery,owners:[eligible]}));
+ assert.throws(()=>get(file,[...fixtureRecords,{slug:'reference-'+eligible.id}],fixtureObjects),/collides with specimen route/);
 });

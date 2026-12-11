@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two red and two dark pieces are pictured upside down, showing contrasting pale bases and side grips.",
+      "fr": "Deux pièces rouges et deux sombres sont photographiées à l’envers, avec des fonds clairs contrastants et des prises latérales."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Two red and two dark pieces are pictured upside down, showing contrasting pale bases and side grips."
+    ],
+    "meta_description": "Four round dishes with pale bases",
+    "title": "Four round dishes with pale bases"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Deux pièces rouges et deux sombres sont photographiées à l’envers, avec des fonds clairs contrastants et des prises latérales."
+    ],
+    "meta_description": "Quatre plats ronds à fonds clairs",
+    "title": "Quatre plats ronds à fonds clairs"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Four round dishes with pale bases",
+        "fr": "Quatre plats ronds à fonds clairs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-a991b14f72092c/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-a991b14f72092c/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-a991b14f72092c"
+}

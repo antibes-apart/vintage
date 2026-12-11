@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Rounded rectangular cooking face with straight ribs.",
+      "fr": "Surface de cuisson rectangulaire arrondie à stries droites."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Rounded rectangular cooking face with straight ribs."
+    ],
+    "meta_description": "Rounded rectangular cooking face with straight ribs.",
+    "title": "Rounded rectangular cooking face with straight ribs."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Surface de cuisson rectangulaire arrondie à stries droites."
+    ],
+    "meta_description": "Surface de cuisson rectangulaire arrondie à stries droites.",
+    "title": "Surface de cuisson rectangulaire arrondie à stries droites."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rounded rectangular cooking face with straight ribs.",
+        "fr": "Surface de cuisson rectangulaire arrondie à stries droites."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-45a25e23714185/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-45a25e23714185/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-45a25e23714185"
+}

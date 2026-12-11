@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The two dishes are pictured from below. Each has short end grips and a raised circular base outline.",
+      "fr": "Les deux plats sont photographiés de dessous. Chacun présente de courtes prises et un contour de fond circulaire en relief."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The two dishes are pictured from below. Each has short end grips and a raised circular base outline."
+    ],
+    "meta_description": "Two orange dishes with small end grips",
+    "title": "Two orange dishes with small end grips"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Les deux plats sont photographiés de dessous. Chacun présente de courtes prises et un contour de fond circulaire en relief."
+    ],
+    "meta_description": "Deux plats orange à courtes prises",
+    "title": "Deux plats orange à courtes prises"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two orange dishes with small end grips",
+        "fr": "Deux plats orange à courtes prises"
+      },
+      "height": 599,
+      "key": "img/archive-specimens/gallery-c26f29b6d20206/view-1.webp",
+      "small": {
+        "height": 299,
+        "key": "img/archive-specimens/gallery-c26f29b6d20206/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-c26f29b6d20206"
+}

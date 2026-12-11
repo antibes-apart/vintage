@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Wear marks on the circular face beside the short grip.",
+      "fr": "Traces d’usure sur la face circulaire près de la prise."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Wear marks on the circular face beside the short grip."
+    ],
+    "meta_description": "Wear marks on the circular face beside the short grip.",
+    "title": "Wear marks on the circular face beside the short grip."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Traces d’usure sur la face circulaire près de la prise."
+    ],
+    "meta_description": "Traces d’usure sur la face circulaire près de la prise.",
+    "title": "Traces d’usure sur la face circulaire près de la prise."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Wear marks on the circular face beside the short grip.",
+        "fr": "Traces d’usure sur la face circulaire près de la prise."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-c2ff83d24420b0/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-c2ff83d24420b0/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-c2ff83d24420b0"
+}

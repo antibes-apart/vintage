@@ -3143,6 +3143,8 @@ footer {
   letter-spacing: 0.04em;
 }
 
+figure[data-archive-gallery-only] { margin: 0; }
+
 .archive-grid {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }

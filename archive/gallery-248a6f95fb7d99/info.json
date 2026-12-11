@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Round body with two open side handles.",
+      "fr": "Cuve ronde à deux anses latérales ouvertes."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Round body with two open side handles."
+    ],
+    "meta_description": "Round body with two open side handles.",
+    "title": "Round body with two open side handles."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Cuve ronde à deux anses latérales ouvertes."
+    ],
+    "meta_description": "Cuve ronde à deux anses latérales ouvertes.",
+    "title": "Cuve ronde à deux anses latérales ouvertes."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round body with two open side handles.",
+        "fr": "Cuve ronde à deux anses latérales ouvertes."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-248a6f95fb7d99/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-248a6f95fb7d99/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-248a6f95fb7d99"
+}

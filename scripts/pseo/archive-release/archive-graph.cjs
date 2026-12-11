@@ -9,10 +9,25 @@ const slug=x=>typeof x==='string'&&x.length<=80&&SLUG.test(x);
 const object=x=>x&&!Array.isArray(x)&&typeof x==='object';
 function exact(x,keys){if(!object(x)||Object.keys(x).some(k=>!keys.includes(k)))throw Error('Unknown archive graph field');}
 const localized=(x,max=120)=>object(x)&&Object.keys(x).length===2&&['fr','en'].every(l=>typeof x[l]==='string'&&x[l].trim()&&x[l].length<=max);
-function projection(file, all, linked, pinned, brands, categories, existing=[]) {
+function galleryAssignments(file,pinned={}){
+  const cfg=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{};
+  const entries=cfg.galleryOnly??{};
+  if(!object(entries))throw Error('Invalid archive gallery-only assignment');
+  const assigned=new Map(Object.entries(entries));
+  for(const [specimen,owner] of assigned){
+    if(!slug(specimen)||!slug(owner)||!Object.hasOwn(pinned,specimen)||pinned[specimen]?.gallery_owner!==owner)
+      throw Error('Archive gallery-only assignment requires matching photo pin');
+  }
+  for(const [specimen,pin] of Object.entries(pinned)){
+    if(pin?.gallery_owner!==undefined&&assigned.get(specimen)!==pin.gallery_owner)
+      throw Error('Archive gallery-only pin requires matching owner assignment');
+  }
+  return assigned;
+}
+function projection(file, all, linked, pinned, brands, categories, existing=[], assigned=galleryAssignments(file,pinned)) {
   if(!fs.existsSync(file)) return existing;
   const cfg=JSON.parse(fs.readFileSync(file,'utf8'));
-  exact(cfg,['schema','typedEdges','owners']);
+  exact(cfg,['schema','typedEdges','owners','galleryOnly']);
   if(cfg.schema!=='CC-ARCHIVE-GRAPH/1'||!Array.isArray(cfg.typedEdges)||!Array.isArray(cfg.owners)||cfg.owners.length>100)throw Error('Invalid archive graph');
   const current=new Set(all.map(x=>x.slug)), edges=new Map();
   for(const e of cfg.typedEdges){
@@ -22,7 +37,15 @@ function projection(file, all, linked, pinned, brands, categories, existing=[]) 
     if(!edges.has(e.specimen))edges.set(e.specimen,new Set());
     edges.get(e.specimen).add(e.kind+':'+e.value);
   }
-  const eligible=all.filter(x=>Object.hasOwn(pinned,x.slug)&&!linked.has(x.slug)&&!x.shop_item);
+  const records = new Map(all.map(x=>[x.slug,x]));
+  for(const specimen of assigned.keys()){
+    const x=records.get(specimen);
+    if(!x||!Object.hasOwn(pinned,x.slug)||linked.has(x.slug)||x.shop_item||
+        x.photos?.length!==1||!x.photos[0].small||!localized(x.archive_findings?.[0],400))
+      throw Error('Invalid gallery-only specimen');
+  }
+  const eligible=all.filter(x=>Object.hasOwn(pinned,x.slug)&&!linked.has(x.slug)&&!x.shop_item&&!assigned.has(x.slug));
+  const pending=new Map(assigned);
   const old=new Map(existing.map(x=>[x.id,x])),seen=new Set(brands);
   const landingSelectors = new Set();
   for(const o of cfg.owners){
@@ -38,9 +61,10 @@ function projection(file, all, linked, pinned, brands, categories, existing=[]) 
     }
     const guides=o.guides;
     if(guides!==undefined){exact(guides,['fr','en']);if(!['fr','en'].every(l=>typeof guides[l]==='string'&&FILENAME.test(guides[l])))throw Error('Invalid archive owner route');}
-    const matches=eligible.filter(x=>x.category===o.match.category
+    const matchesOwner=x=>x.category===o.match.category
       &&(!o.match.editorialBucket||x.brand===o.match.editorialBucket)
-      &&rules.every(r=>r.any.some(v=>edges.get(x.slug)?.has(r.kind+':'+v))));
+      &&rules.every(r=>r.any.some(v=>edges.get(x.slug)?.has(r.kind+':'+v)));
+    const matches=eligible.filter(matchesOwner);
     let landing;
     if (o.landing !== undefined) {
       exact(o.landing,['scope','compare']);
@@ -62,8 +86,15 @@ function projection(file, all, linked, pinned, brands, categories, existing=[]) 
     // Unknown-make records do not become known makers merely by entering a category group.
     const objects=[...new Map([...(legacy?.objects??[]),...matches].map(x=>[x.slug,x])).values()].sort((a,b)=>a.slug.localeCompare(b.slug,'en'));
     if(!legacy&&objects.length<o.min)continue;
-    old.set(o.id,{id:o.id,brand:o.match.editorialBucket??null,category:o.match.category,titles:o.titles,memberSlugs:objects.map(x=>x.slug),objects,guides,landing});
+    const galleryOnly=[...assigned].filter(([,owner])=>owner===o.id).map(([specimen])=>{
+      const x=records.get(specimen);
+      if(!matchesOwner(x))throw Error('Gallery-only specimen does not match scoped owner');
+      pending.delete(specimen);
+      return x;
+    }).sort((a,b)=>a.slug.localeCompare(b.slug,'en'));
+    old.set(o.id,{id:o.id,brand:o.match.editorialBucket??null,category:o.match.category,titles:o.titles,memberSlugs:objects.map(x=>x.slug),objects,guides,landing,galleryOnly});
   }
+  if(pending.size)throw Error('Gallery-only specimen lacks an active archive owner');
   return [...old.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 }
-module.exports={projection};
+module.exports={projection,galleryAssignments};

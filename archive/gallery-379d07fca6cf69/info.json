@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Oval body and a raised loop in the centre of the lid.",
+      "fr": "Contour ovale et boucle surélevée au centre du couvercle."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Oval body and a raised loop in the centre of the lid."
+    ],
+    "meta_description": "Oval body and a raised loop in the centre of the lid.",
+    "title": "Oval body and a raised loop in the centre of the lid."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Contour ovale et boucle surélevée au centre du couvercle."
+    ],
+    "meta_description": "Contour ovale et boucle surélevée au centre du couvercle.",
+    "title": "Contour ovale et boucle surélevée au centre du couvercle."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval body and a raised loop in the centre of the lid.",
+        "fr": "Contour ovale et boucle surélevée au centre du couvercle."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-379d07fca6cf69/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-379d07fca6cf69/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-379d07fca6cf69"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The dark green pot has a long handle. A separate row of pale-handled forks is shown.",
+      "fr": "Le caquelon vert sombre a un long manche. Des fourchettes à manches clairs sont présentées à côté."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The dark green pot has a long handle. A separate row of pale-handled forks is shown."
+    ],
+    "meta_description": "Long handle and cylindrical stand",
+    "title": "Long handle and cylindrical stand"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Le caquelon vert sombre a un long manche. Des fourchettes à manches clairs sont présentées à côté."
+    ],
+    "meta_description": "Long manche et support cylindrique",
+    "title": "Long manche et support cylindrique"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Long handle and cylindrical stand",
+        "fr": "Long manche et support cylindrique"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-ed5e75dd006088/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-ed5e75dd006088/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-ed5e75dd006088"
+}
