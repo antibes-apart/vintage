@@ -162,6 +162,600 @@
           ]
         }
       ]
+    },
+    {
+      "owner": "vintage-grill-plates-and-pans",
+      "id": "cc-grill-compare",
+      "copy": {
+        "fr": {
+          "title": "Poêle à griller ou plaque-gril : trois détails à vérifier",
+          "intro": "Une forme ronde ou carrée ne suffit pas pour identifier un gril. Regardez la photo du dessus, puis une vue de trois quarts : elles montrent comment le bord, les prises et les stries sont disposés.",
+          "note": "Exemples d’archive, non disponibles à la vente. La forme et le motif des stries ne prouvent ni le fabricant ni la compatibilité avec une source de chaleur.",
+          "points": [
+            [
+              "Bord et becs",
+              "Sur la poêle carrée, deux becs opposés interrompent le bord relevé. Comparez leur position avec celle du manche."
+            ],
+            [
+              "Motif des stries",
+              "Deux surfaces rondes ne se ressemblent pas forcément : l’une porte des anneaux concentriques, l’autre des stries diagonales."
+            ],
+            [
+              "Prise en main",
+              "Distinguez le manche long avec une prise d’appoint des deux anses latérales ouvertes. Demandez une photo montrant les deux côtés si le cadrage masque une prise."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Poêle carrée : becs opposés et petite prise",
+              "body": "Le manche long fait face à une petite prise d’appoint. Les deux becs se trouvent sur les autres côtés, au niveau du bord relevé.",
+              "captions": [
+                "Vue du dessus : bord et prises",
+                "Vue de trois quarts : profondeur du bord"
+              ]
+            },
+            {
+              "title": "Plaque ronde : anneaux concentriques",
+              "body": "Les stries dessinent des anneaux interrompus par des lignes radiales. Regardez le motif complet plutôt qu’une seule strie en gros plan.",
+              "captions": [
+                "Détail recadré de la plaque"
+              ]
+            },
+            {
+              "title": "Gril rond : stries diagonales et deux anses ouvertes",
+              "body": "Les stries sont droites et obliques par rapport à l’axe des deux anses. La forme ronde ne présume donc pas d’un motif concentrique.",
+              "captions": [
+                "Vue du dessus : stries et anses"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Grill pan or grill plate: three details to check",
+          "intro": "A round or square outline is not enough to identify a grill. Check a top view and a three-quarter view to see how the rim, grips and ridges are arranged.",
+          "note": "Archive examples, not for sale. The shape and ridge pattern do not establish the maker or which heat source is suitable.",
+          "points": [
+            [
+              "Rim and pouring lips",
+              "The square pan has two opposing pouring lips in its raised rim. Compare their position with the handle."
+            ],
+            [
+              "Ridge pattern",
+              "Two round cooking surfaces can look quite different: one has concentric rings; the other has diagonal ridges."
+            ],
+            [
+              "Grips",
+              "Distinguish a long handle and helper grip from a pair of open side grips. Ask for a view of both sides if a grip is out of frame."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Square pan: opposing lips and a helper grip",
+              "body": "The long handle faces a small helper grip. Two pouring lips interrupt the raised rim on the other sides.",
+              "captions": [
+                "Top view: rim and grips",
+                "Three-quarter view: depth of the rim"
+              ]
+            },
+            {
+              "title": "Round plate: concentric rings",
+              "body": "The ridges form rings interrupted by radial lines. Compare the whole pattern instead of relying on a close-up of one ridge.",
+              "captions": [
+                "Cropped detail of the plate"
+              ]
+            },
+            {
+              "title": "Round grill: diagonal ridges and two open grips",
+              "body": "Straight ridges run diagonally to the axis between the two side grips. A round shape does not imply concentric ridges.",
+              "captions": [
+                "Top view: ridges and side grips"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/vintage-grill-plates-and-pans/square-pan-1.webp",
+              "sha256": "47900c38ba77c1d8da30636d04e0f1614ad29e1ab8d68c34f67b1ecb80b84fa6",
+              "width": 620,
+              "height": 465
+            },
+            {
+              "path": "/img/archive-comparisons/vintage-grill-plates-and-pans/square-pan-2.webp",
+              "sha256": "74af4e048730ae146af62031b857116fdf12604059ee2c8d098ae4ded3e56b74",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/vintage-grill-plates-and-pans/ringed-plate-1.webp",
+              "sha256": "98318fbd5ce95a5935c6c3e2b4323ac15ae443cf3189436b9551de1429be5b4a",
+              "width": 578,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/vintage-grill-plates-and-pans/round-loop-grips-1.webp",
+              "sha256": "826e8095e1b2672a11c20cd1133733d7c858cff06f57949157a54dba2d4ae845",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "archive-cocottes",
+      "id": "cc-cocotte-lid-compare",
+      "copy": {
+        "fr": {
+          "title": "Cocottes anciennes : que regarder sous le couvercle ?",
+          "intro": "Une vue de dessous révèle des détails que la silhouette et la couleur cachent. Pour comparer deux couvercles, photographiez la face intérieure entière, puis le bord de profil.",
+          "note": "Pièces d’archive, non disponibles à la vente. Le relief seul ne permet pas de confirmer le fabricant, la date ou la compatibilité d’un couvercle.",
+          "points": [
+            [
+              "Décrire le relief",
+              "Notez si la face intérieure est sans motif saillant marqué, à picots ou à lignes radiales."
+            ],
+            [
+              "Ne pas confondre fixation et décor",
+              "Deux têtes de vis près du centre ne sont pas un motif à picots."
+            ],
+            [
+              "Comparer avant de chercher un couvercle",
+              "Demandez aussi le diamètre intérieur de l’assise, ou ses deux axes si elle est ovale. Un nombre inscrit ne fait pas office de mesure."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Face intérieure sans motif saillant marqué",
+              "body": "Deux têtes de vis apparaissent près du centre; le reste de la face ne montre ni picots répartis ni nervures radiales.",
+              "captions": [
+                "Vue intérieure et fixations"
+              ]
+            },
+            {
+              "title": "Face intérieure à picots",
+              "body": "Plusieurs petits reliefs arrondis sont répartis sur la face. Ils sont distincts du relief central.",
+              "captions": [
+                "Détail recadré de la face intérieure"
+              ]
+            },
+            {
+              "title": "Face intérieure à reliefs radiaux ondulés",
+              "body": "Des lignes ondulées rayonnent autour du centre. Le nombre « 29 » est visible entre deux lignes; il n’est pas utilisé comme mesure.",
+              "captions": [
+                "Vue intérieure : reliefs et inscription"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Vintage Dutch ovens: what to look for under the lid",
+          "intro": "An underside photograph shows details that silhouette and colour alone cannot reveal. Compare a full view of the inner face and a side view of the rim.",
+          "note": "Archive pieces, not for sale. Relief alone cannot confirm a maker, date or lid fit.",
+          "points": [
+            [
+              "Describe the relief",
+              "Record whether the inner face has no prominent raised pattern, small bumps, or radial ridges."
+            ],
+            [
+              "Separate hardware from the pattern",
+              "Two screw heads near the centre are not a field of raised bumps."
+            ],
+            [
+              "Check before buying a replacement lid",
+              "Ask for the inner diameter at the seating rim, or both axes for an oval lid. A cast-in number is not a measurement."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Inner face without a prominent raised pattern",
+              "body": "Two screw heads are visible near the centre; the rest of the inner face has no field of raised bumps or radial ridges.",
+              "captions": [
+                "Inside view and fasteners"
+              ]
+            },
+            {
+              "title": "Inner face with rounded bumps",
+              "body": "Small rounded bumps are distributed over the inner face, separate from the central feature.",
+              "captions": [
+                "Cropped detail of the inside face"
+              ]
+            },
+            {
+              "title": "Inner face with wavy radial ridges",
+              "body": "Wavy ridges radiate around the centre. The number “29” is visible between two ridges; it is not used as a measurement.",
+              "captions": [
+                "Inside view: ridges and marking"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/smooth-inner-face-1.webp",
+              "sha256": "2f70ba30933c38bbdae3132d0dadaaf7f600e12abc5831ac8e6ed134bbde9c14",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/small-raised-dots-1.webp",
+              "sha256": "6daed01f8ed26072c85fff1a699d00382ed237cf7a1c28c2e54fdd3eb3a23fc1",
+              "width": 574,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/radial-wavy-ridges-1.webp",
+              "sha256": "9dd7605e8ec03c2a1429118d5b75c8ab968464d82d624a0cda128ff8b2c28f93",
+              "width": 620,
+              "height": 465
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc-warmer-base-compare",
+      "owner": "vintage-table-food-warmers",
+      "copy": {
+        "fr": {
+          "title": "Chauffe-plat ou dessous-de-plat : que montre la base ?",
+          "intro": "Un dessus ajouré ne suffit pas pour reconnaître un chauffe-plat à bougie. Demandez une photo de la base sans le dessus, puis une vue de profil pour voir la disposition des pieds.",
+          "note": "Exemples d’archive, non disponibles à la vente. Les photos décrivent ces pièces sans identifier leur fabricant ni confirmer la compatibilité avec un plat donné.",
+          "points": [
+            [
+              "Nombre et position",
+              "Sur le premier exemple, deux bougies sont visibles dans la base. Sur le deuxième, une seule bougie est placée au centre entre les pieds."
+            ],
+            [
+              "Pièces séparées",
+              "Sur la photo du lot vert, le dessous-de-plat à manche apparaît à l’arrière, distinct du support sur pieds avec emplacement pour une bougie. Ne déduisez pas la composition du lot de la seule vue du dessus."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Base à deux emplacements pour bougies",
+              "body": "Les deux ouvertures du dessus correspondent aux deux positions visibles dans la base photographiée sans le dessus. Les côtés sont ajourés de triangles.",
+              "captions": [
+                "Vue du dessus ajouré",
+                "Base sans le dessus, deux bougies visibles"
+              ]
+            },
+            {
+              "title": "Un seul emplacement central et un dessous-de-plat distinct",
+              "body": "Le support sur pieds laisse voir une bougie au centre. Sur l’autre vue, la pièce ronde à manche est visible à l’arrière et reste distincte du support.",
+              "captions": [
+                "Deux pièces photographiées ensemble",
+                "Support seul, bougie au centre"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Food warmer or trivet: what does the base show?",
+          "intro": "An openwork top alone does not identify a candle food warmer. Ask for a view of the base with the top removed, then a side view that shows the feet.",
+          "note": "Archive examples, not for sale. The photos describe these pieces; they do not establish the maker or whether a particular dish fits.",
+          "points": [
+            [
+              "Number and position",
+              "The first example shows two candles in the base. The second shows one candle centrally placed between the feet."
+            ],
+            [
+              "Separate pieces",
+              "In the photo of the green lot, the handled trivet at the back is separate from the footed stand with a candle position. Do not infer the contents of a lot from its top view alone."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Base with two candle positions",
+              "body": "The two openings in the top align with the two positions visible in the uncovered base. Triangular cut-outs run along the sides.",
+              "captions": [
+                "View of the openwork top",
+                "Base with top removed; two candles visible"
+              ]
+            },
+            {
+              "title": "One central candle position and a separate trivet",
+              "body": "The footed stand shows one candle at the centre. The other view shows the round handled piece behind it; it is separate from the stand.",
+              "captions": [
+                "Two pieces photographed together",
+                "Stand alone with central candle"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/vintage-table-food-warmers/two-candle-slots-1.webp",
+              "sha256": "d76480a53f90ec8a06a1acb96a01f6b95dafd54fde155a9e6adfb83571321c4d",
+              "width": 620,
+              "height": 465
+            },
+            {
+              "path": "/img/archive-comparisons/vintage-table-food-warmers/two-candle-slots-2.webp",
+              "sha256": "618327f9a19cfed5a6c1826dcbea03a355717d18e5ec55eafeeb3872655f8352",
+              "width": 620,
+              "height": 465
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/vintage-table-food-warmers/single-central-candle-and-separate-trivet-1.webp",
+              "sha256": "909744c38142502fb6905c14cac97071388e86261836058fb30f65163b8131f1",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/vintage-table-food-warmers/single-central-candle-and-separate-trivet-2.webp",
+              "sha256": "74f73802cb29298b5ef1c75de49631000898e2f7c24bb10672e59f6f60b67326",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "archive-frying-pans",
+      "id": "cc-frying-pan-base-compare",
+      "copy": {
+        "fr": {
+          "title": "Poêles anciennes : distinguer la surface de cuisson du dessous",
+          "intro": "Deux poêles à surface de cuisson lisse peuvent avoir des dessous très différents. Comparez les deux faces avant de conclure qu’il s’agit du même type de pièce.",
+          "points": [
+            [
+              "Repérer la bonne face",
+              "Les stries peuvent se trouver sous le fond et non dans la poêle. Demandez une photo de l’intérieur si l’annonce ne montre que le dessous."
+            ],
+            [
+              "Comparer le relief et le décor",
+              "Un fond à stries parallèles n’est pas le même détail qu’un motif circulaire contrasté. Ni l’un ni l’autre ne suffit à confirmer la matière ou la compatibilité."
+            ]
+          ],
+          "note": "Exemples d’archive, non disponibles à la vente.",
+          "cards": [
+            {
+              "title": "Poêle jaune : stries sous le fond",
+              "body": "La cuve grise est lisse et deux becs interrompent son bord. Les stries parallèles sont à l’intérieur du cercle visible sous la pièce.",
+              "captions": [
+                "Face de cuisson lisse et becs latéraux",
+                "Stries parallèles sous le fond"
+              ]
+            },
+            {
+              "title": "Poêle brune : motif circulaire sous le fond",
+              "body": "L’intérieur est sombre et lisse. Retournée, la pièce montre un motif circulaire contrasté, à comparer séparément de la cuve et du manche.",
+              "captions": [
+                "Motif visible au dessous",
+                "Intérieur sombre et lisse"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Vintage frying pans: tell the cooking surface from the underside",
+          "intro": "Two frying pans with smooth cooking surfaces can have very different bases. Compare both faces before deciding that two pieces share the same construction.",
+          "points": [
+            [
+              "Identify which face is shown",
+              "Ribs may be underneath rather than inside the pan. Ask for an interior photo if the listing only shows the base."
+            ],
+            [
+              "Compare texture and pattern",
+              "Parallel underside ribs and a contrasting circular pattern are different clues. Neither establishes the material or hob compatibility."
+            ]
+          ],
+          "note": "Archive examples, not available for sale.",
+          "cards": [
+            {
+              "title": "Yellow frying pan: ribs underneath",
+              "body": "The grey cooking surface is smooth, with two pouring lips interrupting the rim. Parallel ribs are confined to the circle on the underside.",
+              "captions": [
+                "Smooth cooking surface and pouring lips",
+                "Parallel ribs on the underside"
+              ]
+            },
+            {
+              "title": "Brown frying pan: patterned underside",
+              "body": "The inside is dark and smooth. Turn the pan over and a contrasting circular pattern appears, a clue to compare separately from the bowl and handle.",
+              "captions": [
+                "Pattern on the underside",
+                "Dark, smooth interior"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-frying-pans/example-1-view-1.webp",
+              "sha256": "cdd890c06af7cfd68797f6aec431330574f2a274604ca56a2be5f0f06eec638c",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/archive-frying-pans/example-1-view-2.webp",
+              "sha256": "f02b7566f392029ae896226768dc41a7ac0c42a2401a9d7fb54c7e57dd1a7155",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-frying-pans/example-2-view-1.webp",
+              "sha256": "23f3d9bfd3beee05aa60b8e3d52c0a076620a5e458eb5ad24970700e9623dd11",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/archive-frying-pans/example-2-view-2.webp",
+              "sha256": "4ca7608d02143c199705d33bd66c8c87406e675d0cbe3e232a597297172874b8",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "archive-saucepans",
+      "id": "cc-saucepan-marks-compare",
+      "copy": {
+        "fr": {
+          "title": "Casseroles anciennes : où chercher les chiffres et les marques",
+          "intro": "Un numéro peut se trouver sous le couvercle ou sous la casserole. Demandez les deux vues et une photo du dessus avant de comparer des exemplaires.",
+          "points": [
+            [
+              "Sous le couvercle",
+              "Sur l’exemplaire orange, le « 18 » est lisible à l’intérieur du couvercle. Une autre vue montre les stries sous la casserole."
+            ],
+            [
+              "Sous la casserole",
+              "Sur l’exemplaire rouge, le « 22 » est au centre d’un marquage circulaire sous le fond. Ne convertissez pas un numéro en centimètres sans mesure."
+            ],
+            [
+              "Comparer la silhouette",
+              "Une vue du dessus permet aussi de vérifier la forme du bord et de la poignée du couvercle, sans en déduire un modèle ou un designer."
+            ]
+          ],
+          "note": "Exemples d’archive, non disponibles à la vente.",
+          "cards": [
+            {
+              "title": "Casserole orange : « 18 » sous le couvercle",
+              "body": "L’inscription est visible dans le couvercle retourné. Le fond de la casserole, photographié séparément, porte des stries parallèles.",
+              "captions": [
+                "« 18 » à l’intérieur du couvercle",
+                "Stries sous le fond de la casserole"
+              ]
+            },
+            {
+              "title": "Casserole rouge : « 22 » sous le fond",
+              "body": "Le « 22 » est au centre du cercle portant « LE CREUSET » et « MADE IN FRANCE », sous le fond.",
+              "captions": [
+                "Marque circulaire au dessous"
+              ]
+            },
+            {
+              "title": "Casserole claire : bord anguleux et prise transversale",
+              "body": "La vue du dessus montre un contour anguleux et une prise sombre disposée en travers du couvercle. La forme seule n’établit pas l’attribution.",
+              "captions": [
+                "Contour et prise du couvercle vus du dessus"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Vintage saucepans: where to find numbers and marks",
+          "intro": "A number can appear inside the lid or on the base of the saucepan. Ask to see both, as well as a top view, before comparing examples.",
+          "points": [
+            [
+              "Inside the lid",
+              "On the orange example, “18” is legible inside the lid. A separate photograph shows the ribs underneath the saucepan."
+            ],
+            [
+              "On the base",
+              "On the red example, “22” sits inside a circular mark on the base. Do not treat a number as centimetres without an actual measurement."
+            ],
+            [
+              "Check the outline too",
+              "A top view also reveals the rim and the shape of the lid grip. Neither feature by itself identifies a model or designer."
+            ]
+          ],
+          "note": "Archive examples, not available for sale.",
+          "cards": [
+            {
+              "title": "Orange saucepan: “18” inside the lid",
+              "body": "The number is visible on the inverted lid. In a separate view, the base of the saucepan has parallel ribs.",
+              "captions": [
+                "“18” inside the lid",
+                "Parallel ribs on the saucepan base"
+              ]
+            },
+            {
+              "title": "Red saucepan: “22” underneath",
+              "body": "The “22” sits inside a circular “LE CREUSET” and “MADE IN FRANCE” mark on the base.",
+              "captions": [
+                "Circular mark on the underside"
+              ]
+            },
+            {
+              "title": "Pale saucepan: angular rim and crosswise grip",
+              "body": "From above, the pale outline is angular and a dark grip runs across the lid. Shape alone does not establish a maker.",
+              "captions": [
+                "Rim and lid grip from above"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-saucepans/example-1-view-1.webp",
+              "sha256": "dd7ace06e511c82980ee0d4f4ee7d2fb5bc9439ad7fb309ab5a6cce609843fc0",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/archive-saucepans/example-1-view-2.webp",
+              "sha256": "43a2f17d29e43bcce1d623938f1fda06a9ebbb3f1d930d37989c719d9f4530d8",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-saucepans/example-2-view-1.webp",
+              "sha256": "21d428537814f9530e697d8b677b70e306d17db3c12033fea57813425befc945",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-saucepans/example-3-view-1.webp",
+              "sha256": "82dc63238dee3394dab6a80edbfdfc34937dc75327a499fce897ca69458449e2",
+              "width": 349,
+              "height": 620
+            }
+          ]
+        }
+      ]
     }
   ]
 }

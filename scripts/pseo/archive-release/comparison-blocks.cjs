@@ -15,9 +15,9 @@ function loadComparisons(sourceDir,root,themes){
  const data=JSON.parse(fs.readFileSync(file,'utf8'));
  assert(keys(data,['schema','groups'])&&data.schema==='cc.archive-comparison/1'&&array(data.groups,1,20),'invalid schema');
  const ids=new Set(), served=new Set();
- const hubOwners=new Set(themes.filter(t=>!t.landing).map(t=>t.id));
+ const existingOwners=new Set(themes.map(t=>t.id));
  for(const b of data.groups){
-  assert(keys(b,['owner','id','copy','cards'])&&key(b.owner)&&key(b.id)&&b.id.startsWith('cc-')&&hubOwners.has(b.owner),'invalid archive hub owner');
+  assert(keys(b,['owner','id','copy','cards'])&&key(b.owner)&&key(b.id)&&b.id.startsWith('cc-')&&existingOwners.has(b.owner),'invalid archive comparison owner');
   assert(!out.has(b.owner)&&!ids.has(b.id),'duplicate archive comparison');ids.add(b.id);
   assert(keys(b.copy,locales)&&array(b.cards,2,6),'invalid comparison cards or locales');
   for(const [i,c] of b.cards.entries()){
@@ -61,18 +61,31 @@ function renderComparison(b,l,escape){
 function stageComparisons(root, files){
  const expected=new Map();
  const manifest=path.join(root,'archive','comparisons.json');
- const registry=fs.existsSync(manifest)?JSON.parse(fs.readFileSync(manifest,'utf8')).groups:[];
- const validated=loadComparisons(path.join(root,'archive'),root,registry.map(b=>({id:b.owner})));
+ const graph=path.join(root,'archive','relationship-graph.json');
+ const registry=fs.existsSync(manifest)&&fs.existsSync(graph)?JSON.parse(fs.readFileSync(graph,'utf8')).owners:[];
+ const validated=loadComparisons(path.join(root,'archive'),root,registry);
+ const ownerIndex=new Map(registry.map(b=>[b.id,b])), placement=new Map();
  for(const b of validated.values()){
+  const o=ownerIndex.get(b.owner);
+  const target=o.landing?'reference-'+b.owner+'.html':'index.html';
   for(const l of locales){
-   const f=files.get('/'+l+'/archive/index.html');
-   assert(f,'archive hub missing from Pages');
+   const route='/'+l+'/archive/'+target;
+   const f=files.get(route);
+   assert(f,'archive comparison owner missing from Pages');
+   if(!placement.has(route))placement.set(route,new Set());
+   placement.get(route).add(b.id);
    const body=fs.readFileSync(path.join(root,f),'utf8').split('<div role="region" class="cc-compare" id="'+b.id+'"');
    assert(body.length===2,'comparison is absent or repeated in Pages');
    const fragment=body[1].split('<!--/cc-archive-comparison-->')[0];
    assert(b.cards.every(c=>c.views.every(a=>fragment.includes('src="'+a.path+'"'))),'comparison view absent in Pages');
   }
   for(const c of b.cards)for(const a of c.views)expected.set(a.path,a.sha256);
+ }
+ for(const [url,rel] of files)if(/^\/(en|fr)\/archive\/[^/]+\.html$/.test(url)){
+  const content=fs.readFileSync(path.join(root,rel),'utf8');
+  for(const [,id] of content.matchAll(/<div role="region" class="cc-compare" id="([a-z0-9-]+)"/g)){
+   assert(placement.get(url)?.has(id),'comparison rendered outside its owner');
+  }
  }
  for(const [url,rel] of files)if(url.startsWith('/img/archive-comparisons/')){
   assert(expected.has(url)&&hash(fs.readFileSync(path.join(root,rel)))===expected.get(url),'unexpected comparison photo in Pages');

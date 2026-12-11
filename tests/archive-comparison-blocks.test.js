@@ -7,6 +7,7 @@ const root=path.join(__dirname,".."), source=path.join(root,"archive");
 const owner="le-creuset-baking-dishes", block="cc-baking-compare";
 const base="https://cookandcollect.eu";
 const input=JSON.parse(fs.readFileSync(path.join(source,"comparisons.json"),"utf8"));
+input.groups=input.groups.filter(group=>group.owner===owner);
 for(const [l,other] of [["fr","en"],["en","fr"]]){
  test(l+" comparison is rendered once on the existing hub and keeps copyright-reviewed six views",()=>{
   const text=fs.readFileSync(path.join(root,l,"archive","index.html"),"utf8");
