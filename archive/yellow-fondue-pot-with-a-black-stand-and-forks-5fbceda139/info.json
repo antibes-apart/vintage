@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group view shows a yellow pot with a side handle, a black stand and separate forks.",
+      "fr": "La vue d’ensemble montre un caquelon jaune à manche latéral, un réchaud noir et des fourchettes séparées."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Yellow fondue pot with a black stand and forks. Archive specimen, not for sale.",
+    "title": "Yellow fondue pot with a black stand and forks"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Caquelon jaune avec réchaud noir et fourchettes. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Caquelon jaune avec réchaud noir et fourchettes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow fondue pot with a black stand and forks",
+        "fr": "Caquelon jaune avec réchaud noir et fourchettes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139"
+}

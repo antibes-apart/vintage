@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The domed lid displays the Le Creuset lettering; the body has two rounded side handles.",
+      "fr": "Le couvercle bombé porte le lettrage Le Creuset ; le corps possède deux anses arrondies."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Small blue vessel with Le Creuset lid lettering. Archive specimen, not for sale.",
+    "title": "Small blue vessel with Le Creuset lid lettering"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Petit récipient bleu à couvercle marqué Le Creuset. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Petit récipient bleu à couvercle marqué Le Creuset"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Small blue vessel with Le Creuset lid lettering",
+        "fr": "Petit récipient bleu à couvercle marqué Le Creuset"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876"
+}

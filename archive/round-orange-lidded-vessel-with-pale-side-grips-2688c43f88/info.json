@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid has an integrated loop, while the two pale side grips sit below its rim.",
+      "fr": "Le couvercle porte une boucle intégrée ; les deux prises claires se trouvent sous son bord."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Round orange lidded vessel with pale side grips. Archive specimen, not for sale.",
+    "title": "Round orange lidded vessel with pale side grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Récipient rond orange à couvercle, prises latérales claires. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Récipient rond orange à couvercle, prises latérales claires"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round orange lidded vessel with pale side grips",
+        "fr": "Récipient rond orange à couvercle, prises latérales claires"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-orange-lidded-vessel-with-pale-side-grips-2688c43f88/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-orange-lidded-vessel-with-pale-side-grips-2688c43f88/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-orange-lidded-vessel-with-pale-side-grips-2688c43f88"
+}

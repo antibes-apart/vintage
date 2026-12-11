@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The same mottled appearance continues across the body and lid, with short dark side handles.",
+      "fr": "Le même aspect moucheté se prolonge sur la cuve et le couvercle, avec de courtes anses sombres."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Brown mottled lidded cocotte. Archive specimen, not for sale.",
+    "title": "Brown mottled lidded cocotte"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Cocotte brune mouchetée à couvercle. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte brune mouchetée à couvercle"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Brown mottled lidded cocotte",
+        "fr": "Cocotte brune mouchetée à couvercle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-mottled-lidded-cocotte-71881843b4/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-mottled-lidded-cocotte-71881843b4/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "brown-mottled-lidded-cocotte-71881843b4"
+}

@@ -1,5 +1,70 @@
 {
   "objects": {
+    "black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123/view-1-small.webp",
+          "sha256": "12e7d623f1b33c7a265b0f77e026d79f039defbce077dd163ba70cd93e11c4b8"
+        },
+        {
+          "path": "/img/archive-specimens/black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123/view-1.webp",
+          "sha256": "0052469455566ea310d859276ef76e2b9bc03c04e585d8768208f0519825e0e7"
+        }
+      ],
+      "record_sha256": "5dd43cbe4ac6ce19595e7b8a06cdc82f5d680586508fdee0ea4603e79a3342b6"
+    },
+    "blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355/view-1-small.webp",
+          "sha256": "3e94268e24b0073c84eb2c99ecb621308bff6ae610b394c63f9faf0d63041abe"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355/view-1.webp",
+          "sha256": "0a66880e48b6384be0e1504fdce7cab22aa385f5edea6e21e4f296f3e232a393"
+        }
+      ],
+      "record_sha256": "97a87a9c4e61288b35f43212ccf8e51573a086f816afb12917d538effa29c26c"
+    },
+    "blue-handled-cocotte-with-recessed-lid-5711f2a13d": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-handled-cocotte-with-recessed-lid-5711f2a13d/view-1-small.webp",
+          "sha256": "915d95087c4384859f63af54f471e270324a9478602f1ab8d364e849ce9348bd"
+        },
+        {
+          "path": "/img/archive-specimens/blue-handled-cocotte-with-recessed-lid-5711f2a13d/view-1.webp",
+          "sha256": "9d37d69840ce269afa44dd507fab239e5e9b211ab9f284146690b9aa73b22e5b"
+        }
+      ],
+      "record_sha256": "81af94e715978a96ebc31f82ff12f6f501bb2d0db4aaf09b2b5653c46b5c6171"
+    },
+    "brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5/view-1-small.webp",
+          "sha256": "95b1fa5746752259a77a1932fbdb3c20729524eff840837738cd95df90b241d5"
+        },
+        {
+          "path": "/img/archive-specimens/brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5/view-1.webp",
+          "sha256": "2de6fc88df452404c448afe61551fbd9b1258c4b900e88105ec81e388e67da55"
+        }
+      ],
+      "record_sha256": "52486aec43a2b3a4d7e97344a2b01c924d6f4e27a5e607310de0dde08e765a22"
+    },
+    "brown-mottled-lidded-cocotte-71881843b4": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/brown-mottled-lidded-cocotte-71881843b4/view-1-small.webp",
+          "sha256": "bec4e0eb4e041ea25aa93d5b7cec3405b0182a334286fbff4ad14763fcdf2132"
+        },
+        {
+          "path": "/img/archive-specimens/brown-mottled-lidded-cocotte-71881843b4/view-1.webp",
+          "sha256": "9a4e8b38f466d026de04effb3861b3dd0a65554f389e8e28c1c48b248b3d2e1c"
+        }
+      ],
+      "record_sha256": "db9fdcd2ef2dd153dc7d6ebbbcc7e8b85c4a35437eff3652b42071304c7cdfe0"
+    },
     "brown-rectangular-baking-dish-loop-handles": {
       "assets": [
         {
@@ -58,6 +123,40 @@
       ],
       "record_sha256": "4021d99fc7d6d4e20c5c354ef95b4ae2aef5acab6bc58581b4a6bd97c4a8b3e6"
     },
+    "elongated-pointed-oven-dish-with-pale-interior-12a1d277a2": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-1-small.webp",
+          "sha256": "e6ec9b67d29924d43ab132e4af5786f5f1b9950d707fa1b99bdd4b14379f4412"
+        },
+        {
+          "path": "/img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-1.webp",
+          "sha256": "0d3807c6e9220333f574ef3c3f1cd123b0cec4b7df440ddfbc91e59a3999cf9d"
+        },
+        {
+          "path": "/img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-2-small.webp",
+          "sha256": "af05b9302c7b204411a0be0635585d819b93b9eeee8d33ca1978e58016ea92ae"
+        },
+        {
+          "path": "/img/archive-specimens/elongated-pointed-oven-dish-with-pale-interior-12a1d277a2/view-2.webp",
+          "sha256": "de7f784f2f6429605c3dd488e51466ea6d0301689941e9f0bb7f2d16ed10e613"
+        }
+      ],
+      "record_sha256": "80782223bd0de0aa8184b5ace7118aa92d1b3ce4f166d5d511de98798fae36c4"
+    },
+    "four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3/view-1-small.webp",
+          "sha256": "1bcf42fc176288b5d0855a6d09e719a22278eb836f46d8d002e81e85c19d549e"
+        },
+        {
+          "path": "/img/archive-specimens/four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3/view-1.webp",
+          "sha256": "1f2e79a0eb08674331719c6d25a158cd5a9f7c649505a199b5529711de7412ef"
+        }
+      ],
+      "record_sha256": "1b4f5b18d2a14afc19f23fa38b6282c8e3e739e67aa8a33d89a974448251eab8"
+    },
     "gien-marked-floral-vase-curved-rim": {
       "assets": [
         {
@@ -86,6 +185,19 @@
         }
       ],
       "record_sha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38"
+    },
+    "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1-small.webp",
+          "sha256": "71c4a59828ba6f81309f255a4f70592bb5010e8d430c143f6ac383a365ea9b28"
+        },
+        {
+          "path": "/img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1.webp",
+          "sha256": "bbd1418fada8091fd2707c8b82c64471dc899c0c45d09ecc8f98ab0c6a4fe26c"
+        }
+      ],
+      "record_sha256": "9f9f5a08b921deb8a15577e2bd5cad92c3299a9547060e5869e229baaf7adaae"
     },
     "le-creuset-baking-dish-listed-ref-18-round-orange-concentric-u-469444550a": {
       "assets": [
@@ -686,6 +798,32 @@
       ],
       "record_sha256": "7df25112c44ec43bb537f51b875daa544272b1c3ae44768aa5f528ecd5cc8333"
     },
+    "narrow-rectangular-orange-brown-lidded-vessel-5372b42af1": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/narrow-rectangular-orange-brown-lidded-vessel-5372b42af1/view-1-small.webp",
+          "sha256": "ddd4718a6d0ba0a28f59abb28a75cdbae5acbf29198aa028a7105b9d357c2e2d"
+        },
+        {
+          "path": "/img/archive-specimens/narrow-rectangular-orange-brown-lidded-vessel-5372b42af1/view-1.webp",
+          "sha256": "a89fcc4ea0457095d7109c4478f51a4769aab3316617396f0ead2445c7a6cd0e"
+        }
+      ],
+      "record_sha256": "c364a9031f1aead55b63b5edf725d48deeebc273ff2bbf82d06ed86d5862ad86"
+    },
+    "orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a/view-1-small.webp",
+          "sha256": "c7ebdc88711252e1693ece020f59493379a9d020428088e64df558e883dfce3f"
+        },
+        {
+          "path": "/img/archive-specimens/orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a/view-1.webp",
+          "sha256": "3f90300be57fd14039d5ace9edbc0b4cfb330cae09144af549dbd15f78fdebe4"
+        }
+      ],
+      "record_sha256": "103badfbabeb794d9a093c7907e61a6bc822eea89d7153c6f8aa78904707c49e"
+    },
     "orange-round-ribbed-pan-twin-pouring-lips": {
       "assets": [
         {
@@ -714,6 +852,71 @@
         }
       ],
       "record_sha256": "bf3534c57507dc457bd35aba1d6dad0c0ad7c0832bdb3019b4e988c4abaad7a3"
+    },
+    "pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b/view-1-small.webp",
+          "sha256": "74e684805bce90559fc8196290150c0a0cc4f2b96b5e8717beeb76a9f79a5b26"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b/view-1.webp",
+          "sha256": "0c8ba13d9cfd108578c6b529460db6638ea721a7bd44da7d532bbc9d80e9fe41"
+        }
+      ],
+      "record_sha256": "0e01490445c044c743d77ae219e37f0ce33bdaf0b1f335d9aeb947a6cd2d5cac"
+    },
+    "pair-of-copper-toned-round-pots-with-lids-a10839223d": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-copper-toned-round-pots-with-lids-a10839223d/view-1-small.webp",
+          "sha256": "15138ecf4a127e98b9c37529f76af556a0149e99da6b0674e65e5b90cfff0dc7"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-copper-toned-round-pots-with-lids-a10839223d/view-1.webp",
+          "sha256": "5118b151d6e126bf54c903eee5c43bc1fddc400ecf5e8c7fd1f10db815e12ac3"
+        }
+      ],
+      "record_sha256": "102d9a0503a9736f74c17d08d2809c07f147b02a9390fdf01973ceeacb6b0e5d"
+    },
+    "pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e/view-1-small.webp",
+          "sha256": "b86fb694226b75d05655e35870a80eb6e8de6392d17c4673181fd865ff7514b3"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e/view-1.webp",
+          "sha256": "ca6d85d5a7e79531d60ec0c5075527146d4e9e290efa112ede7fe91c2082378c"
+        }
+      ],
+      "record_sha256": "a64e6ef0ac2546ca5f542c836cafde42e76476921b6d20a60ed751072790c5ff"
+    },
+    "pair-of-round-pale-lined-handled-baking-dishes-e0fa344e26": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-round-pale-lined-handled-baking-dishes-e0fa344e26/view-1-small.webp",
+          "sha256": "f35d58563bda39414cef3929b7b5c0a9d44f49076b24824162698a4bc6f1b16d"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-round-pale-lined-handled-baking-dishes-e0fa344e26/view-1.webp",
+          "sha256": "9032819f18780c9f32042365b3d88a5a22432a167c9eb693e5f417b10611a82a"
+        }
+      ],
+      "record_sha256": "e4824d0e9cb2165f82b089cf67c74d16fa9a74f538c5744269aeeb44c46491b5"
+    },
+    "pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9/view-1-small.webp",
+          "sha256": "3ed6533fcb15a817e1719454b33e744d478dada312e2dce8e9fc5f73a09241a6"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9/view-1.webp",
+          "sha256": "12df01dd10bf096afefe2ec4f8040003c3a30fb6b111a9e44fb252b93d9c9f8f"
+        }
+      ],
+      "record_sha256": "a05edbc92e857dc84d9232c5e85e2d39a86a810ee196d1a9d6f81039e47b559b"
     },
     "pommery-blue-bucket-gold-vine-pattern": {
       "assets": [
@@ -780,6 +983,19 @@
         }
       ],
       "record_sha256": "535148a1241a045c8d5a07b7168b1571a041623a027d9f40f977685c971f0157"
+    },
+    "red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34/view-1-small.webp",
+          "sha256": "1b448f99f4c37982a81287040e77117583dde3f2b99450eb27ef1b2c924ecdc8"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34/view-1.webp",
+          "sha256": "ca1b5dbe8f896374aafcacbb05c3ca63d1aa3598ab808bb72bb41fa672c822de"
+        }
+      ],
+      "record_sha256": "1ac5f4771b0a5b6e3d9c0d74dbe1f0f643c91a6c223c57d435136ba450a7227e"
     },
     "red-round-frying-pan-wooden-handle": {
       "assets": [
@@ -855,6 +1071,123 @@
       ],
       "record_sha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85"
     },
+    "round-orange-lidded-vessel-with-pale-side-grips-2688c43f88": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-orange-lidded-vessel-with-pale-side-grips-2688c43f88/view-1-small.webp",
+          "sha256": "550f72fbe9c43e731433920710ef32fe10500cdef148a4121ea0b0d6082b06f2"
+        },
+        {
+          "path": "/img/archive-specimens/round-orange-lidded-vessel-with-pale-side-grips-2688c43f88/view-1.webp",
+          "sha256": "48969002f48887b92d229562077bdcdd248d8028d699ab002cda354147ac4b4e"
+        }
+      ],
+      "record_sha256": "364c37ac1a4666b1c697e347680122b66818b24a3c1f5945fcea457a4c98892b"
+    },
+    "round-plate-with-dense-multicoloured-floral-decoration-e4c9408730": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-plate-with-dense-multicoloured-floral-decoration-e4c9408730/view-1-small.webp",
+          "sha256": "26b924e94baab264e8114053d39934fd06b50439e13533a104b113c574fe13e6"
+        },
+        {
+          "path": "/img/archive-specimens/round-plate-with-dense-multicoloured-floral-decoration-e4c9408730/view-1.webp",
+          "sha256": "ec9e042271a874eb0ada7dd84c78963aaefbf311136afe2ac52c6cb2b5c7638a"
+        }
+      ],
+      "record_sha256": "24a90018b18fd7118b49e37bcbd4edf8f33de0517724a77a2df26ce76a3700bf"
+    },
+    "shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e/view-1-small.webp",
+          "sha256": "700171ebca194f93d3210f48de067bb3b85a9711fc97cb4a6349f9a754643d00"
+        },
+        {
+          "path": "/img/archive-specimens/shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e/view-1.webp",
+          "sha256": "7db445d3d09d0997b1bdcbf9d184961f269e0af8d075b5b71328567fb01f44eb"
+        }
+      ],
+      "record_sha256": "1191518d0c331fa303890773ff6783329b64159b1a13b53496c588f46e5d0c58"
+    },
+    "shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c/view-1-small.webp",
+          "sha256": "f84360f3cb198ed99d671df005dedec0d5013fcd6a08e1a73f59b5a320d5aae4"
+        },
+        {
+          "path": "/img/archive-specimens/shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c/view-1.webp",
+          "sha256": "dfb3e5d79723c6d9ace01d98e47d5c7b8992d0ec0b6e6b12ed3c13b68c1cf786"
+        }
+      ],
+      "record_sha256": "5af3f4eafeb9a58dddd09eafdc1ca218cedb1cd352d3e7f43a1fdad5228594fa"
+    },
+    "small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1-small.webp",
+          "sha256": "461c56bc64d89032e4835205f16840361d9ab53da051bb1efbb7c0ef5efe1ec9"
+        },
+        {
+          "path": "/img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1.webp",
+          "sha256": "3430ee032669d40305e7ac5bf0ce2ff98b3d88baa4b7e1a0bc98242fbc4a21ff"
+        }
+      ],
+      "record_sha256": "415d6dab02afb11650afb25b79642e5ae1a52cd4784cc7e828fff0a4cefcac99"
+    },
+    "tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87/view-1-small.webp",
+          "sha256": "7ad5e126f237ca7ae4d79c0eface0d60df908ff329ce6b4b975bea001773e0da"
+        },
+        {
+          "path": "/img/archive-specimens/tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87/view-1.webp",
+          "sha256": "76797853b4d1459489ace2def16060343b703218ff331c72919cc1955272e689"
+        }
+      ],
+      "record_sha256": "34fe015fd7f65b7bfd112114a5822bbdf14ad947497fa97c865dc545f20f0198"
+    },
+    "three-amber-coloured-saucepans-with-wood-toned-grips-57487a28e6": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/three-amber-coloured-saucepans-with-wood-toned-grips-57487a28e6/view-1-small.webp",
+          "sha256": "65e30031a0b93cd565787ce5240a12c4b8dd3b5e7979cffa55bd957242a1053e"
+        },
+        {
+          "path": "/img/archive-specimens/three-amber-coloured-saucepans-with-wood-toned-grips-57487a28e6/view-1.webp",
+          "sha256": "7672aaa23f87d51f7d4860afaa877dcdf9e3af014bc2523abbe6a67ca9489a6e"
+        }
+      ],
+      "record_sha256": "ae34352f9d0192a71883d4cad1683a2f255bfdf9cefaa27cd39d9d55807dd021"
+    },
+    "three-light-interior-pans-with-long-dark-handles-dc2e4379a4": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/three-light-interior-pans-with-long-dark-handles-dc2e4379a4/view-1-small.webp",
+          "sha256": "f20d9a5dc2535b941e9b6b59da39a07532bba66eddadbafb61682752003f228b"
+        },
+        {
+          "path": "/img/archive-specimens/three-light-interior-pans-with-long-dark-handles-dc2e4379a4/view-1.webp",
+          "sha256": "8505368b15a60de9a7816e0a45c78eec7cbf352cd66b42b3e7a5634208496fd8"
+        }
+      ],
+      "record_sha256": "39cbfed947fc02455974e2a6f3852dabb262a5404e92096f1d288ce2b0500995"
+    },
+    "two-tone-cream-and-amber-cocotte-6abb31c519": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/two-tone-cream-and-amber-cocotte-6abb31c519/view-1-small.webp",
+          "sha256": "04357f5fe34dd4c0a1f081481dbcd7687230ddc44d45c3f305872b5530c28df4"
+        },
+        {
+          "path": "/img/archive-specimens/two-tone-cream-and-amber-cocotte-6abb31c519/view-1.webp",
+          "sha256": "2f44602d70897f35401ca5c2bc6171e779f02f74fb976a93d9fbbd8dec4b2836"
+        }
+      ],
+      "record_sha256": "efd1d8154844ef8b27a2ecd4247d9704584cce3e6d225c94256783ff544af4e2"
+    },
     "veuve-clicquot-ponsardin-bucket-shield-ring-handles": {
       "assets": [
         {
@@ -891,6 +1224,19 @@
         }
       ],
       "record_sha256": "9829f41cccfb01041b61e5e7feb76791c68ed66bc513d272e236b4a91abc5e1f"
+    },
+    "yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139/view-1-small.webp",
+          "sha256": "f88d8ddf48188f549e209ca146efce9c961b82afaea27efe4e8a3d42f2292adc"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139/view-1.webp",
+          "sha256": "f2c62a5e131be789d1278cc56545af3a4b06f11715ac17ada390273a2ad16dc5"
+        }
+      ],
+      "record_sha256": "15524dce7c6816d9981b6d78456f2ab25fcc7ff9876f0bc5ad206b2fe0d707d3"
     }
   },
   "schema": "cc.archive-public-release/1"

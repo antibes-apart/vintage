@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The floral decoration covers most of the visible face and stops at a narrow rim; no maker is assigned.",
+      "fr": "Le décor floral couvre la majeure partie de la face visible et s’arrête à un bord étroit ; aucun fabricant n’est attribué."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Round plate with dense multicoloured floral decoration. Archive specimen, not for sale.",
+    "title": "Round plate with dense multicoloured floral decoration"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Assiette ronde à décor floral multicolore dense. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Assiette ronde à décor floral multicolore dense"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round plate with dense multicoloured floral decoration",
+        "fr": "Assiette ronde à décor floral multicolore dense"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-plate-with-dense-multicoloured-floral-decoration-e4c9408730/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-plate-with-dense-multicoloured-floral-decoration-e4c9408730/view-1-small.webp",
+        "width": 189
+      },
+      "width": 377
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-plate-with-dense-multicoloured-floral-decoration-e4c9408730"
+}

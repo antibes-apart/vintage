@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The vessel has a straight long handle, a dark lid knob and a visibly lighter rim around the lid.",
+      "fr": "La casserole possède un long manche droit, un bouton de couvercle sombre et un pourtour plus clair."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Grey lidded saucepan with a straight handle. Archive specimen, not for sale.",
+    "title": "Grey lidded saucepan with a straight handle"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Casserole grise à couvercle et manche droit. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Casserole grise à couvercle et manche droit"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Grey lidded saucepan with a straight handle",
+        "fr": "Casserole grise à couvercle et manche droit"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b"
+}

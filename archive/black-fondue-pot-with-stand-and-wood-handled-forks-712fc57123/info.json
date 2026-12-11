@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photograph shows the small lidded pot, its stand and several separate forks; no assertion of factory completeness is made.",
+      "fr": "La photo montre le petit récipient à couvercle, son support et plusieurs fourchettes séparées ; elle ne permet pas d’affirmer que le service d’origine est complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Black fondue pot with stand and wood-handled forks. Archive specimen, not for sale.",
+    "title": "Black fondue pot with stand and wood-handled forks"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Caquelon noir avec support et fourchettes à manche en bois. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Caquelon noir avec support et fourchettes à manche en bois"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Black fondue pot with stand and wood-handled forks",
+        "fr": "Caquelon noir avec support et fourchettes à manche en bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123"
+}
