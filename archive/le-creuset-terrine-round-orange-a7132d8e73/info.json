@@ -1,0 +1,66 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: round exterior with opposed pale handles; orange lid and body.",
+      "fr": "Visible sur les photographies retenues : extérieur rond et poignées claires opposées ; couvercle et cuve orange."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Terrines",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset terrine · round · orange. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset terrine · round · orange — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset terrine · round · orange"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Terrine Le Creuset · rond · orange. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Terrine Le Creuset · rond · orange : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Terrine Le Creuset · rond · orange"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset terrine · round · orange",
+        "fr": "Vue d’archive : Terrine Le Creuset · rond · orange"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-terrine-round-orange-a7132d8e73/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-terrine-round-orange-a7132d8e73/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset terrine · round · orange",
+        "fr": "Autre vue : Terrine Le Creuset · rond · orange"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-terrine-round-orange-a7132d8e73/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-terrine-round-orange-a7132d8e73/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-terrine-round-orange-a7132d8e73"
+}

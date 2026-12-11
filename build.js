@@ -1377,7 +1377,7 @@ function renderShopPage(cat, code) {
     <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
-    </div>${archiveSection}${archiveSlot}
+    </div>${archiveSection}${archiveSlot}${cat.permanent ? '<!--shop-archive-themes--><!--/shop-archive-themes-->' : ''}
 ${moreLinks.length ? `    <section class="shop-more">
       <h2>${escapeHtml(strings.shopMoreHeading)}</h2>
       <p>

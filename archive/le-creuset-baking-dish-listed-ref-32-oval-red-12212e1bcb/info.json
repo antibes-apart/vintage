@@ -1,0 +1,74 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: oval red body with side grips; wide rim and matte-looking underside.",
+      "fr": "Visible sur les photographies retenues : corps ovale rouge avec prises latérales ; large bord et dessous d’aspect mat."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Reference in the archive listing: 32 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 32 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset baking dish · listed ref. 32 · oval · red. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset baking dish · listed ref. 32 · oval · red — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset baking dish · listed ref. 32 · oval · red"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset baking dish · listed ref. 32 · oval · red",
+        "fr": "Vue d’archive : Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset baking dish · listed ref. 32 · oval · red",
+        "fr": "Autre vue : Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb"
+}

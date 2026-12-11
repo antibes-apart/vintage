@@ -172,6 +172,40 @@ function loadObjects(sourceDir) {
     });
 }
 
+// This is an approved-output projection, never a raw archive input.
+function loadThemes(sourceDir, all, linked) {
+  const file = path.join(sourceDir, 'thematic-groups.json');
+  if (!fs.existsSync(file)) return [];
+  const input = JSON.parse(fs.readFileSync(file, 'utf8'));
+  onlyKeys(input, 'archive themes', ['version', 'groups']);
+  if (input.version !== 1) fail('archive themes', 'unsupported version');
+  list(input.groups, 'archive themes', 0, 100);
+  const known = new Map(all.map(o => [o.slug, o]));
+  const ids = new Set(BRANDS);
+  return input.groups.map(g => {
+    onlyKeys(g, 'theme', ['id', 'brand', 'category', 'titles', 'memberSlugs']);
+    if (typeof g.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.id) ||
+        g.id.length > 80 || ids.has(g.id)) fail('theme.id', 'invalid or conflicting anchor');
+    ids.add(g.id);
+    if (!BRANDS.includes(g.brand) || !CATEGORIES.includes(g.category)) fail(g.id, 'unknown taxonomy');
+    bilingual(g.titles, g.id + '.titles', 120);
+    list(g.memberSlugs, g.id + '.memberSlugs', 1, all.length);
+    if (new Set(g.memberSlugs).size !== g.memberSlugs.length) fail(g.id, 'duplicate member');
+    const objects = [...g.memberSlugs].sort().map(slug => {
+      const o = known.get(slug);
+      if (!o || o.shop_item || linked.has(slug) || o.brand !== g.brand || o.category !== g.category)
+        fail(g.id, 'member is not an eligible independent archive specimen: ' + slug);
+      return o;
+    });
+    return {...g, objects};
+  }).sort((a, b) => a.id.localeCompare(b.id, 'en'));
+}
+
+function archiveOnly(lang) {
+  return lang === 'fr' ? 'Pièces d’archive, non disponibles à la vente.' :
+    'Archive examples, not available for sale.';
+}
+
 /* ─── Rendering helpers ─── */
 
 // Data from info.json is escaped, including braces, so it can never be read as a {{template}} token.
@@ -394,6 +428,8 @@ function objectPage(object, lang, ctx) {
   const champagne = isPromoted(object) && object.category === 'Ice Buckets';
   const fallback = isPromoted(object) ? `
         <p class="archive-guide-link"><a href="../index.html">${s.archiveAvailableAll}</a></p>` : '';
+  const themeLinks = (ctx.themes || []).filter(g => g.memberSlugs.includes(object.slug)).map(g =>
+    `<p class="archive-guide-link"><a href="./#${g.id}">${esc(g.titles[lang.code])}</a></p>`).join('');
   const guideLink = champagne ? `
         <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/vintage-french-champagne-buckets.html">${lang.code === 'fr' ? 'Guide des seaux à champagne' : 'Champagne bucket guide'}</a></p>` : guide ? `
         <p class="archive-guide-link">${s.archiveRelatedGuide} <a href="../guides/${guide.file}">${s[guide.label]}</a></p>` : fallback;
@@ -435,7 +471,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-eyebrow">${s.archiveEyebrow}</p>
         <h1 class="item-title">${esc(t.title)}</h1>
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
-        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${guideLink}
+        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}
       </div>
     </div>${identification}${dimensions}
     <section class="archive-section">
@@ -499,7 +535,14 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     <ul class="archive-group-links">${groups.map(g => `
       <li><a href="#${g.brand}">${s[BRAND_LABEL[g.brand]]}</a></li>`).join('')}
-    </ul>${groups.map(g => `
+      ${ctx.themes.map(g => `<li><a href="#${g.id}">${esc(g.titles[lang.code])}</a></li>`).join('')}
+    </ul>${ctx.themes.map(g => `
+    <section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
+      <h2 id="archive-group-${g.id}">${esc(g.titles[lang.code])}</h2>
+      <p>${archiveOnly(lang.code)}</p>
+      <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
+      </div>
+    </section>`).join('')}${groups.map(g => `
     <section class="archive-group" id="${g.brand}" aria-labelledby="archive-group-${g.brand}">
       <h2 id="archive-group-${g.brand}">${s[BRAND_LABEL[g.brand]]}</h2>
       <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
@@ -543,7 +586,7 @@ function updateRobots(outRoot, publish) {
 }
 
 // Complete empty editorial shop pages only with archive pages written by this build.
-function updateShopArchiveLinks(outRoot, objects) {
+function updateShopArchiveLinks(outRoot, objects, themes = []) {
   const collections = {
     'vintage-cousances': object => object.brand === 'cousances',
     'vintage-le-creuset': object => object.brand === 'le-creuset'
@@ -554,13 +597,19 @@ function updateShopArchiveLinks(outRoot, objects) {
       const page = path.join(outRoot, lang.code, 'shop', slug + '.html');
       if (!fs.existsSync(page)) continue;
       const html = fs.readFileSync(page, 'utf8');
-      if (!html.includes('<!--shop-archive-->')) continue;
+      if (!html.includes('<!--shop-archive-->') && !html.includes('<!--shop-archive-themes-->')) continue;
       const links = objects.filter(matches).slice(0, 3).map(object =>
         `<li><a href="../archive/${object.slug}.html">${esc(object[lang.code].title)}</a></li>`);
       const section = links.length
         ? `<section class="shop-more"><h2>${esc(strings.shopArchiveExamples)}</h2><ul>${links.join('')}</ul></section>` : '';
-      const updated = html.replace(/<!--shop-archive-->[\s\S]*?<!--\/shop-archive-->/,
+      let updated = html.replace(/<!--shop-archive-->[\s\S]*?<!--\/shop-archive-->/,
         () => `<!--shop-archive-->${section}<!--/shop-archive-->`);
+      const familyLinks = themes.filter(g => slug === 'vintage-' + g.brand).map(g =>
+        `<li><a href="../archive/#${g.id}">${esc(g.titles[lang.code])} <span class="shop-count">(${g.objects.length})</span></a></li>`);
+      const familySection = familyLinks.length ?
+        `<section class="shop-more"><h2>${esc(strings.shopArchiveExamples)}</h2><p>${archiveOnly(lang.code)}</p><ul>${familyLinks.join('')}</ul></section>` : '';
+      updated = updated.replace(/<!--shop-archive-themes-->[\s\S]*?<!--\/shop-archive-themes-->/,
+        () => `<!--shop-archive-themes-->${familySection}<!--/shop-archive-themes-->`);
       if (updated !== html) fs.writeFileSync(page, updated);
     }
   }
@@ -586,6 +635,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     else console.warn(`archive/${object.slug}: shop item "${object.shop_item}" not found; it gets its own archive page.`);
   }
   const withPage = all.filter(object => !linked.has(object.slug));
+  const themes = loadThemes(sourceDir, all, linked);
 
   for (const lang of LANGS) fs.rmSync(path.join(outRoot, lang.code, 'archive'), {recursive: true, force: true});
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
@@ -604,7 +654,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);
   };
   const ctx = {
-    objects: all, linked, forSale, imageBase, similarFor,
+    objects: all, linked, forSale, imageBase, similarFor, themes,
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
 
@@ -615,7 +665,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     fs.writeFileSync(path.join(dir, 'index.html'), hubPage(lang, langCtx));
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
-  updateShopArchiveLinks(outRoot, withPage);
+  updateShopArchiveLinks(outRoot, withPage, themes);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};

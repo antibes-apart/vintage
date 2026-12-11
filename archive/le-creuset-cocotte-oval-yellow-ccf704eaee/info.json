@@ -1,0 +1,66 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: oval outline with opposed side handles; yellow exterior and dark lid knob.",
+      "fr": "Visible sur les photographies retenues : contour ovale et poignées opposées ; extérieur jaune et bouton de couvercle sombre."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Cocottes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset cocotte · oval · yellow. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset cocotte · oval · yellow — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset cocotte · oval · yellow"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Cocotte Le Creuset · ovale · jaune. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Cocotte Le Creuset · ovale · jaune : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Cocotte Le Creuset · ovale · jaune"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset cocotte · oval · yellow",
+        "fr": "Vue d’archive : Cocotte Le Creuset · ovale · jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-cocotte-oval-yellow-ccf704eaee/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-cocotte-oval-yellow-ccf704eaee/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset cocotte · oval · yellow",
+        "fr": "Autre vue : Cocotte Le Creuset · ovale · jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-cocotte-oval-yellow-ccf704eaee/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-cocotte-oval-yellow-ccf704eaee/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-cocotte-oval-yellow-ccf704eaee"
+}

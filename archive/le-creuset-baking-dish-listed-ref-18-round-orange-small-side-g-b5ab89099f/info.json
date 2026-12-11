@@ -1,0 +1,78 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: round profile with small side grips; orange underside and pale interior.",
+      "fr": "Visible sur les photographies retenues : profil rond et petites prises latérales ; dessous orange et intérieur clair."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "The archive describes a rectangular shape.",
+      "fr": "La fiche décrit une forme rectangulaire."
+    },
+    {
+      "en": "Reference in the archive listing: 18 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 18 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset baking dish · listed ref. 18 · round · orange · small side grips. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset baking dish · listed ref. 18 · round · orange · small side grips — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset baking dish · listed ref. 18 · round · orange · small side grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Plat à four Le Creuset · réf. indiquée 18 · rond · orange · petites prises latérales. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Plat à four Le Creuset · réf. indiquée 18 · rond · orange · petites prises latérales : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Plat à four Le Creuset · réf. indiquée 18 · rond · orange · petites prises latérales"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset baking dish · listed ref. 18 · round · orange · small side grips",
+        "fr": "Vue d’archive : Plat à four Le Creuset · réf. indiquée 18 · rond · orange · petites prises latérales"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset baking dish · listed ref. 18 · round · orange · small side grips",
+        "fr": "Autre vue : Plat à four Le Creuset · réf. indiquée 18 · rond · orange · petites prises latérales"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f"
+}

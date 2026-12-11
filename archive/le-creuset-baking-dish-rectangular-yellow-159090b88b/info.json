@@ -1,0 +1,70 @@
+{
+  "archive_findings": [
+    {
+      "en": "Visible in the selected photographs: four-sided body with broad end grips; pale yellow outside and light interior.",
+      "fr": "Visible sur les photographies retenues : corps à quatre côtés avec larges prises aux extrémités ; extérieur jaune pâle et intérieur clair."
+    },
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-10",
+  "date_published": "2026-12-10",
+  "dimensions": [],
+  "en": {
+    "condition": "The images document the piece at the time of photography; no current condition or suitability claim is made.",
+    "intro": [
+      "Le Creuset baking dish · rectangular · yellow. Compare the photographed shape and recorded details with your piece."
+    ],
+    "meta_description": "Le Creuset baking dish · rectangular · yellow — photographed archive specimen with documented features. Not for sale.",
+    "title": "Le Creuset baking dish · rectangular · yellow"
+  },
+  "fr": {
+    "condition": "Les photographies documentent la pièce au moment de la prise de vue ; elles ne certifient ni son état actuel ni son aptitude à l’usage.",
+    "intro": [
+      "Plat à four Le Creuset · rectangulaire · jaune. Comparez les vues et les caractéristiques indiquées avec votre pièce."
+    ],
+    "meta_description": "Plat à four Le Creuset · rectangulaire · jaune : exemplaire d’archive photographié, non disponible à la vente.",
+    "title": "Plat à four Le Creuset · rectangulaire · jaune"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset baking dish · rectangular · yellow",
+        "fr": "Vue d’archive : Plat à four Le Creuset · rectangulaire · jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-baking-dish-rectangular-yellow-159090b88b/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-baking-dish-rectangular-yellow-159090b88b/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Additional view: Le Creuset baking dish · rectangular · yellow",
+        "fr": "Autre vue : Plat à four Le Creuset · rectangulaire · jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-baking-dish-rectangular-yellow-159090b88b/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-baking-dish-rectangular-yellow-159090b88b/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-baking-dish-rectangular-yellow-159090b88b"
+}
