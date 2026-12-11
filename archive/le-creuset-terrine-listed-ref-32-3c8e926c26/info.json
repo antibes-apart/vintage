@@ -1,0 +1,56 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Reference in the archive listing: 32 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 32 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Terrines",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Le Creuset terrine · listed ref. 32. Photographed archive specimen; not for sale.",
+    "title": "Le Creuset terrine · listed ref. 32"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Terrine Le Creuset · réf. indiquée 32. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Terrine Le Creuset · réf. indiquée 32"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset terrine · listed ref. 32",
+        "fr": "Vue d’archive : Terrine Le Creuset · réf. indiquée 32"
+      },
+      "height": 814,
+      "key": "img/archive-specimens/le-creuset-terrine-listed-ref-32-3c8e926c26/view-1.webp",
+      "small": {
+        "height": 407,
+        "key": "img/archive-specimens/le-creuset-terrine-listed-ref-32-3c8e926c26/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-terrine-listed-ref-32-3c8e926c26"
+}

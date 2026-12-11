@@ -1,0 +1,56 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Reference in the archive listing: 26 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 26 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Cocotte · listed ref. 26. Photographed archive specimen; not for sale.",
+    "title": "Cocotte · listed ref. 26"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Cocotte · réf. indiquée 26. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte · réf. indiquée 26"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Cocotte · listed ref. 26",
+        "fr": "Vue d’archive : Cocotte · réf. indiquée 26"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cocotte-listed-ref-26-6b442cb021/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cocotte-listed-ref-26-6b442cb021/view-1-small.webp",
+        "width": 363
+      },
+      "width": 726
+    }
+  ],
+  "schema_version": "1",
+  "slug": "cocotte-listed-ref-26-6b442cb021"
+}

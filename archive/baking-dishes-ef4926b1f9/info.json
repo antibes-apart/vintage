@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The archive documents the pieces together; no maker or material is assumed for each component.",
+      "fr": "Les pièces sont documentées ensemble ; aucune marque ni matière n’est attribuée à chaque élément."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Baking dishes. Photographed archive specimen; not for sale.",
+    "title": "Baking dishes"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Plats à four. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plats à four"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Baking dishes",
+        "fr": "Vue d’archive : Plats à four"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/baking-dishes-ef4926b1f9/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/baking-dishes-ef4926b1f9/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "baking-dishes-ef4926b1f9"
+}

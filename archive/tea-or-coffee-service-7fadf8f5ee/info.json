@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The archive documents the pieces together; no maker or material is assumed for each component.",
+      "fr": "Les pièces sont documentées ensemble ; aucune marque ni matière n’est attribuée à chaque élément."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Tea or coffee service. Photographed archive specimen; not for sale.",
+    "title": "Tea or coffee service"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Service à thé ou à café. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Service à thé ou à café"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Tea or coffee service",
+        "fr": "Vue d’archive : Service à thé ou à café"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tea-or-coffee-service-7fadf8f5ee/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tea-or-coffee-service-7fadf8f5ee/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "tea-or-coffee-service-7fadf8f5ee"
+}

@@ -1,0 +1,52 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Reference in the archive listing: 5 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 5 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Frying pan · listed ref. 5. Photographed archive specimen; not for sale.",
+    "title": "Frying pan · listed ref. 5"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Poêle · réf. indiquée 5. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle · réf. indiquée 5"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Frying pan · listed ref. 5",
+        "fr": "Vue d’archive : Poêle · réf. indiquée 5"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/frying-pan-listed-ref-5-34a06b3cbf/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/frying-pan-listed-ref-5-34a06b3cbf/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "frying-pan-listed-ref-5-34a06b3cbf"
+}

@@ -1,23 +1,676 @@
 {
+  "owners": [
+    {
+      "id": "le-creuset-baking-dishes",
+      "match": {
+        "category": "Baking & Serving Dishes",
+        "editorialBucket": "le-creuset"
+      },
+      "min": 2,
+      "titles": {
+        "en": "Le Creuset baking dishes in the archive",
+        "fr": "Plats à four Le Creuset dans les archives"
+      }
+    },
+    {
+      "id": "archive-cocottes",
+      "match": {
+        "category": "Cocottes"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived cocottes and Dutch ovens",
+        "fr": "Cocottes en archives"
+      }
+    },
+    {
+      "id": "archive-saucepans",
+      "match": {
+        "category": "Saucepans & Casseroles"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived saucepans and sets",
+        "fr": "Casseroles et ensembles en archives"
+      }
+    },
+    {
+      "id": "archive-frying-pans",
+      "match": {
+        "category": "Skillets & Pans"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived skillets and frying pans",
+        "fr": "Poêles en archives"
+      }
+    },
+    {
+      "id": "archive-fondue-sets",
+      "match": {
+        "category": "Fondues"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived fondue pieces and sets",
+        "fr": "Pièces et ensembles à fondue en archives"
+      }
+    },
+    {
+      "guides": {
+        "en": "vintage-french-champagne-buckets.html",
+        "fr": "vintage-french-champagne-buckets.html"
+      },
+      "id": "archive-champagne-buckets",
+      "match": {
+        "category": "Ice Buckets",
+        "edges": [
+          {
+            "any": [
+              "moet-chandon",
+              "pommery",
+              "veuve-clicquot"
+            ],
+            "kind": "champagne-house"
+          }
+        ]
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived Champagne buckets with documented house marks",
+        "fr": "Seaux à champagne d’archive aux marques documentées"
+      }
+    },
+    {
+      "id": "vintage-grill-plates-and-pans",
+      "landing": {
+        "compare": {
+          "en": "Distinguish a ridged plate from a deeper pan or a separate wire rack. Look at how the handle is attached, whether the rim has pouring lips and how the ribs run. Shape alone does not establish a maker, a heat source or compatibility.",
+          "fr": "Distinguez une plaque striée, une poêle à rebord et une grille amovible. Observez la fixation des poignées, les becs verseurs et le sens des stries. La forme seule ne prouve ni le fabricant, ni le mode de chauffe, ni la compatibilité."
+        },
+        "scope": {
+          "en": "Compare documented vintage grill plates and pans by their cooking surfaces, handles and pouring edges, with photographs of actual examples.",
+          "fr": "Comparez des plaques et poêles à griller vintage documentées : surfaces de cuisson, poignées et becs verseurs, avec photos des pièces."
+        }
+      },
+      "match": {
+        "category": "Grill Pans"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Vintage grill plates and pans: plates, ridges and handles",
+        "fr": "Grils de cuisson vintage : plaques, stries et poignées"
+      }
+    },
+    {
+      "id": "vintage-table-food-warmers",
+      "landing": {
+        "compare": {
+          "en": "Compare a slatted top with a pierced rim or a scrollwork support. Look for an opening in the base and check where a dish would rest. An opening or decorative pattern does not establish how a particular piece should be heated or whether it is safe to use.",
+          "fr": "Comparez un dessus à barres, un rebord perforé et un support à volutes. Repérez l’ouverture de la base et la surface sur laquelle reposerait un plat. L’ajourage ou le décor ne suffit pas à déterminer le mode de chauffe ni l’aptitude à l’usage."
+        },
+        "scope": {
+          "en": "Compare documented vintage table food warmers by their open supports, feet and rims, with pictures showing how the pieces differ.",
+          "fr": "Comparez des chauffe-plats de table vintage documentés : supports ajourés, pieds et rebords, avec photos des différences entre les pièces."
+        }
+      },
+      "match": {
+        "category": "Tea Light Holders"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Vintage table food warmers: open tops, feet and rims",
+        "fr": "Chauffe-plats de table vintage : dessus ajourés, pieds et rebords"
+      }
+    }
+  ],
   "schema": "CC-ARCHIVE-GRAPH/1",
   "typedEdges": [
-    {"specimen":"nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad","kind":"model-reference","value":"automijoteur","basis":"public-specimen-description-scoped"},
-    {"specimen":"nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad","kind":"shape","value":"oval","basis":"public-specimen-description-scoped"},
-    {"specimen":"rectangular-grill-plate-diagonal-ribs","kind":"shape","value":"rectangular","basis":"public-specimen-description-scoped"},
-    {"specimen":"brown-rectangular-baking-dish-loop-handles","kind":"shape","value":"rectangular","basis":"public-specimen-description-scoped"},
-    {"specimen":"orange-round-ribbed-pan-twin-pouring-lips","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
-    {"specimen":"red-round-frying-pan-wooden-handle","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
-    {"specimen":"round-chartreuse-cocotte-flat-ended-handles","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
-    {"specimen":"moet-black-cartouche-bucket-ring-handles","kind":"champagne-house","value":"moet-chandon","basis":"public-specimen-description-scoped"},
-    {"specimen":"pommery-blue-bucket-gold-vine-pattern","kind":"champagne-house","value":"pommery","basis":"public-specimen-description-scoped"},
-    {"specimen":"veuve-clicquot-ponsardin-bucket-shield-ring-handles","kind":"champagne-house","value":"veuve-clicquot","basis":"public-specimen-description-scoped"}
-  ],
-  "owners": [
-    {"id":"le-creuset-baking-dishes","titles":{"en":"Le Creuset baking dishes in the archive","fr":"Plats à four Le Creuset dans les archives"},"match":{"category":"Baking & Serving Dishes","editorialBucket":"le-creuset"},"min":2},
-    {"id":"archive-cocottes","titles":{"en":"Archived cocottes and Dutch ovens","fr":"Cocottes en archives"},"match":{"category":"Cocottes"},"min":3},
-    {"id":"archive-saucepans","titles":{"en":"Archived saucepans and sets","fr":"Casseroles et ensembles en archives"},"match":{"category":"Saucepans & Casseroles"},"min":3},
-    {"id":"archive-frying-pans","titles":{"en":"Archived skillets and frying pans","fr":"Poêles en archives"},"match":{"category":"Skillets & Pans"},"min":3},
-    {"id":"archive-fondue-sets","titles":{"en":"Archived fondue pieces and sets","fr":"Pièces et ensembles à fondue en archives"},"match":{"category":"Fondues"},"min":3},
-    {"id":"archive-champagne-buckets","titles":{"en":"Archived Champagne buckets with documented house marks","fr":"Seaux à champagne d’archive aux marques documentées"},"match":{"category":"Ice Buckets","edges":[{"kind":"champagne-house","any":["moet-chandon","pommery","veuve-clicquot"]}]},"min":3,"guides":{"en":"vintage-french-champagne-buckets.html","fr":"vintage-french-champagne-buckets.html"}}
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "model-reference",
+      "specimen": "nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad",
+      "value": "automijoteur"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "rectangular-grill-plate-diagonal-ribs",
+      "value": "rectangular"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "brown-rectangular-baking-dish-loop-handles",
+      "value": "rectangular"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "orange-round-ribbed-pan-twin-pouring-lips",
+      "value": "round"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "red-round-frying-pan-wooden-handle",
+      "value": "round"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "round-chartreuse-cocotte-flat-ended-handles",
+      "value": "round"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "champagne-house",
+      "specimen": "moet-black-cartouche-bucket-ring-handles",
+      "value": "moet-chandon"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "champagne-house",
+      "specimen": "pommery-blue-bucket-gold-vine-pattern",
+      "value": "pommery"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "champagne-house",
+      "specimen": "veuve-clicquot-ponsardin-bucket-shield-ring-handles",
+      "value": "veuve-clicquot"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "saucepan-yellow-7037dce7e0",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "saucepan-yellow-7037dce7e0",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "saucepan-yellow-7037dce7e0",
+      "value": "yellow"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "frying-pan-listed-ref-5-34a06b3cbf",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "frying-pan-listed-ref-3-fa4d7db6e9",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "frying-pan-listed-ref-4-8223fcea2a",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-saucepan-listed-ref-14-a659392054",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-saucepan-listed-ref-14-a659392054",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-terrine-listed-ref-18-dd919fb1b9",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-terrine-listed-ref-18-dd919fb1b9",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-terrine-listed-ref-28-416da33d75",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-terrine-listed-ref-28-416da33d75",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-terrine-listed-ref-32-3c8e926c26",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-terrine-listed-ref-32-3c8e926c26",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-frying-pan-listed-ref-23-f09f014217",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-frying-pan-listed-ref-20-18d9c5f1a9",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-terrine-oval-d66e2026c5",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "le-creuset-terrine-oval-d66e2026c5",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-grill-plate-listed-ref-33-0026e9feb7",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "le-creuset-kettle-or-teapot-orange-cd7bd1d439",
+      "value": "orange"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-yellow-listed-ref-45-de3efa9f23",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-yellow-listed-ref-45-de3efa9f23",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "cocotte-yellow-listed-ref-45-de3efa9f23",
+      "value": "yellow"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-yellow-listed-ref-55-b158d0ee20",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-yellow-listed-ref-55-b158d0ee20",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "cocotte-yellow-listed-ref-55-b158d0ee20",
+      "value": "yellow"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-oval-orange-626310e2cb",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "cocotte-oval-orange-626310e2cb",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "cocotte-oval-orange-626310e2cb",
+      "value": "orange"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-20-d4d2ebb35e",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-20-d4d2ebb35e",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-40-d4aa3fd5f4",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-40-d4aa3fd5f4",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-28-7736462036",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-28-7736462036",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-31-4dc0e68354",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-31-4dc0e68354",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-29-e825a23d1c",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-29-e825a23d1c",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-49-5328fc58d2",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-49-5328fc58d2",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-32-91956b9a2f",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-32-91956b9a2f",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-red-0bca1faccc",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-red-0bca1faccc",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "cocotte-red-0bca1faccc",
+      "value": "red"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-45-e9f2c77035",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-45-e9f2c77035",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-18-b8462990ba",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-18-b8462990ba",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-25-8e89543302",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-25-8e89543302",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-30-09d4cc68cf",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-30-09d4cc68cf",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-28-ad46b90abd",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-listed-ref-28-ad46b90abd",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-24-cdcbf67374",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-listed-ref-24-cdcbf67374",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-23-1b0042820b",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-listed-ref-23-1b0042820b",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-26-6b442cb021",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-listed-ref-26-6b442cb021",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-17-b58daae0bf",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-listed-ref-17-b58daae0bf",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-oval-5592473882",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "cocotte-oval-5592473882",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "cocotte-oval-5592473882",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-oval-615a62b84a",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "cocotte-oval-615a62b84a",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "cocotte-listed-ref-28-4730ea5eb6",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "serving-dish-oval-3a3707cc29",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-24-30d42bf61e",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-24-30d42bf61e",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-36-fb7595c57a",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-36-fb7595c57a",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-22-eb7ae045a5",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "baking-dish-listed-ref-22-eb7ae045a5",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-29-e2d82102fa",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-listed-ref-25-64df806c39",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "baking-dish-round-98d35c86a8",
+      "value": "ceramic-stoneware"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "baking-dish-round-98d35c86a8",
+      "value": "round"
+    }
   ]
 }
