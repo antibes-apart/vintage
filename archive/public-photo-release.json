@@ -771,6 +771,20 @@
       "gallery_owner": "archive-frying-pans",
       "record_sha256": "290ada4865d32259e95841381f100d1bee57bee325f0f0708b9fbb864bde79e1"
     },
+    "gallery-090b16d5bfa60e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-090b16d5bfa60e/view-1-small.webp",
+          "sha256": "c41c9f438cf43236da91fc931fceba4d65a5e8f9e398bd3b3bdb908714a66dc6"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-090b16d5bfa60e/view-1.webp",
+          "sha256": "e816841eea382d83a631c1ce81488ea62270fce31ecdc441d6a9086546120e05"
+        }
+      ],
+      "gallery_owner": "archive-baking-serving-dishes",
+      "record_sha256": "f1ff9fd49efce43abfe70703cd66092059cfd0a21d6901c4cbb26047dc1f8dff"
+    },
     "gallery-0c4d42e97c0a44": {
       "assets": [
         {
@@ -799,6 +813,20 @@
       "gallery_owner": "archive-saucepans",
       "record_sha256": "374ff99b1ab68b079c3e21d47ed94a952a732fbe563affa23f0c9c574d748321"
     },
+    "gallery-147de9518a10fa": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-147de9518a10fa/view-1-small.webp",
+          "sha256": "fc41cf186a28b1ad97c14bcfcab3a0ad681fa01e42f7cb3524d04735321b3228"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-147de9518a10fa/view-1.webp",
+          "sha256": "c435638221b759fb55ed760aff1fc2607a1088a287570aa31791863afb988a6a"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "e84f3910ac5eba4b65bfb9355824952b0f246ab6c5584b0da747446c6c3b63c9"
+    },
     "gallery-248a6f95fb7d99": {
       "assets": [
         {
@@ -812,6 +840,20 @@
       ],
       "gallery_owner": "archive-cocottes",
       "record_sha256": "ef93fd018bea4fdb7a87717e815379b3e74d9611d4b8a966f863202545652842"
+    },
+    "gallery-2985ebf42d4578": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-2985ebf42d4578/view-1-small.webp",
+          "sha256": "8ae6e04a19885e346e6efd2fdb57ca29f68f5fd6226b9b12bc89743e65de9e3e"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-2985ebf42d4578/view-1.webp",
+          "sha256": "d204d14e9f9260002fccd0318ae6ac042813b5966905df14ba7697002995dd38"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "e11221c5e3a2042f6784a0a5f417743eeeb18013522dcaa75ce038c9d65d9028"
     },
     "gallery-2ae9b5a264dafc": {
       "assets": [
@@ -827,6 +869,20 @@
       "gallery_owner": "archive-cocottes",
       "record_sha256": "bc4347511ac7dd6f747c5e78c14752488ea84dce149ddbc52075fd8dca2c2679"
     },
+    "gallery-2b6e46190c7d98": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-2b6e46190c7d98/view-1-small.webp",
+          "sha256": "bd6a8330d81e2746178cf3b69fc6ad12e27385552428a5b07a2843f3876de663"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-2b6e46190c7d98/view-1.webp",
+          "sha256": "4ddef588876cab282949928aebd9040bff454c68b71e4ebe822395cd51b07dfe"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "f57c40b281c8cbc4e3d099d1922656999fefebf042e35e89309758c657f10812"
+    },
     "gallery-35389d3a7975ee": {
       "assets": [
         {
@@ -840,6 +896,20 @@
       ],
       "gallery_owner": "archive-cocottes",
       "record_sha256": "b651a6ebe2ace5cf6e9b388deeaa44f8ed82e907f8526eba56dfb645dcf0368c"
+    },
+    "gallery-364ca643439dd8": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-364ca643439dd8/view-1-small.webp",
+          "sha256": "3d800d4739fab69452beee14006e86d20990ec6f797f749e9a1ab530ac0ff348"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-364ca643439dd8/view-1.webp",
+          "sha256": "804f288711682619d38b2a739cdb57b1d4f8e3c517c84bfc45a2e24c5323808f"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "2899748537e27f64f28b99174e946458f784078c677a664252ce25939b40d19a"
     },
     "gallery-379d07fca6cf69": {
       "assets": [
@@ -869,6 +939,20 @@
       "gallery_owner": "archive-fondue-sets",
       "record_sha256": "2c14809d0d1edfd1140f9e3c76ad0d68f2c11bf22812ee9acda3f42a878d0609"
     },
+    "gallery-40d2da54bc5046": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-40d2da54bc5046/view-1-small.webp",
+          "sha256": "18cf9d73096d91a675ce9bea103235f1e989b54f5f6f5e383ed43af2947d8543"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-40d2da54bc5046/view-1.webp",
+          "sha256": "cb70b64a95e424e3205f216862adb5cb6de2ae7275be8a24af2a3075a78db053"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "f2e25e2672f72c9351cda05c1cf86da25490ae664f9b909b68c84729c540de9b"
+    },
     "gallery-45a25e23714185": {
       "assets": [
         {
@@ -882,6 +966,20 @@
       ],
       "gallery_owner": "vintage-grill-plates-and-pans",
       "record_sha256": "beccc841b9e36c89304cb19006e40e0191791f0cbd7ecfc2bec847b66ba1311f"
+    },
+    "gallery-4a1879da1ceb3f": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-4a1879da1ceb3f/view-1-small.webp",
+          "sha256": "5fc64f8d4b538697d5219a39a40b1f56958d2dcc77ef67e642f390b238e02a35"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-4a1879da1ceb3f/view-1.webp",
+          "sha256": "13e5881036d053212e5103b5894ab4104fe999461c6ceedc97403c291a2f6dda"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "cc27ab873c49add56b671bee09e1cf0bb38dfd080c1925224bf1c9d5428609aa"
     },
     "gallery-4bef4a06e6d310": {
       "assets": [
@@ -981,6 +1079,20 @@
       "gallery_owner": "vintage-grill-plates-and-pans",
       "record_sha256": "e8e4402fad73130592e6acaf511fb26782d1755715b6ac35e2c5d71715a93954"
     },
+    "gallery-70421af700c298": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-70421af700c298/view-1-small.webp",
+          "sha256": "5e6270f04b853ddda10bb4e92f8c5f4201c834a5f69735f2a8e2314bc22c1c94"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-70421af700c298/view-1.webp",
+          "sha256": "365ee3bbae9332973f5353d7403ca2d0f76a1832e533be306f1b04e4495dd1b7"
+        }
+      ],
+      "gallery_owner": "archive-baking-serving-dishes",
+      "record_sha256": "23321832b8b047f83843421093f2a311a5062c42f2411afed0e45a8d4649a075"
+    },
     "gallery-706865e9d54775": {
       "assets": [
         {
@@ -1008,6 +1120,20 @@
       ],
       "gallery_owner": "archive-cocottes",
       "record_sha256": "eb4a806d938304b0407cab78259c82cc57275a52dde211638e214d7eea5bf532"
+    },
+    "gallery-7933f250963751": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-7933f250963751/view-1-small.webp",
+          "sha256": "cdede306c72ecd40b3b9554511bc2ac331069a34d3b5df6b3685a44b274f2470"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-7933f250963751/view-1.webp",
+          "sha256": "b2b536c11ac4c98f31afbe2888a11b4ab9210085c04cb8df564cc4d5dd43a031"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "b49ad2ab7b9e7236ddecb6a8665f42ecd279e9634b8a20446b3061491c76c174"
     },
     "gallery-79628cdfd675f9": {
       "assets": [
@@ -1050,6 +1176,20 @@
       ],
       "gallery_owner": "vintage-grill-plates-and-pans",
       "record_sha256": "cba5246cae6bde1bff467bbb0601b934eddfc2185b098c8512103d178ab71e8c"
+    },
+    "gallery-8bd75f4fc04421": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-8bd75f4fc04421/view-1-small.webp",
+          "sha256": "928e8ce20c6b7f448838900561110c7f68c85f293ccf538969a802cc7f54fe15"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-8bd75f4fc04421/view-1.webp",
+          "sha256": "9c79b90363aa3501c9fd39e689d8cc9a7591df8a4c25b3bb65619dd9b9ea4c75"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "142f86c36c93a7820cc33effd9132218a53f4bb84888a485a7b0cb35ea7e50e9"
     },
     "gallery-984f33a788038e": {
       "assets": [
@@ -1135,6 +1275,20 @@
       "gallery_owner": "le-creuset-baking-dishes",
       "record_sha256": "29b02de78e62c61fb0cd07f502bedb249e0ea02daf3d4dd95025ff59e964e4b4"
     },
+    "gallery-aac8a27365e51b": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-aac8a27365e51b/view-1-small.webp",
+          "sha256": "3dbd73f0e7853f6483d2bb1ade14f093df10e873b4fd21fecbbbb90f3de5846b"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-aac8a27365e51b/view-1.webp",
+          "sha256": "61f012e2412dd977ac562a234abb5dad1cb181de9b91d469fec4ccbc83647ebf"
+        }
+      ],
+      "gallery_owner": "archive-baking-serving-dishes",
+      "record_sha256": "a921dc71e60125dde76d648fcdd826f18820d79bbbe3389124c7d0fc337b7ef2"
+    },
     "gallery-aae222ef735612": {
       "assets": [
         {
@@ -1148,6 +1302,20 @@
       ],
       "gallery_owner": "archive-fondue-sets",
       "record_sha256": "6c5a29bc781087ff20a18d5450f53955e0d614be1f97c6e600bf8d2e0498ee55"
+    },
+    "gallery-b1bcfef8e0eef8": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-b1bcfef8e0eef8/view-1-small.webp",
+          "sha256": "b4b166fbd5dd6ff34523b38fb5e98ac56b3d22c385c179db39d7739bf5b186dd"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-b1bcfef8e0eef8/view-1.webp",
+          "sha256": "219e53336e8029628f41cdcfa8a7219f9e2717e445181b7b532b535b989ae0d4"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "46c636a3b96609be62e8ee2f3cc7eb8e1f8749976d6139368fc81b98cf88fbcb"
     },
     "gallery-b45e5f557976f3": {
       "assets": [
@@ -1261,6 +1429,20 @@
       "gallery_owner": "archive-frying-pans",
       "record_sha256": "cf155258556d9ca359f1f8ad8d1861d57a26bde0e04c30476aa93a061453d557"
     },
+    "gallery-c37311bb88b825": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-c37311bb88b825/view-1-small.webp",
+          "sha256": "9f699da6db4789948ff100f66a10f83232c474b74a2e8af6f91dce918c95ffc2"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-c37311bb88b825/view-1.webp",
+          "sha256": "3aeb6df853019470e4e127b1bde12cf02f4f470a0c3343c3b60930c974baced0"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "eab53dd404ed9895a5ead9e4b9892dded3948f731ac8b2afaaf9ae8bb5fce647"
+    },
     "gallery-c3c1da99cc3556": {
       "assets": [
         {
@@ -1330,6 +1512,20 @@
       ],
       "gallery_owner": "le-creuset-baking-dishes",
       "record_sha256": "b2268891384ca06e45a3ba0ab6dae217bb888bdc53658045ad5fba0621c65ff6"
+    },
+    "gallery-d1770c6a30a983": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-d1770c6a30a983/view-1-small.webp",
+          "sha256": "174eee94c2389a6f41a127ae27a2f1780ee9e9f025c681b28b2da6bac746c542"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-d1770c6a30a983/view-1.webp",
+          "sha256": "0c814fa98e7385d62528f5d458112f11459728b4bc48dc3d50c7d4df90cd3920"
+        }
+      ],
+      "gallery_owner": "archive-baking-serving-dishes",
+      "record_sha256": "bdbc7232f50f992e433ff02cb171b87ce2f26bf7fa9387aab47959eee536285f"
     },
     "gallery-d1b40fc1b77bf7": {
       "assets": [
@@ -1442,6 +1638,20 @@
       ],
       "gallery_owner": "archive-cocottes",
       "record_sha256": "2479d15ff1cf5d57c1b1cf6d0c06f956f720763219ccaeed8a57f4c5bad0fd04"
+    },
+    "gallery-f33fb26ae6bc5d": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gallery-f33fb26ae6bc5d/view-1-small.webp",
+          "sha256": "0951aa3c0b2b642d04af8df98600d4f97fccc2766b622b90855fcf28f6e165e3"
+        },
+        {
+          "path": "/img/archive-specimens/gallery-f33fb26ae6bc5d/view-1.webp",
+          "sha256": "1438fe1b9b15354862a0cad0fd8713509bd222f624ad9a9ee11ef9f32e96273a"
+        }
+      ],
+      "gallery_owner": "archive-fondue-sets",
+      "record_sha256": "fb42fde7990c4a59cc04522fa0c8126b1292c0b0d0cdcf006f2dee42fd87fae1"
     },
     "gallery-f4785be1c0f1fb": {
       "assets": [

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "One dish is elongated and has a wide rim. The other is rounder with flat grips at opposite ends.",
+      "fr": "Un plat est allongé et présente un large rebord. L’autre est plus rond et possède deux prises plates opposées."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "One dish is elongated and has a wide rim. The other is rounder with flat grips at opposite ends."
+    ],
+    "meta_description": "Two light interiors with different rim profiles",
+    "title": "Two light interiors with different rim profiles"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Un plat est allongé et présente un large rebord. L’autre est plus rond et possède deux prises plates opposées."
+    ],
+    "meta_description": "Deux intérieurs clairs aux rebords différents",
+    "title": "Deux intérieurs clairs aux rebords différents"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two light interiors with different rim profiles",
+        "fr": "Deux intérieurs clairs aux rebords différents"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/gallery-d1770c6a30a983/view-1.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/gallery-d1770c6a30a983/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-d1770c6a30a983"
+}
