@@ -204,3 +204,5 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 - Historical opportunity replay (203 evidence, 183 utility): PR #143 gains one exact production enrichment, ten factual matches but no standalone release, and leaves 375 without attributed change. Two of those ten map to the staged thematic destinations. Search Console session signed out; indexation/traffic and attributable sales not measured. Identify Agent build bridge tested, no new approved claim or D1 write.
 
 - Independent Instant review recommended separating landing eligibility from specimen contribution. Private dry routing of 505 category-supported records: 385 route to existing owner candidates; 27 match the grill-plate preview owner; 72 lack an exact current owner and 21 lack the confirmed Champagne-house relation required for their specialized owner. No 505-group public promotion or image approval implied.
+
+- The 161 allowlisted files are now in [PR #144](https://github.com/antibes-apart/vintage/pull/144), pinned head `233480fa044255e83a4844f2e9f826785338f2ca`. Full browser CI and post-deploy verification outstanding. No production publication counted yet.
