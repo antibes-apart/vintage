@@ -164,3 +164,10 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 | 148 | 15 | PARTIAL | 18 instrumented guide routes and privacy-safe aggregation validated; no actual new events, attributable lead submissions or sales measured. |
 | 149 | 15 | BLOCKED | No eligible newly localized cohort to release. |
 | 150 | 15 | PARTIAL | First phased archive-to-bilingual live release of two later-range specimens through shared build verified. No matched post-release Search Console/conversion measurement or automatic unattended intake. |
+
+## Mandatory archive scalability checkpoint (2026-12-11)
+
+- Production verified: [PR #141](https://github.com/antibes-apart/vintage/pull/141), [PR checks](https://github.com/antibes-apart/vintage/actions/runs/48730253564), [Pages deploy](https://github.com/antibes-apart/vintage/actions/runs/48730715561). Published 25 of 100 real source lots through the shared renderer: 50 live FR/EN URLs and 100 optimized derivatives of 50 authorized photographs. 36 of the 1,218 source lots are directly represented in production.
+- 75 held, each with a private disposition: 25 weak maker evidence, 15 category not corroborated/conflict, 12 insufficient specimen-specific details, 8 sets, 8 targeted visual, 4 attribution/privacy flags, 3 potential identity overlaps. No private source data is in the public commit.
+- [FR gallery](https://cookandcollect.eu/fr/archive/#le-creuset-baking-dishes) and [EN gallery](https://cookandcollect.eu/en/archive/#le-creuset-baking-dishes) group 21 specimens on the existing archive owners. An actual specimen remove/restore test updated both language URLs, galleries, links and archive sitemap. Live verified 92 archive sitemap entries; main sitemap stayed at 246. This is not a new standalone collection URL. Google indexation not verified.
+- Cohort selection, bilingual projection, WebP generation and site rendering are reusable. Next 100 identified by the exclusion ledger, not processed. Targeted review remains for ambiguous facts, potential duplicates and media/rights flags. No unattended ingestion or steps 151–200 started.
