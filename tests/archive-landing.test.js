@@ -28,6 +28,7 @@ test('one production renderer emits both distinct bilingual comparison topics an
   fs.mkdirSync(path.join(outRoot,lang,'guides'),{recursive:true});
   fs.writeFileSync(path.join(outRoot,lang,'guides','vintage-french-champagne-buckets.html'),'<main></main>');
  }
+ fs.cpSync(path.resolve(__dirname,'../img/archive-comparisons'),path.join(outRoot,'img/archive-comparisons'),{recursive:true});
  const options={sourceDir,outRoot,manifest:{items:[]}};
  buildArchive(options);
  const xml=read('sitemap-archive.xml');

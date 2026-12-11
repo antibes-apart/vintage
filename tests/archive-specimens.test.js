@@ -30,6 +30,7 @@ test("revoked specimen cannot leak through stale HTML or images; clean rebuild r
   try{
     fs.cpSync(path.join(root,"archive"),path.join(tmp,"archive"),{recursive:true});
     fs.cpSync(path.join(root,"img/archive-specimens"),path.join(tmp,"img/archive-specimens"),{recursive:true});
+    fs.cpSync(path.join(root,"img/archive-comparisons"),path.join(tmp,"img/archive-comparisons"),{recursive:true});
     const manifest={items:[]}; const build=()=>buildArchive({sourceDir:path.join(tmp,"archive"),outRoot:tmp,manifest});
     build();
     const altered=structuredClone(policy), slug=Object.keys(altered.objects).find(id=>!altered.objects[id].gallery_owner);
@@ -56,6 +57,7 @@ test("gallery-only use is bilingual, pinned, owner-scoped and does not create an
  t.after(()=>fs.rmSync(tmp,{force:true,recursive:true}));
  fs.cpSync(path.join(root,"archive"),path.join(tmp,"archive"),{recursive:true});
  fs.cpSync(path.join(root,"img/archive-specimens"),path.join(tmp,"img/archive-specimens"),{recursive:true});
+    fs.cpSync(path.join(root,"img/archive-comparisons"),path.join(tmp,"img/archive-comparisons"),{recursive:true});
  const sourceDir=path.join(tmp,"archive"), configPath=path.join(sourceDir,"relationship-graph.json");
  const policyPath=path.join(sourceDir,"public-photo-release.json"), cfg=JSON.parse(fs.readFileSync(configPath));
  const expanded=structuredClone(policy), {createHash}=require("node:crypto");

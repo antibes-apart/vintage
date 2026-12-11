@@ -1,0 +1,167 @@
+{
+  "schema": "cc.archive-comparison/1",
+  "groups": [
+    {
+      "owner": "le-creuset-baking-dishes",
+      "id": "cc-baking-compare",
+      "copy": {
+        "fr": {
+          "title": "Comment comparer les plats à four Le Creuset",
+          "intro": "Pour identifier un plat ancien, demandez trois vues : du dessus, de profil et du dessous. Une couleur ou un numéro seuls ne suffisent pas.",
+          "note": "Les deux exemples de forme ne servent pas à attribuer un fabricant. Les pièces d’archive ne sont pas en vente.",
+          "points": [
+            [
+              "1. Forme",
+              "Comparez le contour de la cuve, ovale ou rectangulaire à coins arrondis, avant de regarder la couleur."
+            ],
+            [
+              "2. Prises",
+              "Cherchez des prises latérales striées, de larges prises intégrées ou un simple rebord sans prise saillante sur la vue."
+            ],
+            [
+              "3. Marquage au dessous",
+              "Les deux plats ovales ci-dessous portent « 28 » sous le fond, alors que leur émail est de couleur différente. Ce marquage n’est pas une mesure : pour vérifier l’encombrement dans un four, demandez la longueur hors tout et la largeur maximale, puis la longueur intérieure pour comparer la cuve."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Ovale blanc : prises striées",
+              "body": "Vue du dessus pour les prises; le dessous porte « LE CREUSET », « 28 » et « MADE IN FRANCE ».",
+              "captions": [
+                "Vue du plat",
+                "Marquage en gros plan"
+              ]
+            },
+            {
+              "title": "Ovale orange : le même « 28 » sous le fond",
+              "body": "Un deuxième exemplaire blanc à l’intérieur et orange à l’extérieur, avec « 28 » visible sous le fond. Comparez les mesures réelles, pas la couleur ni le numéro.",
+              "captions": [
+                "Vue du plat",
+                "Marquage en gros plan"
+              ]
+            },
+            {
+              "title": "Rectangle arrondi : prises intégrées larges",
+              "body": "La cuve se prolonge en deux larges prises latérales. Ce détail se compare plus facilement de trois quarts.",
+              "captions": [
+                "Vue du plat"
+              ]
+            },
+            {
+              "title": "Ovale bleu : rebord sans prises saillantes visibles",
+              "body": "Sur cette vue, le rebord suit le contour ovale sans poignée rapportée apparente. Cette forme seule ne permet pas d’attribuer un fabricant.",
+              "captions": [
+                "Vue du plat"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "How to compare vintage Le Creuset baking dishes",
+          "intro": "Ask for three views when identifying a vintage baking dish: above, side-on and underneath. Colour or a number alone is not enough.",
+          "note": "The two shape examples do not establish a maker. Archive pieces are not for sale.",
+          "points": [
+            [
+              "1. Shape",
+              "Compare the basin outline, such as oval or rectangular with rounded corners, before looking at colour."
+            ],
+            [
+              "2. Grips",
+              "Look for ribbed side grips, broad integrated grips or a continuous rim with no projecting grip visible in the photograph."
+            ],
+            [
+              "3. Underside mark",
+              "Both oval dishes below carry “28” underneath despite their different enamel colours. The mark is not a measurement: ask for overall length and maximum width to check oven fit, and interior length to compare the basins."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "White oval: ribbed side grips",
+              "body": "Top view shows the grips; the underside reads “LE CREUSET”, “28” and “MADE IN FRANCE”.",
+              "captions": [
+                "View of the dish",
+                "Underside marking close-up"
+              ]
+            },
+            {
+              "title": "Orange oval: the same “28” mark underneath",
+              "body": "A second specimen, white inside and orange outside, with “28” visible underneath. Compare actual measurements, not colour or the number.",
+              "captions": [
+                "View of the dish",
+                "Underside marking close-up"
+              ]
+            },
+            {
+              "title": "Rounded rectangle: broad integrated grips",
+              "body": "The basin extends into broad grips on both sides. A three-quarter view makes this feature easier to compare.",
+              "captions": [
+                "View of the dish"
+              ]
+            },
+            {
+              "title": "Blue oval: no projecting grips visible",
+              "body": "The rim follows the oval outline with no separate handle apparent in this view. This shape alone does not establish a maker.",
+              "captions": [
+                "View of the dish"
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/oval-white-1.webp",
+              "sha256": "69d1470139c440196933c59da58d1021557c10fbb2d799516a2b6d864476cac3",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/oval-white-2.webp",
+              "sha256": "1f9f1d81ab3499299bbc2b46b197a701fa1ceff0c5a9236cf33c365b7b1aa713",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/oval-orange-1.webp",
+              "sha256": "03ecb6ec01d68fd482106eb4d62620976dfb5a200c09686bccff5bf74e6b6010",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/oval-orange-2.webp",
+              "sha256": "ea01a81e6016390fa0c49445569f9e196365ccd7100af73a168f27a2fa81ab55",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/rectangular-grips-1.webp",
+              "sha256": "f1cc4478c6d1643d6af08edf27ea72c89523f5b3f6c0d4d1aa51deb57a9d7010",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/le-creuset-baking-dishes/oval-rim-1.webp",
+              "sha256": "30f5277c33b1bb3ed0d56d846032e2ca047acc4d480edbd42d2598a64a5d153a",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

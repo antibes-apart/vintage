@@ -579,6 +579,8 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
+
 function hubPage(lang, ctx) {
   const s = i18n[lang.code];
   const enUrl = `${SITE_URL}/en/archive/`;
@@ -611,7 +613,8 @@ function hubPage(lang, ctx) {
   return `<!DOCTYPE html>
 <html lang="${lang.code}">
 ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, canonical, enUrl, frUrl,
-    image: firstImage, data: [collection, breadcrumb]})}
+    image: firstImage, data: [collection, breadcrumb]})
+      .replace('</head>', ctx.comparisons.size ? '<style>'+archiveComparison.css+'</style>\n</head>' : '</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -632,6 +635,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
       <h2 id="archive-group-${g.id}">${esc(g.titles[lang.code])}</h2>
       <p>${archiveOnly(lang.code)}</p>${g.landing ?
         `<p><a href="${g.landing.route}">${lang.code === 'fr' ? 'Voir le comparatif' : 'See the comparison'}</a></p>` : ''}
+      ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
       <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
       </div>${g.landing ? '' : supportingGallery(g,lang.code,ctx.imageBase)}
     </section>`).join('')}${groups.map(g => `
@@ -788,6 +792,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   };
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes,
+    comparisons: archiveComparison.loadComparisons(sourceDir, outRoot, themes),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
 
