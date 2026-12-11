@@ -548,7 +548,8 @@ function landingPage(theme, lang, ctx) {
   return `<!DOCTYPE html>
 <html lang="${code}">
 ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl, frUrl,
-    image: photoUrl(ctx.imageBase, theme.objects[0].photos[0].key), data:[data]})}
+    image: photoUrl(ctx.imageBase, theme.objects[0].photos[0].key), data:[data]})
+    .replace('</head>', ctx.comparisons.has(theme.id) ? '<style>'+archiveComparison.css+'</style>\n</head>' : '</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -566,6 +567,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
       <ul class="archive-findings">${theme.objects.filter(o=>o.archive_findings.length).map(o=>
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>
     </section>
+    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc)}
     <section class="archive-group">
       <h2>${fr ? 'Galerie des pièces documentées' : 'Gallery of documented examples'}</h2>
       <div class="items-grid archive-grid">${theme.objects.map(o => archiveCard(o, code, ctx.imageBase, `${o.slug}.html`)).join('')}</div>
@@ -635,7 +637,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
       <h2 id="archive-group-${g.id}">${esc(g.titles[lang.code])}</h2>
       <p>${archiveOnly(lang.code)}</p>${g.landing ?
         `<p><a href="${g.landing.route}">${lang.code === 'fr' ? 'Voir le comparatif' : 'See the comparison'}</a></p>` : ''}
-      ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
+      ${g.landing ? '' : archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
       <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
       </div>${g.landing ? '' : supportingGallery(g,lang.code,ctx.imageBase)}
     </section>`).join('')}${groups.map(g => `
