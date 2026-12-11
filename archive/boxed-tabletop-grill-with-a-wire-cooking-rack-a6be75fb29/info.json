@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The rectangular body has low feet beneath a raised wire rack, distinct from a single ribbed cooking plate.",
+      "fr": "Le corps rectangulaire repose sur des pieds bas sous une grille métallique surélevée, contrairement à une plaque de cuisson rainurée d’un seul tenant."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Boxed tabletop grill with a wire cooking rack. Archive specimen, not for sale.",
+    "title": "Boxed tabletop grill with a wire cooking rack"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Gril de table en boîte avec grille métallique. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Gril de table en boîte avec grille métallique"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Boxed tabletop grill with a wire cooking rack",
+        "fr": "Gril de table en boîte avec grille métallique"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29"
+}

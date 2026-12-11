@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The upper surface has radial ribs within an oval rim and is raised on short feet.",
+      "fr": "Le dessus possède des nervures rayonnantes à l’intérieur d’un rebord ovale et repose sur des pieds courts."
+    }
+  ],
+  "brand": "other",
+  "category": "Tea Light Holders",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Oval footed warmer with radially arranged ribs. Archive specimen, not for sale.",
+    "title": "Oval footed warmer with radially arranged ribs"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Chauffe-plat ovale sur pieds à nervures rayonnantes. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Chauffe-plat ovale sur pieds à nervures rayonnantes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval footed warmer with radially arranged ribs",
+        "fr": "Chauffe-plat ovale sur pieds à nervures rayonnantes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-footed-warmer-with-radially-arranged-ribs-752e710664/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-footed-warmer-with-radially-arranged-ribs-752e710664/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "oval-footed-warmer-with-radially-arranged-ribs-752e710664"
+}

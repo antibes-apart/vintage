@@ -1,0 +1,62 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group view and nested view document straight-sided pale-lined pans with dark long handles.",
+      "fr": "Les vues groupée et emboîtée documentent des casseroles à parois droites, intérieur clair et longs manches sombres."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Nesting group of copper-coloured saucepans. Archive specimen, not for sale.",
+    "title": "Nesting group of copper-coloured saucepans"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Série de casseroles emboîtables de teinte cuivrée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Série de casseroles emboîtables de teinte cuivrée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Nesting group of copper-coloured saucepans",
+        "fr": "Série de casseroles emboîtables de teinte cuivrée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Nesting group of copper-coloured saucepans",
+        "fr": "Série de casseroles emboîtables de teinte cuivrée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "nesting-group-of-copper-coloured-saucepans-09f6fad57f"
+}

@@ -1,5 +1,31 @@
 {
   "objects": {
+    "arch-sided-ribbed-grill-with-two-open-grips-5c3f86f61c": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/arch-sided-ribbed-grill-with-two-open-grips-5c3f86f61c/view-1-small.webp",
+          "sha256": "9cda4d655da81bd02b5cc7890eb420740e252405b21aadcaf669bf98feea9b63"
+        },
+        {
+          "path": "/img/archive-specimens/arch-sided-ribbed-grill-with-two-open-grips-5c3f86f61c/view-1.webp",
+          "sha256": "737a8f94d8d3bd0f90ffeb507df9829f1696d002b9a78f2145b606ac7f74d1c4"
+        }
+      ],
+      "record_sha256": "7c9daa48935c4cfad3dadd04a2e878da0c89912c65a87872e5a62bd79612b001"
+    },
+    "black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57/view-1-small.webp",
+          "sha256": "d893e766a53210a965140433602333915d8fdd60305fcd5c229eed3efce8a30f"
+        },
+        {
+          "path": "/img/archive-specimens/black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57/view-1.webp",
+          "sha256": "d1e2442cb9eec2930fe4bf6ad7774be74ecf7f59bc41eefc121245ca826ff2c9"
+        }
+      ],
+      "record_sha256": "64aeaa4510c5d4760c98240bea05eb49e9983c9f9e5b72832cd7050fa72d79c3"
+    },
     "black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123": {
       "assets": [
         {
@@ -38,6 +64,19 @@
         }
       ],
       "record_sha256": "81af94e715978a96ebc31f82ff12f6f501bb2d0db4aaf09b2b5653c46b5c6171"
+    },
+    "boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1-small.webp",
+          "sha256": "c107933435cc092582d33971603dfb27c5d82f9970a290ca70d2c34367e11413"
+        },
+        {
+          "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1.webp",
+          "sha256": "7a195bfa4e27a3919e7f64b1b2bfddd52caaa95ff27c6f426064f3f0100486dd"
+        }
+      ],
+      "record_sha256": "d9d31d814921907371180682c195aef79a73c958dcea01cc23fae0f4ea2601d6"
     },
     "brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5": {
       "assets": [
@@ -123,6 +162,45 @@
       ],
       "record_sha256": "4021d99fc7d6d4e20c5c354ef95b4ae2aef5acab6bc58581b4a6bd97c4a8b3e6"
     },
+    "cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0/view-1-small.webp",
+          "sha256": "967dd18b4664f9c72c6fd7f24974899842430bd7f808b4ef541273067fbbf164"
+        },
+        {
+          "path": "/img/archive-specimens/cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0/view-1.webp",
+          "sha256": "bad76214fbe43ed29591932e11168cf4060cfbab7ba271e378d09a8ddbae3cd0"
+        }
+      ],
+      "record_sha256": "757ba6b9e3a9e13bbd9988ccb54b888fa49e2671acb8a5b82f6028d71ce58898"
+    },
+    "dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec/view-1-small.webp",
+          "sha256": "11f892b5d8c27ec0a4ab8827bbb47d2baa5cfc050ae76904c3349d7699ffc883"
+        },
+        {
+          "path": "/img/archive-specimens/dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec/view-1.webp",
+          "sha256": "f2a9b2584e7c7d72083297461abcc153db5383ec5cdb5d631f4b35e3b1f7e233"
+        }
+      ],
+      "record_sha256": "4f73bff200e1de88532df3b6beb1f09085b08ca8e4b1144ffccdc8466694236e"
+    },
+    "dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032/view-1-small.webp",
+          "sha256": "db9d9cd64a741d90d2e9448581ee4517b122793cb1caf55500239113560ebdf7"
+        },
+        {
+          "path": "/img/archive-specimens/dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032/view-1.webp",
+          "sha256": "db53b248e249ae3b4be42c6e2275d548c3ab9e6898ad4bfc3a23bc856c54b891"
+        }
+      ],
+      "record_sha256": "c7501f386ff497fc4a1038424b90b312ef06ab26393adf23243e6b5787a96bcf"
+    },
     "elongated-pointed-oven-dish-with-pale-interior-12a1d277a2": {
       "assets": [
         {
@@ -143,6 +221,32 @@
         }
       ],
       "record_sha256": "80782223bd0de0aa8184b5ace7118aa92d1b3ce4f166d5d511de98798fae36c4"
+    },
+    "floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49/view-1-small.webp",
+          "sha256": "9e4fb49963af1f642455abe91081826d6b89c2e168e3a12a32164ba7e15a831f"
+        },
+        {
+          "path": "/img/archive-specimens/floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49/view-1.webp",
+          "sha256": "b5514b74f7eab0864dba9d4d930f621d46057c112bb307da9b0283083940cf84"
+        }
+      ],
+      "record_sha256": "efd477cbb43ed9519721c4b6c2f3090279e190c11e455def6c06bd732fd9bdde"
+    },
+    "four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b/view-1-small.webp",
+          "sha256": "12c82f249c36193579359f2a97ac8bbb69526ed8aca9a28a1b8da42eae08bc95"
+        },
+        {
+          "path": "/img/archive-specimens/four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b/view-1.webp",
+          "sha256": "17706321574680d6caf8fafdd43608754c6698404728743f0a8056e2f6015d7e"
+        }
+      ],
+      "record_sha256": "75fec9ab412805989bbfe119777781bfdd59d1cc911635dad78e4390d9110de7"
     },
     "four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3": {
       "assets": [
@@ -198,6 +302,19 @@
         }
       ],
       "record_sha256": "9f9f5a08b921deb8a15577e2bd5cad92c3299a9547060e5869e229baaf7adaae"
+    },
+    "group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a/view-1-small.webp",
+          "sha256": "e9788aca3421cf82fa73af9123148a6cc9ed5a3062919fb4b8fc99ef90b96825"
+        },
+        {
+          "path": "/img/archive-specimens/group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a/view-1.webp",
+          "sha256": "5215db789d5f9cf0a888183f1afc84a690571651243d85bcd1382262b0e278e7"
+        }
+      ],
+      "record_sha256": "264e447f50f5428a9ecc4e1ac67b4adb8427ce2a0766d6982bc658fe722bee46"
     },
     "le-creuset-baking-dish-listed-ref-18-round-orange-concentric-u-469444550a": {
       "assets": [
@@ -761,6 +878,40 @@
       ],
       "record_sha256": "19504df24ce45cd9ea1b7a0f147cf71a49468788d175e0c75d36ee2984391028"
     },
+    "low-orange-oven-dish-with-flared-pale-grips-db60867cbe": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/low-orange-oven-dish-with-flared-pale-grips-db60867cbe/view-1-small.webp",
+          "sha256": "025649d42b36adc24aa160f6008ead3dfacc7c775b0f8ebc5a4de71ac3a59f47"
+        },
+        {
+          "path": "/img/archive-specimens/low-orange-oven-dish-with-flared-pale-grips-db60867cbe/view-1.webp",
+          "sha256": "9ec62232428dfa47de1214947781234a43c580f87d2a566ab04a72a958d84e9b"
+        }
+      ],
+      "record_sha256": "4e3bf7611fdbdbe93c1bc7fc1d20b84c1575d9cb66ae30448e3c06f9f5c0821d"
+    },
+    "matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a/view-1-small.webp",
+          "sha256": "5f4711544bced4d26a2b1a6d7d3d83256e0a8ec51b4a0c33b2d0ff71c1f08ba8"
+        },
+        {
+          "path": "/img/archive-specimens/matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a/view-1.webp",
+          "sha256": "f9f110394d662cceecb976b6a3b2681d40a4d357900554df93cec1c4c23e624b"
+        },
+        {
+          "path": "/img/archive-specimens/matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a/view-2-small.webp",
+          "sha256": "f452f97e8d3bcc51b19b35586c6cfe7e0ece6f0709fa74b79a719d0c1d9f2579"
+        },
+        {
+          "path": "/img/archive-specimens/matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a/view-2.webp",
+          "sha256": "9e62c1f5b1c69a87352479acec6fc0f185ca0ddf45f2c1fa5b1148c74d641848"
+        }
+      ],
+      "record_sha256": "ecac7723e348d77f133c984cdc295c2a76e990986f115f0ca6e60532b30f0f19"
+    },
     "moet-black-cartouche-bucket-ring-handles": {
       "assets": [
         {
@@ -811,6 +962,66 @@
       ],
       "record_sha256": "c364a9031f1aead55b63b5edf725d48deeebc273ff2bbf82d06ed86d5862ad86"
     },
+    "nested-rectangular-reflective-serving-trays-5f8c81c767": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/nested-rectangular-reflective-serving-trays-5f8c81c767/view-1-small.webp",
+          "sha256": "b7fd71eba1d63dd27c0b019af33eaa516d53246f3df6d9f149b5a914ba7642b8"
+        },
+        {
+          "path": "/img/archive-specimens/nested-rectangular-reflective-serving-trays-5f8c81c767/view-1.webp",
+          "sha256": "4b9558e221441b1d0456c86951afa8ba5ca28fe276f16c24728f34605cf57e3e"
+        }
+      ],
+      "record_sha256": "d37c497d2b8ea169b721f18e806173378e0e26bc74ccc0e6207cdf7dd840c9b4"
+    },
+    "nesting-group-of-copper-coloured-saucepans-09f6fad57f": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-1-small.webp",
+          "sha256": "064361bc78c0a854a9b4df13477f7a99b4cc8cb03fc47d9208903d3c3e597e9e"
+        },
+        {
+          "path": "/img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-1.webp",
+          "sha256": "f483159ed9b84d19b171cb39fcd6a1474d7587d5b7ab8fb9531619d374a6d567"
+        },
+        {
+          "path": "/img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-2-small.webp",
+          "sha256": "6065d84c63a59d44b72439b55db98ce23daf08f777da0224c8676e2731431b15"
+        },
+        {
+          "path": "/img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-2.webp",
+          "sha256": "bdac6114a3e79e55dcbd9812e158bd1cba3ada27b7a2b973379dda9a80991d4f"
+        }
+      ],
+      "record_sha256": "1a17d2d1b381d0ef01cfe9be45f95d8f9a57fda3c42876ce224657e2eb33f26a"
+    },
+    "orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778/view-1-small.webp",
+          "sha256": "e72b055f8fcd5014608bfdc6b59d47dc521de24fcf006d369b4335a3394472d5"
+        },
+        {
+          "path": "/img/archive-specimens/orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778/view-1.webp",
+          "sha256": "1ccbb888ae99a5a1eb3f83ebb515b3d6efa6d5aaef0fc3efba0fd969148f6776"
+        }
+      ],
+      "record_sha256": "182663c30d924e1270433d1b47dbc5952f2f520346d920f14711bd191ed274de"
+    },
+    "orange-frying-pan-with-a-single-pouring-lip-db7d5374aa": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-frying-pan-with-a-single-pouring-lip-db7d5374aa/view-1-small.webp",
+          "sha256": "19262ed068195ce4cb35a6145432029434f802e8357ecd24e7b2c7b37f679771"
+        },
+        {
+          "path": "/img/archive-specimens/orange-frying-pan-with-a-single-pouring-lip-db7d5374aa/view-1.webp",
+          "sha256": "321091e66bbdf8e372ba9756bd7b8b8b8e2fa160b5d269c745493e563f48069d"
+        }
+      ],
+      "record_sha256": "b03e574ef3251cce64a9c6ecaf671a8e5a577c11df8003fbca871272bf043781"
+    },
     "orange-lidded-cocotte-with-concentric-lid-ribs-cc0563cb2a": {
       "assets": [
         {
@@ -823,6 +1034,40 @@
         }
       ],
       "record_sha256": "103badfbabeb794d9a093c7907e61a6bc822eea89d7153c6f8aa78904707c49e"
+    },
+    "orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-1-small.webp",
+          "sha256": "a40a1cfd861c5a24e4b8c2817bb1a23f82d14a1040aab8e1d702c50af63ed87c"
+        },
+        {
+          "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-1.webp",
+          "sha256": "3d4a139eb7123909950975c980ca4ffe2bfa73eb43ef4dcfa6d888e9f7fd99e3"
+        },
+        {
+          "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-2-small.webp",
+          "sha256": "6d0d032fa23846791f89a5357a2eb0cefa92948e9858bb27ce0b437092df1949"
+        },
+        {
+          "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-2.webp",
+          "sha256": "46831d577a5b4d95106ce6fe438a5684558ce264f08e08edaed7ef58e9e14294"
+        }
+      ],
+      "record_sha256": "e4ef7270a89dce9623fd0f669fb57871bb93017ec6a9e2b7ff88e5be6f098cfc"
+    },
+    "orange-oval-vessel-with-a-recessed-orange-lid-4d35443823": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-oval-vessel-with-a-recessed-orange-lid-4d35443823/view-1-small.webp",
+          "sha256": "99b81be4d949032e1d9ec80f94f0c0fd7228030ef1693946f988e7ecc02170f6"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-vessel-with-a-recessed-orange-lid-4d35443823/view-1.webp",
+          "sha256": "27d0f80b58bf3c7b398eb93746a7af002bae812b9585c1c46b833629db1d138e"
+        }
+      ],
+      "record_sha256": "65f982405f53dfc948439ad848cfef5b9634686a234e6089526130434626b60e"
     },
     "orange-round-ribbed-pan-twin-pouring-lips": {
       "assets": [
@@ -852,6 +1097,45 @@
         }
       ],
       "record_sha256": "bf3534c57507dc457bd35aba1d6dad0c0ad7c0832bdb3019b4e988c4abaad7a3"
+    },
+    "oval-footed-warmer-with-radially-arranged-ribs-752e710664": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-footed-warmer-with-radially-arranged-ribs-752e710664/view-1-small.webp",
+          "sha256": "ec227d05770e0073049109fe61534eedd751452fcc67424530e41060c4ec0bd5"
+        },
+        {
+          "path": "/img/archive-specimens/oval-footed-warmer-with-radially-arranged-ribs-752e710664/view-1.webp",
+          "sha256": "470aa9346165a63629ccd80a1e311d64a42b9c048adfdc8271499becaddd132d"
+        }
+      ],
+      "record_sha256": "191d697122504dcb01a62c56bb7fe5902825d6e6f76dcc85518589f5022cd49c"
+    },
+    "oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e/view-1-small.webp",
+          "sha256": "6403def289718ba47e32ee80968b1743789ef64c8aaf96b432ef36918fc7255a"
+        },
+        {
+          "path": "/img/archive-specimens/oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e/view-1.webp",
+          "sha256": "a94fb1eb0de2698d5d6debcc4d3819939e33b30b5eff868be4c4166ce505d541"
+        }
+      ],
+      "record_sha256": "bca628bdc7f8608295bb7b14efa6a043a58f0dd7c87ab0567647a63678c15e55"
+    },
+    "oval-reflective-warmer-with-perforated-rim-451ed1d392": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-reflective-warmer-with-perforated-rim-451ed1d392/view-1-small.webp",
+          "sha256": "9ebb6bb55a84f7096a211841059de9d66db9ad6a1707e1b3412625ba92f55ec2"
+        },
+        {
+          "path": "/img/archive-specimens/oval-reflective-warmer-with-perforated-rim-451ed1d392/view-1.webp",
+          "sha256": "f74e5344aa1f78618ad33999dfb78680e9a2e7244df69799d09a433ac7b883e5"
+        }
+      ],
+      "record_sha256": "d95711852c7ec081fe057372f7783254b4d436ec20e1aebacf30e1ab40af57f7"
     },
     "pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b": {
       "assets": [
@@ -905,6 +1189,58 @@
       ],
       "record_sha256": "e4824d0e9cb2165f82b089cf67c74d16fa9a74f538c5744269aeeb44c46491b5"
     },
+    "pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5/view-1-small.webp",
+          "sha256": "a943d7375631ce5f7eb7d536344369352ed789aa1fcd8fab4066f6761ea73f5f"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5/view-1.webp",
+          "sha256": "42f47c85b38d4206409ac0a529eb143670eeea60aa7b00c77156cc721b8ecff3"
+        }
+      ],
+      "record_sha256": "a4dae03c0b8824f698ae274d402b49cb866a3cabd0c2cf2dd05d53533a7b1cb5"
+    },
+    "pale-floral-tea-and-coffee-service-group-46731a13a1": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1-small.webp",
+          "sha256": "9e79ed80790c0184a2e8e82ed3d2e81f364de2ad93785746ba26ab51718839ea"
+        },
+        {
+          "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1.webp",
+          "sha256": "ca2a0322f38f2c35ce511840ffe8bafb28ae9533e3222422f86343a1f0aa6680"
+        }
+      ],
+      "record_sha256": "3f0290e5763359a3f3e8e53d2bf6a81aa286a529757c4402c2dd4d1fecfac49a"
+    },
+    "pale-lidded-saucepan-with-floral-decoration-91320012c3": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-lidded-saucepan-with-floral-decoration-91320012c3/view-1-small.webp",
+          "sha256": "72b8c3fa23626748ee4601cec326346ace5ff7476bf54048069b459f5f4c4731"
+        },
+        {
+          "path": "/img/archive-specimens/pale-lidded-saucepan-with-floral-decoration-91320012c3/view-1.webp",
+          "sha256": "119b8b264b8d40ca0cca75e846bf9c6aabec8fabb914e5dfc7d2172d05bdd722"
+        }
+      ],
+      "record_sha256": "62d331fbde73d9d5af4dfa4bdd7afb11f994676d53da25f2c272d320188bc8bd"
+    },
+    "pale-saucepan-with-red-loop-ended-handle-e9d6a8088f": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-red-loop-ended-handle-e9d6a8088f/view-1-small.webp",
+          "sha256": "064eeab14b939153d0ec5e3f52f9e3081a592c5ebf0e743525d91f7cf0c41110"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-red-loop-ended-handle-e9d6a8088f/view-1.webp",
+          "sha256": "076b71fa413294aacf0b8f465a34e9b6bc616589ffd5601072482ec3d591db6d"
+        }
+      ],
+      "record_sha256": "97da1722efb02dd7762dcbe643c09fa0a6ca2a22a797d00088eb20a87cf6183a"
+    },
     "pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9": {
       "assets": [
         {
@@ -917,6 +1253,19 @@
         }
       ],
       "record_sha256": "a05edbc92e857dc84d9232c5e85e2d39a86a810ee196d1a9d6f81039e47b559b"
+    },
+    "piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1-small.webp",
+          "sha256": "430c16d5f9e0376de5ba3925bbde679b1fbbc9f0f89d7895c7b58f6bcb3a7d04"
+        },
+        {
+          "path": "/img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1.webp",
+          "sha256": "773ede89c108fa6f6eb1c8d49e5ad35b3c366487cf5d2741bf58e34759cbefb1"
+        }
+      ],
+      "record_sha256": "eb819cad7fccf35b42b997824de0b36ba9ee8cf44d834bcec414b8ed962953f9"
     },
     "pommery-blue-bucket-gold-vine-pattern": {
       "assets": [
@@ -955,6 +1304,19 @@
       ],
       "record_sha256": "0766f7b7742517d222f8b533a40e8ceae11c7e37d4924552b6a0283fa3d041b7"
     },
+    "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-blue-warmer-with-parallel-open-ribs-08e630087c/view-1-small.webp",
+          "sha256": "4e882f2c0b68a0d24423cb5bdda44664d7cdc822e7578245be132cfa5b70ab76"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-blue-warmer-with-parallel-open-ribs-08e630087c/view-1.webp",
+          "sha256": "62330634613c3a70a0ad8be3edf95e833a90aa0165b612f39207c56098386985"
+        }
+      ],
+      "record_sha256": "9b0d64c3715a5ee3d83a37744fe9733bc447d1d096fa89ed4b12937d70752f71"
+    },
     "rectangular-grill-plate-diagonal-ribs": {
       "assets": [
         {
@@ -984,6 +1346,19 @@
       ],
       "record_sha256": "535148a1241a045c8d5a07b7168b1571a041623a027d9f40f977685c971f0157"
     },
+    "rectangular-ribbed-grill-with-a-wire-handle-41c214dd28": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-ribbed-grill-with-a-wire-handle-41c214dd28/view-1-small.webp",
+          "sha256": "2829b791218b8e50419712206102c980f259ddf87f4af906660bb06f5580ffac"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-ribbed-grill-with-a-wire-handle-41c214dd28/view-1.webp",
+          "sha256": "426b95599d31ac93ff3e309ef13579b2a670b8c5dc063a95dc4212f0e637e2d7"
+        }
+      ],
+      "record_sha256": "48e5578fb4b04a9a4e958d1df7c4f5867690240a1ebf61aa04e44587f56697a4"
+    },
     "red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34": {
       "assets": [
         {
@@ -996,6 +1371,19 @@
         }
       ],
       "record_sha256": "1ac5f4771b0a5b6e3d9c0d74dbe1f0f643c91a6c223c57d435136ba450a7227e"
+    },
+    "red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5/view-1-small.webp",
+          "sha256": "dad724e83d9e9861907a86d4c1e73609bc0b0d8a6d2ae0101d5123db9563687a"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5/view-1.webp",
+          "sha256": "1be2b2e8be3e8ba186ece97b2c07236f22e5a50289a420be1d5d7116939330df"
+        }
+      ],
+      "record_sha256": "846d305bb84aff53b5556827cc7632c5a5657dea41629093e9332e888f36b702"
     },
     "red-round-frying-pan-wooden-handle": {
       "assets": [
@@ -1034,6 +1422,71 @@
       ],
       "record_sha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72"
     },
+    "red-sided-frying-pan-with-dark-interior-c3fdf8f684": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-sided-frying-pan-with-dark-interior-c3fdf8f684/view-1-small.webp",
+          "sha256": "528ba47c52281b148afec9ba743b6cedd8b7b602c2a0c2e32b4b4455a94a14e6"
+        },
+        {
+          "path": "/img/archive-specimens/red-sided-frying-pan-with-dark-interior-c3fdf8f684/view-1.webp",
+          "sha256": "b78c484a32144016163b139067097ad75af7ea91c40963312a50c9ff9fc23d0f"
+        }
+      ],
+      "record_sha256": "21e1c88e176a12c299716f8207d6fa2a109305317954f7db528a14ea1be0dd64"
+    },
+    "reflective-bucket-with-a-raised-interior-partition-0e61442058": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1-small.webp",
+          "sha256": "3c7d83ab9a4ff65adbc908cfa360764540214e0b598fc824b99f810ecd5250f9"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1.webp",
+          "sha256": "664e7ab1d8abb54dc3528faab6f8ee6f961675521abab207929cda981d4e1fa3"
+        }
+      ],
+      "record_sha256": "8329732b0345391c5a627a0fc6fb96a1adbc0a576139bcc31a7ad93a2134691c"
+    },
+    "reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d/view-1-small.webp",
+          "sha256": "5d3ed8309c31c9df819a5d90c10561e93bf65ee4eb0674f0ff04a2801c5f1bec"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d/view-1.webp",
+          "sha256": "a02ccc95097c1d217b662c4605c3a58c7259edd6f4caf99868ce22e23fd52ff9"
+        }
+      ],
+      "record_sha256": "fb46e9da561da4bfc952c4f77f15dc68ad239859552db5abab0bab54a584543a"
+    },
+    "reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709/view-1-small.webp",
+          "sha256": "fe2bb4e37725fb821738933e4e4babe735d1d5ce46e56724c5431c1d4fe956a6"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709/view-1.webp",
+          "sha256": "dd96e4696c9b98d22ef5c6418952130ec0e164e157200a484c7b2714aca519be"
+        }
+      ],
+      "record_sha256": "d87879cbe883bd7bf254b116ef4f6cbcffec0224a359059fee9238189ce3cb14"
+    },
+    "round-black-lined-dish-with-angular-side-grips-4da2fefe7e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-black-lined-dish-with-angular-side-grips-4da2fefe7e/view-1-small.webp",
+          "sha256": "e058c19fb42aff78b5df7b26faae638c410dbee99b5094bdac4bf0afed1a97cd"
+        },
+        {
+          "path": "/img/archive-specimens/round-black-lined-dish-with-angular-side-grips-4da2fefe7e/view-1.webp",
+          "sha256": "8300a00dafb7b620761db35222b93aa824cc36030779af0bd088a0c7ab60fb42"
+        }
+      ],
+      "record_sha256": "b505cc4c4f40f53e17d7b43e5486c41afc2eb5c6238bedd74d2cf7c3affb071d"
+    },
     "round-chartreuse-cocotte-flat-ended-handles": {
       "assets": [
         {
@@ -1071,6 +1524,27 @@
       ],
       "record_sha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85"
     },
+    "round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-1-small.webp",
+          "sha256": "0474c252c005a70cb420aef693c28c2a505e9e930e6485c5b26676d15f8d2ba6"
+        },
+        {
+          "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-1.webp",
+          "sha256": "f7e02cc2e1d1f7b3fbf8680c8f036246b1d94f6e700eb9167cc9e52991612973"
+        },
+        {
+          "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2-small.webp",
+          "sha256": "b2a101fcc2d99db43aa1714f8096e7465d20b264b22461a2f34313cddf976d50"
+        },
+        {
+          "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2.webp",
+          "sha256": "2ba82b6ebc83009853ca9310b9e749763349f86520f5e171beece1df4789c52e"
+        }
+      ],
+      "record_sha256": "575cae1364927d397f9b7fe32000f2e050797864f2888511a27f788cbcd276a2"
+    },
     "round-orange-lidded-vessel-with-pale-side-grips-2688c43f88": {
       "assets": [
         {
@@ -1097,6 +1571,40 @@
       ],
       "record_sha256": "24a90018b18fd7118b49e37bcbd4edf8f33de0517724a77a2df26ce76a3700bf"
     },
+    "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1-small.webp",
+          "sha256": "2a0328d1e518e995c3b02cc55099dfd41d957809df64503fe6f22eed84c4e60d"
+        },
+        {
+          "path": "/img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1.webp",
+          "sha256": "d1b639e7ba6a0cebe048aa0dabd87f0ad4e5cc1b38cea4d4ee0118de341bce1b"
+        }
+      ],
+      "record_sha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e"
+    },
+    "saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-1-small.webp",
+          "sha256": "5b6fb24d00b55ac2f6135c6c81af808b1879b1946bc2d60163cabda8798522e6"
+        },
+        {
+          "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-1.webp",
+          "sha256": "be6f05817e8b19bc7d65fe1864fccf9e7d0fdd5dd9f0fe5643f667668d48bc9c"
+        },
+        {
+          "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-2-small.webp",
+          "sha256": "a4629dbdb020fe0cb090ce147428231d2c2dee75385842c6434c209f3c6a82c8"
+        },
+        {
+          "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-2.webp",
+          "sha256": "26952bb5fa59024942b1cfd34b8bb8add6ab4f9e7ffa3f8d07ddf9bd9d4f2576"
+        }
+      ],
+      "record_sha256": "68d3e130a3960ada1718a142439684a4d28bf0252b9365068ffb85f53292392e"
+    },
     "shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e": {
       "assets": [
         {
@@ -1109,6 +1617,19 @@
         }
       ],
       "record_sha256": "1191518d0c331fa303890773ff6783329b64159b1a13b53496c588f46e5d0c58"
+    },
+    "shallow-pale-oven-dish-with-a-floral-band-29a35e2d34": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/shallow-pale-oven-dish-with-a-floral-band-29a35e2d34/view-1-small.webp",
+          "sha256": "ec9246226ae497a53cfd71a91783624b2ce1d60919556be30784353efff243c7"
+        },
+        {
+          "path": "/img/archive-specimens/shallow-pale-oven-dish-with-a-floral-band-29a35e2d34/view-1.webp",
+          "sha256": "225873e8b43ee5c4a49ac40e58b49302e800aa9e5cfa5051535335124b073807"
+        }
+      ],
+      "record_sha256": "8d70dadc823afcc2c82ecad012e47900a50f289c6653d467df0396506cbb54f6"
     },
     "shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c": {
       "assets": [
@@ -1135,6 +1656,32 @@
         }
       ],
       "record_sha256": "415d6dab02afb11650afb25b79642e5ae1a52cd4784cc7e828fff0a4cefcac99"
+    },
+    "square-reflective-serving-tray-with-a-ribbed-rim-2cae4218da": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/square-reflective-serving-tray-with-a-ribbed-rim-2cae4218da/view-1-small.webp",
+          "sha256": "15c1651d7c98dfc679080e47a620ed6bd2726fd6045735f540dae9b8d18ae005"
+        },
+        {
+          "path": "/img/archive-specimens/square-reflective-serving-tray-with-a-ribbed-rim-2cae4218da/view-1.webp",
+          "sha256": "169e5c027a614add4e20baaec9efe1579a72d332941cd9fb0a2fe950168d1b9d"
+        }
+      ],
+      "record_sha256": "e4c0bc8e91329f303fae847359fd88c1b7b3892c7a14b0dd2b624edf448ce0fd"
+    },
+    "tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0/view-1-small.webp",
+          "sha256": "a6009b0cb8fc8d91142e3df4ac045d8266da7f64306c40c9fa1c42b0f83db375"
+        },
+        {
+          "path": "/img/archive-specimens/tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0/view-1.webp",
+          "sha256": "6dc691035215e1953a599882b5a8cdc93e2cacffcaa2b238d9b6ae77182fc676"
+        }
+      ],
+      "record_sha256": "9951ebe2cae97d4144efe30de7c77cd8baf8b3a220638a775ccc6b0c8004d047"
     },
     "tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87": {
       "assets": [
@@ -1174,6 +1721,45 @@
         }
       ],
       "record_sha256": "39cbfed947fc02455974e2a6f3852dabb262a5404e92096f1d288ce2b0500995"
+    },
+    "three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b/view-1-small.webp",
+          "sha256": "44997da4cb4cdecb913f910b2717910d6902958af0cb81e358202b2b6b4097da"
+        },
+        {
+          "path": "/img/archive-specimens/three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b/view-1.webp",
+          "sha256": "98f78d2d45745de8ff0f089da837447ccb851b1b771519bb78ce8f4cd7c37833"
+        }
+      ],
+      "record_sha256": "ccff71732d8f606e20985863897a1b845c4e25ab1f8830a63a20e0d360dbdf3f"
+    },
+    "two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb/view-1-small.webp",
+          "sha256": "80d85eda919288b0e8c8708a97bdfb804713ba36dd47930cf781dde63205afc0"
+        },
+        {
+          "path": "/img/archive-specimens/two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb/view-1.webp",
+          "sha256": "152329ea9d88030218ebd28fa032c702ed7b708f1e7b69a7bd7208bc80de4e63"
+        }
+      ],
+      "record_sha256": "ccad5d6351e5099d77d1ac35102913888e45584ee3e0e1e52c7b6368d9dadb5c"
+    },
+    "two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f/view-1-small.webp",
+          "sha256": "8f1cf2269da4afa40d9cf507d3797efedbf37dbbf10aa067cfd2d96fcd67d55e"
+        },
+        {
+          "path": "/img/archive-specimens/two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f/view-1.webp",
+          "sha256": "63dd61e2690339a1837d6a85c583532af899bc534923f32ff5e1f0f15360d109"
+        }
+      ],
+      "record_sha256": "aec8ebf7aee393ad31b6e9cfcc78eeafea1d9c0aade06ba5b2dfc3333815ae5b"
     },
     "two-tone-cream-and-amber-cocotte-6abb31c519": {
       "assets": [
@@ -1224,6 +1810,32 @@
         }
       ],
       "record_sha256": "9829f41cccfb01041b61e5e7feb76791c68ed66bc513d272e236b4a91abc5e1f"
+    },
+    "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/white-kettle-with-black-upright-handle-and-separate-lid-86ded97061/view-1-small.webp",
+          "sha256": "271e286435daaa52daeb401d78ecb6c8471883b65377f5ec1e86516b97438d3e"
+        },
+        {
+          "path": "/img/archive-specimens/white-kettle-with-black-upright-handle-and-separate-lid-86ded97061/view-1.webp",
+          "sha256": "f5ff4566421750b89be59bb4484f9d66a48f1b8853b4b738f29c32d97825d305"
+        }
+      ],
+      "record_sha256": "166d9fb04fac6e3e3aac4bb7cc2952a2445a18c31a7ae030a4d7d092fea58b92"
+    },
+    "wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd/view-1-small.webp",
+          "sha256": "e2393067711e88b4903351cdb0169b6d5cc24e71d5cdd0f3dd093dd4a6d2d4bf"
+        },
+        {
+          "path": "/img/archive-specimens/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd/view-1.webp",
+          "sha256": "464b8e0032ce2406654304c854e090e5e39d91ed811166b63e03d82a87cf3c06"
+        }
+      ],
+      "record_sha256": "dbbe159822402409d9a500c5b44c312cb8b367562f15f84f85b8e0a953279e46"
     },
     "yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139": {
       "assets": [

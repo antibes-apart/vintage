@@ -1,0 +1,23 @@
+{
+  "schema": "CC-ARCHIVE-GRAPH/1",
+  "typedEdges": [
+    {"specimen":"nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad","kind":"model-reference","value":"automijoteur","basis":"public-specimen-description-scoped"},
+    {"specimen":"nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad","kind":"shape","value":"oval","basis":"public-specimen-description-scoped"},
+    {"specimen":"rectangular-grill-plate-diagonal-ribs","kind":"shape","value":"rectangular","basis":"public-specimen-description-scoped"},
+    {"specimen":"brown-rectangular-baking-dish-loop-handles","kind":"shape","value":"rectangular","basis":"public-specimen-description-scoped"},
+    {"specimen":"orange-round-ribbed-pan-twin-pouring-lips","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
+    {"specimen":"red-round-frying-pan-wooden-handle","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
+    {"specimen":"round-chartreuse-cocotte-flat-ended-handles","kind":"shape","value":"round","basis":"public-specimen-description-scoped"},
+    {"specimen":"moet-black-cartouche-bucket-ring-handles","kind":"champagne-house","value":"moet-chandon","basis":"public-specimen-description-scoped"},
+    {"specimen":"pommery-blue-bucket-gold-vine-pattern","kind":"champagne-house","value":"pommery","basis":"public-specimen-description-scoped"},
+    {"specimen":"veuve-clicquot-ponsardin-bucket-shield-ring-handles","kind":"champagne-house","value":"veuve-clicquot","basis":"public-specimen-description-scoped"}
+  ],
+  "owners": [
+    {"id":"le-creuset-baking-dishes","titles":{"en":"Le Creuset baking dishes in the archive","fr":"Plats à four Le Creuset dans les archives"},"match":{"category":"Baking & Serving Dishes","editorialBucket":"le-creuset"},"min":2},
+    {"id":"archive-cocottes","titles":{"en":"Archived cocottes and Dutch ovens","fr":"Cocottes en archives"},"match":{"category":"Cocottes"},"min":3},
+    {"id":"archive-saucepans","titles":{"en":"Archived saucepans and sets","fr":"Casseroles et ensembles en archives"},"match":{"category":"Saucepans & Casseroles"},"min":3},
+    {"id":"archive-frying-pans","titles":{"en":"Archived skillets and frying pans","fr":"Poêles en archives"},"match":{"category":"Skillets & Pans"},"min":3},
+    {"id":"archive-fondue-sets","titles":{"en":"Archived fondue pieces and sets","fr":"Pièces et ensembles à fondue en archives"},"match":{"category":"Fondues"},"min":3},
+    {"id":"archive-champagne-buckets","titles":{"en":"Archived Champagne buckets with documented house marks","fr":"Seaux à champagne d’archive aux marques documentées"},"match":{"category":"Ice Buckets","edges":[{"kind":"champagne-house","any":["moet-chandon","pommery","veuve-clicquot"]}]},"min":3,"guides":{"en":"vintage-french-champagne-buckets.html","fr":"vintage-french-champagne-buckets.html"}}
+  ]
+}

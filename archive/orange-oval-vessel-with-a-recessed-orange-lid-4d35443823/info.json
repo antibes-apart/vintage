@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The bright oval cover sits inside the top profile, with two sets of grips visibly offset in the overview.",
+      "fr": "Le couvercle ovale orange s’inscrit dans le profil supérieur ; la vue d’ensemble montre deux jeux de prises décalés."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Orange oval vessel with a recessed orange lid. Archive specimen, not for sale.",
+    "title": "Orange oval vessel with a recessed orange lid"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Récipient ovale orange à couvercle orange en creux. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Récipient ovale orange à couvercle orange en creux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Orange oval vessel with a recessed orange lid",
+        "fr": "Récipient ovale orange à couvercle orange en creux"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-vessel-with-a-recessed-orange-lid-4d35443823/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-vessel-with-a-recessed-orange-lid-4d35443823/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-oval-vessel-with-a-recessed-orange-lid-4d35443823"
+}

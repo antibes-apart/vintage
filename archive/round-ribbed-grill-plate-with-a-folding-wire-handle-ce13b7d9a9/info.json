@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round plate is ribbed across its cooking surface and has a wire handle rather than a fixed solid handle.",
+      "fr": "La plaque ronde comporte des rainures sur sa surface de cuisson et une poignée en fil plutôt qu’un manche plein fixe."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Round ribbed grill plate with a folding wire handle. Archive specimen, not for sale.",
+    "title": "Round ribbed grill plate with a folding wire handle"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Gril rond rainuré à poignée en fil rabattable. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Gril rond rainuré à poignée en fil rabattable"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round ribbed grill plate with a folding wire handle",
+        "fr": "Gril rond rainuré à poignée en fil rabattable"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9"
+}

@@ -1,0 +1,62 @@
+{
+  "archive_findings": [
+    {
+      "en": "The upper and underside views show a low bowl, two opposed pouring lips and a pale yellow exterior.",
+      "fr": "Les vues de dessus et du dessous montrent une cuve basse, deux becs verseurs opposés et un extérieur jaune pâle."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Saucepan with pale yellow handle and two pouring lips. Archive specimen, not for sale.",
+    "title": "Saucepan with pale yellow handle and two pouring lips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Casserole à manche jaune pâle et deux becs verseurs. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Casserole à manche jaune pâle et deux becs verseurs"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Saucepan with pale yellow handle and two pouring lips",
+        "fr": "Casserole à manche jaune pâle et deux becs verseurs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Saucepan with pale yellow handle and two pouring lips",
+        "fr": "Casserole à manche jaune pâle et deux becs verseurs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e"
+}

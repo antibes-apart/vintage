@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group photo shows long-handled pans with dark lid knobs and at least one open light-lined pan; original set completeness is not asserted.",
+      "fr": "La photo de groupe montre des casseroles à long manche avec des boutons de couvercle sombres et au moins un intérieur clair visible ; elle ne prouve pas que le service est complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Group of orange-brown long-handled pans with lids. Archive specimen, not for sale.",
+    "title": "Group of orange-brown long-handled pans with lids"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Groupe de casseroles brun orangé à longs manches et à couvercles. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Groupe de casseroles brun orangé à longs manches et à couvercles"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Group of orange-brown long-handled pans with lids",
+        "fr": "Groupe de casseroles brun orangé à longs manches et à couvercles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "group-of-orange-brown-long-handled-pans-with-lids-ee7857d75a"
+}

@@ -440,10 +440,16 @@ function objectPage(object, lang, ctx) {
       <div class="items-grid archive-grid">${similar.map(o => archiveCard(o, lang.code, ctx.imageBase, `${o.slug}.html`)).join('')}
       </div>
     </section>` : '';
-  const available = availableFor(object, ctx.forSale);
+  const promoted = isPromoted(object);
+  const available = promoted
+    ? require('./scripts/pseo/archive-release/commerce.cjs').archiveAlternatives(object, {items:ctx.catalogItems}, SHOP_BRAND[object.brand], MAX_RELATED)
+    : availableFor(object, ctx.forSale);
+  const availableHeading = promoted
+    ? (lang.code === 'fr' ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop')
+    : s.archiveAvailableTitle;
   const availableBlock = available.length ? `
     <section class="archive-available" aria-labelledby="archive-available-title">
-      <h2 id="archive-available-title">${s.archiveAvailableTitle}</h2>
+      <h2 id="archive-available-title">${availableHeading}</h2>
       <div class="items-grid archive-grid">${available.map(item => shopCard(item, lang.code)).join('')}
       </div>
       <p class="archive-available-all"><a href="../index.html">${s.archiveAvailableAll}</a></p>
@@ -615,6 +621,36 @@ function updateShopArchiveLinks(outRoot, objects, themes = []) {
   }
 }
 
+function updateArchiveGuideOwners(outRoot, themes) {
+  for (const lang of LANGS) {
+    const byGuide = new Map();
+    for (const g of themes) {
+      const file = g.guides?.[lang.code];
+      if (!file) continue;
+      if (!byGuide.has(file)) byGuide.set(file, []);
+      byGuide.get(file).push(g);
+    }
+    const folder = path.join(outRoot, lang.code, 'guides');
+    if (!fs.existsSync(folder)) continue;
+    for (const name of fs.readdirSync(folder).filter(n => n.endsWith('.html'))) {
+      const file = path.join(folder, name);
+      const old = fs.readFileSync(file, 'utf8');
+      let next = old.replace(/<!--cc-archive-graph-owner-->[\s\S]*?<!--\/cc-archive-graph-owner-->/g, '');
+      const gs = byGuide.get(name);
+      if (gs?.length) {
+        const close = next.lastIndexOf('</main>');
+        if (close < 0) throw Error('Archive graph guide lacks a main region: ' + name);
+        const title = lang.code === 'fr' ? 'Voir les exemplaires documentés' : 'See documented archive examples';
+        const links = gs.map(g => `<li><a href="../archive/#${g.id}">${esc(g.titles[lang.code])} (${g.objects.length})</a></li>`).join('');
+        const block = `<!--cc-archive-graph-owner--><section class="shop-more"><h2>${title}</h2><p>${archiveOnly(lang.code)}</p><ul>${links}</ul></section><!--/cc-archive-graph-owner-->\n`;
+        next = next.slice(0,close)+block+next.slice(close);
+      }
+      if(next!==old)fs.writeFileSync(file,next);
+    }
+    for(const name of byGuide.keys())if(!fs.existsSync(path.join(folder,name)))throw Error('Missing reviewed guide owner: '+name);
+  }
+}
+
 /* ─── Build ─── */
 
 /**
@@ -635,7 +671,12 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     else console.warn(`archive/${object.slug}: shop item "${object.shop_item}" not found; it gets its own archive page.`);
   }
   const withPage = all.filter(object => !linked.has(object.slug));
-  const themes = loadThemes(sourceDir, all, linked);
+  const legacyThemes = loadThemes(sourceDir, all, linked);
+  const graphPath = path.join(sourceDir, 'relationship-graph.json');
+  const pinPath = path.join(sourceDir, 'public-photo-release.json');
+  const pinManifest = fs.existsSync(pinPath) ? JSON.parse(fs.readFileSync(pinPath, 'utf8')) : {objects:{}};
+  const themes = require('./scripts/pseo/archive-release/archive-graph.cjs')
+    .projection(graphPath, all, linked, pinManifest.objects, BRANDS, CATEGORIES, legacyThemes);
 
   for (const lang of LANGS) fs.rmSync(path.join(outRoot, lang.code, 'archive'), {recursive: true, force: true});
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
@@ -654,7 +695,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);
   };
   const ctx = {
-    objects: all, linked, forSale, imageBase, similarFor, themes,
+    objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes,
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
 
@@ -666,6 +707,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
   updateShopArchiveLinks(outRoot, withPage, themes);
+  updateArchiveGuideOwners(outRoot, themes);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};

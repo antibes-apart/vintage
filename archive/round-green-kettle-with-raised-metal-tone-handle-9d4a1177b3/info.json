@@ -1,0 +1,62 @@
+{
+  "archive_findings": [
+    {
+      "en": "The contrasting two views show a low round green body, a short spout and an arched handle with curled ends.",
+      "fr": "Les deux vues distinctes montrent un corps vert rond et bas, un bec court et une anse arquée aux extrémités recourbées."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Round green kettle with raised metal-tone handle. Archive specimen, not for sale.",
+    "title": "Round green kettle with raised metal-tone handle"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Bouilloire verte ronde à anse surélevée d’aspect métallique. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Bouilloire verte ronde à anse surélevée d’aspect métallique"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round green kettle with raised metal-tone handle",
+        "fr": "Bouilloire verte ronde à anse surélevée d’aspect métallique"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Round green kettle with raised metal-tone handle",
+        "fr": "Bouilloire verte ronde à anse surélevée d’aspect métallique"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3"
+}

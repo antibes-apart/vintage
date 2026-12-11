@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The trays shown within one another share rounded corners and stepped rims; no material grade is claimed.",
+      "fr": "Les plateaux photographiés emboîtés présentent des angles arrondis et des bords étagés ; aucune qualité de matériau n’est indiquée."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Nested rectangular reflective serving trays. Archive specimen, not for sale.",
+    "title": "Nested rectangular reflective serving trays"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plateaux de service rectangulaires réfléchissants emboîtés. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plateaux de service rectangulaires réfléchissants emboîtés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Nested rectangular reflective serving trays",
+        "fr": "Plateaux de service rectangulaires réfléchissants emboîtés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/nested-rectangular-reflective-serving-trays-5f8c81c767/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/nested-rectangular-reflective-serving-trays-5f8c81c767/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "nested-rectangular-reflective-serving-trays-5f8c81c767"
+}

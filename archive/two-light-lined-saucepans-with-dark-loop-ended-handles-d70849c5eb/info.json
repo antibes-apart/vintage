@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pair is pictured with dark handles and similarly rounded pale interiors; original pairing is not established.",
+      "fr": "Les deux casseroles présentent des manches sombres et des intérieurs clairs de forme arrondie ; leur association d’origine n’est pas établie."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Two light-lined saucepans with dark loop-ended handles. Archive specimen, not for sale.",
+    "title": "Two light-lined saucepans with dark loop-ended handles"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Deux casseroles à intérieur clair et manches sombres ajourés. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Deux casseroles à intérieur clair et manches sombres ajourés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two light-lined saucepans with dark loop-ended handles",
+        "fr": "Deux casseroles à intérieur clair et manches sombres ajourés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-light-lined-saucepans-with-dark-loop-ended-handles-d70849c5eb"
+}

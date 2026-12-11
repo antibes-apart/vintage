@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The low round vessel has a dark interior, an orange-red exterior and short angular grips on opposite sides.",
+      "fr": "Le récipient rond et bas associe un intérieur sombre, un extérieur rouge orangé et deux courtes prises anguleuses opposées."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Round black-lined dish with angular side grips. Archive specimen, not for sale.",
+    "title": "Round black-lined dish with angular side grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plat rond à intérieur noir et prises latérales anguleuses. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat rond à intérieur noir et prises latérales anguleuses"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round black-lined dish with angular side grips",
+        "fr": "Plat rond à intérieur noir et prises latérales anguleuses"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/round-black-lined-dish-with-angular-side-grips-4da2fefe7e/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/round-black-lined-dish-with-angular-side-grips-4da2fefe7e/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "round-black-lined-dish-with-angular-side-grips-4da2fefe7e"
+}

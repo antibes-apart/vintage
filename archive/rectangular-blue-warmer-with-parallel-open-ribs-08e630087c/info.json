@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The low blue base holds an open ribbed top; small lights are visible through the gaps.",
+      "fr": "La base bleue basse reçoit un dessus à barres ajourées ; de petites lumières apparaissent entre les barres."
+    }
+  ],
+  "brand": "other",
+  "category": "Tea Light Holders",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Rectangular blue warmer with parallel open ribs. Archive specimen, not for sale.",
+    "title": "Rectangular blue warmer with parallel open ribs"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Chauffe-plat rectangulaire bleu à barres parallèles ajourées. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Chauffe-plat rectangulaire bleu à barres parallèles ajourées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular blue warmer with parallel open ribs",
+        "fr": "Chauffe-plat rectangulaire bleu à barres parallèles ajourées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-blue-warmer-with-parallel-open-ribs-08e630087c/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-blue-warmer-with-parallel-open-ribs-08e630087c/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c"
+}

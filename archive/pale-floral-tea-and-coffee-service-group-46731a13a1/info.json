@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group view shows cups, saucers and taller pouring vessels with repeating floral decoration; it is not a claim of factory completeness.",
+      "fr": "La vue de groupe montre des tasses, des soucoupes et des verseuses hautes au décor floral répété ; elle ne prouve pas que le service d’origine est complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Pale floral tea and coffee service group. Archive specimen, not for sale.",
+    "title": "Pale floral tea and coffee service group"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Ensemble floral clair pour le thé et le café. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Ensemble floral clair pour le thé et le café"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Pale floral tea and coffee service group",
+        "fr": "Ensemble floral clair pour le thé et le café"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-floral-tea-and-coffee-service-group-46731a13a1"
+}

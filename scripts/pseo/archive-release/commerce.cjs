@@ -16,4 +16,20 @@ function resolver(catalog={}){
  }
  return p=>p.includes("/archive/")?"archive":ROUTE.test(p)?positions[p.match(ROUTE)[2]]??"unconfirmed":null;
 }
-module.exports={resolver};
+// Only documented same-category matches. No material/size/model compatibility inference.
+function archiveAlternatives(object, catalog={}, matchesTrustedBrand=()=>false, max=4){
+ if(typeof object?.category!=="string"||object.category==="Other") return [];
+ const items=Array.isArray(catalog.items)?catalog.items:[];
+ const unique=new Map();
+ for(const x of items){
+  if(typeof x?.id!=="string"||!/^[-a-z0-9]+$/.test(x.id))continue;
+  const r=unique.get(x.id)||{x,blocked:false};
+  const status=String(x.status??"").toLowerCase();
+  r.blocked=r.blocked||x.sold===true||x.reserved===true||x.hidden===true||x.forSale===false||x.directSale===false||['sold','reserved','hidden','unavailable'].includes(status)||r.x.category!==x.category;
+  unique.set(x.id,r);
+ }
+ return [...unique.values()].filter(r=>!r.blocked&&r.x.id!==object.shop_item&&r.x.category===object.category)
+ .map(({x},i)=>({x,i,s:object.brand!=="other"&&matchesTrustedBrand(x)?1:0}))
+ .sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,max).map(a=>a.x);
+}
+module.exports={resolver,archiveAlternatives};

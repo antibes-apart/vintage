@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval scrollwork top sits above a dark footed base, with a projecting side grip.",
+      "fr": "Le dessus ovale à volutes repose sur une base sombre munie de pieds, avec une prise latérale saillante."
+    }
+  ],
+  "brand": "other",
+  "category": "Tea Light Holders",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Dark oval warmer on feet with scrollwork top. Archive specimen, not for sale.",
+    "title": "Dark oval warmer on feet with scrollwork top"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Chauffe-plat ovale sombre sur pieds à dessus à volutes. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Chauffe-plat ovale sombre sur pieds à dessus à volutes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Dark oval warmer on feet with scrollwork top",
+        "fr": "Chauffe-plat ovale sombre sur pieds à dessus à volutes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032"
+}

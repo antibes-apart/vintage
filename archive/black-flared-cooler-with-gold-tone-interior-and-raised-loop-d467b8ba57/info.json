@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The flared black body contrasts with a gold-tone interior and a tall central loop above the opening.",
+      "fr": "Le corps noir évasé contraste avec l’intérieur doré et une haute boucle centrale au-dessus de l’ouverture."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Black flared cooler with gold-tone interior and raised loop. Archive specimen, not for sale.",
+    "title": "Black flared cooler with gold-tone interior and raised loop"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Seau évasé noir à intérieur doré et boucle surélevée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Seau évasé noir à intérieur doré et boucle surélevée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Black flared cooler with gold-tone interior and raised loop",
+        "fr": "Seau évasé noir à intérieur doré et boucle surélevée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57"
+}
