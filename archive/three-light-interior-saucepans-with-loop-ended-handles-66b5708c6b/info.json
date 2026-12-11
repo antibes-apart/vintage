@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Three differently sized bowls are shown together; the long grips end in metallic-looking hanging loops.",
+      "fr": "Trois cuves de tailles différentes sont montrées ensemble ; les longs manches se terminent par des boucles d’aspect métallique."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Three light-interior saucepans with loop-ended handles. Archive specimen, not for sale.",
+    "title": "Three light-interior saucepans with loop-ended handles"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Trois casseroles à intérieur clair et manches à boucle. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Trois casseroles à intérieur clair et manches à boucle"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Three light-interior saucepans with loop-ended handles",
+        "fr": "Trois casseroles à intérieur clair et manches à boucle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "three-light-interior-saucepans-with-loop-ended-handles-66b5708c6b"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The red side wall contrasts with a plain dark bowl and a separate long handle grip in a wood tone.",
+      "fr": "La paroi rouge contraste avec la cuve sombre unie et la prise du long manche, de teinte bois."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Red-sided frying pan with dark interior. Archive specimen, not for sale.",
+    "title": "Red-sided frying pan with dark interior"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Poêle à extérieur rouge et intérieur sombre. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle à extérieur rouge et intérieur sombre"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Red-sided frying pan with dark interior",
+        "fr": "Poêle à extérieur rouge et intérieur sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-sided-frying-pan-with-dark-interior-c3fdf8f684/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-sided-frying-pan-with-dark-interior-c3fdf8f684/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-sided-frying-pan-with-dark-interior-c3fdf8f684"
+}

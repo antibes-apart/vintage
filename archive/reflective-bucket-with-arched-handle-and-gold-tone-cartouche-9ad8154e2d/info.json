@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The arched swing handle is attached on opposing sides; the front cartouche does not by itself identify a manufacturer.",
+      "fr": "L’anse mobile arquée est fixée de part et d’autre ; le cartouche de face ne suffit pas à identifier un fabricant."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Reflective bucket with arched handle and gold-tone cartouche. Archive specimen, not for sale.",
+    "title": "Reflective bucket with arched handle and gold-tone cartouche"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Seau réfléchissant à anse arquée et cartouche doré. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Seau réfléchissant à anse arquée et cartouche doré"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Reflective bucket with arched handle and gold-tone cartouche",
+        "fr": "Seau réfléchissant à anse arquée et cartouche doré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d"
+}

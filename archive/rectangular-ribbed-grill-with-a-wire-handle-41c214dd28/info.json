@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The rectangular shape has rounded corners, and its parallel raised ribs contrast with the open wire handle.",
+      "fr": "La forme rectangulaire présente des angles arrondis ; ses nervures parallèles contrastent avec la poignée ouverte en fil."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Rectangular ribbed grill with a wire handle. Archive specimen, not for sale.",
+    "title": "Rectangular ribbed grill with a wire handle"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Gril rectangulaire rainuré à poignée en fil. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Gril rectangulaire rainuré à poignée en fil"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular ribbed grill with a wire handle",
+        "fr": "Gril rectangulaire rainuré à poignée en fil"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-ribbed-grill-with-a-wire-handle-41c214dd28/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-ribbed-grill-with-a-wire-handle-41c214dd28/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rectangular-ribbed-grill-with-a-wire-handle-41c214dd28"
+}

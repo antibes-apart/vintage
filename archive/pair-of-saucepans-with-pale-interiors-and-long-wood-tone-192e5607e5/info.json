@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pictured bowls differ in size and both show long, straight pale grips. No original pairing is asserted.",
+      "fr": "Les deux cuves photographiées diffèrent en taille et présentent de longs manches clairs et droits. Leur association d’origine n’est pas affirmée."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Pair of saucepans with pale interiors and long wood-tone grips. Archive specimen, not for sale.",
+    "title": "Pair of saucepans with pale interiors and long wood-tone grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Paire de casseroles à intérieur clair et longs manches de teinte bois. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Paire de casseroles à intérieur clair et longs manches de teinte bois"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Pair of saucepans with pale interiors and long wood-tone grips",
+        "fr": "Paire de casseroles à intérieur clair et longs manches de teinte bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5"
+}

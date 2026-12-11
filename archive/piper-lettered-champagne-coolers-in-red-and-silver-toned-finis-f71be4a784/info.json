@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group photo shows lettered buckets of similar shape with visibly different finishes; the lettering is not a maker attribution.",
+      "fr": "La photo de groupe montre des seaux de forme comparable portant un lettrage, avec des finitions différentes ; ce lettrage ne désigne pas nécessairement le fabricant."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Piper-lettered champagne coolers in red and silver-toned finishes. Archive specimen, not for sale.",
+    "title": "Piper-lettered champagne coolers in red and silver-toned finishes"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Seaux à champagne marqués Piper aux finitions rouge et argentée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Seaux à champagne marqués Piper aux finitions rouge et argentée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Piper-lettered champagne coolers in red and silver-toned finishes",
+        "fr": "Seaux à champagne marqués Piper aux finitions rouge et argentée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784"
+}

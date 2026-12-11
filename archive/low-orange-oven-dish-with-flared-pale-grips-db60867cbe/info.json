@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The shallow basin has a pale interior and two ends that flare outward into broad grips.",
+      "fr": "La cuve peu profonde présente un intérieur clair et deux extrémités évasées servant de prises."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Low orange oven dish with flared pale grips. Archive specimen, not for sale.",
+    "title": "Low orange oven dish with flared pale grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plat à four orange bas à oreilles claires évasées. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat à four orange bas à oreilles claires évasées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Low orange oven dish with flared pale grips",
+        "fr": "Plat à four orange bas à oreilles claires évasées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/low-orange-oven-dish-with-flared-pale-grips-db60867cbe/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/low-orange-oven-dish-with-flared-pale-grips-db60867cbe/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "low-orange-oven-dish-with-flared-pale-grips-db60867cbe"
+}

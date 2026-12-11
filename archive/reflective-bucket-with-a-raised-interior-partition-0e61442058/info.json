@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The view shows two side grips and a raised partition inside the opening; no maker is assigned.",
+      "fr": "La vue montre deux prises latérales et une séparation surélevée dans l’ouverture ; aucun fabricant n’est attribué."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Reflective bucket with a raised interior partition. Archive specimen, not for sale.",
+    "title": "Reflective bucket with a raised interior partition"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Seau réfléchissant à séparation intérieure surélevée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Seau réfléchissant à séparation intérieure surélevée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Reflective bucket with a raised interior partition",
+        "fr": "Seau réfléchissant à séparation intérieure surélevée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "reflective-bucket-with-a-raised-interior-partition-0e61442058"
+}

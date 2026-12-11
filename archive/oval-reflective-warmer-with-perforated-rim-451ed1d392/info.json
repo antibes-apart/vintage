@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval ring has patterned perforations around a smooth central oval and sits on a shallow base.",
+      "fr": "L’anneau ovale présente des perforations décoratives autour d’un centre ovale lisse et repose sur une base basse."
+    }
+  ],
+  "brand": "other",
+  "category": "Tea Light Holders",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Oval reflective warmer with perforated rim. Archive specimen, not for sale.",
+    "title": "Oval reflective warmer with perforated rim"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Chauffe-plat ovale réfléchissant à bord perforé. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Chauffe-plat ovale réfléchissant à bord perforé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval reflective warmer with perforated rim",
+        "fr": "Chauffe-plat ovale réfléchissant à bord perforé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-reflective-warmer-with-perforated-rim-451ed1d392/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-reflective-warmer-with-perforated-rim-451ed1d392/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "oval-reflective-warmer-with-perforated-rim-451ed1d392"
+}

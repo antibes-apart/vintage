@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pictured group includes four different bowls with pale interiors and dark handles; it does not establish an original retail set.",
+      "fr": "Le groupe photographié montre quatre cuves différentes à intérieur clair et manches sombres ; il ne prouve pas qu’elles formaient un ensemble vendu à l’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Four shallow pans with pale interiors and dark grips. Archive specimen, not for sale.",
+    "title": "Four shallow pans with pale interiors and dark grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Quatre casseroles basses à intérieur clair et manches sombres. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Quatre casseroles basses à intérieur clair et manches sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Four shallow pans with pale interiors and dark grips",
+        "fr": "Quatre casseroles basses à intérieur clair et manches sombres"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b"
+}

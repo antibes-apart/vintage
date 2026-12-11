@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photograph shows matching scalloped outlines and floral decoration on the lidded vessel and platter.",
+      "fr": "La photo montre des contours festonnés et des décors floraux assortis sur le récipient à couvercle et le plateau."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Floral lidded serving dish on a scalloped platter. Archive specimen, not for sale.",
+    "title": "Floral lidded serving dish on a scalloped platter"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plat de service fleuri à couvercle sur un plateau festonné. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat de service fleuri à couvercle sur un plateau festonné"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Floral lidded serving dish on a scalloped platter",
+        "fr": "Plat de service fleuri à couvercle sur un plateau festonné"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49"
+}

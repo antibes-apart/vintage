@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The dark cooking surface rises into rounded sides; the orange wall and long straight grip are visible in profile.",
+      "fr": "La surface de cuisson sombre remonte vers des parois arrondies ; la paroi orange et le manche long sont visibles de profil."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Orange frying pan with a deep dark bowl and long grip. Archive specimen, not for sale.",
+    "title": "Orange frying pan with a deep dark bowl and long grip"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Poêle orange à cuve sombre profonde et manche long. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle orange à cuve sombre profonde et manche long"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Orange frying pan with a deep dark bowl and long grip",
+        "fr": "Poêle orange à cuve sombre profonde et manche long"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778"
+}

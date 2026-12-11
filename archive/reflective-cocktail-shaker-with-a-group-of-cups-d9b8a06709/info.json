@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The tapered shaker sits in front of several similarly tapered cups. This documents the photographed group, not original completeness.",
+      "fr": "Le shaker tronconique se trouve devant plusieurs gobelets de forme comparable. Cela documente le groupe photographié, pas un service d’origine complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Reflective cocktail shaker with a group of cups. Archive specimen, not for sale.",
+    "title": "Reflective cocktail shaker with a group of cups"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Shaker réfléchissant accompagné de gobelets. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Shaker réfléchissant accompagné de gobelets"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Reflective cocktail shaker with a group of cups",
+        "fr": "Shaker réfléchissant accompagné de gobelets"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The long handle includes a visibly contrasting grip section, while the pan has an undecorated, round dark basin.",
+      "fr": "Le long manche comporte une section de prise contrastante ; la cuve ronde sombre ne présente pas de décor visible."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Dark frying pan with a separate wood-tone handle section. Archive specimen, not for sale.",
+    "title": "Dark frying pan with a separate wood-tone handle section"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Poêle sombre à manche comportant une section de teinte bois. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle sombre à manche comportant une section de teinte bois"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Dark frying pan with a separate wood-tone handle section",
+        "fr": "Poêle sombre à manche comportant une section de teinte bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec"
+}

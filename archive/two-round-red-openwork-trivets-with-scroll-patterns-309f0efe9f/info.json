@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two different sizes appear together, with repeated red scrolls and a scalloped outer profile.",
+      "fr": "Deux formats sont montrés ensemble, avec des volutes rouges répétées et un pourtour festonné."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Two round red openwork trivets with scroll patterns. Archive specimen, not for sale.",
+    "title": "Two round red openwork trivets with scroll patterns"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Deux dessous-de-plat ronds rouges ajourés à volutes. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Deux dessous-de-plat ronds rouges ajourés à volutes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two round red openwork trivets with scroll patterns",
+        "fr": "Deux dessous-de-plat ronds rouges ajourés à volutes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-round-red-openwork-trivets-with-scroll-patterns-309f0efe9f"
+}

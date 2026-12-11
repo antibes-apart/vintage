@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The red rounded body is paired in this photograph with a lid, dark opposing side grips and a dark central knob.",
+      "fr": "La cuve ronde rouge est photographiée avec un couvercle, deux prises sombres opposées et un bouton central sombre."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Red round cocotte with lid and dark side grips. Archive specimen, not for sale.",
+    "title": "Red round cocotte with lid and dark side grips"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Cocotte ronde rouge à couvercle et prises sombres. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte ronde rouge à couvercle et prises sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Red round cocotte with lid and dark side grips",
+        "fr": "Cocotte ronde rouge à couvercle et prises sombres"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5"
+}

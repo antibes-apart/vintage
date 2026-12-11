@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval underside shows 32, Made in France and Le Creuset in relief. The mark is not a measurement.",
+      "fr": "Le dessous ovale porte en relief 32, Made in France et Le Creuset. Le marquage n’est pas une mesure."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Archive specimen, not for sale."
+    ],
+    "meta_description": "Oval Le Creuset oven dish with a 32 base mark. Archive specimen, not for sale.",
+    "title": "Oval Le Creuset oven dish with a 32 base mark"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Exemplaire d’archive, non disponible à la vente."
+    ],
+    "meta_description": "Plat à four ovale Le Creuset marqué 32 au fond. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Plat à four ovale Le Creuset marqué 32 au fond"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval Le Creuset oven dish with a 32 base mark",
+        "fr": "Plat à four ovale Le Creuset marqué 32 au fond"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e"
+}
