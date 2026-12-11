@@ -171,3 +171,20 @@ Batches 08–10 verified live in [one grouped production run](https://github.com
 - 75 held, each with a private disposition: 25 weak maker evidence, 15 category not corroborated/conflict, 12 insufficient specimen-specific details, 8 sets, 8 targeted visual, 4 attribution/privacy flags, 3 potential identity overlaps. No private source data is in the public commit.
 - [FR gallery](https://cookandcollect.eu/fr/archive/#le-creuset-baking-dishes) and [EN gallery](https://cookandcollect.eu/en/archive/#le-creuset-baking-dishes) group 21 specimens on the existing archive owners. An actual specimen remove/restore test updated both language URLs, galleries, links and archive sitemap. Live verified 92 archive sitemap entries; main sitemap stayed at 246. This is not a new standalone collection URL. Google indexation not verified.
 - Cohort selection, bilingual projection, WebP generation and site rendering are reusable. Next 100 identified by the exclusion ledger, not processed. Targeted review remains for ambiguous facts, potential duplicates and media/rights flags. No unattended ingestion or steps 151–200 started.
+
+## Archive recovery 151–160 (2026-12-11)
+
+| Step | State | Evidence |
+|---:|---|---|
+| 151 | Implemented for this batch | Optional identification attributes no longer bar a useful documented record. Provenance, privacy, genuine dupe and factual usefulness gates retained. |
+| 152 | Complete | Reconciled all 1,218 existing normalized sources and previous dispositions without renormalizing them. |
+| 153 | Partial | 26 scoped records generated without an unsupported maker attribution; four had previously recorded maker-evidence flags. |
+| 154 | Partial | Broader supported categories used; 309 further records require classification review. |
+| 155 | Partial | Ten recovered records had prior insufficient-detail signals; 152 still lack shown distinctive utility. |
+| 156 | Partial | Six documented original set/multi-object lots now live; 148 set composition checks remain. |
+| 157 | Partial | 25 of the 26 recovered records have one sufficient photo. Additional automated-safety passes are not proof of rights; 507 remain private. |
+| 158 | Partial | Exact source/media overlap and similarity signals checked; ambiguous matches held rather than merged. |
+| 159 | Complete for scoped cohort | 26 higher-confidence records, 52 paths, 27 originals and 54 WebP variants generated through shared archive schema. 15 were withheld at the preceding checkpoint and 11 were older holds. |
+| 160 | Complete for approved production cohort | [PR #142](https://github.com/antibes-apart/vintage/pull/142), [CI](https://github.com/antibes-apart/vintage/actions/runs/48747908222), [Pages deploy](https://github.com/antibes-apart/vintage/actions/runs/48748544943). Live 52/52 routes and 54/54 media verified. CI now explicitly tests both one-image lightbox and multi-image layouts. |
+
+62 of 1,218 source lots are directly live, 507 additional preflight candidates remain private and 649 have other outstanding checks. This is not a claim of search indexation. Archive sitemap 144; main sitemap 246; Le Creuset thematic gallery remains 21 members. No steps 161+ started.
