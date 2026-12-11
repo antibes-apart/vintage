@@ -22,6 +22,7 @@ function stage(source,destination,settings=policy){
   if(e.isDirectory()&&locale.test(e.name))walk(e.name,/\.html$/i);
  }
  stageSpecimens(root,p);
+ require("./comparison-blocks.cjs").stageComparisons(root,p);
  const locPaths=[];
  for(const a of ["/sitemap.xml","/sitemap-archive.xml"]){
   if(!p.has(a)){if(a==="/sitemap.xml")throw Error("No built sitemap for Pages");continue;}
