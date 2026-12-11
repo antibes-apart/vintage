@@ -1,0 +1,56 @@
+{
+  "archive_findings": [
+    {
+      "en": "Material stated in the archive: cast iron.",
+      "fr": "Matière indiquée dans la fiche d’archive : fonte."
+    },
+    {
+      "en": "Finish described as enamelled.",
+      "fr": "Finition décrite comme émaillé."
+    },
+    {
+      "en": "Reference in the archive listing: 35 (not a measured dimension).",
+      "fr": "Référence indiquée dans la fiche d’archive : 35 (ce n’est pas une dimension mesurée)."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Current condition and suitability for use are not verified.",
+    "intro": [
+      "Compare the photographed form with the recorded details below."
+    ],
+    "meta_description": "Le Creuset cocotte · listed ref. 35. Photographed archive specimen; not for sale.",
+    "title": "Le Creuset cocotte · listed ref. 35"
+  },
+  "fr": {
+    "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
+    "intro": [
+      "Comparez la forme photographiée avec les caractéristiques relevées ci-dessous."
+    ],
+    "meta_description": "Cocotte Le Creuset · réf. indiquée 35. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Cocotte Le Creuset · réf. indiquée 35"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Archive view: Le Creuset cocotte · listed ref. 35",
+        "fr": "Vue d’archive : Cocotte Le Creuset · réf. indiquée 35"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-creuset-cocotte-listed-ref-35-063ed80a74/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-creuset-cocotte-listed-ref-35-063ed80a74/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-creuset-cocotte-listed-ref-35-063ed80a74"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two dark side grips contrast with the pale vessel; forks are shown resting inside it.",
+      "fr": "Deux prises latérales sombres contrastent avec la cuve claire ; des fourchettes sont posées à l’intérieur."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Two dark side grips contrast with the pale vessel; forks are shown resting inside it."
+    ],
+    "meta_description": "Rounded pale pot with dark side grips",
+    "title": "Rounded pale pot with dark side grips"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Deux prises latérales sombres contrastent avec la cuve claire ; des fourchettes sont posées à l’intérieur."
+    ],
+    "meta_description": "Caquelon clair arrondi à prises latérales sombres",
+    "title": "Caquelon clair arrondi à prises latérales sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rounded pale pot with dark side grips",
+        "fr": "Caquelon clair arrondi à prises latérales sombres"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-f7d4278cd150d8/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-f7d4278cd150d8/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-f7d4278cd150d8"
+}

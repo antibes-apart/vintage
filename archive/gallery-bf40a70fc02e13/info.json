@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Round dark interior and a small tab opposite the handle.",
+      "fr": "Intérieur rond sombre et petite prise opposée au manche."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Round dark interior and a small tab opposite the handle."
+    ],
+    "meta_description": "Round dark interior and a small tab opposite the handle.",
+    "title": "Round dark interior and a small tab opposite the handle."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Intérieur rond sombre et petite prise opposée au manche."
+    ],
+    "meta_description": "Intérieur rond sombre et petite prise opposée au manche.",
+    "title": "Intérieur rond sombre et petite prise opposée au manche."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round dark interior and a small tab opposite the handle.",
+        "fr": "Intérieur rond sombre et petite prise opposée au manche."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-bf40a70fc02e13/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-bf40a70fc02e13/view-1-small.webp",
+        "width": 236
+      },
+      "width": 472
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-bf40a70fc02e13"
+}

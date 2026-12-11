@@ -1,7 +1,8 @@
 const {test, expect} = require('@playwright/test');
 const policy = require('../../archive/public-photo-release.json');
 const path = require('node:path');
-for (const slug of Object.keys(policy.objects)) for (const locale of ['en','fr']) {
+for (const [slug, pin] of Object.entries(policy.objects)) for (const locale of ['en','fr']) {
+  if (pin.gallery_owner) continue;
   test(`reviewed archive specimen ${locale} ${slug}`,async ({page})=>{
     await page.route('https://cookandcollect.eu/img/archive-specimens/**/*.webp', route=>{
       const asset = new URL(route.request().url()).pathname;
@@ -29,6 +30,41 @@ for (const slug of Object.keys(policy.objects)) for (const locale of ['en','fr']
       await main.click();
       await expect(page.locator('#lightbox')).toHaveClass(/\bopen\b/);
       await expect(page.locator('#lightboxImg')).toHaveAttribute('src', imageURL(0));
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
+  });
+}
+
+const graph = require('../../archive/relationship-graph.json');
+const byPage = new Map();
+for (const [slug, ownerId] of Object.entries(graph.galleryOnly || {})) {
+  const owner = graph.owners.find(x => x.id === ownerId);
+  const pageName = owner?.landing && !owner.guides ? `reference-${ownerId}.html` : 'index.html';
+  if (!byPage.has(pageName)) byPage.set(pageName, new Map());
+  const byOwner = byPage.get(pageName);
+  if (!byOwner.has(ownerId)) byOwner.set(ownerId, []);
+  byOwner.get(ownerId).push(slug);
+}
+for (const [pageName, byOwner] of byPage) for (const locale of ['en','fr']) {
+  test(`gallery-only archive content on the canonical owner: ${locale} ${pageName}`, async ({page,request}) => {
+    await page.route('https://cookandcollect.eu/img/archive-specimens/**/*.webp', route => {
+      const file = new URL(route.request().url()).pathname;
+      return route.fulfill({path:path.join(__dirname,'../..',file.slice(1)),contentType:'image/webp'});
+    });
+    const target = `/${locale}/archive/${pageName}`;
+    const res = await page.goto(target);
+    expect(res.status()).toBe(200);
+    for (const [ownerId, slugs] of byOwner) {
+      const selector = page.locator(`[data-archive-gallery-only][data-archive-owner="${ownerId}"]`);
+      await expect(selector).toHaveCount(slugs.length);
+      expect((await selector.evaluateAll(cards => cards.map(c => c.getAttribute('data-archive-gallery-only')))).sort()).toEqual([...slugs].sort());
+      const example = selector.first();
+      await expect(example.locator('a')).toHaveCount(0);
+      const thumb = example.locator('img');
+      await thumb.scrollIntoViewIfNeeded();
+      await expect(thumb).toBeVisible();
+      await expect.poll(() => thumb.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      expect((await request.get(`/${locale}/archive/${slugs[0]}.html`)).status()).toBe(404);
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   });

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two angular open dishes with pale interiors are shown together; their outer colours differ.",
+      "fr": "Deux plats ouverts anguleux à intérieur clair sont montrés ensemble ; leurs couleurs extérieures diffèrent."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Two angular open dishes with pale interiors are shown together; their outer colours differ."
+    ],
+    "meta_description": "Two polygonal dishes with contrasting exteriors",
+    "title": "Two polygonal dishes with contrasting exteriors"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Deux plats ouverts anguleux à intérieur clair sont montrés ensemble ; leurs couleurs extérieures diffèrent."
+    ],
+    "meta_description": "Deux plats polygonaux aux extérieurs contrastés",
+    "title": "Deux plats polygonaux aux extérieurs contrastés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two polygonal dishes with contrasting exteriors",
+        "fr": "Deux plats polygonaux aux extérieurs contrastés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-6b6c74279ade3e/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-6b6c74279ade3e/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-6b6c74279ade3e"
+}

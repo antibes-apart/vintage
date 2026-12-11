@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Black oval body, ribbed lid and broad side handles.",
+      "fr": "Cuve noire ovale, couvercle nervuré et larges anses latérales."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Black oval body, ribbed lid and broad side handles."
+    ],
+    "meta_description": "Black oval body, ribbed lid and broad side handles.",
+    "title": "Black oval body, ribbed lid and broad side handles."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Cuve noire ovale, couvercle nervuré et larges anses latérales."
+    ],
+    "meta_description": "Cuve noire ovale, couvercle nervuré et larges anses latérales.",
+    "title": "Cuve noire ovale, couvercle nervuré et larges anses latérales."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Black oval body, ribbed lid and broad side handles.",
+        "fr": "Cuve noire ovale, couvercle nervuré et larges anses latérales."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-764759e2ffffa3/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-764759e2ffffa3/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-764759e2ffffa3"
+}

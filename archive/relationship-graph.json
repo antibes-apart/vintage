@@ -1,4 +1,61 @@
 {
+  "galleryOnly": {
+    "gallery-05041fc66c8368": "vintage-grill-plates-and-pans",
+    "gallery-05630b13aa8fa0": "le-creuset-baking-dishes",
+    "gallery-06e699d1b3e34d": "archive-frying-pans",
+    "gallery-0c4d42e97c0a44": "archive-saucepans",
+    "gallery-0f47d02c686d62": "archive-saucepans",
+    "gallery-248a6f95fb7d99": "archive-cocottes",
+    "gallery-2ae9b5a264dafc": "archive-cocottes",
+    "gallery-35389d3a7975ee": "archive-cocottes",
+    "gallery-379d07fca6cf69": "archive-cocottes",
+    "gallery-3d97c29640f49c": "archive-fondue-sets",
+    "gallery-45a25e23714185": "vintage-grill-plates-and-pans",
+    "gallery-4bef4a06e6d310": "archive-baking-serving-dishes",
+    "gallery-5092a042237f0b": "archive-cocottes",
+    "gallery-59ea2744a38473": "archive-cocottes",
+    "gallery-59fec85fd9d1c1": "archive-baking-serving-dishes",
+    "gallery-620e8cae6d96c7": "archive-saucepans",
+    "gallery-6b6c74279ade3e": "archive-baking-serving-dishes",
+    "gallery-6fc95e6bb49f00": "vintage-grill-plates-and-pans",
+    "gallery-706865e9d54775": "archive-cocottes",
+    "gallery-764759e2ffffa3": "archive-cocottes",
+    "gallery-79628cdfd675f9": "archive-frying-pans",
+    "gallery-7c6ee9060932eb": "archive-cocottes",
+    "gallery-8035c0773a829e": "vintage-grill-plates-and-pans",
+    "gallery-984f33a788038e": "archive-baking-serving-dishes",
+    "gallery-9da5010c400769": "vintage-grill-plates-and-pans",
+    "gallery-a52ecb03951c97": "archive-frying-pans",
+    "gallery-a991b14f72092c": "archive-baking-serving-dishes",
+    "gallery-a9e6b33519439e": "le-creuset-baking-dishes",
+    "gallery-aa3a062c769514": "le-creuset-baking-dishes",
+    "gallery-aae222ef735612": "archive-fondue-sets",
+    "gallery-b45e5f557976f3": "le-creuset-baking-dishes",
+    "gallery-bce36f3fdee793": "archive-fondue-sets",
+    "gallery-bf1ceb206259d4": "archive-saucepans",
+    "gallery-bf40a70fc02e13": "archive-frying-pans",
+    "gallery-c09aac32594ff9": "archive-cocottes",
+    "gallery-c1a2cf96bb553c": "archive-baking-serving-dishes",
+    "gallery-c26f29b6d20206": "archive-baking-serving-dishes",
+    "gallery-c2ff83d24420b0": "archive-frying-pans",
+    "gallery-c3c1da99cc3556": "vintage-grill-plates-and-pans",
+    "gallery-c4b8bb43d0d3a6": "archive-frying-pans",
+    "gallery-c5a57a4e9f6422": "le-creuset-baking-dishes",
+    "gallery-cb5f3e078c9876": "archive-cocottes",
+    "gallery-cd2087e00e68c8": "le-creuset-baking-dishes",
+    "gallery-d1b40fc1b77bf7": "archive-fondue-sets",
+    "gallery-d8cb8af4fc30e2": "vintage-grill-plates-and-pans",
+    "gallery-dbdc75a0b7b032": "archive-cocottes",
+    "gallery-dc964368f33e2f": "archive-frying-pans",
+    "gallery-e014ef8b9d2e3c": "archive-saucepans",
+    "gallery-e9e4652ccadb81": "vintage-grill-plates-and-pans",
+    "gallery-ed5e75dd006088": "archive-fondue-sets",
+    "gallery-f0188b0bd7d858": "archive-cocottes",
+    "gallery-f4785be1c0f1fb": "archive-frying-pans",
+    "gallery-f7d4278cd150d8": "archive-fondue-sets",
+    "gallery-f88f383d0f9032": "vintage-grill-plates-and-pans",
+    "gallery-fe1fe5fb9cf073": "archive-baking-serving-dishes"
+  },
   "owners": [
     {
       "id": "le-creuset-baking-dishes",
@@ -121,6 +178,17 @@
       "titles": {
         "en": "Vintage table food warmers: open tops, feet and rims",
         "fr": "Chauffe-plats de table vintage : dessus ajourés, pieds et rebords"
+      }
+    },
+    {
+      "id": "archive-baking-serving-dishes",
+      "match": {
+        "category": "Baking & Serving Dishes"
+      },
+      "min": 3,
+      "titles": {
+        "en": "Archived baking and serving vessels",
+        "fr": "Plats à four et plats de service en archives"
       }
     }
   ],
@@ -671,6 +739,264 @@
       "kind": "shape",
       "specimen": "baking-dish-round-98d35c86a8",
       "value": "round"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-55-8755fbe01e",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-55-8755fbe01e",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-55-8755fbe01e",
+      "value": "yellow"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-25-26d321626e",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-25-26d321626e",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "colour",
+      "specimen": "le-creuset-cocotte-yellow-listed-ref-25-26d321626e",
+      "value": "yellow"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-oval-1932d00dd6",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-oval-1932d00dd6",
+      "value": "matte"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "le-creuset-cocotte-oval-1932d00dd6",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-33-955c9533ea",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-33-955c9533ea",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-29-3b435fd82c",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-29-3b435fd82c",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-25-bb597fde61",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-25-bb597fde61",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-21-6c88ed7b11",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-21-6c88ed7b11",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-20-55b7438755",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-20-55b7438755",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-26-5f5e81772d",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-26-5f5e81772d",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-35-063ed80a74",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-35-063ed80a74",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-baking-dish-listed-ref-28-c3abcc03c1",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-baking-dish-listed-ref-28-c3abcc03c1",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-baking-dish-listed-ref-30-553ebc707c",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-baking-dish-listed-ref-30-553ebc707c",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-baking-dish-listed-ref-32-fb4452dfac",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-baking-dish-listed-ref-32-fb4452dfac",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-45-560ac13e17",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-45-560ac13e17",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-55-6884b74580",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-55-6884b74580",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-23-a43441bdae",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-23-a43441bdae",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-31-b8cdc3ae1c",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-31-b8cdc3ae1c",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-24-7733c6868a",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "finish",
+      "specimen": "le-creuset-cocotte-listed-ref-24-7733c6868a",
+      "value": "enamel"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-listed-ref-29-86218b8f25",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "material",
+      "specimen": "le-creuset-cocotte-oval-eb1f2d5030",
+      "value": "cast-iron"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "le-creuset-cocotte-oval-eb1f2d5030",
+      "value": "oval"
+    },
+    {
+      "basis": "public-specimen-description-scoped",
+      "kind": "shape",
+      "specimen": "le-creuset-cocotte-oval-4bdf4b6563",
+      "value": "oval"
     }
   ]
 }

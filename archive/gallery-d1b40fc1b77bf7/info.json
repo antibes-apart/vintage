@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "A rounded red vessel with two dark side grips is shown on a pedestal-like stand.",
+      "fr": "Une cuve rouge arrondie à deux prises latérales sombres repose sur un support évasé."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "A rounded red vessel with two dark side grips is shown on a pedestal-like stand."
+    ],
+    "meta_description": "Red pot with two dark grips",
+    "title": "Red pot with two dark grips"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Une cuve rouge arrondie à deux prises latérales sombres repose sur un support évasé."
+    ],
+    "meta_description": "Caquelon rouge à deux prises sombres",
+    "title": "Caquelon rouge à deux prises sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Red pot with two dark grips",
+        "fr": "Caquelon rouge à deux prises sombres"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-d1b40fc1b77bf7/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-d1b40fc1b77bf7/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-d1b40fc1b77bf7"
+}

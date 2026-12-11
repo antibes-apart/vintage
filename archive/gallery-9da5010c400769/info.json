@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two ribbed cooking sections and a wire handle.",
+      "fr": "Deux zones de cuisson striées et une poignée filaire."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Two ribbed cooking sections and a wire handle."
+    ],
+    "meta_description": "Two ribbed cooking sections and a wire handle.",
+    "title": "Two ribbed cooking sections and a wire handle."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Deux zones de cuisson striées et une poignée filaire."
+    ],
+    "meta_description": "Deux zones de cuisson striées et une poignée filaire.",
+    "title": "Deux zones de cuisson striées et une poignée filaire."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two ribbed cooking sections and a wire handle.",
+        "fr": "Deux zones de cuisson striées et une poignée filaire."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-9da5010c400769/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-9da5010c400769/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-9da5010c400769"
+}

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Rectangular cooking face with diagonal ribs.",
+      "fr": "Surface de cuisson rectangulaire à stries diagonales."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Rectangular cooking face with diagonal ribs."
+    ],
+    "meta_description": "Rectangular cooking face with diagonal ribs.",
+    "title": "Rectangular cooking face with diagonal ribs."
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Surface de cuisson rectangulaire à stries diagonales."
+    ],
+    "meta_description": "Surface de cuisson rectangulaire à stries diagonales.",
+    "title": "Surface de cuisson rectangulaire à stries diagonales."
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular cooking face with diagonal ribs.",
+        "fr": "Surface de cuisson rectangulaire à stries diagonales."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-05041fc66c8368/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-05041fc66c8368/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-05041fc66c8368"
+}

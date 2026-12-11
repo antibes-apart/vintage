@@ -17,7 +17,7 @@ test("every approved specimen is staged with pinned photos, non-sale page and ar
   assert.ok(Object.keys(policy.objects).length>0);
   const files=projected(root);
   stageSpecimens(root,files);
-  const rec=Object.keys(policy.objects)[0];
+  const rec=Object.keys(policy.objects).find(id=>!policy.objects[id].gallery_owner);
   const html=fs.readFileSync(path.join(root,"fr","archive",rec+".html"),"utf8");
   assert.match(html,new RegExp(`hreflang="en" href="https://cookandcollect.eu/en/archive/${rec}\\.html"`));
   assert.match(html,/archive-not-for-sale/);
@@ -32,7 +32,7 @@ test("revoked specimen cannot leak through stale HTML or images; clean rebuild r
     fs.cpSync(path.join(root,"img/archive-specimens"),path.join(tmp,"img/archive-specimens"),{recursive:true});
     const manifest={items:[]}; const build=()=>buildArchive({sourceDir:path.join(tmp,"archive"),outRoot:tmp,manifest});
     build();
-    const altered=structuredClone(policy), slug=Object.keys(altered.objects)[0];
+    const altered=structuredClone(policy), slug=Object.keys(altered.objects).find(id=>!altered.objects[id].gallery_owner);
     const old=fs.readFileSync(path.join(tmp,"en/archive",slug+".html"));
     build();assert.deepEqual(old,fs.readFileSync(path.join(tmp,"en/archive",slug+".html")));
     delete altered.objects[slug];
@@ -49,4 +49,68 @@ test("revoked specimen cannot leak through stale HTML or images; clean rebuild r
     }
     assert.ok(!fs.readFileSync(path.join(tmp,"sitemap-archive.xml"),"utf8").includes(slug));
   } finally {fs.rmSync(tmp,{recursive:true,force:true});}
+});
+
+test("gallery-only use is bilingual, pinned, owner-scoped and does not create an object route",t=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"cc-archive-supporting-"));
+ t.after(()=>fs.rmSync(tmp,{force:true,recursive:true}));
+ fs.cpSync(path.join(root,"archive"),path.join(tmp,"archive"),{recursive:true});
+ fs.cpSync(path.join(root,"img/archive-specimens"),path.join(tmp,"img/archive-specimens"),{recursive:true});
+ const sourceDir=path.join(tmp,"archive"), configPath=path.join(sourceDir,"relationship-graph.json");
+ const policyPath=path.join(sourceDir,"public-photo-release.json"), cfg=JSON.parse(fs.readFileSync(configPath));
+ const expanded=structuredClone(policy), {createHash}=require("node:crypto");
+ const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
+ const assetId=Object.keys(policy.objects).find(k=>!policy.objects[k].gallery_owner&&policy.objects[k].assets.length===2);
+ const recordJson=slug=>path.join(sourceDir,slug,"info.json");
+ const record=JSON.parse(fs.readFileSync(recordJson(assetId)));
+ const owner="vintage-grill-plates-and-pans", slug="supporting-archive-regression-only";
+ const pin=structuredClone(policy.objects[assetId]);
+ pin.gallery_owner=owner;
+ // This fixture borrows existing test bytes; no production assignment or identity claim.
+ record.slug=slug;
+ record.brand="other";
+ record.category="Grill Pans";
+ record.archive_findings=[{en:"Two broad handles bracket a ribbed surface.",fr:"Deux larges poignées entourent une surface striée."}];
+ record.photos[0].key=record.photos[0].key.replace(assetId,slug);
+ record.photos[0].small.key=record.photos[0].small.key.replace(assetId,slug);
+ pin.assets=pin.assets.map(a=>({...a,path:a.path.replace(assetId,slug)}));
+ const save=()=>{
+   fs.writeFileSync(recordJson(slug),JSON.stringify(record));
+   pin.record_sha256=hash(fs.readFileSync(recordJson(slug)));
+   fs.writeFileSync(policyPath,JSON.stringify(expanded));
+ };
+ fs.mkdirSync(path.dirname(recordJson(slug)));
+ fs.cpSync(path.join(tmp,"img/archive-specimens",assetId),path.join(tmp,"img/archive-specimens",slug),{recursive:true});
+ expanded.objects[slug]=pin;save();
+ const build=()=>buildArchive({sourceDir,outRoot:tmp,manifest:{items:[]}});
+ // Existing guide-owner hooks remain intact.
+ for (const locale of ["en","fr"]) {
+  const dest=path.join(tmp,locale,"guides");
+  fs.mkdirSync(dest,{recursive:true});
+  fs.writeFileSync(path.join(dest,"vintage-french-champagne-buckets.html"),"<main></main>");
+ }
+ assert.throws(build,/pin requires matching owner assignment/);
+ cfg.galleryOnly={...cfg.galleryOnly,[slug]:owner};
+ fs.writeFileSync(configPath,JSON.stringify(cfg));
+ build();
+ const check=()=>stageSpecimens(tmp,projected(tmp));
+ check();
+ const htmlFile=locale=>path.join(tmp,locale,"archive","reference-"+owner+".html");
+ for (const locale of ["en","fr"]){
+  const html=fs.readFileSync(htmlFile(locale),"utf8");
+  assert.ok(html.includes('data-archive-gallery-only="'+slug+'" data-archive-owner="'+owner+'"'));
+  assert.ok(html.includes(record.archive_findings[0][locale]));
+  assert.doesNotMatch(html,new RegExp('href="'+slug+'\\.html"'));
+  assert.equal(fs.existsSync(path.join(tmp,locale,"archive",slug+".html")),false);
+  assert.ok(!fs.readFileSync(path.join(tmp,locale,"archive/index.html"),"utf8").includes(slug));
+ }
+ assert.ok(!fs.readFileSync(path.join(tmp,"sitemap-archive.xml"),"utf8").includes(slug));
+ const fr=fs.readFileSync(htmlFile("fr"),"utf8");
+ fs.writeFileSync(htmlFile("fr"),fr.replace('data-archive-owner="'+owner+'"','data-archive-owner="wrong-owner"'));
+ assert.throws(check,/Invalid gallery-only owner placement/);
+ fs.writeFileSync(htmlFile("fr"),fr);
+ fs.appendFileSync(path.join(tmp,pin.assets[0].path),"tampered");
+ assert.throws(check,/Unexpected or changed archive specimen media/);
+ record.category="Cocottes";save();
+ assert.throws(build,/does not match scoped owner/);
 });

@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pot has a yellow interior and a long handle; the forks are pictured separately.",
+      "fr": "Le caquelon présente un intérieur jaune et un long manche ; les fourchettes sont photographiées à côté."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "The pot has a yellow interior and a long handle; the forks are pictured separately."
+    ],
+    "meta_description": "Yellow-interior pot with one long handle",
+    "title": "Yellow-interior pot with one long handle"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Le caquelon présente un intérieur jaune et un long manche ; les fourchettes sont photographiées à côté."
+    ],
+    "meta_description": "Caquelon à intérieur jaune et manche long",
+    "title": "Caquelon à intérieur jaune et manche long"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow-interior pot with one long handle",
+        "fr": "Caquelon à intérieur jaune et manche long"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/gallery-3d97c29640f49c/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/gallery-3d97c29640f49c/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-3d97c29640f49c"
+}

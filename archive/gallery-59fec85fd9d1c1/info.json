@@ -1,0 +1,48 @@
+{
+  "archive_findings": [
+    {
+      "en": "Both pieces are shown upside down; their orange sides contrast with circular dark bases.",
+      "fr": "Les deux pièces sont montrées à l’envers ; leurs bords orange contrastent avec des fonds circulaires sombres."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-11",
+  "date_published": "2026-12-11",
+  "dimensions": [],
+  "en": {
+    "condition": "Archive example, not for sale.",
+    "intro": [
+      "Both pieces are shown upside down; their orange sides contrast with circular dark bases."
+    ],
+    "meta_description": "Two bright-sided dishes with dark bases",
+    "title": "Two bright-sided dishes with dark bases"
+  },
+  "fr": {
+    "condition": "Exemplaire d’archive, non disponible à la vente.",
+    "intro": [
+      "Les deux pièces sont montrées à l’envers ; leurs bords orange contrastent avec des fonds circulaires sombres."
+    ],
+    "meta_description": "Deux plats à bords vifs et fonds sombres",
+    "title": "Deux plats à bords vifs et fonds sombres"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two bright-sided dishes with dark bases",
+        "fr": "Deux plats à bords vifs et fonds sombres"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/gallery-59fec85fd9d1c1/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/gallery-59fec85fd9d1c1/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "gallery-59fec85fd9d1c1"
+}
