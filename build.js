@@ -1157,6 +1157,7 @@ function renderCollectionPage(item, code, guideHrefs) {
     {name: title, url: canonicalUrl}
   ];
 
+  const productReferenceHTML = shopComparisons?.productReference({item, code, root:__dirname}) ?? '';
   const contextShopCat = shopCategoryFor(item);
   const contextLinks = [
     ...(contextShopCat ? [{href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
@@ -1234,7 +1235,7 @@ function renderCollectionPage(item, code, guideHrefs) {
         ${notForSaleNote}
         ${renderPurchaseActions(item, code, canonicalUrl)}
         ${description ? `<p class="item-description"${descLang}>${escapeHtml(description)}</p>` : ''}
-        ${item.curated ? renderCuratedDetails(item, code) : ''}
+        ${item.curated ? renderCuratedDetails(item, code) : ''}${productReferenceHTML ? '\n        ' + productReferenceHTML : ''}
         ${isPurchasable(item) ? `<div class="shipping-note"><span class="shipping-icon">&#9992;</span> ${strings.shippingNote} <a href="../shipping.html">${escapeHtml(strings.collectionViewShipping)}</a></div>` : ''}
         ${contextLinksHTML}
       </div>

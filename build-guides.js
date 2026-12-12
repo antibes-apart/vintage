@@ -55,6 +55,14 @@ const {renderSizePilot} = require('./scripts/render-size-pilot.js');
 const frSizeGuides = require('./scripts/pseo/size-guides-fr.cjs');
 const frSizeMode = frSizeGuides.mode();
 const approvedFrSizeGuides = frSizeMode === 'off' ? [] : frSizeGuides.prepare(__dirname);
+const {renderRelatedReference} = require('./scripts/pseo/reference-navigation.cjs');
+const referenceLinks = require('./scripts/pseo/reference-navigation.json');
+const frReferenceOwner = '/fr/guides/european-enamelled-cast-iron-makers.html';
+const frReferenceActive = new Set(frSizeMode === 'release' &&
+  i18n.fr.guideCastIronCousancesModele16Section.includes('id="cousances-modele-16"') ?
+  [frReferenceOwner, ...approvedFrSizeGuides.map(row => '/' + row.route)] : []);
+const relatedReference = route => renderRelatedReference(route, frReferenceActive, referenceLinks);
+
 
 /* ─── Guide registry ─── */
 // Order here is the display order on the Collector's Guides index.
@@ -784,6 +792,11 @@ GUIDES.forEach(guide => {
       html = html.replace(intro, () => intro + '\n      ' + datingQuickLinks(locale.code));
     }
 
+    if (locale.code === 'fr' && '/fr/guides/' + guide.file === frReferenceOwner) {
+      const marker = '{{guideCastIronCousancesModele16Section}}';
+      html = html.replace(marker, () => marker + relatedReference(frReferenceOwner));
+    }
+
     // Shared figure component — see renderFigure() above.
     html = renderFigures(html, base);
     html = insertGuideShop(html, renderGuideShop(guide, locale.code, strings, rootPrefix, base, curatedHref));
@@ -874,7 +887,8 @@ for (const row of approvedFrSizeGuides) {
   const out = path.join(__dirname, row.route);
   fs.mkdirSync(path.dirname(out), {recursive: true});
   const guideHtml = frSizeGuides.render(row, tpl('guides/programmatic-size.fr.html'), {
-    nav: frSizeNav, footer: frSizeFooter, preview: frSizeMode === 'preview'
+    nav: frSizeNav, footer: frSizeFooter, preview: frSizeMode === 'preview',
+    nextReference: relatedReference('/' + row.route)
   });
   const cards = require('./scripts/pseo/mixed-piece-cards.cjs');
   const cardMode = cards.mode();

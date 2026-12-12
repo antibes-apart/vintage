@@ -57,7 +57,7 @@ function prepare(root, cohorts=reviewed){
    return {route:r.route.slice(1),title:headline(c),c,ctx};
  });
 }
-function render(row,template,{nav,footer,preview=false}){
+function render(row,template,{nav,footer,preview=false,nextReference=''}){
  const {c,ctx}=row;
  const title=headline(c)+" : où lire le marquage et quoi mesurer ?";
  const description="Repérez le nombre et comparez la largeur de l’ouverture de cocottes "+c.makerLabel+" marquées "+c.mark+", photographiées avec un mètre.";
@@ -72,11 +72,11 @@ function render(row,template,{nav,footer,preview=false}){
     '.html">Voir la fiche de la pièce photographiée</a></p></article>';
  }).join("\n");
  const tokens={title,description,shortTitle:row.title,canonical:SITE+"/"+row.route,shop:c.shopPath,maker:c.makerLabel,
-   nav,footer,cards,eyebrow:preview?"Aperçu privé · non publié":"Guide d’identification",
+   nav,footer,cards,nextReference,eyebrow:preview?"Aperçu privé · non publié":"Guide d’identification",
    robots:preview?'<meta name="robots" content="noindex,nofollow">\n':""};
  return template.replace(/\{\{([A-Za-z]+)\}\}/g,(_,k)=>{
     if(!Object.hasOwn(tokens,k))throw Error("Unknown size-guide template token");
-    return ["nav","footer","cards","robots"].includes(k)?tokens[k]:esc(tokens[k]);
+    return ["nav","footer","cards","robots","nextReference"].includes(k)?tokens[k]:esc(tokens[k]);
  });
 }
 function mode(){
