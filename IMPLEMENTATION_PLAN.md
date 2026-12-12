@@ -94,7 +94,7 @@ logic or prompts.
 |---|---|---|
 | ⬜ | Cousances content: history, markings, Doufeu, sizes, "Made in France" marks, value | Improve the cast-iron makers guide first; only verified facts and own catalog photos |
 | ⬜ | Designer cookware pages: La Mama (Enzo Mari), Raymond Loewy Coquelle | Product-specific titles; keep researched claims |
-| ⬜ | Responsive images: grid cards and gallery thumbnails load full photos (~215 KB average, 1280×1600; 5 files > 500 KB). Needs generated thumbnail/WebP variants + `srcset` | Main image already eager + `fetchpriority="high"` with width/height; thumbnails lazy |
+| ⬜ | Responsive images: grid cards and gallery thumbnails load full photos (~215 KB average, 1280×1600; 5 files > 500 KB). Cousances FR/EN pilot: generated WebP + `srcset`, pending release verification; other grids and galleries unchanged | Main image already eager + `fetchpriority="high"` with width/height; thumbnails lazy |
 | ⬜ | Google Merchant `shippingDetails` / return policy | Only once real terms are decided; never invent |
 | ✅ | Stale `collection/` page detection: build warns about pages with no published item (report only, never deletes); none today | `build.js` |
 | ⬜ | Decide redirect/removal for any stale page the build reports | Check Search Console traffic first |
