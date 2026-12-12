@@ -10,8 +10,8 @@ Decizie 12 decembrie 2026. Această coadă înlocuiește ordinea veche în zonel
 |---|---|---|---|---|
 | 1 | Integrat; Pages în curs | Comparația Model 16 pe colecția EN, cu două fișe | 16 rămâne model; 31 cm fără axă presupusă; două linkuri corecte | Verifică live PR #153; nu reimplementa |
 | 2 | Integrat; Pages în curs | Linkuri de pe ambele fișe FR către ghidul 24 | Ambele destinații canonice funcționează, ghidul are linkuri înapoi | Verifică live PR #153 |
-| 3 | În lucru; componenta #153 este parțială | Contract comun pentru producător, marcaj, măsuri și surse | Al doilea producător trece prin aceleași reguli; necunoscut nu devine afirmație | Adaptează rendererul existent; folosește fixture-ul 16/24/25 |
-| 4 | Parțial; regresii 16/24/25 existente | Matrice de paritate cu 7 fișe | 16 ≠ cm; 24 păstrează intervalul și poziția; 25 păstrează lungimea cu anse și rutele | Rulează fixture-ul comun, apoi paritatea cu rendererul |
+| 3 | Adaptor verificat în draft; renderer neintegrat | Contract comun pentru producător, marcaj, măsuri și surse | Al doilea producător trece prin aceleași reguli; necunoscut nu devine afirmație | Adaptează rendererul existent; folosește fixture-ul 16/24/25 |
+| 4 | Paritate intrări verificată; HTML de verificat | Matrice de paritate cu 7 fișe | 16 ≠ cm; 24 păstrează intervalul și poziția; 25 păstrează lungimea cu anse și rutele | Rulează fixture-ul comun, apoi paritatea cu rendererul |
 | 5 | Preview livrat; CI mobil verde pentru #153 | Preview HTML și două verificări mobile | 390 × 844; două acțiuni înainte de al treilea ecran; stock anchors valide | Atașează dovada de release; repetă doar pentru codul nou |
 | 6 | Diagnostic început; avertisment persistă | Jurnal live pentru sitemap.xml și diferența față de raportul Sitemaps | Separă fetch live de procesarea sitemapului; nu resubmite fără motiv | Reutilizează verificarea din 13 dec. 09:00 Paris |
 | 7 | Parțial; primele două necunoscute; #150 toate 4 indexate | Registru exact pentru 17 URL-uri din sitemap | Verdict, ultima accesare și canonical Google sau motiv lipsă | Verifică descoperirea pentru Le Cellier EN și Model 16 FR, apoi celelalte 15 |
@@ -39,3 +39,7 @@ Decizie 12 decembrie 2026. Această coadă înlocuiește ordinea veche în zonel
 ## Pasul 3 · pornit
 
 Contractul de test din `tests/fixtures/c-seo-audit/measurement-contract.cjs` validează referința, suprafața, axa, intervalul și sursa. Testele folosesc cele trei manifesturi existente: 7 fișe, 3 grupuri, 2 producători, 4 teste trecute local. Măsura de 31 cm rămâne necomparabilă dacă axa este necunoscută; 24 măsurat pe gură nu se compară cu lungimea de 25 măsurată cu anse. Am verificat forma referințelor la surse, nu bytes-ii imaginilor. Contractul este izolat; rendererul și publicarea nu au fost modificate. Urmează integrarea lui în rendererul existent și testul de paritate cu rutele publice.
+
+### Checkpoint 22:00 Paris · adaptor 16 / 24 / 25
+
+În draftul #154, adaptorul `tests/fixtures/c-seo-audit/measurement-adapter.cjs` citește direct cele trei manifeste existente și păstrează cele trei URL-uri canonice. 8/8 teste locale: 7 fișe, 2 producători, respingerea duplicatelor, a dovezilor mutate între exemplare și a schimbării URL-ului. 31 cm rămâne afișabil ca observație de listare, dar nu intră în comparația numerică. Măsurarea peste gura vasului și lungimea cu anse sunt serii distincte. Fără schimbări de renderer, sitemap sau producție. Următorul pas: leagă adaptorul de interfața rendererului existent doar în preview și compară HTML-ul și legăturile cu baza.
