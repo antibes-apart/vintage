@@ -1,0 +1,52 @@
+{
+  "schema": "cc.archive-specimen-comparison/1",
+  "groups": [
+    {
+      "id": "cc-fondue-configuration-compare",
+      "owner": "archive-fondue-sets",
+      "copy": {
+        "en": {
+          "title": "Compare three photographed fondue configurations",
+          "intro": "Compare the pot, stand, handle and separate pieces before judging whether a similar fondue lot contains what you need.",
+          "note": "The photographs show what was present when these examples were documented. Do not infer the original contents, maker, or whether parts from different sets will fit together.",
+          "points": [
+            ["Start with the pot", "Separate a lid and knob, a pouring spout, and a long side handle: each answers a different handling or replacement question."],
+            ["Identify the base and loose parts separately", "Ask for a side view of the pot resting on its stand and a separate photograph of the loose parts. A photographed stand is not proof of a working burner."]
+          ]
+        },
+        "fr": {
+          "title": "Comparer trois configurations de fondue photographiées",
+          "intro": "Comparez le caquelon, le support, le manche et les accessoires séparés avant de décider si un ensemble similaire contient ce qu’il vous faut.",
+          "note": "Les photographies montrent les éléments présents lors de la documentation. Elles ne prouvent ni le contenu d’origine, ni le fabricant, ni la compatibilité des pièces entre services.",
+          "points": [
+            ["Commencer par le caquelon", "Distinguez le couvercle et le bouton, le bec verseur et le long manche latéral : ils répondent à des questions différentes d’usage ou de remplacement."],
+            ["Identifier séparément la base et les accessoires", "Demandez une vue de profil du caquelon posé sur son support et une photo séparée des accessoires. Un support photographié ne prouve pas qu’un brûleur fonctionne."]
+          ]
+        }
+      },
+      "specimens": [
+        {
+          "slug": "black-fondue-pot-with-stand-and-wood-handled-forks-712fc57123",
+          "difference": "closed-lid-profile",
+          "finding": 0,
+          "view": 0,
+          "caption": {"en": "Lidded dark pot, stand and loose forks", "fr": "Caquelon sombre à couvercle, support et fourchettes séparées"}
+        },
+        {
+          "slug": "blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355",
+          "difference": "open-pot-with-spout",
+          "finding": 0,
+          "view": 0,
+          "caption": {"en": "Pale interior with short pouring spout", "fr": "Intérieur clair avec bec verseur court"}
+        },
+        {
+          "slug": "yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139",
+          "difference": "long-side-handle",
+          "finding": 0,
+          "view": 0,
+          "caption": {"en": "Yellow pot with side handle above a contrasting stand", "fr": "Caquelon jaune à manche latéral sur support contrastant"}
+        }
+      ]
+    }
+  ]
+}
