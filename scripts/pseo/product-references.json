@@ -1,0 +1,33 @@
+[
+  {
+    "specimenId": "le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad",
+    "makerId": "le-creuset",
+    "reference": {
+      "kind": "observed-mark",
+      "literal": "26",
+      "surface": "base",
+      "source": {
+        "kind": "photo",
+        "specimenId": "le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad",
+        "file": "8.jpg",
+        "sha256": "b70b8d13393489ca0b2a64e403960cb585d9d1c4724aaf3a3ceef1b00d983bd2"
+      }
+    },
+    "measurements": [
+      {
+        "axis": "opening-rim-span",
+        "unit": "cm",
+        "range": [
+          26,
+          26
+        ],
+        "source": {
+          "kind": "photo",
+          "specimenId": "le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad",
+          "file": "9.jpg",
+          "sha256": "98a12df6409a31e4168c2e95b2d340e7f3de149377e3d60a583e3f30b811cda5"
+        }
+      }
+    ]
+  }
+]
