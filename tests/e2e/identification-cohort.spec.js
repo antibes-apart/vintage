@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const maker = 'guides/european-enamelled-cast-iron-makers.html';
 const font = 'collection/cocotte-fontignac-vintage-31-cm-fonte-maille.html';
+const fontInventory = require('../../items/cocotte-fontignac-vintage-31-cm-fonte-maille/info.json');
 const model = 'collection/le-creuset-vintage-cast-iron-casserole-model-f-ena.html';
 
 test('Cousances and Fontignac evidence coexist in the existing French guide', async ({page}) => {
@@ -14,7 +15,18 @@ test('Cousances and Fontignac evidence coexist in the existing French guide', as
   await g.getByRole('link',{name:'Voir la cocotte photographiée'}).click();
   await expect(page).toHaveURL(new RegExp('/fr/'+font.replace('.', '[.]')+'$'));
   await expect(page.getByText('environ 31 cm de long sur 24 à 25 cm', {exact:false})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Demande d’achat'})).toBeVisible();
+  // A documented specimen remains useful after sale, but may no longer be bought.
+  const enquiry = page.getByRole('link', {name:'Demande d’achat'});
+  if (fontInventory.sold === true) {
+    await expect(page.locator('body')).toHaveAttribute('data-item-status', 'sold');
+    await expect(page.locator('body')).toHaveAttribute('data-purchasable', 'false');
+    await expect(page.locator('.sold-badge')).toHaveText('Vendu');
+    await expect(enquiry).toHaveCount(0);
+    await expect(page.getByRole('link', {name:'Faire une offre'})).toHaveCount(0);
+  } else {
+    await expect(page.locator('body')).toHaveAttribute('data-item-status', 'available');
+    await expect(enquiry).toBeVisible();
+  }
 });
 
 test('English product preserves its real enquiry entry and shows Model F evidence', async ({page}) => {
