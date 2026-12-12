@@ -11,24 +11,25 @@ const array=(a,min,max)=>Array.isArray(a)&&a.length>=min&&a.length<=max;
 const css='.cc-compare{color:#29231f;padding:22px;border:1px solid #d6c6b7;border-radius:12px;background:#fcfaf5;box-sizing:border-box;line-height:1.55;margin:1.25rem 0}.cc-compare h3,.cc-compare h4{margin:0 0 .45rem}.cc-compare dt{font-weight:700;margin:1rem 0 .2rem}.cc-compare dd{margin:0}.cc-compare .cc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1.15rem}.cc-compare article{min-width:0;padding:14px;border:1px solid #e0d9ce;border-radius:8px;background:#fff}.cc-compare .cc-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}.cc-compare figure{margin:0;min-width:0}.cc-compare img{width:100%;height:auto;max-height:290px;object-fit:contain;display:block;border-radius:6px;background:#f2eee7}.cc-compare figcaption,.cc-compare .cc-note{font-size:.9rem}@media(max-width:640px){.cc-compare .cc-cards{grid-template-columns:1fr}.cc-compare{padding:14px}}';
 function loadComparisons(sourceDir,root,themes){
  const file=path.join(sourceDir,'comparisons.json'), out=new Map();
- if(!fs.existsSync(file))return out;
- const data=JSON.parse(fs.readFileSync(file,'utf8'));
- assert(keys(data,['schema','groups'])&&data.schema==='cc.archive-comparison/1'&&array(data.groups,1,20),'invalid schema');
+ const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schema:'cc.archive-comparison/1',groups:[]};
+ assert(keys(data,['schema','groups'])&&data.schema==='cc.archive-comparison/1'&&array(data.groups,0,20),'invalid schema');
+ const derived=require('./specimen-comparison-derivation.cjs').derive(sourceDir,themes);
  const ids=new Set(), served=new Set();
  const existingOwners=new Set(themes.map(t=>t.id));
- for(const b of data.groups){
+ for(const b of [...data.groups,...derived]){
   assert(keys(b,['owner','id','copy','cards'])&&key(b.owner)&&key(b.id)&&b.id.startsWith('cc-')&&existingOwners.has(b.owner),'invalid archive comparison owner');
   assert(!out.has(b.owner)&&!ids.has(b.id),'duplicate archive comparison');ids.add(b.id);
   assert(keys(b.copy,locales)&&array(b.cards,2,6),'invalid comparison cards or locales');
   for(const [i,c] of b.cards.entries()){
-   assert(keys(c,['views'])&&array(c.views,1,3),'invalid views');
+   const reused=c.specimen!==undefined;
+   assert(keys(c,reused?['views','specimen']:['views'])&&array(c.views,1,reused?1:3),'invalid views');
    for(const a of c.views){
-    const prefix='/img/archive-comparisons/'+b.owner+'/';
+    const prefix=reused?'/img/archive-specimens/'+c.specimen+'/':'/img/archive-comparisons/'+b.owner+'/';
     assert(keys(a,['path','sha256','width','height'])&&typeof a.path==='string'&&
       a.path.startsWith(prefix)&&
       /^[a-z0-9-]+\.webp$/.test(a.path.slice(prefix.length)),'invalid comparison asset');
-    assert(!served.has(a.path)&&/^[a-f0-9]{64}$/.test(a.sha256)&&[a.width,a.height].every(n=>Number.isInteger(n)&&n>0&&n<=620),'invalid or duplicate photo');
-    served.add(a.path);
+    assert((reused||!served.has(a.path))&&/^[a-f0-9]{64}$/.test(a.sha256)&&[a.width,a.height].every(n=>Number.isInteger(n)&&n>0&&n<=620),'invalid or duplicate photo');
+    if(!reused)served.add(a.path);
     const bytes=fs.readFileSync(path.join(root,a.path.slice(1)));
     assert(bytes.length<=125000&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP'&&hash(bytes)===a.sha256,'comparison asset bytes changed');
    }
@@ -54,7 +55,7 @@ function renderComparison(b,l,escape,level=3){
  <dl>${t.points.map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl>
  <div class="cc-cards">${b.cards.map((row,i)=>{
   const c=t.cards[i];
-  return `<article><h${level+1}>${escape(c.title)}</h${level+1}><p>${escape(c.body)}</p><div class="cc-views">${row.views.map((a,j)=>`<figure><img src="${escape(a.path)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${escape(c.title+' · '+c.captions[j])}"><figcaption>${escape(c.captions[j])}</figcaption></figure>`).join('')}</div></article>`;
+  return `<article><h${level+1}>${escape(c.title)}</h${level+1}><p>${escape(c.body)}</p>${row.specimen?`<p><a href="${escape(row.specimen)}.html">${l==='fr'?'Voir la fiche d’archive':'View the archive specimen'}</a></p>`:''}<div class="cc-views">${row.views.map((a,j)=>`<figure><img src="${escape(a.path)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${escape(c.title+' · '+c.captions[j])}"><figcaption>${escape(c.captions[j])}</figcaption></figure>`).join('')}</div></article>`;
  }).join('')}</div><p class="cc-note">${escape(t.note)}</p>
  </div><!--/cc-archive-comparison-->`;
 }
@@ -62,7 +63,8 @@ function stageComparisons(root, files){
  const expected=new Map();
  const manifest=path.join(root,'archive','comparisons.json');
  const graph=path.join(root,'archive','relationship-graph.json');
- const registry=fs.existsSync(manifest)&&fs.existsSync(graph)?JSON.parse(fs.readFileSync(graph,'utf8')).owners:[];
+ const derivedFile=path.join(root,'archive','specimen-comparisons.json');
+ const registry=(fs.existsSync(manifest)||fs.existsSync(derivedFile))&&fs.existsSync(graph)?JSON.parse(fs.readFileSync(graph,'utf8')).owners:[];
  const validated=loadComparisons(path.join(root,'archive'),root,registry);
  const {ownerRoute}=require("./archive-graph.cjs");
  const placement=new Map();
@@ -79,7 +81,12 @@ function stageComparisons(root, files){
    const fragment=body[1].split('<!--/cc-archive-comparison-->')[0];
    assert(b.cards.every(c=>c.views.every(a=>fragment.includes('src="'+a.path+'"'))),'comparison view absent in Pages');
   }
-  for(const c of b.cards)for(const a of c.views)expected.set(a.path,a.sha256);
+  for(const c of b.cards)for(const a of c.views){
+   if(c.specimen){
+    const staged=files.get(a.path);
+    assert(staged&&hash(fs.readFileSync(path.join(root,staged)))===a.sha256,'pinned comparison thumbnail missing from Pages');
+   }else expected.set(a.path,a.sha256);
+  }
  }
  for(const [url,rel] of files)if(/^\/(en|fr)\/archive\/[^/]+\.html$/.test(url)){
   const content=fs.readFileSync(path.join(root,rel),'utf8');

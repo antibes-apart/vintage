@@ -5,6 +5,9 @@
 - Add evidence-bound contextual links on nine already-public specimens (18 FR/EN pages). The locale-specific destination is an existing comparison; the build omits the link if reviewed evidence, its source pin, or membership changes.
 - No new canonical pages, photos, rights scope, stock claims, or sitemap routes in this release.
 - Measure the four PR #150 category URLs separately from the specimen cohort. Treat publishing and sitemap membership as distinct from Google indexing and attributed commercial engagement.
+- The next reusable comparison uses the approved graph and three existing fondue specimen photos: a lidded pot, a pouring spout, and a long-handled pot on a stand. It is rendered in the existing FR/EN archive section.
+- Keep the existing baking, frying-pan, grill-plate, and saucepan search owners. A separate URL for those comparisons is not justified by the evidence currently available. No new fondue canonical is introduced either.
+- Shop targets on the specimen pages use the existing inventory filter. Do not equate public InStock metadata with a reservation-aware feed. Archive-to-shop attribution is not yet isolated in the current reporting interface.
 
 
 Living status of the SEO and conversion work for cookandcollect.eu, based on the Search Console
