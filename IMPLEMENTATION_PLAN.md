@@ -1,5 +1,7 @@
 # Implementation plan — SEO and conversion
 
+**Current numbered execution queue:** [C-SEO-AUDIT permanent roadmap](docs/seo/C-SEO-AUDIT.md). Use its statuses and acceptance tests without rerunning the audit.
+
 ## Post-audit: existing URL improvements
 
 - Bring the cocotte archive comparison and the Le Creuset stock status to the opening of both dating guides. Add an archive route from both guide indexes and Le Creuset shop pages; only show appropriately documented, purchasable cocottes in the dating guide.

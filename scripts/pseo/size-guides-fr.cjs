@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),hash=require("node:crypto");
 const {build,defaults}=require("./engine.cjs");
-const reviewed=require("./size-guides-fr.json");
+const reviewed=require("./reviewed-comparisons.cjs").loadReviewedComparisons().frSizes;
 const SITE="https://cookandcollect.eu", KIND="opening-rim-span";
 const SAFE=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ITEM=/^[a-z0-9]+(?:-[a-z0-9]+)*-?$/;

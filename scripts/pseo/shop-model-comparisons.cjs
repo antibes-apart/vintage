@@ -1,6 +1,6 @@
 'use strict';
 
-const {comparisons, guides} = require('./shop-model-comparisons.json');
+const {comparisons, guides} = require('./reviewed-comparisons.cjs').loadReviewedComparisons().shop;
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*-?$/;
 const h = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
