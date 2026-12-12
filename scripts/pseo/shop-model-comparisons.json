@@ -1,0 +1,21 @@
+{
+  "comparisons": [{
+    "locale": "en",
+    "category": "vintage-cousances",
+    "id": "compare-cousances-model-16",
+    "title": "Compare two Cousances Model 16 casseroles",
+    "intro": "Model 16 is the model reference, not a 16 cm diameter. Before buying or matching a lid, check which part of the casserole was measured.",
+    "productLink": "Compare Cousances Model 16 examples",
+    "pieces": [
+      {"id":"le-creuset-cousances-cast-iron-casserole-dish-mode","label":"Black enamel casserole","note":"No measurement is stated on this listing."},
+      {"id":"cousances-le-creuset-cast-iron-casserole-dish-mode","label":"Casserole listed at 31 cm","note":"The listing gives 31 cm but does not state where it was measured."}
+    ]
+  }],
+  "guides": [{
+    "locale":"fr",
+    "category":"vintage-cousances",
+    "guide":"cocotte-cousances-24-dimensions",
+    "label":"Comparer les dimensions et les marquages des cocottes Cousances 24",
+    "items":["cousances-cast-iron-dutch-oven-no-24-made-in-franc","vintage-cousances-cast-iron-dutch-oven-no-24-rare-"]
+  }]
+}
