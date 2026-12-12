@@ -6,6 +6,7 @@ const policy=require("./release-policy.json"), specs=require("./batch-modules.js
 const {catalog}=require("./release-input.cjs");
 const {combine,graph}=require("./reviewed-cohorts.cjs");
 const {resolver}=require("./commerce.cjs");
+const {connect:connectArchiveOwners}=require("./related-archive-navigation.cjs");
 const ROUTE=/^\/(en|fr|nl|de|it|es|pt)\/guides\/[a-z0-9][a-z0-9-]*\.html$/;
 const LINK=/^\/(en|fr|nl|de|it|es|pt)\/(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.html$/;
 const ID=/^[a-z0-9][a-z0-9-]{0,100}$/;
@@ -149,6 +150,14 @@ function build(root,opts={}){
    if(subset.length)artifacts.set(addr,indexLinks(readLocal(root,addr),subset));
   }
   artifacts.set("/sitemap.xml",xml.replace("</urlset>",newRows.map(r=>"  <url><loc>"+BASE+esc(r.route)+"</loc></url>\n").join("")+"</urlset>"));
+ }
+ if(mode==="armed"){
+  const links=connectArchiveOwners({
+   read:q=>artifacts.get(q)??readLocal(root,q),
+   isOwner:(html,route)=>{const u=knownCanon(html);return u.length===1&&u[0]===BASE+route&&!robots(html);},
+   esc
+  });
+  for(const [route,html] of links)artifacts.set(route,html);
  }
  const manifest={schema:"cc.archive.release-manifest/2",mode,rows:roster.map(r=>({route:r.route,canonical:BASE+r.route,existingOwner:r.mode==="module"?r.route:null,locale:r.locale,mode:r.mode,state:r.state,reasons:r.reasons,
   plannedIndex:r.selected&&publish?(r.mode==="new"?"index":"preserve"):"not-in-release",selected:r.selected,coverage:r.admission??null,
