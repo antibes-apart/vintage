@@ -46,7 +46,8 @@ const i18n = require('./i18n.js');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
 const NL_GUIDE = require('./guide-pilot.json');
-const SIZE_GUIDE = require('./guide-size-pilot.json');
+const comparisonsFile = path.join(__dirname, 'scripts/pseo/reviewed-comparisons.cjs');
+const SIZE_GUIDE = fs.existsSync(comparisonsFile) ? require(comparisonsFile).loadReviewedComparisons().enSize : require('./guide-size-pilot.json');
 const FONDUE_GUIDE = require('./guide-fondue-pilot.json');
 const { renderFondueGuide } = require('./scripts/render-fondue-guide.js');
 const {renderSizePilot} = require('./scripts/render-size-pilot.js');
@@ -329,6 +330,14 @@ const FOOTER = `<footer>
 // Guides sit at <locale>/guides/, one level below the locale root, so links
 // to the locale root need "../". The lang switch keeps the same filename and
 // only swaps the language folder.
+const canonicalHomePath = code => code === 'fr' ? '/fr/index.html' : '/';
+const canonicalGuidesPath = code => `/${code}/guides/`;
+function canonGuideNavigation(html, code) {
+  return html.replaceAll('href="../index.html"', 'href="' + canonicalHomePath(code) + '"')
+    .replaceAll('href="index.html"', 'href="' + canonicalGuidesPath(code) + '"')
+    .replaceAll('value="../../en/guides/index.html"', 'value="/en/guides/"')
+    .replaceAll('value="../../fr/guides/index.html"', 'value="/fr/guides/"');
+}
 function renderNav(rootPrefix, langSwitch, curatedHref, activePage) {
   const guidesCls = activePage === 'guides' ? ' class="active"' : '';
   return `<nav>
@@ -507,7 +516,8 @@ function renderGuideHead(guide, code, s, k) {
   const ogTitle = get('OgTitle') || get('DocTitle');
   const ogDesc = get('OgDesc') || desc;
   const ogLocale = code === 'fr' ? 'fr_FR' : 'en_GB';
-  const homeUrl = code === 'fr' ? `${SITE_URL}/fr/` : `${SITE_URL}/en/`;
+  const homeUrl = SITE_URL + canonicalHomePath(code);
+  const guidesUrl = SITE_URL + canonicalGuidesPath(code);
 
   const article = {
     '@context': 'https://schema.org',
@@ -529,14 +539,14 @@ function renderGuideHead(guide, code, s, k) {
   const parent = guide.parent ? GUIDES.find(g => g.strKey === guide.parent) : null;
   const trail = [
     {'@type': 'ListItem', position: 1, name: s.navCollection, item: homeUrl},
-    {'@type': 'ListItem', position: 2, name: get('BreadcrumbGuides'), item: `${homeUrl}guides/`}
+    {'@type': 'ListItem', position: 2, name: get('BreadcrumbGuides'), item: `${guidesUrl}`}
   ];
   if (parent) {
     trail.push({
       '@type': 'ListItem',
       position: 3,
       name: s[`${parent.strKey}BreadcrumbCurrent`] || s[`${parent.strKey}H1`] || '',
-      item: `${homeUrl}guides/${parent.file}`
+      item: `${guidesUrl}${parent.file}`
     });
   }
   trail.push({'@type': 'ListItem', position: trail.length + 1, name: get('BreadcrumbCurrent')});
@@ -586,7 +596,8 @@ function renderGuideIndexHead(code, s) {
   const frUrl = `${SITE_URL}/fr/guides/`;
   const canonical = code === 'fr' ? frUrl : enUrl;
   const ogLocale = code === 'fr' ? 'fr_FR' : 'en_GB';
-  const homeUrl = code === 'fr' ? `${SITE_URL}/fr/` : `${SITE_URL}/en/`;
+  const homeUrl = SITE_URL + canonicalHomePath(code);
+  const guidesUrl = SITE_URL + canonicalGuidesPath(code);
   const title = s.guidesIndexOgTitle || s.guidesIndexTitle;
   const desc = s.guidesIndexMetaDesc || '';
 
@@ -605,7 +616,7 @@ function renderGuideIndexHead(code, s) {
     itemListElement: GUIDES.map((guide, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${homeUrl}guides/${guide.file}`,
+      url: `${guidesUrl}${guide.file}`,
       name: i18n[code][`${guide.strKey}CardTitle`] || i18n[code][`${guide.strKey}H1`] || ''
     }))
   };
@@ -730,7 +741,7 @@ function buildGuideIndex(locale) {
 
   const outDir = path.join(__dirname, locale.dir);
   fs.mkdirSync(outDir, {recursive: true});
-  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  fs.writeFileSync(path.join(outDir, 'index.html'), canonGuideNavigation(html, locale.code));
 }
 
 /* ─── Generate ─── */
@@ -797,7 +808,7 @@ GUIDES.forEach(guide => {
 
     const outDir = path.join(__dirname, locale.dir);
     fs.mkdirSync(outDir, {recursive: true});
-    fs.writeFileSync(path.join(outDir, guide.file), html);
+    fs.writeFileSync(path.join(outDir, guide.file), canonGuideNavigation(html, locale.code));
     generated++;
   });
 });
@@ -848,8 +859,8 @@ const controlledGuideOutputs = programmaticMode === 'legacy' ? legacyGuideOutput
     sizeConfig: SIZE_GUIDE, fondueConfig: FONDUE_GUIDE, sizeTemplate, fondueTemplate,
     legacy: legacyGuideOutputs, mode: programmaticMode
   });
-fs.writeFileSync(sizeOut, controlledGuideOutputs.get(SIZE_GUIDE.route));
-fs.writeFileSync(fondueOut, controlledGuideOutputs.get(FONDUE_GUIDE.route));
+fs.writeFileSync(sizeOut, canonGuideNavigation(controlledGuideOutputs.get(SIZE_GUIDE.route), 'en'));
+fs.writeFileSync(fondueOut, canonGuideNavigation(controlledGuideOutputs.get(FONDUE_GUIDE.route), 'en'));
 
 
 // Reviewed French size guides stay monolingual until a real translation exists.
@@ -873,5 +884,5 @@ for (const row of approvedFrSizeGuides) {
     outputHtml = cards.mount(guideHtml, cards.getRows(__dirname, cardConfig.pieces, cardConfig.locale), cardConfig.locale,
       {preview: cardMode === 'preview' && frSizeMode === 'release'});
   }
-  fs.writeFileSync(out, outputHtml);
+  fs.writeFileSync(out, canonGuideNavigation(outputHtml, 'fr'));
 }
