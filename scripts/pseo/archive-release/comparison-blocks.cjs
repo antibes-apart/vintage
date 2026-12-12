@@ -46,15 +46,15 @@ function loadComparisons(sourceDir,root,themes){
  }
  return out;
 }
-function renderComparison(b,l,escape){
+function renderComparison(b,l,escape,level=3){
  if(!b)return '';
  const t=b.copy[l];
  return `<div role="region" class="cc-compare" id="${b.id}" aria-labelledby="${b.id}-title">
- <h3 id="${b.id}-title">${escape(t.title)}</h3><p>${escape(t.intro)}</p>
+ <h${level} id="${b.id}-title">${escape(t.title)}</h${level}><p>${escape(t.intro)}</p>
  <dl>${t.points.map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl>
  <div class="cc-cards">${b.cards.map((row,i)=>{
   const c=t.cards[i];
-  return `<article><h4>${escape(c.title)}</h4><p>${escape(c.body)}</p><div class="cc-views">${row.views.map((a,j)=>`<figure><img src="${escape(a.path)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${escape(c.title+' · '+c.captions[j])}"><figcaption>${escape(c.captions[j])}</figcaption></figure>`).join('')}</div></article>`;
+  return `<article><h${level+1}>${escape(c.title)}</h${level+1}><p>${escape(c.body)}</p><div class="cc-views">${row.views.map((a,j)=>`<figure><img src="${escape(a.path)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${escape(c.title+' · '+c.captions[j])}"><figcaption>${escape(c.captions[j])}</figcaption></figure>`).join('')}</div></article>`;
  }).join('')}</div><p class="cc-note">${escape(t.note)}</p>
  </div><!--/cc-archive-comparison-->`;
 }
@@ -64,10 +64,10 @@ function stageComparisons(root, files){
  const graph=path.join(root,'archive','relationship-graph.json');
  const registry=fs.existsSync(manifest)&&fs.existsSync(graph)?JSON.parse(fs.readFileSync(graph,'utf8')).owners:[];
  const validated=loadComparisons(path.join(root,'archive'),root,registry);
- const ownerIndex=new Map(registry.map(b=>[b.id,b])), placement=new Map();
+ const {ownerRoute}=require("./archive-graph.cjs");
+ const placement=new Map();
  for(const b of validated.values()){
-  const o=ownerIndex.get(b.owner);
-  const target=o.landing?'reference-'+b.owner+'.html':'index.html';
+  const target=ownerRoute(registry,b.owner);
   for(const l of locales){
    const route='/'+l+'/archive/'+target;
    const f=files.get(route);

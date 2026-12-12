@@ -4,6 +4,7 @@ const SITE="https://cookandcollect.eu";
 const prefix="/img/archive-specimens/";
 const {galleryAssignments}=require("./archive-graph.cjs");
 const sha=b=>createHash("sha256").update(b).digest("hex");
+const {ownerRoute}=require("./archive-graph.cjs");
 function stageSpecimens(root, files) {
   const policyPath=path.join(root,"archive/public-photo-release.json");
   const policy=fs.existsSync(policyPath)?JSON.parse(fs.readFileSync(policyPath,"utf8")):{schema:"cc.archive-public-release/1",objects:{}};
@@ -53,6 +54,8 @@ function stageSpecimens(root, files) {
       }
     }
   }
+  const graphPath=path.join(root,"archive/relationship-graph.json");
+  const owners=fs.existsSync(graphPath)?JSON.parse(fs.readFileSync(graphPath,"utf8")).owners:[];
   const display=new Set();
   for(const [name,rel] of files){
     if(name.startsWith(prefix)){
@@ -70,13 +73,11 @@ function stageSpecimens(root, files) {
         const locale=name.split("/")[1];
         const stem=`/${locale}/archive/`;
         const key=slug+"/"+locale;
-        const expectedLanding=stem+"reference-"+owner+".html";
-        const expected=files.has(expectedLanding)?expectedLanding:stem+"index.html";
+        const expected=stem+ownerRoute(owners,owner);
         const canonical=expected.endsWith("/index.html")?stem:expected;
-        const hubOwnerAt=expected.endsWith("/index.html")?
-          html.lastIndexOf(`<section class="archive-group" id="${owner}"`,token.index):-1;
-        const wrongHubSection=expected.endsWith("/index.html")&&
-          (hubOwnerAt<0||html.indexOf("</section>",hubOwnerAt)<token.index);
+        const scoped=expected.endsWith("/index.html")||owners.some(o=>o.id===owner&&o.parent);
+        const ownerAt=scoped?html.lastIndexOf(` id="${owner}" aria-labelledby="archive-group-${owner}"`,token.index):-1;
+        const wrongHubSection=scoped&&(ownerAt<0||html.indexOf("</section>",ownerAt)<token.index);
         if(assigned.get(slug)!==owner||name!==expected||wrongHubSection||display.has(key)||
             !html.includes(`rel="canonical" href="${SITE+canonical}"`)||
             !xmlLocs.has(SITE+canonical)||!card.includes('class="archive-gallery-status"')||

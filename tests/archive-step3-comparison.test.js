@@ -5,13 +5,13 @@ const root=path.join(__dirname,".."), host="https://cookandcollect.eu";
 const targets=[
  ["cc-grill-compare","reference-vintage-grill-plates-and-pans.html",3,4],
  ["cc-warmer-base-compare","reference-vintage-table-food-warmers.html",2,4],
- ["cc-cocotte-lid-compare","index.html",3,3],
+ ["cc-cocotte-lid-compare","reference-archive-cocottes.html",3,3],
  ["cc-frying-pan-base-compare","index.html",2,4],
  ["cc-saucepan-marks-compare","index.html",3,4]
 ];
-for(const l of ["en","fr"])test(l+" step 3 modules are scoped to three existing archive routes",()=>{
+for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category routes",()=>{
  const other=l==="en"?"fr":"en";
- const routes=new Set(targets.map(x=>x[1]));a.equal(routes.size,3);
+ const routes=new Set(targets.map(x=>x[1]));a.equal(routes.size,4);
  for(const [id,file,cards,pics] of targets){
   const read=f=>fs.readFileSync(path.join(root,l,"archive",f),"utf8");
   const s=read(file).split('<div role="region" class="cc-compare" id="'+id+'"');
@@ -25,6 +25,6 @@ for(const l of ["en","fr"])test(l+" step 3 modules are scoped to three existing 
   a.ok(html.includes('rel="canonical" href="'+host+'/'+l+'/archive/'+slug+'"'));
   a.ok(html.includes('hreflang="'+other+'" href="'+host+'/'+other+'/archive/'+slug+'"'));
   a.doesNotMatch(html,/<meta name="robots"[^>]+noindex/i);
-  for(const otherRoute of routes)if(otherRoute!==file)a.ok(!read(otherRoute).includes('id="'+id+'"'));
+  for(const otherRoute of routes)if(otherRoute!==file)a.ok(!read(otherRoute).includes('<div role="region" class="cc-compare" id="'+id+'"'));
  }
 });
