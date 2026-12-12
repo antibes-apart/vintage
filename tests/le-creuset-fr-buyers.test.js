@@ -30,6 +30,7 @@ test('same French guide works without stock but does not advertise availability'
   for (const input of ['build.js','guide-pilot.json','i18n.js']) {
     fs.copyFileSync(path.join(root,input),path.join(fixture,input));
   }
+  fs.cpSync(path.join(root, 'scripts', 'images'), path.join(fixture, 'scripts', 'images'), {recursive: true});
   execFileSync(process.execPath,[path.join(fixture,'build.js')],{env:{},stdio:'pipe'});
   const page=read(route('fr'),fixture);
   assert.match(page,/Bien choisir une pièce Le Creuset d’occasion/);
