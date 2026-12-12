@@ -1,5 +1,12 @@
 # Implementation plan — SEO and conversion
 
+## Archive next release: specimen-to-comparison links
+
+- Add evidence-bound contextual links on nine already-public specimens (18 FR/EN pages). The locale-specific destination is an existing comparison; the build omits the link if reviewed evidence, its source pin, or membership changes.
+- No new canonical pages, photos, rights scope, stock claims, or sitemap routes in this release.
+- Measure the four PR #150 category URLs separately from the specimen cohort. Treat publishing and sitemap membership as distinct from Google indexing and attributed commercial engagement.
+
+
 Living status of the SEO and conversion work for cookandcollect.eu, based on the Search Console
 export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, average position 12.2,
 77 of 119 clicks on mobile). **Keep this file up to date** (see AGENTS.md).

@@ -484,7 +484,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
         <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}
       </div>
-    </div>${identification}${dimensions}
+    </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     <section class="archive-section">
       <h2>${s.archiveConditionTitle}</h2>
       <p>${esc(t.condition)}</p>
@@ -591,6 +591,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 }
 
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
+const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -847,9 +848,10 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     const sameCategory = others.filter(o => o.category === object.category && !sameBrand.includes(o));
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);
   };
+  const comparisons = archiveComparison.loadComparisons(sourceDir, outRoot, themes);
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes,
-    comparisons: archiveComparison.loadComparisons(sourceDir, outRoot, themes),
+    comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
 
