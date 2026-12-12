@@ -1397,7 +1397,8 @@ function renderShopPage(cat, code) {
       code, category:cat.slug, items, isPurchasable, strings,
       guideExists: slug => commercialGuideExists(code, slug)
     }) ?? ''}
-    <h2 class="shop-available-heading"${doufeuHeading || buyerHeading || cat.slug === 'vintage-le-creuset' ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
+    <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' :
+      cat.slug === 'vintage-le-creuset' ? ' id="le-creuset-stock"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
     </div>${archiveSection}${archiveSlot}${cat.permanent ? '<!--shop-archive-themes--><!--/shop-archive-themes-->' : ''}

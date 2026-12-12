@@ -202,8 +202,8 @@ const cocotteArchive = '../archive/reference-archive-cocottes.html';
 function datingQuickLinks(code) {
   const copy = datingNavCopy[code];
   return '<p class="guide-shop-links" data-dating-quick-links><a href="' + cocotteArchive +
-    '#cc-cocotte-lid-compare">' + copy.compare + '</a> · <a href="../shop/vintage-le-creuset.html#pieces-disponibles">' +
-    copy.stock + '</a></p>';
+    '#cc-cocotte-lid-compare">' + copy.compare + '</a> · <a href="../shop/vintage-le-creuset.html#' +
+    (code === 'fr' ? 'pieces-disponibles' : 'le-creuset-stock') + '">' + copy.stock + '</a></p>';
 }
 
 const isFrenchCastIronItem = item => isCousancesItem(item) ||
