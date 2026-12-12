@@ -1,0 +1,164 @@
+[
+  {
+    "id": "compare-doufeu-lids-and-marks",
+    "category": "vintage-cousances",
+    "copy": {
+      "en": {
+        "title": "Cousances Doufeu: what to photograph to compare two pieces",
+        "intro": "Photograph the top and underside of the lid, then the base of the pot. A number is only useful if you know where it appears.",
+        "limit": "A photographed number is not a measurement and does not establish which replacement lid fits."
+      },
+      "fr": {
+        "title": "Cousances Doufeu : quelles photos prendre pour comparer deux pièces ?",
+        "intro": "Photographiez le dessus et le dessous du couvercle, puis le fond de la cuve. Un numéro n’est utile que si l’on sait où il apparaît.",
+        "limit": "Un numéro photographié ne remplace pas une mesure et ne permet pas de confirmer l’ajustement d’un autre couvercle."
+      }
+    },
+    "items": [
+      {
+        "id": "le-creuset-cousances-doufeu-cast-iron-cocotte",
+        "views": [
+          {
+            "file": "3.jpg",
+            "sha256": "1d1038198eabaab06ae7de9de524d7271ded1d3df9c9423d4e9e6ed9aa47fa07",
+            "surface": "lid-top",
+            "text": {
+              "en": "Recessed top of the lid with DOUFEU COUSANCES lettering.",
+              "fr": "Dessus creux du couvercle, avec l’inscription DOUFEU COUSANCES."
+            }
+          },
+          {
+            "file": "7.jpg",
+            "sha256": "0bb8dc60a1fbd636ab149c0647fc731b481274e09a9c94ddba78d573174e1399",
+            "surface": "base",
+            "text": {
+              "en": "Circular mark on the base, inside a larger ring.",
+              "fr": "Marque circulaire sous la cuve, à l’intérieur d’un anneau plus large."
+            }
+          }
+        ],
+        "label": {
+          "en": "Orange Doufeu",
+          "fr": "Doufeu orange"
+        }
+      },
+      {
+        "id": "cousances-doufeu-cast-iron-casserole-brown-made-in",
+        "views": [
+          {
+            "file": "11.jpg",
+            "sha256": "6414692d2601ac87d937cecaffa0f9bbe0df2ea651d23da4cb42b53a2c7052d5",
+            "surface": "base",
+            "text": {
+              "en": "Ribbed base with a 12 mark.",
+              "fr": "Fond strié avec un marquage 12."
+            }
+          },
+          {
+            "file": "14.jpg",
+            "sha256": "d1a273075d02e821909c7d9a9ee548be3a14300fb7d6807634cca81516820c7e",
+            "surface": "lid-under",
+            "text": {
+              "en": "Raised dots under the lid.",
+              "fr": "Picots en relief sous le couvercle."
+            }
+          }
+        ],
+        "label": {
+          "en": "Brown Doufeu",
+          "fr": "Doufeu marron"
+        }
+      },
+      {
+        "id": "vintage-cousances-doufeu-le-creuset-group-rare-blu",
+        "views": [
+          {
+            "file": "15.jpg",
+            "sha256": "b0751839183976667befe0db5d69cfff22174e78120d25a781ed5cb30d074e87",
+            "surface": "lid-under",
+            "text": {
+              "en": "Raised dots and a 16 mark under the lid.",
+              "fr": "Picots en relief et marquage 16 sous le couvercle."
+            }
+          }
+        ],
+        "label": {
+          "en": "Blue Doufeu",
+          "fr": "Doufeu bleue"
+        }
+      }
+    ]
+  },
+  {
+    "id": "compare-la-mama-coquelle-25",
+    "category": "designer-cookware",
+    "copy": {
+      "en": {
+        "title": "La Mama or Coquelle: can the same 25 mark identify both?",
+        "intro": "Both photographed pieces carry 25 underneath, but the body, side handles and lid differ. Compare the outline before relying on the number.",
+        "limit": "The shared mark does not establish a date, an opening diameter or lid compatibility."
+      },
+      "fr": {
+        "title": "La Mama ou Coquelle : le même 25 permet-il de les reconnaître ?",
+        "intro": "Les deux pièces photographiées portent 25 sous la cuve, mais la silhouette, les anses et le couvercle diffèrent. Comparez la forme avant de vous fier au numéro.",
+        "limit": "Ce marquage commun n’établit ni une date, ni le diamètre de l’ouverture, ni la compatibilité des couvercles."
+      }
+    },
+    "items": [
+      {
+        "id": "enzo-mari-mama-oval-cocotte-le-creuset-enamelled-c",
+        "label": {
+          "en": "La Mama oval cocotte",
+          "fr": "Cocotte ovale La Mama"
+        },
+        "views": [
+          {
+            "file": "cover.jpg",
+            "sha256": "7f41b9242fd57972d50e801ea522f182d28795424c0b7d667a0eda88d17a08a3",
+            "surface": "side",
+            "text": {
+              "en": "Rounded oval body, projecting curved side handles and a domed lid with a round knob.",
+              "fr": "Cuve ovale arrondie, anses courbes saillantes et couvercle bombé à bouton rond."
+            }
+          },
+          {
+            "file": "10.jpg",
+            "sha256": "f3c11284788131b9be25536fa5cc64fe4f392c18db7fdd5b4c73fd7fe5e6f39f",
+            "surface": "base",
+            "text": {
+              "en": "25 in the circular mark under the pot.",
+              "fr": "25 dans le marquage circulaire sous la cuve."
+            }
+          }
+        ]
+      },
+      {
+        "id": "raymond-loewy-la-coquelle-cocotte-le-creuset-ename",
+        "label": {
+          "en": "La Coquelle cocotte",
+          "fr": "Cocotte La Coquelle"
+        },
+        "views": [
+          {
+            "file": "cover.jpg",
+            "sha256": "abb09c0804ade26746eca0ff1455a89aacae0661b409c39848db43d81131bb52",
+            "surface": "side",
+            "text": {
+              "en": "Angular ends, broad wing-shaped side handles and a low lid with a bar handle.",
+              "fr": "Extrémités anguleuses, anses larges en aile et couvercle bas à poignée en barre."
+            }
+          },
+          {
+            "file": "10.jpg",
+            "sha256": "c1a1051526222a31850e4a2a714daed04792e3245f10b6552ae5430281cddb02",
+            "surface": "base",
+            "text": {
+              "en": "25 on the ribbed base.",
+              "fr": "25 sur le fond strié."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
