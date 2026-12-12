@@ -195,7 +195,7 @@ test('object pages link to the related guide when one exists, and to similar arc
 test('the hub groups objects by brand in a fixed order with anchors and links to the collection', () => {
   const { read } = site();
   const hub = read('en/archive/index.html');
-  const sections = [...hub.matchAll(/<section class="archive-group" id="([^"]+)"/g)].map(m => m[1]);
+  const sections = [...hub.matchAll(/<details id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(sections, ['le-creuset', 'cousances', 'staub'], 'empty brand sections are left out');
   assert.match(hub, new RegExp(`href="${COUSANCES}\\.html"`));
   assert.match(hub, /class="archive-hub-banner"[\s\S]*?href="\.\.\/index\.html"/);
@@ -204,7 +204,6 @@ test('the hub groups objects by brand in a fixed order with anchors and links to
   assert.equal(collection['@type'], 'CollectionPage');
   assert.equal(collection.mainEntity['@type'], 'ItemList');
   assert.equal(collection.mainEntity.itemListElement.length, 2, 'only objects with their own archive page');
-  assert.match(hub, /loading="lazy"/);
   assert.match(read('fr/archive/index.html'), /<html lang="fr">/);
 });
 

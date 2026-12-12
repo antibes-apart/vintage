@@ -9,8 +9,8 @@ const base="https://cookandcollect.eu";
 const input=JSON.parse(fs.readFileSync(path.join(source,"comparisons.json"),"utf8"));
 input.groups=input.groups.filter(group=>group.owner===owner);
 for(const [l,other] of [["fr","en"],["en","fr"]]){
- test(l+" comparison is rendered once on the existing hub and keeps copyright-reviewed six views",()=>{
-  const text=fs.readFileSync(path.join(root,l,"archive","index.html"),"utf8");
+ test(l+" comparison is rendered once in the baking category and keeps copyright-reviewed six views",()=>{
+  const text=fs.readFileSync(path.join(root,l,"archive","reference-archive-baking-serving-dishes.html"),"utf8");
   const ownerStart=text.indexOf('id="'+owner+'"'), start=text.indexOf('<div role="region" class="cc-compare" id="'+block+'"'), end=text.indexOf("<!--/cc-archive-comparison-->",start);
   assert.ok(ownerStart>=0&&start>ownerStart&&end>start);
   assert.equal((text.match(/id="cc-baking-compare"/g)||[]).length,1);
@@ -20,7 +20,7 @@ for(const [l,other] of [["fr","en"],["en","fr"]]){
   assert.equal((c.match(/<dt>/g)||[]).length,3);
   assert.match(c,/28/);
   assert.ok(!c.includes('data:image')&&!c.includes('Privé')&&!c.includes('Private preview'));
-  assert.ok(text.includes(`rel="canonical" href="${base}/${l}/archive/"`)&&text.includes(`hreflang="${other}" href="${base}/${other}/archive/"`));
+  assert.ok(text.includes(`rel="canonical" href="${base}/${l}/archive/reference-archive-baking-serving-dishes.html"`)&&text.includes(`hreflang="${other}" href="${base}/${other}/archive/reference-archive-baking-serving-dishes.html"`));
   assert.doesNotMatch(text,/<meta name="robots"[^>]+noindex/i);
  });
 }
@@ -30,7 +30,7 @@ test("comparison does not create an indexable URL or offer",()=>{
  for(const l of ["en","fr"]){
   const files=fs.readdirSync(path.join(root,l,"archive"));
   assert.ok(!files.includes(block+".html"));
-  const text=fs.readFileSync(path.join(root,l,"archive","index.html"),"utf8");
+  const text=fs.readFileSync(path.join(root,l,"archive","reference-archive-baking-serving-dishes.html"),"utf8");
   const piece=text.split('<div role="region" class="cc-compare"')[1].split('<!--/cc-archive-comparison-->')[0];
   assert.doesNotMatch(piece,/Product|Offer|purchase|acheter/i);
  }

@@ -14,7 +14,7 @@ for(const l of ["en","fr"]){
   assert.equal((g[0].match(/<img /g)||[]).length,4);
   assert.match(g[0],/archive-comparisons\/vintage-grill-plates-and-pans\//);
   assert.doesNotMatch(g[0],/Product|Offer|Catawiki|data:image/);
-  assert.doesNotMatch(hub+colder,/id="cc-grill-compare"/);
+  assert.doesNotMatch(hub+colder,/class="cc-compare" id="cc-grill-compare"/);
   assert.match(hub,/id="cc-baking-compare"/);
   assert.ok(file.includes(`rel="canonical" href="${host}/${l}/archive/${grill}"`));
   assert.ok(file.includes(`hreflang="${l==="fr"?"en":"fr"}" href="${host}/${l==="fr"?"en":"fr"}/archive/${grill}"`));

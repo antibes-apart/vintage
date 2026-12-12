@@ -49,7 +49,7 @@ function projection(file, all, linked, pinned, brands, categories, existing=[], 
   const old=new Map(existing.map(x=>[x.id,x])),seen=new Set(brands);
   const landingSelectors = new Set();
   for(const o of cfg.owners){
-    exact(o,['id','titles','match','min','guides','landing']);
+    exact(o,['id','titles','match','min','guides','landing','parent']);
     if(!slug(o.id)||seen.has(o.id)||!localized(o.titles)||!Number.isInteger(o.min)||o.min<2||o.min>100)throw Error('Invalid archive graph destination');
     seen.add(o.id); exact(o.match,['category','editorialBucket','edges']);
     if(!categories.includes(o.match.category)||o.match.editorialBucket!==undefined&&(!brands.includes(o.match.editorialBucket)||o.match.editorialBucket==='other'))throw Error('Invalid source category or maker bucket');
@@ -59,6 +59,8 @@ function projection(file, all, linked, pinned, brands, categories, existing=[], 
       exact(r,['kind','any']);
       if(!KINDS.has(r.kind)||!Array.isArray(r.any)||r.any.length<1||r.any.some(x=>!slug(x)))throw Error('Unsupported archive graph selector');
     }
+    if(o.parent!==undefined&&(!slug(o.parent)||o.parent===o.id||o.landing||o.guides))
+      throw Error('Invalid nested archive owner');
     const guides=o.guides;
     if(guides!==undefined){exact(guides,['fr','en']);if(!['fr','en'].every(l=>typeof guides[l]==='string'&&FILENAME.test(guides[l])))throw Error('Invalid archive owner route');}
     const matchesOwner=x=>x.category===o.match.category
@@ -92,9 +94,19 @@ function projection(file, all, linked, pinned, brands, categories, existing=[], 
       pending.delete(specimen);
       return x;
     }).sort((a,b)=>a.slug.localeCompare(b.slug,'en'));
-    old.set(o.id,{id:o.id,brand:o.match.editorialBucket??null,category:o.match.category,titles:o.titles,memberSlugs:objects.map(x=>x.slug),objects,guides,landing,galleryOnly});
+    old.set(o.id,{id:o.id,brand:o.match.editorialBucket??null,category:o.match.category,titles:o.titles,memberSlugs:objects.map(x=>x.slug),objects,guides,landing,galleryOnly,parent:o.parent});
   }
   if(pending.size)throw Error('Gallery-only specimen lacks an active archive owner');
+  for(const g of old.values())if(g.parent){
+    const parent=old.get(g.parent);
+    if(!parent?.landing||g.category!==parent.category||g.objects.some(got=>!parent.memberSlugs.includes(got.slug)))
+      throw Error('Nested archive owner must be contained in an active category landing');
+  }
   return [...old.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'));
 }
-module.exports={projection,galleryAssignments};
+function ownerRoute(owners,id){
+  const owner=owners.find(o=>o.id===id);
+  if(owner?.parent)return 'reference-'+owner.parent+'.html';
+  return owner?.landing&&!owner.guides?'reference-'+id+'.html':'index.html';
+}
+module.exports={projection,galleryAssignments,ownerRoute};

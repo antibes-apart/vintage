@@ -370,6 +370,7 @@ function archiveCard(object, langCode, imageBase, href) {
 }
 
 function themeHref(theme) {
+  if (theme.parent) return `reference-${theme.parent}.html#${theme.id}`;
   return theme.landing ? theme.landing.route : `./#${theme.id}`;
 }
 
@@ -527,6 +528,7 @@ function landingPage(theme, lang, ctx) {
   const route = theme.landing.route;
   const title = theme.titles[code];
   const description = theme.landing.scope[code];
+  const children = ctx.themes.filter(g => g.parent === theme.id);
   const enUrl = `${SITE_URL}/en/archive/${route}`;
   const frUrl = `${SITE_URL}/fr/archive/${route}`;
   const canonical = fr ? frUrl : enUrl;
@@ -549,7 +551,7 @@ function landingPage(theme, lang, ctx) {
 <html lang="${code}">
 ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl, frUrl,
     image: photoUrl(ctx.imageBase, theme.objects[0].photos[0].key), data:[data]})
-    .replace('</head>', ctx.comparisons.has(theme.id) ? '<style>'+archiveComparison.css+'</style>\n</head>' : '</head>')}
+    .replace('</head>', [theme, ...children].some(g => ctx.comparisons.has(g.id)) ? '<style>'+archiveComparison.css+'</style>\n</head>' : '</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -564,10 +566,17 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
     <section class="archive-section">
       <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
       <p>${esc(theme.landing.compare[code])}</p>
-      <ul class="archive-findings">${theme.objects.filter(o=>o.archive_findings.length).map(o=>
-        `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>
+      ${!theme.id.startsWith('archive-') ? `<ul class="archive-findings">${theme.objects.filter(o=>o.archive_findings.length).map(o=>
+        `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
+      ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
-    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc)}
+    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}
+    ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
+      <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
+      ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
+      <ul class="archive-findings">${g.objects.map(o=>`<li><a href="${o.slug}.html">${esc(o[code].title)}</a></li>`).join('')}</ul>
+      ${supportingGallery(g,code,ctx.imageBase)}
+    </section>`).join('')}
     <section class="archive-group">
       <h2>${fr ? 'Galerie des pièces documentées' : 'Gallery of documented examples'}</h2>
       <div class="items-grid archive-grid">${theme.objects.map(o => archiveCard(o, code, ctx.imageBase, `${o.slug}.html`)).join('')}</div>
@@ -582,6 +591,39 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 }
 
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
+
+const archiveNavLabels = {
+  'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
+  'archive-baking-serving-dishes': {fr:'Plats à four et de service',en:'Baking and serving dishes'},
+  'vintage-grill-plates-and-pans': {fr:'Plaques et poêles à griller',en:'Grill plates and pans'},
+  'vintage-table-food-warmers': {fr:'Chauffe-plats de table',en:'Table food warmers'},
+  'archive-frying-pans': {fr:'Poêles',en:'Frying pans and skillets'},
+  'archive-saucepans': {fr:'Casseroles',en:'Saucepans'},
+  'archive-fondue-sets': {fr:'Services à fondue',en:'Fondue sets'},
+  'archive-champagne-buckets': {fr:'Seaux à champagne',en:'Champagne buckets'}
+};
+const archiveNavPriority=['archive-cocottes','archive-baking-serving-dishes','archive-frying-pans','archive-saucepans'];
+const archiveNavRank=g=>archiveNavPriority.includes(g.id)?archiveNavPriority.indexOf(g.id):archiveNavPriority.length;
+const archiveIndexCss = `
+.archive-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem;align-items:start}
+.archive-category-card{min-width:0;padding:1rem 1.15rem;border:1px solid #d6c6b7;border-radius:12px;background:#fcfaf5;scroll-margin-top:6rem}
+.archive-category-card:has(details[open]){grid-column:1/-1}
+.archive-category-card h3{margin:0 0 .45rem;font-size:1.13rem}
+.archive-category-thumb{float:inline-end;margin:0 0 .5rem .75rem;width:72px;height:72px;object-fit:cover;border-radius:8px;background:#f2eee7}
+.archive-category-shortcut{display:inline-block;padding:.6rem 0;text-decoration:underline}
+.archive-category-card p{margin:0 0 .75rem;line-height:1.5}
+.archive-category-examples{font-size:.875rem}
+.archive-category-open,.archive-legacy-link{display:block;width:fit-content;padding:.36rem 0}
+.archive-category-card a,.archive-brand-directory a,.archive-category-shortcut{color:#69422d;text-decoration:underline;text-underline-offset:.16em}
+.archive-legacy-link:target{outline:2px solid currentColor;outline-offset:3px}
+.archive-page :is(a,details)[id]{scroll-margin-top:6rem}
+.archive-page :is(a,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.archive-category-details summary,.archive-brand-directory summary{padding:.75rem 0;cursor:pointer;font-weight:650}
+.archive-brand-directory details{border-top:1px solid #ddd0c2}
+.archive-brand-directory ul{columns:2;padding-left:1.5rem}
+.archive-brand-directory li{break-inside:avoid;padding:.3rem 0}
+@media(max-width:640px){.archive-category-grid{grid-template-columns:1fr}.archive-brand-directory ul{columns:1}}
+`;
 
 function hubPage(lang, ctx) {
   const s = i18n[lang.code];
@@ -616,7 +658,7 @@ function hubPage(lang, ctx) {
 <html lang="${lang.code}">
 ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, canonical, enUrl, frUrl,
     image: firstImage, data: [collection, breadcrumb]})
-      .replace('</head>', ctx.comparisons.size ? '<style>'+archiveComparison.css+'</style>\n</head>' : '</head>')}
+      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size ? archiveComparison.css : '')+'</style>\n</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -629,23 +671,36 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <h1 class="page-title">${s.archiveHubTitle}</h1>
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
-    <ul class="archive-group-links">${groups.map(g => `
-      <li><a href="#${g.brand}">${s[BRAND_LABEL[g.brand]]}</a></li>`).join('')}
-      ${ctx.themes.map(g => `<li><a href="#${g.id}">${esc(g.titles[lang.code])}</a></li>`).join('')}
-    </ul>${ctx.themes.map(g => `
-    <section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
-      <h2 id="archive-group-${g.id}">${esc(g.titles[lang.code])}</h2>
-      <p>${archiveOnly(lang.code)}</p>${g.landing ?
-        `<p><a href="${g.landing.route}">${lang.code === 'fr' ? 'Voir le comparatif' : 'See the comparison'}</a></p>` : ''}
-      ${g.landing ? '' : archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
-      <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
-      </div>${g.landing ? '' : supportingGallery(g,lang.code,ctx.imageBase)}
-    </section>`).join('')}${groups.map(g => `
-    <section class="archive-group" id="${g.brand}" aria-labelledby="archive-group-${g.brand}">
-      <h2 id="archive-group-${g.brand}">${s[BRAND_LABEL[g.brand]]}</h2>
-      <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}
-      </div>
-    </section>`).join('')}
+    <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
+    <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
+    <div class="archive-category-grid" aria-labelledby="archive-categories-title">
+      ${ctx.themes.filter(g => !g.parent).sort((a,b) => archiveNavRank(a)-archiveNavRank(b)).map(g => `
+      <section class="archive-category-card" id="${g.id}" aria-labelledby="archive-group-${g.id}">
+        ${g.landing ? `<img class="archive-category-thumb" src="${esc(photoUrl(ctx.imageBase,g.objects[0].photos[0].small?.key ?? g.objects[0].photos[0].key))}" alt="" width="72" height="72" loading="lazy" decoding="async">` : ''}
+        <h3 id="archive-group-${g.id}">${g.landing ? `<a href="${esc(g.landing.route)}">${esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</a>` : esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</h3>
+        <p class="archive-category-examples">${g.objects.slice(0, 2).map(o=>`<a href="${hrefFor(o)}">${esc(o[lang.code].title)}</a>`).join(' · ')}</p>
+        ${g.landing ? `
+          <a class="archive-category-open" href="${esc(g.landing.route)}">${lang.code === 'fr' ? 'Voir la galerie et le comparatif' : 'View the gallery and comparison'} <span aria-hidden="true">→</span></a>
+          ${[g,...ctx.themes.filter(c => c.parent === g.id)].map(c=>{
+            const b=ctx.comparisons.get(c.id);
+            return `${c.parent ? `<a id="${c.id}" href="${themeHref(c)}">${esc(c.titles[lang.code])}</a>` : ''}
+              ${b ? `<a id="${b.id}" class="archive-legacy-link" href="${g.landing.route}#${b.id}">${esc(b.copy[lang.code].title)} <span aria-hidden="true">→</span></a>` : ''}`;
+          }).join('')}` : `
+          <details id="browse-${g.id}" class="archive-category-details">
+            <summary>${lang.code === 'fr' ? 'Ouvrir la galerie' : 'Open the gallery'}</summary>
+            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
+            <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}</div>
+            ${supportingGallery(g,lang.code,ctx.imageBase)}
+          </details>`}
+      </section>`).join('')}
+    </div>
+    <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
+      <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
+      ${groups.map(g=>`<details id="${g.brand}">
+        <summary>${s[BRAND_LABEL[g.brand]]} <span>(${g.objects.length})</span></summary>
+        <ul>${g.objects.map(o=>`<li><a href="${hrefFor(o)}">${esc(o[lang.code].title)}</a></li>`).join('')}</ul>
+      </details>`).join('')}
+    </section>
   </main>
   ${parts.contact}
   ${parts.footer}
@@ -705,7 +760,7 @@ function updateShopArchiveLinks(outRoot, objects, themes = []) {
       let updated = html.replace(/<!--shop-archive-->[\s\S]*?<!--\/shop-archive-->/,
         () => `<!--shop-archive-->${section}<!--/shop-archive-->`);
       const familyLinks = themes.filter(g => slug === 'vintage-' + g.brand).map(g =>
-        `<li><a href="../archive/#${g.id}">${esc(g.titles[lang.code])} <span class="shop-count">(${g.objects.length})</span></a></li>`);
+        `<li><a href="../archive/${themeHref(g).replace(/^\.\//,'')}">${esc(g.titles[lang.code])} <span class="shop-count">(${g.objects.length})</span></a></li>`);
       const familySection = familyLinks.length ?
         `<section class="shop-more"><h2>${esc(strings.shopArchiveExamples)}</h2><p>${archiveOnly(lang.code)}</p><ul>${familyLinks.join('')}</ul></section>` : '';
       updated = updated.replace(/<!--shop-archive-themes-->[\s\S]*?<!--\/shop-archive-themes-->/,
@@ -735,7 +790,7 @@ function updateArchiveGuideOwners(outRoot, themes) {
         const close = next.lastIndexOf('</main>');
         if (close < 0) throw Error('Archive graph guide lacks a main region: ' + name);
         const title = lang.code === 'fr' ? 'Voir les exemplaires documentés' : 'See documented archive examples';
-        const links = gs.map(g => `<li><a href="../archive/#${g.id}">${esc(g.titles[lang.code])} (${g.objects.length})</a></li>`).join('');
+        const links = gs.map(g => `<li><a href="../archive/${themeHref(g).replace(/^\.\//,'')}">${esc(g.titles[lang.code])} (${g.objects.length})</a></li>`).join('');
         const block = `<!--cc-archive-graph-owner--><section class="shop-more"><h2>${title}</h2><p>${archiveOnly(lang.code)}</p><ul>${links}</ul></section><!--/cc-archive-graph-owner-->\n`;
         next = next.slice(0,close)+block+next.slice(close);
       }

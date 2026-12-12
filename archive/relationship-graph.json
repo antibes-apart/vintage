@@ -82,7 +82,8 @@
       "titles": {
         "en": "Le Creuset baking dishes in the archive",
         "fr": "Plats à four Le Creuset dans les archives"
-      }
+      },
+      "parent": "archive-baking-serving-dishes"
     },
     {
       "id": "archive-cocottes",
@@ -91,8 +92,18 @@
       },
       "min": 3,
       "titles": {
-        "en": "Archived cocottes and Dutch ovens",
-        "fr": "Cocottes en archives"
+        "en": "Vintage cocottes: lids, shapes and markings",
+        "fr": "Cocottes vintage : couvercles, formes et marquages"
+      },
+      "landing": {
+        "scope": {
+          "en": "Compare documented vintage Dutch ovens and cocottes by shape, lid and observable markings. Explore photographed archive pieces and find related cookware for sale.",
+          "fr": "Comparez des cocottes vintage documentées par leur forme, leur couvercle et leurs marquages visibles. Retrouvez les pièces photographiées et les articles similaires disponibles."
+        },
+        "compare": {
+          "en": "Start with the outline of the body and where the lid rests. Ask for the underside of the lid and the base before comparing marks. A visible number does not by itself establish the dimensions or the maker.",
+          "fr": "Commencez par la forme de la cuve et l’appui du couvercle. Demandez une photo de son revers et du fond avant de comparer les marques. Un numéro visible ne suffit pas à établir les dimensions ou le fabricant."
+        }
       }
     },
     {
@@ -202,8 +213,18 @@
       },
       "min": 3,
       "titles": {
-        "en": "Archived baking and serving vessels",
-        "fr": "Plats à four et plats de service en archives"
+        "en": "Vintage baking and serving dishes: shapes, grips and marks",
+        "fr": "Plats à four et de service vintage : formes, prises et marquages"
+      },
+      "landing": {
+        "scope": {
+          "en": "Compare documented vintage baking and serving dishes by outline, grips and underside marks, with a photographed Le Creuset comparison and links to individual archive records.",
+          "fr": "Comparez des plats à four et de service vintage documentés : contour, prises et marques sous le fond, avec un comparatif Le Creuset en photos et des liens vers les fiches."
+        },
+        "compare": {
+          "en": "Look at the outline and how the dish is held: side grips and a simple rim take up different amounts of room. Confirm the overall and usable dimensions; do not rely on a number stamped beneath the dish.",
+          "fr": "Observez le contour et la façon de saisir le plat : les prises latérales et un simple rebord n’occupent pas le même espace. Vérifiez les dimensions hors tout et utiles, sans vous fier au seul numéro sous le fond."
+        }
       }
     }
   ],

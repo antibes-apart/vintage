@@ -19,7 +19,7 @@ test('one production renderer emits both distinct bilingual comparison topics an
  const outRoot=fs.mkdtempSync(path.join(os.tmpdir(),'cc-landings-'));
  t.after(()=>fs.rmSync(outRoot,{recursive:true,force:true}));
  const themes=get(graph).filter(g=>g.landing);
- assert.deepEqual(themes.map(x=>x.id),slugs);
+ assert.deepEqual(themes.map(x=>x.id),['archive-baking-serving-dishes','archive-cocottes',...slugs]);
  assert.ok(themes.every(x=>x.objects.length>=3));
  assert.deepEqual(themes.flatMap(x=>x.memberSlugs).length,new Set(themes.flatMap(x=>x.memberSlugs)).size);
  const read=(...parts)=>fs.readFileSync(path.join(outRoot,...parts),'utf8');
@@ -54,7 +54,7 @@ test('one production renderer emits both distinct bilingual comparison topics an
  assert.doesNotMatch(inStock,/grill-reserved-demo|grill-sold-demo|other-demo/);
  assert.equal(read('sitemap-archive.xml'),xml);
  // Remove one actual already-authorized record, then add it back through the normal build.
- const target=themes[0].objects[0].slug;
+ const target=themes.find(g=>g.id===slugs[0]).objects[0].slug;
  const subset=fs.mkdtempSync(path.join(os.tmpdir(),'cc-archive-subset-'));
  t.after(()=>fs.rmSync(subset,{recursive:true,force:true}));
  for(const name of fs.readdirSync(sourceDir).filter(x=>x!==target)) {

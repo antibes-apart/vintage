@@ -36,10 +36,10 @@ for (const [slug, pin] of Object.entries(policy.objects)) for (const locale of [
 }
 
 const graph = require('../../archive/relationship-graph.json');
+const {ownerRoute} = require('../../scripts/pseo/archive-release/archive-graph.cjs');
 const byPage = new Map();
 for (const [slug, ownerId] of Object.entries(graph.galleryOnly || {})) {
-  const owner = graph.owners.find(x => x.id === ownerId);
-  const pageName = owner?.landing && !owner.guides ? `reference-${ownerId}.html` : 'index.html';
+  const pageName = ownerRoute(graph.owners, ownerId);
   if (!byPage.has(pageName)) byPage.set(pageName, new Map());
   const byOwner = byPage.get(pageName);
   if (!byOwner.has(ownerId)) byOwner.set(ownerId, []);
@@ -58,6 +58,8 @@ for (const [pageName, byOwner] of byPage) for (const locale of ['en','fr']) {
       const selector = page.locator(`[data-archive-gallery-only][data-archive-owner="${ownerId}"]`);
       await expect(selector).toHaveCount(slugs.length);
       expect((await selector.evaluateAll(cards => cards.map(c => c.getAttribute('data-archive-gallery-only')))).sort()).toEqual([...slugs].sort());
+      const details = page.locator(`#browse-${ownerId}`);
+      if (await details.count()) await details.locator('summary').click();
       const example = selector.first();
       await expect(example.locator('a')).toHaveCount(0);
       const thumb = example.locator('img');

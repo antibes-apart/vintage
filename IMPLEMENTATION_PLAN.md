@@ -6,12 +6,19 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-11-18
+Last updated: 2026-12-12
 
 **Live acceptance:** owner confirmed on 2026-11-16 that both "Enquire to Purchase"
 and "Make an Offer" work and their emails arrive. Website commit `5b345f1`,
 backend commit `25f6fa5`. This enquiry rollout did not change identification
 logic or prompts.
+
+## Archive navigation and discoverability
+
+| Status | Item | Where |
+|---|---|---|
+| 🟡 | FR/EN archive index with compact category cards; pilot category pages for cocottes and baking/serving dishes; stable specimen URLs and working old fragment links | Existing archive builder and relationship graph. Local preview only; production release not yet approved. |
+| ⬜ | After release, compare query and page discovery in Search Console; expand other categories only where useful and distinct from existing guides | FR/EN archive cohorts |
 
 ## Ground rules
 
