@@ -1,0 +1,95 @@
+{
+  "schema": "cc.archive-specimen-context/1",
+  "links": [
+    {
+      "specimen": "oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e",
+      "owner": "le-creuset-baking-dishes",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "This oval dish has a 32 base mark. Start with the underside, then compare the grips and outline rather than treating the mark as a measurement.",
+        "fr": "Ce plat ovale porte le nombre 32 au fond. Comparez ensuite les prises et le contour, sans lire le marquage comme une mesure."
+      },
+      "sourceSha256": "bca628bdc7f8608295bb7b14efa6a043a58f0dd7c87ab0567647a63678c15e55"
+    },
+    {
+      "specimen": "le-creuset-baking-dish-oval-orange-loop-side-grips-07757b8f4f",
+      "owner": "le-creuset-baking-dishes",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "This oval example has loop-like side grips. The comparison shows how to distinguish those grips from projecting ribbed tabs or broad integrated grips.",
+        "fr": "Cet exemplaire ovale possède des prises en boucle. Le comparatif aide à les distinguer des prises saillantes nervurées ou des prises larges intégrées."
+      },
+      "sourceSha256": "94a7e14a41a6fb340d83f87dad58527acfda97f8f33d631bb314dce565ccaaa6"
+    },
+    {
+      "specimen": "arch-sided-ribbed-grill-with-two-open-grips-5c3f86f61c",
+      "owner": "vintage-grill-plates-and-pans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "This ribbed grill has two short, open side grips. Compare that carrying arrangement with the long handle and helper grip of a grill pan.",
+        "fr": "Ce gril rainuré possède deux courtes prises ajourées. Comparez cette configuration au long manche et à la prise d’appoint d’une poêle-gril."
+      },
+      "sourceSha256": "7c9daa48935c4cfad3dadd04a2e878da0c89912c65a87872e5a62bd79612b001"
+    },
+    {
+      "specimen": "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9",
+      "owner": "vintage-grill-plates-and-pans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "The wire handle is distinctive here. Compare the handle fixture and the rib pattern separately, rather than grouping all round grills together.",
+        "fr": "La poignée en fil distingue cet exemplaire. Comparez séparément la fixation de la poignée et le dessin des rainures, sans regrouper tous les grils ronds."
+      },
+      "sourceSha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e"
+    },
+    {
+      "specimen": "matte-dark-cocotte-with-lid-shown-separately-6464c7ed7a",
+      "owner": "archive-cocottes",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "The photo with the lid removed shows the inner face. Use that view to compare smooth, dotted and radial reliefs, not to infer the date or maker.",
+        "fr": "La vue avec couvercle déposé montre sa face intérieure. Comparez les surfaces lisses, les points et les reliefs rayonnants, sans en déduire une date ou un fabricant."
+      },
+      "sourceSha256": "ecac7723e348d77f133c984cdc295c2a76e990986f115f0ca6e60532b30f0f19"
+    },
+    {
+      "specimen": "cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0",
+      "owner": "vintage-table-food-warmers",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "This warmer is shown with a scrollwork top over a separate base. When comparing a similar piece, look beneath the top before calling it a warmer rather than a trivet.",
+        "fr": "Ce chauffe-plat est montré avec un dessus à volutes sur une base distincte. Pour comparer une pièce similaire, regardez sous le dessus avant de la distinguer d’un dessous-de-plat."
+      },
+      "sourceSha256": "757ba6b9e3a9e13bbd9988ccb54b888fa49e2671acb8a5b82f6028d71ce58898"
+    },
+    {
+      "specimen": "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c",
+      "owner": "vintage-table-food-warmers",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "Light is visible through this open ribbed top. A look at the base is still more informative than the pattern of the top alone.",
+        "fr": "De la lumière apparaît entre les barres ajourées. Pour comparer, la base reste plus informative que le dessin du dessus seul."
+      },
+      "sourceSha256": "9b0d64c3715a5ee3d83a37744fe9733bc447d1d096fa89ed4b12937d70752f71"
+    },
+    {
+      "specimen": "red-round-frying-pan-wooden-handle",
+      "owner": "archive-frying-pans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "This pan has a smooth dark cooking face. Use the comparison to keep the surface that touches food separate from any pattern on the underside.",
+        "fr": "La surface de cuisson de cette poêle est sombre et lisse. Le comparatif distingue la surface en contact avec les aliments des reliefs du dessous."
+      },
+      "sourceSha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72"
+    },
+    {
+      "specimen": "saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e",
+      "owner": "archive-saucepans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "The top and underside photos document two pouring lips together with the bowl shape. When looking for a number on another saucepan, record which view or part carries it.",
+        "fr": "Les vues de dessus et du dessous documentent la forme de la cuve et ses deux becs. En cherchant un numéro sur une autre casserole, notez sur quelle vue ou pièce il figure."
+      },
+      "sourceSha256": "68d3e130a3960ada1718a142439684a4d28bf0252b9365068ffb85f53292392e"
+    }
+  ]
+}
