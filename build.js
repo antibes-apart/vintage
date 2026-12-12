@@ -706,6 +706,19 @@ const textLangAttr = (item, code, field) => {
 // Shop items and curated pieces. Sold pieces and pieces marked
 // "directSale": false never show purchase actions.
 const isPurchasable = item => !item.sold && item.directSale !== false;
+const comparisonSource = path.join(__dirname, 'scripts/pseo/shop-model-comparisons.cjs');
+// Minimal build fixtures may intentionally omit the reviewed comparison catalog.
+const shopComparisons = fs.existsSync(comparisonSource) ? require(comparisonSource) : null;
+let sizeGuideRoutes;
+const commercialGuideExists = (code, slug) => {
+  const config = path.join(__dirname, 'scripts/pseo/size-guides-fr.json');
+  if (code !== 'fr' || !fs.existsSync(config)) return false;
+  sizeGuideRoutes ??= new Set(require('./scripts/pseo/size-guides-fr.cjs').routesForSitemap(__dirname));
+  if (fs.existsSync(path.join(__dirname, 'scripts/pseo/mixed-piece-cards.json')) &&
+      require('./scripts/pseo/mixed-piece-cards.cjs').mode() === 'preview') return false;
+  return sizeGuideRoutes.has(`${code}/guides/${slug}.html`);
+};
+
 // Pieces shown as the available shop collection (home grid, identify page).
 const isHomeGridItem = item => !item.curated && isPurchasable(item);
 const homeGridItems = items.filter(isHomeGridItem);
@@ -1145,7 +1158,10 @@ function renderCollectionPage(item, code, guideHrefs) {
   const contextShopCat = shopCategoryFor(item);
   const contextLinks = [
     ...(contextShopCat ? [{href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
-    ...itemGuideLinks(item, guideHrefs, strings).map(l => ({href: `../${l.href}`, label: l.label}))
+    ...itemGuideLinks(item, guideHrefs, strings).map(l => ({href: `../${l.href}`, label: l.label})),
+    ...(shopComparisons?.productLinks({
+      code, id:item.id, items, guideExists: slug => commercialGuideExists(code, slug)
+    }) ?? [])
   ];
   const contextLinksHTML = contextLinks.length ? `
         <p class="collection-related-links">
@@ -1276,6 +1292,10 @@ function renderShopPage(cat, code) {
   const otherCats = ACTIVE_SHOP_CATEGORIES.filter(other =>
     other !== cat && (list.length || cat.alternatives?.includes(other.slug)) && shopCategoryItems(other).length);
   const moreLinks = otherCats.map(other => `<a href="${other.slug}.html">${escapeHtml(strings[`${other.key}LinkLabel`])}</a>`);
+  if (cat.slug === 'vintage-le-creuset') {
+    moreLinks.push(`<a href="../archive/reference-archive-cocottes.html">${code === 'fr'
+      ? 'Comparer les cocottes documentées (archives)' : 'Compare documented cocottes (archive)'}</a>`);
+  }
   if (list.length) {
     moreLinks.push(`<a href="../index.html">${escapeHtml(strings.shopAllAvailable)}</a>`,
       `<a href="../sold.html">${escapeHtml(strings.shopSoldArchive)}</a>`);
@@ -1373,8 +1393,11 @@ function renderShopPage(cat, code) {
     </div>
     <p class="collection-related-links">
       ${cat.guides.map(g => `<a href="../guides/${g.file}">${escapeHtml(strings[g.labelKey])}</a>`).join(' &middot; ')}
-    </p>${doufeuSection}${buyerSection}${fondueSection}
-    <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
+    </p>${doufeuSection}${buyerSection}${fondueSection}${shopComparisons?.renderShop({
+      code, category:cat.slug, items, isPurchasable, strings,
+      guideExists: slug => commercialGuideExists(code, slug)
+    }) ?? ''}
+    <h2 class="shop-available-heading"${doufeuHeading || buyerHeading || cat.slug === 'vintage-le-creuset' ? ' id="pieces-disponibles"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
       ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
     </div>${archiveSection}${archiveSlot}${cat.permanent ? '<!--shop-archive-themes--><!--/shop-archive-themes-->' : ''}

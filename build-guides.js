@@ -188,6 +188,24 @@ const GUIDE_SHOP_MAX = 4;
 const itemText = item => `${item.id} ${item.title}`.toLowerCase();
 const isLeCreusetItem = item => /le creuset/.test(itemText(item));
 const isCousancesItem = item => /cousances/.test(itemText(item));
+
+// The manifest has no universal maker field. Use the structured maker when
+// present, or a separately reviewed example, not incidental title mentions.
+const datingReviewedCocottes = new Set(['le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad']);
+const isDatingCocotte = item => item.category === 'Cocottes' && !item.reserved &&
+  (item.maker ? /^le creuset$/i.test(item.maker.trim()) : datingReviewedCocottes.has(item.id));
+const datingNavCopy = {
+  en:{compare:'Compare vintage cocotte lids', stock:'See Le Creuset stock', archive:'Browse documented cocottes (archive)'},
+  fr:{compare:'Comparer les couvercles de cocottes vintage', stock:'Voir le stock Le Creuset', archive:'Parcourir les cocottes documentées (archives)'}
+};
+const cocotteArchive = '../archive/reference-archive-cocottes.html';
+function datingQuickLinks(code) {
+  const copy = datingNavCopy[code];
+  return '<p class="guide-shop-links" data-dating-quick-links><a href="' + cocotteArchive +
+    '#cc-cocotte-lid-compare">' + copy.compare + '</a> · <a href="../shop/vintage-le-creuset.html#pieces-disponibles">' +
+    copy.stock + '</a></p>';
+}
+
 const isFrenchCastIronItem = item => isCousancesItem(item) ||
   (/cast iron|fonte/.test(itemText(item)) && /staub|nomar|invicta|fontignac|godin|chasseur|descoware|sitram|japy/.test(itemText(item)));
 const isCopperItem = item => item.category === 'Copper' || /copper|cuivre/.test(itemText(item));
@@ -196,7 +214,7 @@ const isCopperItem = item => item.category === 'Copper' || /copper|cuivre/.test(
 // (built by build.js) to link to when it exists.
 const GUIDE_SHOP = {
   guideLeCreuset: {match: isLeCreusetItem, heading: 'guideShopHeadingLeCreuset', shop: 'vintage-le-creuset'},
-  guideLeCreusetDating: {match: isLeCreusetItem, heading: 'guideShopHeadingLeCreuset', shop: 'vintage-le-creuset'},
+  guideLeCreusetDating: {match: isDatingCocotte, heading: 'guideShopHeadingLeCreuset', shop: 'vintage-le-creuset'},
   // Cousances first: it is the maker this guide's readers search for most.
   guideCastIron: {match: isFrenchCastIronItem, rank: item => (isCousancesItem(item) ? 0 : 1), heading: 'guideShopHeadingCastIron', shop: 'vintage-cousances'},
   guideCopper: {match: isCopperItem, heading: 'guideShopHeadingCopper'},
@@ -690,6 +708,8 @@ function buildGuideIndex(locale) {
     .replace('{{footer}}', FOOTER)
     .replace('{{guideIndexHead}}', renderGuideIndexHead(locale.code, strings))
     .replace('{{guideIndexCards}}', renderGuideIndexCards(locale.code, base))
+    .replace('</main>', '<p class="guide-index-intro" data-guide-archive-link><a href="' +
+      cocotteArchive + '">' + datingNavCopy[locale.code].archive + '</a></p></main>')
     .replace('</main>', `<p class="guide-index-intro"><a href="../../${NL_GUIDE.route}" lang="nl" hreflang="nl">Cousances Doufeu herkennen en kiezen</a> (${locale.code === 'fr' ? 'en néerlandais' : 'in Dutch'})</p></main>`)
     .replace('</body>', `  ${trackScriptTag(base)}\n</body>`);
 
@@ -745,6 +765,12 @@ GUIDES.forEach(guide => {
         .replace('{{copperSelectorBody}}', () => showSelector
           ? '\n\n' + tpl('guides/copper-mark-selector.html').trimEnd()
           : '');
+    }
+
+    if (guide.strKey === 'guideLeCreusetDating') {
+      const intro = '<p class="guide-intro">{{guideLeCreusetDatingIntro}}</p>';
+      if (html.split(intro).length !== 2) throw Error('Dating guide intro placement changed');
+      html = html.replace(intro, () => intro + '\n      ' + datingQuickLinks(locale.code));
     }
 
     // Shared figure component — see renderFigure() above.
