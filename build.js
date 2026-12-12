@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const {cardThumbnailAttrs} = require('./scripts/images/card-thumbnails.cjs');
 
 const ITEMS_DIR = path.join(__dirname, 'items');
 const SELECTION_DIR = path.join(__dirname, 'selection');
@@ -723,17 +724,18 @@ const commercialGuideExists = (code, slug) => {
 const isHomeGridItem = item => !item.curated && isPurchasable(item);
 const homeGridItems = items.filter(isHomeGridItem);
 
-function renderItemCard(item, strings, base, collectionBase, showSoldBadge) {
+function renderItemCard(item, strings, base, collectionBase, showSoldBadge, responsive) {
   const code = langOf(strings);
   const title = itemTitle(item, code);
   const cover = item.cover ? selectionAssetUrl(item.cover, base) : null;
   const dims = item.cover ? imageDimensions(item.cover) : null;
   const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+  const responsiveAttrs = responsive ? cardThumbnailAttrs(item.cover, base) : '';
   return `
     <a href="${itemHref(item, collectionBase)}" class="item-card" data-item-id="${escapeHtml(item.id)}">
       <div class="image-wrapper">
         ${cover
-          ? `<img src="${cover}" alt="${escapeHtml(title)}"${dimAttrs} loading="lazy" decoding="async">`
+          ? `<img src="${cover}" alt="${escapeHtml(title)}"${dimAttrs}${responsiveAttrs} loading="lazy" decoding="async">`
           : `<div class="no-cover">${escapeHtml(strings.selNoPhotos)}</div>`}
         ${showSoldBadge ? `<span class="sold-badge">${escapeHtml(strings.sold)}</span>` : ''}
       </div>
@@ -744,11 +746,11 @@ function renderItemCard(item, strings, base, collectionBase, showSoldBadge) {
     </a>`;
 }
 
-function renderItemGrid(itemList, strings, base, collectionBase, showSoldBadge, emptyMsg) {
+function renderItemGrid(itemList, strings, base, collectionBase, showSoldBadge, emptyMsg, responsive = false) {
   if (!itemList.length) {
     return `<div class="empty-state"><p>${escapeHtml(emptyMsg)}</p></div>`;
   }
-  return itemList.map(item => renderItemCard(item, strings, base, collectionBase, showSoldBadge)).join('');
+  return itemList.map(item => renderItemCard(item, strings, base, collectionBase, showSoldBadge, responsive)).join('');
 }
 
 /* ─── Brand / designer detection (title and id only; never invented) ─── */
@@ -1400,7 +1402,7 @@ function renderShopPage(cat, code) {
     <h2 class="shop-available-heading"${doufeuHeading || buyerHeading ? ' id="pieces-disponibles"' :
       cat.slug === 'vintage-le-creuset' ? ' id="le-creuset-stock"' : ''}>${escapeHtml(list.length ? strings.shopAvailableHeading : strings.shopStockStatus)} <span class="shop-count">(${list.length})</span></h2>
     <div class="items-grid" data-list="category:${cat.slug}">
-      ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock)}
+      ${renderItemGrid(list, strings, '../../', '../collection/', false, strings.shopEmptyStock, cat.slug === 'vintage-cousances')}
     </div>${archiveSection}${archiveSlot}${cat.permanent ? '<!--shop-archive-themes--><!--/shop-archive-themes-->' : ''}
 ${moreLinks.length ? `    <section class="shop-more">
       <h2>${escapeHtml(strings.shopMoreHeading)}</h2>
