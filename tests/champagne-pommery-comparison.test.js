@@ -4,13 +4,18 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const group=require('../archive/comparisons.json').groups.find(g=>g.id==='cc-pommery-bucket-basin');
-test('Pommery comparison references two published, archived house marks and pinned photographs',()=>{
+test('Pommery comparison preserves Pommery examples and verifies both clearance specimens',()=>{
  assert.equal(group.owner,'archive-champagne-buckets');
- assert.equal(group.cards.length,2);
+ assert.deepEqual(group.cards.map(c=>c.specimen),[
+  'pommery-blue-bucket-gold-vine-pattern',
+  'wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd',
+  'reflective-bucket-with-a-raised-interior-partition-0e61442058',
+  'reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d',
+ ]);
  for(const card of group.cards){
   const source=JSON.parse(fs.readFileSync('archive/'+card.specimen+'/info.json','utf8'));
   assert.equal(source.category,'Ice Buckets');
-  assert.match(source.en.title,/Pommery/);
+  if(group.cards.indexOf(card)<2) assert.match(source.en.title,/Pommery/);
   const [v]=card.views;
   assert.equal(v.width,315);assert.equal(v.height,420);
   assert.equal(createHash('sha256').update(fs.readFileSync(v.path.slice(1))).digest('hex'),v.sha256);
