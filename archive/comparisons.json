@@ -756,6 +756,98 @@
           ]
         }
       ]
+    },
+    {
+      "owner": "archive-champagne-buckets",
+      "id": "cc-pommery-bucket-basin",
+      "cards": [
+        {
+          "specimen": "pommery-blue-bucket-gold-vine-pattern",
+          "views": [
+            {
+              "path": "/img/archive-specimens/pommery-blue-bucket-gold-vine-pattern/view-1-small.webp",
+              "sha256": "29b1629ef6b7f926c09404187d62ab013452c482aeca5cd255989fcb1b1d9948",
+              "width": 315,
+              "height": 420
+            }
+          ]
+        },
+        {
+          "specimen": "wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd",
+          "views": [
+            {
+              "path": "/img/archive-specimens/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd/view-1-small.webp",
+              "sha256": "e2393067711e88b4903351cdb0169b6d5cc24e71d5cdd0f3dd093dd4a6d2d4bf",
+              "width": 315,
+              "height": 420
+            }
+          ]
+        }
+      ],
+      "copy": {
+        "fr": {
+          "title": "Pommery : distinguer un seau à anneaux d’une vasque large",
+          "intro": "Les deux pièces d’archive portent le nom Pommery et sont bleues, mais elles n’ont ni la même silhouette ni le même décor.",
+          "note": "Le nom de la maison ne confirme ni le fabricant, ni l’époque, ni la capacité. Les deux pièces d’archive ne sont pas à vendre.",
+          "points": [
+            [
+              "Silhouette",
+              "Regardez si les parois sont plutôt hautes, ou si le récipient s’ouvre largement avec un bord roulé."
+            ],
+            [
+              "Détails utiles",
+              "Photographiez les anses, la face portant le nom, puis le dessous : le décor et les éventuels marquages ne jouent pas le même rôle."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Seau bleu à anneaux",
+              "body": "Parois hautes, anses en anneau et cartouche Pommery au milieu d’un décor de vigne.",
+              "captions": [
+                "Cartouche Pommery et anses en anneau"
+              ]
+            },
+            {
+              "title": "Vasque bleue à bord roulé",
+              "body": "Ouverture large et bord clair, avec le nom Pommery en lettres visibles sur la paroi. Deux bouteilles apparaissent sur la photo, sans mesure de capacité.",
+              "captions": [
+                "Ouverture large et lettrage Pommery"
+              ]
+            }
+          ]
+        },
+        "en": {
+          "title": "Pommery: a ring-handled bucket versus a wide basin",
+          "intro": "Both archive pieces are blue and carry the Pommery name, but their profiles and decoration are different.",
+          "note": "The house name does not verify the manufacturer, production period or capacity. Neither archive piece is for sale.",
+          "points": [
+            [
+              "Profile",
+              "Check whether the sides are tall or the vessel opens widely with a rolled rim."
+            ],
+            [
+              "Useful details",
+              "Photograph the handles, the face with the house name, and the underside. Decoration and a possible maker’s mark are different clues."
+            ]
+          ],
+          "cards": [
+            {
+              "title": "Blue ring-handled bucket",
+              "body": "Tall sides, ring handles and a Pommery cartouche amid vine decoration.",
+              "captions": [
+                "Pommery cartouche and ring handles"
+              ]
+            },
+            {
+              "title": "Wide blue basin with a rolled rim",
+              "body": "A wide opening and pale rim, with Pommery lettering on the side. Two bottles appear in the photo, but capacity is not measured.",
+              "captions": [
+                "Wide opening and Pommery lettering"
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }
