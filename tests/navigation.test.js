@@ -17,15 +17,16 @@ test('permanent item breadcrumbs use the shared ordered-list structure', () => {
     assert.equal((breadcrumbs[1].match(/<li\b/g) || []).length, 3, file);
     assert.match(breadcrumbs[1], /<li aria-current="page"(?: lang="[a-z]+")?>[^<]+<\/li>/, file);
     const links = [...breadcrumbs[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
-    const list = html.includes('class="sold-badge"') ? '../sold.html' : '../index.html';
-    assert.equal(links[0], '../index.html', file);
+    const list = html.includes('class="sold-badge"') ? '../sold.html' : '../../';
+    assert.equal(new URL(links[0], 'https://cookandcollect.eu/en/collection/'+file).href, 'https://cookandcollect.eu/', file);
+    assert.equal(links[0], '../../', file);
     // Curated pieces sit under the Curated Selection.
     if (html.includes('class="sel-detail-fields item-details"') || links[1] === '../curatedselection') {
       assert.equal(links[1], '../curatedselection', file);
       continue;
     }
     // Available pieces with a shop collection page sit under it.
-    if (list === '../index.html' && /^\.\.\/shop\/[a-z-]+\.html$/.test(links[1])) {
+    if (list === '../../' && /^\.\.\/shop\/[a-z-]+\.html$/.test(links[1])) {
       assert.ok(fs.existsSync(path.join(__dirname, '..', 'en', links[1].slice(3))), file);
     } else {
       assert.equal(links[1], list, file);
@@ -100,4 +101,24 @@ test('the cast iron makers guide is built in both languages and listed in the si
     assert.match(card[1], /<img src="\.\.\/\.\.\/img\/guides\/le-creuset\/archive\/vintage-le-creuset-collection-cook-collect\.jpeg"/, `${locale}: selected archive photograph on the card`);
     assert.doesNotMatch(card[1], /guide-figure-pending/, `${locale}: no placeholder on the card`);
   }
+});
+
+test('English commercial home links use the root, while the legacy and FR routes still resolve',()=>{
+  const domain='https://cookandcollect.eu';
+  for (const [locale, home] of [['en','../../'],['fr','../index.html']]) {
+    const effective=locale==='en'?domain+'/':domain+'/fr/index.html';
+    const links=(html)=>[...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+    for (const group of ['collection','shop']) {
+      const prefix=locale+'/'+group+'/';
+      const files=fs.readdirSync(path.join(root,prefix)).filter(x=>x.endsWith('.html'));
+      assert.ok(files.length>0,prefix);
+      for(const file of files) {
+        const html=fs.readFileSync(path.join(root,prefix,file),'utf8');
+        assert.ok(links(html).includes(home),file);
+        if(locale==='en') assert.ok(!links(html).includes('../index.html'),file);
+        assert.equal(new URL(home,domain+'/'+prefix+file).href,effective,file);
+      }
+    }
+  }
+  assert.ok(fs.readFileSync(path.join(root,'en/index.html'),'utf8').includes('rel="canonical" href="'+domain+'/"'));
 });
