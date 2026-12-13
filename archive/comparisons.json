@@ -782,13 +782,35 @@
               "height": 420
             }
           ]
+        },
+        {
+          "specimen": "reflective-bucket-with-a-raised-interior-partition-0e61442058",
+          "views": [
+            {
+              "path": "/img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1-small.webp",
+              "sha256": "3c7d83ab9a4ff65adbc908cfa360764540214e0b598fc824b99f810ecd5250f9",
+              "width": 315,
+              "height": 420
+            }
+          ]
+        },
+        {
+          "specimen": "reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d",
+          "views": [
+            {
+              "path": "/img/archive-specimens/reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d/view-1-small.webp",
+              "sha256": "5d3ed8309c31c9df819a5d90c10561e93bf65ee4eb0674f0ff04a2801c5f1bec",
+              "width": 315,
+              "height": 420
+            }
+          ]
         }
       ],
       "copy": {
         "fr": {
-          "title": "Pommery : distinguer un seau à anneaux d’une vasque large",
-          "intro": "Les deux pièces d’archive portent le nom Pommery et sont bleues, mais elles n’ont ni la même silhouette ni le même décor.",
-          "note": "Le nom de la maison ne confirme ni le fabricant, ni l’époque, ni la capacité. Les deux pièces d’archive ne sont pas à vendre.",
+          "title": "Seaux à champagne vintage : forme et ouverture utile",
+          "intro": "Les deux premiers exemples montrent un seau Pommery haut et une vasque large. Les deux suivants montrent ce qu’une séparation intérieure ou une anse au-dessus du bord peut changer au passage libre.",
+          "note": "Exemples d’archive, non disponibles à la vente. Le nom de la maison ne confirme ni le fabricant, ni la date, ni la capacité.",
           "points": [
             [
               "Silhouette",
@@ -797,6 +819,10 @@
             [
               "Détails utiles",
               "Photographiez les anses, la face portant le nom, puis le dessous : le décor et les éventuels marquages ne jouent pas le même rôle."
+            ],
+            [
+              "Mesurez le passage libre",
+              "Demandez une vue de dessus et la largeur libre au point le plus étroit. Le diamètre du rebord seul ne renseigne pas sur les obstacles à l’intérieur."
             ]
           ],
           "cards": [
@@ -813,13 +839,27 @@
               "captions": [
                 "Ouverture large et lettrage Pommery"
               ]
+            },
+            {
+              "title": "Seau à séparation intérieure",
+              "body": "La séparation surélevée occupe une partie de l’ouverture. Demandez la largeur libre de chaque côté, plutôt que le diamètre du bord seul.",
+              "captions": [
+                "Séparation visible entre les deux prises"
+              ]
+            },
+            {
+              "title": "Seau à anse mobile",
+              "body": "L’anse arquée passe au-dessus du bord. Une vue de dessus, anse rabattue, aide à vérifier le passage libre.",
+              "captions": [
+                "Anse fixée de part et d’autre"
+              ]
             }
           ]
         },
         "en": {
-          "title": "Pommery: a ring-handled bucket versus a wide basin",
-          "intro": "Both archive pieces are blue and carry the Pommery name, but their profiles and decoration are different.",
-          "note": "The house name does not verify the manufacturer, production period or capacity. Neither archive piece is for sale.",
+          "title": "Vintage Champagne buckets: shape and usable opening",
+          "intro": "The first two examples show a tall Pommery bucket and a broad basin. The next two show how an interior partition or an overhead handle can affect the clear opening.",
+          "note": "Archive examples, not for sale. House lettering does not establish a maker, date or capacity.",
           "points": [
             [
               "Profile",
@@ -828,6 +868,10 @@
             [
               "Useful details",
               "Photograph the handles, the face with the house name, and the underside. Decoration and a possible maker’s mark are different clues."
+            ],
+            [
+              "Measure the clear opening",
+              "Ask for a top view and the narrowest unobstructed width. Clearance depends on the shape inside, not just the rim diameter."
             ]
           ],
           "cards": [
@@ -843,6 +887,20 @@
               "body": "A wide opening and pale rim, with Pommery lettering on the side. Two bottles appear in the photo, but capacity is not measured.",
               "captions": [
                 "Wide opening and Pommery lettering"
+              ]
+            },
+            {
+              "title": "Bucket with an interior partition",
+              "body": "A raised partition takes up part of the opening. Ask for the clear width on either side, rather than relying on the rim diameter alone.",
+              "captions": [
+                "Partition visible between side grips"
+              ]
+            },
+            {
+              "title": "Bucket with a swing handle",
+              "body": "The arched handle spans the rim. Ask for an overhead photo with the handle folded down to check the clear opening.",
+              "captions": [
+                "Handle attached on both sides"
               ]
             }
           ]
