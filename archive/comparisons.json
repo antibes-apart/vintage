@@ -848,6 +848,120 @@
           ]
         }
       }
+    },
+    {
+      "id": "cc-terrine-lid-rim-compare",
+      "owner": "archive-baking-serving-dishes",
+      "copy": {
+        "en": {
+          "title": "Vintage terrines: compare the dish and its lid",
+          "intro": "When comparing vintage terrines, look at the lid, rim and end grips. A similar colour or outline does not establish that two pieces share the same lid.",
+          "points": [
+            [
+              "Ask for three views",
+              "Look for a photo with the lid on, a view inside the dish and a view of the underside."
+            ],
+            [
+              "Measure if fit matters",
+              "Ask for the opening and the lid dimensions separately; do not rely on appearance or a stamped number."
+            ]
+          ],
+          "note": "Documented archive examples, not for sale. These views do not establish original pairing or interchangeability.",
+          "cards": [
+            {
+              "title": "Lid profile and grip",
+              "body": "The domed lid has an elongated central grip. Its profile and the pale rim of the dish are visible together when the lid is seated.",
+              "captions": [
+                "Compare where the lid meets the rim."
+              ]
+            },
+            {
+              "title": "Dish and lid shown separately",
+              "body": "An open view makes the pale interior, straight sides and short end grips easier to see. Ask for this view as well as a photo with the lid on.",
+              "captions": [
+                "Check both parts, not just the lid."
+              ]
+            },
+            {
+              "title": "What the underside can show",
+              "body": "Turning the dish over reveals its base. Use that view to compare any legible marks, separately from the shape of the red lid.",
+              "captions": [
+                "Inspect the underside without inferring maker or size."
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "title": "Terrines vintage : comparer la cuve et le couvercle",
+          "intro": "Pour comparer des terrines vintage, observez le couvercle, le rebord et les prises aux extrémités. Une couleur ou une silhouette semblable ne garantit pas que deux pièces utilisent le même couvercle.",
+          "points": [
+            [
+              "Demandez trois vues",
+              "Une photo couvercle posé, une vue de l’intérieur de la cuve et une vue du dessous."
+            ],
+            [
+              "Mesurez si l’ajustement compte",
+              "Demandez séparément les dimensions de l’ouverture et du couvercle, sans vous fier à l’aspect ou à un numéro marqué."
+            ]
+          ],
+          "note": "Exemples documentés d’archive, non disponibles à la vente. Ces vues ne prouvent ni l’appariement d’origine ni l’interchangeabilité.",
+          "cards": [
+            {
+              "title": "Profil du couvercle et prise",
+              "body": "Le couvercle bombé a une prise centrale allongée. Une vue couvercle posé montre son profil ainsi que le rebord clair de la cuve.",
+              "captions": [
+                "Comparez la jonction du couvercle et du rebord."
+              ]
+            },
+            {
+              "title": "Cuve et couvercle séparés",
+              "body": "La vue ouverte montre mieux l’intérieur clair, les côtés droits et les petites prises aux extrémités. Demandez aussi une photo avec le couvercle posé.",
+              "captions": [
+                "Vérifiez les deux éléments, pas seulement le couvercle."
+              ]
+            },
+            {
+              "title": "Ce que montre le dessous",
+              "body": "La cuve retournée montre le fond. Comparez les marques éventuellement lisibles, sans les confondre avec la forme du couvercle rouge.",
+              "captions": [
+                "Examinez le fond sans en déduire une marque ou une taille."
+              ]
+            }
+          ]
+        }
+      },
+      "cards": [
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-baking-serving-dishes/terrine-evidence-1.webp",
+              "sha256": "19d7be11965520ffdc243e904655212632b18483b53808cc82a1578c73669251",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-baking-serving-dishes/terrine-evidence-2.webp",
+              "sha256": "2224825fe77a4a1bbdbd5b7ddd4fb1dafaf80a32c3d70a1465fd812ed55fe41a",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-baking-serving-dishes/terrine-evidence-3.webp",
+              "sha256": "6eeb68174746e481c7295af2115d68f7f80ecc33880b4a91781fe2d1c0cddc19",
+              "width": 465,
+              "height": 620
+            }
+          ]
+        }
+      ]
     }
   ]
 }
