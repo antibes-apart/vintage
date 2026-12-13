@@ -300,7 +300,8 @@ test('permanent item content and breadcrumb navigation work without JavaScript',
     await checkImageFrame(staticPage);
     await checkNavigationScroll(staticPage);
     await staticPage.locator('.breadcrumbs a').first().click();
-    await expect(staticPage).toHaveURL(/\/en\/index\.html$/);
+    await expect(staticPage).toHaveURL(new URL('/', page.url()).href);
+    await expect(staticPage.locator('html')).toHaveAttribute('lang', 'en');
   } finally {
     await context.close();
   }

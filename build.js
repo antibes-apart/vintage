@@ -1092,12 +1092,12 @@ function renderPurchaseActions(item, code, pageUrl) {
         </div>`;
 }
 
-function renderRelatedSection(item, code, strings) {
+function renderRelatedSection(item, code, strings, homeHref) {
   const related = relatedAvailableItems(item);
   const heading = item.sold ? strings.relatedSoldHeading : strings.relatedHeading;
   if (!related.length) {
     if (!item.sold) return '';
-    const browseHref = item.curated ? (code === 'fr' ? '../curated-selection.html' : '../curatedselection') : '../index.html';
+    const browseHref = item.curated ? (code === 'fr' ? '../curated-selection.html' : '../curatedselection') : homeHref;
     const browseLabel = item.curated ? strings.relatedBrowseCurated : strings.relatedBrowseAll;
     return `
     <section class="related-items" aria-labelledby="related-heading">
@@ -1121,6 +1121,7 @@ function renderCollectionPage(item, code, guideHrefs) {
   const frUrl = `${SITE_URL}/fr/collection/${item.id}.html`;
   const canonicalUrl = code === 'fr' ? frUrl : enUrl;
   const homeUrl = code === 'fr' ? `${SITE_URL}/fr/index.html` : `${SITE_URL}/`;
+  const homeHref = code === 'fr' ? '../index.html' : '../../';
   const title = itemTitle(item, code);
   const description = itemDescription(item, code);
   // Text not in the page's language carries its own lang attribute.
@@ -1136,11 +1137,11 @@ function renderCollectionPage(item, code, guideHrefs) {
   // available collection (the home page); sold ones under the sold page.
   const shopCat = item.curated ? null : shopCategoryFor(item);
   const listHref = item.curated ? curatedHref
-    : item.sold ? '../sold.html' : shopCat ? `../shop/${shopCat.slug}.html` : notForSale ? null : '../index.html';
+    : item.sold ? '../sold.html' : shopCat ? `../shop/${shopCat.slug}.html` : notForSale ? null : homeHref;
   const listLabel = item.curated ? strings.curatedBreadcrumb
     : item.sold ? strings.collectionBreadcrumbSold
     : shopCat ? strings[`${shopCat.key}LinkLabel`] : strings.collectionBreadcrumbAvailable;
-  const backHref = item.curated ? curatedHref : item.sold ? '../sold.html' : '../index.html';
+  const backHref = item.curated ? curatedHref : item.sold ? '../sold.html' : homeHref;
   const backLabel = item.curated ? strings.backCurated : item.sold ? strings.backSold : strings.backCollection;
   const statusLabel = item.sold ? strings.collectionStatusSold
     : notForSale ? strings.collectionStatusNotForSale : strings.collectionStatusAvailable;
@@ -1215,11 +1216,11 @@ function renderCollectionPage(item, code, guideHrefs) {
   ${renderItemStructuredData(item, code, canonicalUrl, breadcrumbs)}
 </head>
 <body data-page="collection-item" data-item-id="${escapeHtml(item.id)}" data-item-title="${escapeHtml(title)}" data-item-price="${escapeHtml(item.price)}" data-item-status="${item.sold ? 'sold' : 'available'}" data-purchasable="${isPurchasable(item)}">
-  ${renderNav(item.curated ? 'curated' : 'home', langSwitchHTML, '../', curatedHref, '../guides/')}
+  ${renderNav(item.curated ? 'curated' : 'home', langSwitchHTML, '../', curatedHref, '../guides/', homeHref)}
   <main>
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">${escapeHtml(strings.collectionBreadcrumbHome)}</a></li>
+        <li><a href="${homeHref}">${escapeHtml(strings.collectionBreadcrumbHome)}</a></li>
         ${listHref ? `<li><a href="${listHref}">${escapeHtml(listLabel)}</a></li>` : ''}
         <li aria-current="page"${titleLang}>${escapeHtml(title)}</li>
       </ol>
@@ -1240,7 +1241,7 @@ function renderCollectionPage(item, code, guideHrefs) {
         ${contextLinksHTML}
       </div>
     </div>
-    ${renderRelatedSection(item, code, strings)}
+    ${renderRelatedSection(item, code, strings, homeHref)}
   </main>
   ${tpl('lightbox.html')}
   ${CONTACT_BUTTONS}
@@ -1262,6 +1263,7 @@ function renderShopPage(cat, code) {
   const frUrl = `${SITE_URL}/fr/shop/${cat.slug}.html`;
   const canonicalUrl = code === 'fr' ? frUrl : enUrl;
   const homeUrl = code === 'fr' ? `${SITE_URL}/fr/index.html` : `${SITE_URL}/`;
+  const homeHref = code === 'fr' ? '../index.html' : '../../';
   const list = shopCategoryItems(cat);
   const curatedHref = code === 'fr' ? '../curated-selection.html' : '../curatedselection';
   const legalHref = code === 'fr' ? '../mentions-legales.html' : '../legal-notice.html';
@@ -1300,7 +1302,7 @@ function renderShopPage(cat, code) {
       ? 'Comparer les cocottes documentées (archives)' : 'Compare documented cocottes (archive)'}</a>`);
   }
   if (list.length) {
-    moreLinks.push(`<a href="../index.html">${escapeHtml(strings.shopAllAvailable)}</a>`,
+    moreLinks.push(`<a href="${homeHref}">${escapeHtml(strings.shopAllAvailable)}</a>`,
       `<a href="../sold.html">${escapeHtml(strings.shopSoldArchive)}</a>`);
   }
   const soldExamples = list.length ? [] : items.filter(item => item.sold && cat.match(item)).slice(0, 3);
@@ -1382,11 +1384,11 @@ function renderShopPage(cat, code) {
   ${renderBreadcrumbStructuredData(breadcrumbs)}
 </head>
 <body data-page="shop" data-shop-category="${cat.slug}">
-  ${renderNav('home', langSwitchHTML, '../', curatedHref, '../guides/')}
+  ${renderNav('home', langSwitchHTML, '../', curatedHref, '../guides/', homeHref)}
   <main class="shop-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">${escapeHtml(strings.collectionBreadcrumbHome)}</a></li>
+        <li><a href="${homeHref}">${escapeHtml(strings.collectionBreadcrumbHome)}</a></li>
         <li aria-current="page">${escapeHtml(get('H1'))}</li>
       </ol>
     </nav>
@@ -1501,15 +1503,16 @@ const CONTACT_BUTTONS = `<!-- Floating Contact Buttons -->
     </a>
   </div>`;
 
-function renderNav(activePage, langSwitch, hrefPrefix, ourSelectionHref, guidesHref) {
+function renderNav(activePage, langSwitch, hrefPrefix, ourSelectionHref, guidesHref, canonicalHomeHref) {
   const prefix = hrefPrefix || '';
+  const homeHref = canonicalHomeHref || `${prefix}index.html`;
   const cls = p => (p === activePage ? ' class="active"' : '');
   const selectionCls = activePage === 'curated' ? ' class="nav-highlight active"' : ' class="nav-highlight"';
   return `<nav>
     <div class="nav-inner">
-      <a href="${prefix}index.html" class="logo">Cook &amp; Collect</a>
+      <a href="${homeHref}" class="logo">Cook &amp; Collect</a>
       <ul class="nav-links">
-        <li><a href="${prefix}index.html"${cls('home')}>{{navCollection}}</a></li>
+        <li><a href="${homeHref}"${cls('home')}>{{navCollection}}</a></li>
         <li><a href="${ourSelectionHref || `${prefix}index.html`}"${selectionCls}><span class="nav-star" aria-hidden="true">★</span>{{navOurSelection}}</a></li>
         <li><a href="${guidesHref || `${prefix}index.html`}"${cls('guides')}>{{navGuides}}</a></li>
         <li><a href="${prefix}about.html"${cls('about')}>{{navAbout}}</a></li>
