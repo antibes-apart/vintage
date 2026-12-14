@@ -10,11 +10,11 @@ The table is the authoritative execution tracker for this feature. TODO items ha
 | 03 Eligibility | DONE | 02 | Strict, reusable positive gate; unknown/expired → no placement | Guard implemented in `scripts/commerce/internal-ads.cjs`; Tested against curated overlaps, stale reservations and no-stock. Next 04. |
 | 04 Context | DONE | 03 | Reuse category and match evidence-backed maker/model/section; no unrelated fallback | Exact category and maker constraints; explicit model boosts rank without asserting model identity from free text. Tested wrong-maker/category and model precedence. Next 05. |
 | 05 Selection/rotation | DONE | 03–04 | Rotate with a per-visit seed; weight verified age only within equal relevance | Deterministic weighted sampling within tied relevance; tested 600 seeded visits: both eligible products selected, old inventory preferred, stable on input reorder. Next 06. |
-| 06 Visual components | TODO | 05 | Reusable compact cards/banners, existing site styling, no external scripts | — |
-| 07 Opening CTA | TODO | 06 | Clear regular-shop link early in FR/EN; preserve intro and metadata | — |
-| 08 Contextual cards | TODO | 06 | Real relevant cards between editorial sections, no empty placements | — |
-| 09 Mobile sticky | TODO | 06 | Dismissible compact placement after ~25% scroll; no navigation obstruction | — |
-| 10 Desktop sidebar | TODO | 06 | Opt-in by viewport width, dismissible, no layout overlap | — |
+| 06 Visual components | DONE | 05 | Reusable compact cards/banners, existing site styling, no external scripts | Shared FR/EN card/placement renderer, CSS and first-party JS, scoped to preview. Next 07. |
+| 07 Opening CTA | DONE | 06 | Clear regular-shop link early in FR/EN; preserve intro and metadata | Prominent regular-shop CTA replaces the top shop link; archive comparison remains beside it. Next 08. |
+| 08 Contextual cards | DONE | 06 | Real relevant cards between editorial sections, no empty placements | Two inline slots near shape and lid sections; old end-grid removed from this preview so it cannot bypass eligibility. Next 09. |
+| 09 Mobile sticky | DONE | 06 | Dismissible compact placement after ~25% scroll; no navigation obstruction | Compact dismissible mobile placement at 25% of article scroll; suppress near inline placement, focus obstruction and article end. Next 10. |
+| 10 Desktop sidebar | DONE | 06 | Opt-in by viewport width, dismissible, no layout overlap | Dismissible sticky rail at ≥1320px and ≥560px height; tablet inline only. Next 11. |
 | 11 Dismissal | TODO | 09–10 | Session-only preference, storage failure tolerated | — |
 | 12 Inventory regressions | TODO | 03, 08–10 | Verify curated, sold, reserved, unavailable, stale and zero-stock paths | — |
 | 13 Analytics | TODO | 06–11, approved collection | Impressions, clicks, dismissals, visits, confirmed enquiries/offers distinctly measured without PII | — |
@@ -40,4 +40,12 @@ The table is the authoritative execution tracker for this feature. TODO items ha
 
 Snapshot contract: read-only trusted caller provides `{ checkedAt, reservationAware: true, records: [{ id, availability, addedAt? }] }` in milliseconds; only explicit available, non-duplicate statuses within five minutes and at/before evaluation time qualify. This flag is a contract, not authentication: the adapter must verify the source and reject arbitrary client assertions. No source adapter or age feed is enabled. Reuse trusted manifest category and explicit maker/model when provided; narrowly match standard maker terms for placement only. Ephemeral visit seed, no tracking, no cookies. Relevance precedes a bounded age weighting (up to 2×); do not infer missing age. Future runtime should fail closed on missing/current inventory and never cache a recommendation past snapshot expiry.
 
-Branch: `feature/cc-cro-01-foundation`. This feature plan and the source/test share a commit on that branch. No PR, merge or deployment. Next executable: Step 06, build an isolated, accessible recommendation component, with fixture-backed examples clearly labelled as test data.
+Branch: `feature/cc-cro-01-foundation`. This feature plan and the source/test share a commit on that branch. No PR, merge or deployment. Then proceeded to steps 06–10 below.
+
+## FR/EN preview, steps 06–10
+
+`scripts/commerce/dating-guide-ads-preview.cjs` composes the existing guides in temporary output, never in the site build. `internal-ads-view.cjs` renders all layouts with one eligibility engine; `css/internal-ads.css` and `js/internal-ads.js` are feature-local. The regular shop is the static destination, not a category that might mix premium stock. Existing global premium navigation remains independent; old guide promo CTA and unverified end-grid are replaced only in the isolated preview.
+
+17/17 targeted tests passed (10 engine + 7 preview). Both actual production guide snapshots render in populated simulation and zero-stock modes. The title, canonical, hreflang, existing structured data, H1, introduction, and all eight section anchors are unchanged. Sample shows two contextual sections plus mobile/desktop alternatives; zero-stock renders no ad cards, sticky controls or empty placeholders. Preview adds noindex/nofollow and disables analytics; source pages and sitemap untouched. Threshold logic was unit-tested at 320–430px, tablet and desktop widths; no browser/device performance or visual claims yet. Dismissal is in-page only pending step 11. No PR, deployment, tracking or live reservation feed.
+
+Reproduce with Node: `node scripts/commerce/dating-guide-ads-preview.cjs INPUT_DIR PUBLIC_MANIFEST /tmp/cc-cro-preview sample` (or `empty`); input contains both existing locale guide paths. Demo stock is explicit and must never be treated as real. Start 11 (session persistence), continue 12 (fixture regression), and treat 13 production event collection separately under existing approvals.
