@@ -183,8 +183,15 @@ test('guide product sections show only matching available pieces, or a fallback 
       if (/le-creuset/.test(file)) ids.forEach(id => assert.match(available.get(id).title.toLowerCase(), /le creuset/, file));
       if (/copper|dehillerin|mauviel|lecellier/.test(file)) ids.forEach(id => assert.equal(available.get(id).category, 'Copper', file));
       if ([require('../guide-size-pilot.json').route, require('../guide-fondue-pilot.json').route].includes(`${code}/guides/${file}`)) {
-        assert.doesNotMatch(html, /<script/, 'standalone editorial pilot does not add tracking');
-        assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html"/);
+        if (html.includes('data-cc-cro-shared=')) {
+          assert.equal(code + '/guides/' + file, require('../guide-fondue-pilot.json').route);
+          assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/cc-cro-dating-pilot.js']);
+          assert.doesNotMatch(html, /track\.js|\/events/);
+          assert.match(section[0], /href="\/" data-cc-cro-fallback/);
+        } else {
+          assert.doesNotMatch(html, /<script/, 'standalone editorial pilot does not add tracking');
+          assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html"/);
+        }
       } else if (documentedSizeGuides.has(`${code}/guides/${file}`)) {
         assert.equal(ids.length, 0, 'documented photographs are not current offers');
         assert.ok(section[0].includes('href="' + documentedSizeGuides.get(`${code}/guides/${file}`) + '"'));

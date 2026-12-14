@@ -51,19 +51,23 @@ function compose({html,page,approvedRoutes,manifest,snapshot,now,visitSeed}){
  if(typeof html!=="string"||!html.includes(`<html lang="${locale}"`)||
   !html.includes(`rel="canonical" href="${SITE}${page.route}"`)||html.includes(PREVIEW))
   return {status:"source-owner-mismatch",html:undefined,picks:[]};
- let picks=[];
- const ads=placement(manifest,snapshot,{locale,context,format:"inline",heading,now,visitSeed,preview:true,onProducts:v=>{picks=v.map(p=>p.id);}});
+ let picks=[],excludeIds=[];
  // Never place a second competing product grid; replace the old dedicated
  // guide/archive promo only in this offline output. Keep document specimens.
  let out=html;
  if(mode==="guide"){
    const old=/<section class="guide-section guide-shop[^"]*"[^>]*>[\s\S]*?<\/section>/;
-   if(old.test(out))out=onlyOne(out,old,()=>"");
+   if(old.test(out))out=onlyOne(out,old,block=>{
+    if(!block.includes("data-mixed-piece-cards"))return "";
+    excludeIds=[...block.matchAll(/href="\.\.\/collection\/([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
+    return block;
+   });
  } else {
    const old=/<section class="archive-available"[^>]*>[\s\S]*?<\/section>/;
    if(old.test(out))out=onlyOne(out,old,()=>"");
    if(!/archive-(?:not-for-sale|hub-banner)/.test(out))return {status:"archive-label-missing",html:undefined,picks:[]};
  }
+ const ads=placement(manifest,snapshot,{locale,context:{...context,excludeIds},format:"inline",heading,now,visitSeed,preview:true,onProducts:v=>{picks=v.map(p=>p.id);}});
  out=onlyOne(out,/<\/main>/,()=>ads
    ? (mode==="archive"?`<p class="cc-shared-archive-note">${COPY[locale].disclaimer}</p>`:"")+ads+"\n</main>"
    : "</main>");
