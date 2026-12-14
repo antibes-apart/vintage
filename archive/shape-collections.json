@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "shapes": {
+    "round": [
+      {
+        "slug": "baking-dish-round-98d35c86a8",
+        "recordSha256": "ecdd21d82321f5ce7b3172681dade56a8587a998d4a97f4abcdf32c3fec8b98f"
+      },
+      {
+        "slug": "four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3",
+        "recordSha256": "1b4f5b18d2a14afc19f23fa38b6282c8e3e739e67aa8a33d89a974448251eab8"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-18-round-orange-concentric-u-469444550a",
+        "recordSha256": "68fcff75c646f6e35be0911f32e597c6ed515cb0ea3b98b790680b3ecd7202a5"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-18-round-orange-small-side-g-b5ab89099f",
+        "recordSha256": "027bf38ed57d8a4da3c19e9c09802a4f172e4a62ae8700ff181ba446c4dc52e1"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-22-round-brown-broad-short-g-c62c1cfb4e",
+        "recordSha256": "e08c1725cef8a15d7ad32dc807ec11d5b8238388f76f872e8fddcfe5209bf60f"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-22-round-brown-circular-base-ff8b411291",
+        "recordSha256": "a37f886ec74a77a283343a196499dca35e299e124fd41d28c31039bdc42610be"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-22-round-brown-glossy-unders-538ffe4518",
+        "recordSha256": "100a5ee6d231ca67f31fc2ecdc512fe4f25c7a0939355252f744c6bf13cbc0a3"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-30-round-blue-and-orange-dd569ab535",
+        "recordSha256": "c4e747f40026d9ac50be8d770c841f67b6fed8d45b8ba95d1725af3ac4b68cab"
+      },
+      {
+        "slug": "le-creuset-terrine-round-orange-a7132d8e73",
+        "recordSha256": "079903a35728c5c3cee27513e5fdeea0a585f7ed63e701b624b9b2b279c3194a"
+      },
+      {
+        "slug": "orange-round-ribbed-pan-twin-pouring-lips",
+        "recordSha256": "bf3534c57507dc457bd35aba1d6dad0c0ad7c0832bdb3019b4e988c4abaad7a3"
+      },
+      {
+        "slug": "pair-of-round-pale-lined-handled-baking-dishes-e0fa344e26",
+        "recordSha256": "e4824d0e9cb2165f82b089cf67c74d16fa9a74f538c5744269aeeb44c46491b5"
+      },
+      {
+        "slug": "red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5",
+        "recordSha256": "846d305bb84aff53b5556827cc7632c5a5657dea41629093e9332e888f36b702"
+      },
+      {
+        "slug": "red-round-frying-pan-wooden-handle",
+        "recordSha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72"
+      },
+      {
+        "slug": "round-chartreuse-cocotte-flat-ended-handles",
+        "recordSha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85"
+      },
+      {
+        "slug": "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9",
+        "recordSha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e"
+      }
+    ],
+    "oval": [
+      {
+        "slug": "cocotte-oval-5592473882",
+        "recordSha256": "1ea82f88ae75819b4a9f6e3b6105960ad61ffe76394f1a5065030ecbdcaf229a"
+      },
+      {
+        "slug": "cocotte-oval-615a62b84a",
+        "recordSha256": "1808f40ed75dae63075faf1e5fd061cb90bcc8e5c038d63c50f6fc33889a2752"
+      },
+      {
+        "slug": "cocotte-oval-orange-626310e2cb",
+        "recordSha256": "042c255217983876ec22b284d9e601325fa7cf0bd2e5ac77f83a00592112c0c0"
+      },
+      {
+        "slug": "cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0",
+        "recordSha256": "757ba6b9e3a9e13bbd9988ccb54b888fa49e2671acb8a5b82f6028d71ce58898"
+      },
+      {
+        "slug": "dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032",
+        "recordSha256": "c7501f386ff497fc4a1038424b90b312ef06ab26393adf23243e6b5787a96bcf"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-28-oval-brown-c91df17af5",
+        "recordSha256": "a26fa87eaf38ce49c0260a7592ccff6beef33f86a393cf5820c5b10818871460"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-28-oval-orange-d3101e18c5",
+        "recordSha256": "dceec24852ccbbe79cfa0c337dc4b4567ec41a1cc7f858e05381d134156a16d9"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb",
+        "recordSha256": "8782a938e907b3f4b774ed1720ddfd5a06f0747d44e136bcc7cc7caf994f4070"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef",
+        "recordSha256": "f9de7a85d0ba7a72278e317ee8ff35d3acf185e6b3b1d5f56ff9963099e88c33"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba",
+        "recordSha256": "4929358b253ca1beb96a14c3836f8e88228ec423bc31ca39f08527a9ac49834b"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-cream-f5bef72411",
+        "recordSha256": "91dc834adc62a642083f25320dd13425eb449b3f20728e91cb4d678104bee4e5"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-orange-compact-side-grips-dc0484e1f7",
+        "recordSha256": "8ea09c09e51bb135db721113732f4dcf8adf7e0759fd1d3f5e9cea340714e3ea"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-orange-loop-side-grips-07757b8f4f",
+        "recordSha256": "94a7e14a41a6fb340d83f87dad58527acfda97f8f33d631bb314dce565ccaaa6"
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-orange-red-c2abcbbf85",
+        "recordSha256": "de1f925c1e961c0c7a53f50e8ce0f020abe54275d36e1ed458fef9f7778b1c02"
+      },
+      {
+        "slug": "le-creuset-cocotte-oval-1932d00dd6",
+        "recordSha256": "fcf6dacaa246d261aee6c49d5f1bf031a1862b5a8e8865ac37ec93eea3433f09"
+      },
+      {
+        "slug": "le-creuset-cocotte-oval-4bdf4b6563",
+        "recordSha256": "873fee4b2dc480b0cb67b1857798fa9d1d75c91858c584814fc93c0ef9350831"
+      },
+      {
+        "slug": "le-creuset-cocotte-oval-eb1f2d5030",
+        "recordSha256": "57a71d27526b864282db13743f459017cdd390f8b8b51183e0b1475fd385ddb4"
+      },
+      {
+        "slug": "le-creuset-cocotte-oval-yellow-ccf704eaee",
+        "recordSha256": "0f5f29843fca43ff22435978e4a8da92f7497c2684e313c7cc88608d77f147a9"
+      },
+      {
+        "slug": "le-creuset-terrine-oval-d66e2026c5",
+        "recordSha256": "3f954e963ff898845b3f69c8ee46b373a0d6373c51735b67da770f251f80948c"
+      },
+      {
+        "slug": "oval-footed-warmer-with-radially-arranged-ribs-752e710664",
+        "recordSha256": "191d697122504dcb01a62c56bb7fe5902825d6e6f76dcc85518589f5022cd49c"
+      },
+      {
+        "slug": "oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e",
+        "recordSha256": "bca628bdc7f8608295bb7b14efa6a043a58f0dd7c87ab0567647a63678c15e55"
+      },
+      {
+        "slug": "oval-reflective-warmer-with-perforated-rim-451ed1d392",
+        "recordSha256": "d95711852c7ec081fe057372f7783254b4d436ec20e1aebacf30e1ab40af57f7"
+      },
+      {
+        "slug": "serving-dish-oval-3a3707cc29",
+        "recordSha256": "140e1b05d7f3c17e173edb7b6cbc2fb98f55c7aaafa046e2e147cbafb9c0b9db"
+      }
+    ],
+    "rectangular": [
+      {
+        "slug": "brown-rectangular-baking-dish-loop-handles",
+        "recordSha256": "f0cd5d0d3f40cd027965402339e4c9f80bd3ad59d80cb01af4ba04519db78c2e"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-dark-945946658b",
+        "recordSha256": "6edeb707c3a16e376019edc6476a0e6f4ccbfd1b33f7a982a3ecf28cc5201b53"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-orange-61b0f11b0b",
+        "recordSha256": "7b45e7c4f7ff5c0b293d973ea1db3cce7d1417c28d07b71c17ece21c407d4b27"
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c",
+        "recordSha256": "14f53a31196abc2be3cc87c19f774c5f70331b84c414b0682e0032d27e6f5018"
+      },
+      {
+        "slug": "le-creuset-baking-dish-rectangular-brown-elongated-basin-6a3cd4e483",
+        "recordSha256": "823c06e8a885cc0e1cc3876dcb6413acf316b35180242778cbd53245246414e9"
+      },
+      {
+        "slug": "le-creuset-baking-dish-rectangular-brown-open-loop-handle-7d2bf8334c",
+        "recordSha256": "7d8bbfbdc5f482e6261b4de249b36b4837a7227319e4b533425959a93ba00ff1"
+      },
+      {
+        "slug": "le-creuset-baking-dish-rectangular-yellow-159090b88b",
+        "recordSha256": "ff45a546a445563feeeb04a2a42d15f5e3a4c2322f61d4aaa4f98fcfec82b0ce"
+      },
+      {
+        "slug": "le-creuset-grill-plate-rectangular-black-5c15ff62ef",
+        "recordSha256": "d2a0823ff5b4e91629ba876709893ff1a976bb818d1890585d44da27b796d99d"
+      },
+      {
+        "slug": "nested-rectangular-reflective-serving-trays-5f8c81c767",
+        "recordSha256": "d37c497d2b8ea169b721f18e806173378e0e26bc74ccc0e6207cdf7dd840c9b4"
+      },
+      {
+        "slug": "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c",
+        "recordSha256": "9b0d64c3715a5ee3d83a37744fe9733bc447d1d096fa89ed4b12937d70752f71"
+      },
+      {
+        "slug": "rectangular-grill-plate-diagonal-ribs",
+        "recordSha256": "535148a1241a045c8d5a07b7168b1571a041623a027d9f40f977685c971f0157"
+      }
+    ]
+  }
+}
