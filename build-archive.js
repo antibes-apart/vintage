@@ -565,7 +565,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
     <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     <section class="archive-section">
       <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
-      <p>${esc(theme.landing.compare[code])}</p>
+      <p>${esc(theme.landing.compare[code])}</p>${archiveMaterialEvidence.renderMaterialEvidence(theme.id, ctx.materialEvidence, code, esc)}
       ${!theme.id.startsWith('archive-') ? `<ul class="archive-findings">${theme.objects.filter(o=>o.archive_findings.length).map(o=>
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
@@ -592,6 +592,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
 const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
+const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -851,6 +852,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const comparisons = archiveComparison.loadComparisons(sourceDir, outRoot, themes);
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes,
+    materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
