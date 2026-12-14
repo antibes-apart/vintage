@@ -1708,6 +1708,11 @@ LOCALES.forEach(locale => {
     const preCtxHtml = html;
     html = substitute(html, ctx);
 
+    // Public Business Hub verification belongs only to the canonical root homepage.
+    if (pageDef.page === 'home' && locale.dir === '') {
+      html = html.replace('</head>', '  <meta name="business-profile-verification" content="nzbl_QVhTsLGex_Ul2J0dBJ8X6b7PBq0xSo8vIiRkfs">\n</head>');
+    }
+
     // First-party, cookieless conversion events (js/track.js). The owner-only
     // studio and the hidden identification page are not measured.
     if (pageDef.page !== 'studio' && pageDef.page !== 'identify') {
