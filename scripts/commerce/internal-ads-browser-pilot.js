@@ -1,17 +1,25 @@
 // Built into the Dating Guide pilot bundle with the existing engine and renderer.
 (function(){
- const main=document.querySelector("[data-cc-cro-pilot]");
- if(!main||!["fr","en"].includes(main.dataset.ccCroPilot)) return;
- const locale=main.dataset.ccCroPilot;
- if(location.pathname!==`/${locale}/guides/le-creuset-dating-guide.html`)return;
+ const pilot=document.querySelector("[data-cc-cro-pilot]");
+ const shared=document.querySelector("[data-cc-cro-shared]");
+ const main=pilot||shared;
+ const locale=main?.dataset.ccCroPilot??main?.dataset.ccCroShared;
+ if(!main||!["fr","en"].includes(locale))return;
+ if(pilot?location.pathname!==`/${locale}/guides/le-creuset-dating-guide.html`:
+     location.pathname!==main.dataset.ccCroOwner||!new RegExp(`^/${locale}/(?:guides|archive)/[a-z0-9-]+\\.html$`).test(location.pathname))return;
  if(navigator.connection?.saveData)return;
  const path="/internal-ads-catalogue.json";
- const context={maker:"le-creuset",category:"Cocottes"};
- const slots=[["lead","lead"],["shape","inline"],["lid","inline"],["mobile","mobile"],["desktop","desktop"]]
+ const context=pilot?{maker:"le-creuset",category:"Cocottes"}:{
+   category:main.dataset.ccCroCategory,
+   ...(main.dataset.ccCroMaker?{maker:main.dataset.ccCroMaker}:{}),
+   ...(main.dataset.ccCroModel?{model:main.dataset.ccCroModel,strictModel:true}:{})
+ };
+ const editorialExclusions=pilot?[]:(main.dataset.ccCroExclude??"").split(",").filter(id=>/^[a-z0-9-]{1,120}$/.test(id));
+ const slots=(pilot?[["lead","lead"],["shape","inline"],["lid","inline"],["mobile","mobile"],["desktop","desktop"]]:[["shared","inline"]])
    .map(([key,format])=>({key,format,marker:main.querySelector(`[data-cc-cro-mount="${key}"]`),node:null,html:""}));
  if(slots.some(x=>!x.marker))return;
  const visitSeed=crypto.randomUUID?.()??Array.from(crypto.getRandomValues(new Uint32Array(2))).join("-");
- const originalFallback=main.querySelector("[data-cc-cro-fallback]");
+ const originalFallback=pilot?main.querySelector("[data-cc-cro-fallback]"):document.querySelector("[data-cc-cro-fallback],.archive-not-for-sale + a,.back-link");
  let timer,expiryTimer,pending=false,expires=0;
  function set(slot,html){
    if(slot.html===html)return false;
@@ -23,10 +31,10 @@
    return true;
  }
  function render(catalogue,snapshot,now) {
-   const appeared=new Set();
+   const appeared=new Set(editorialExclusions);
    const changes=slots.map(({key,format})=>catalogue?views.placement(catalogue,snapshot,{
      locale,now,visitSeed:visitSeed+":"+((key==="mobile"||key==="desktop")?"rail":key),
-     context:format==="inline"?{...context,excludeIds:[...appeared]}:context,format,section:key,
+     context:format==="inline"?{...context,excludeIds:[...appeared]}:context,format,section:key,heading:shared?.dataset.ccCroHeading,
      onProducts:items=>{if(format==="lead"||format==="inline")items.forEach(p=>appeared.add(p.id));}
    }):"");
    if(slots.map((slot,i)=>set(slot,changes[i])).some(Boolean))main.dispatchEvent(new Event("cc:ads-updated"));

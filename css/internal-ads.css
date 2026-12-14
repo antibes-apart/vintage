@@ -48,3 +48,7 @@
 @media(min-height:560px) and (max-height:740px){.cc-cro-desktop ul li:nth-child(n+2){display:none}}
 .cc-cro-actions>a:not(.cc-cro-button){color:#694632;text-underline-offset:.18em}
 .cc-cro-lead .cc-cro-card img,.cc-cro-inline .cc-cro-card img,.cc-cro-desktop .cc-cro-card img{object-fit:cover;object-position:center}
+
+/* Secondary guide/archive surfaces stay in normal reading flow. */
+.cc-cro-shared-wrap:not(:empty){max-width:48rem;margin:0 auto}
+.cc-cro-shared-wrap .cc-cro-inline{margin:1rem 0 1.5rem}

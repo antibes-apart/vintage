@@ -21,6 +21,9 @@ function stage(source,destination,settings=policy){
   if(e.isDirectory()&&Object.hasOwn(basedirs,e.name))walk(e.name,basedirs[e.name]);
   if(e.isDirectory()&&locale.test(e.name))walk(e.name,/\.html$/i);
  }
+ for(const rel of p.values()){
+  if(/\.html$/i.test(rel)&&fs.readFileSync(path.join(root,rel),"utf8").includes('name="cc-shared-placement-preview"'))throw Error("Private commerce preview cannot enter Pages: "+rel);
+ }
  stageSpecimens(root,p);
  require("./comparison-blocks.cjs").stageComparisons(root,p);
  const locPaths=[];

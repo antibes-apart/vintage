@@ -43,7 +43,7 @@ function standalone(row,alts,opts){
  const related=alts.filter(x=>x.route!==row.route);
  const heads=related.length?alts.map(x=>'<link rel="alternate" hreflang="'+x.locale+'" href="'+BASE+x.route+'">').join(''):'';
  const also=related.length?'<aside><h2>'+esc(t.alternate)+'</h2><ul>'+related.map(x=>'<li><a href="'+x.route+'" lang="'+x.locale+'" hreflang="'+x.locale+'">'+esc(x.title)+'</a></li>').join('')+'</ul></aside>':'';
- return '<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+ const html='<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
  '<meta name="description" content="'+esc(row.description)+'"><title>'+esc(row.title)+' | Cook &amp; Collect</title>'+
  (opts.index?'':'<meta name="robots" content="noindex,nofollow">')+'<meta name="cc-archive-guide" content="'+row.intentId+'">'+
  '<link rel="canonical" href="'+canonical+'">'+heads+'<link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/favicon.svg">'+
@@ -52,6 +52,12 @@ function standalone(row,alts,opts){
  '<h1 class="guide-title">'+esc(row.title)+'</h1><p class="guide-subtitle">'+esc(row.description)+'</p></header>'+body(row)+also+(opts.related?.length?'<aside class="guide-references"><ul>'+opts.related.map(x=>'<li>'+link({path:x.route,label:x.title},locale)+'</li>').join('')+'</ul></aside>':'')+
  '<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="archive-shop-heading"><h2 id="archive-shop-heading">'+esc(t.shop)+'</h2><p class="guide-shop-links"><a href="'+home+'" hreflang="'+native+'">'+esc(t.shop)+'</a></p></section></article></main>'+
  '<footer><p>Cook &amp; Collect · <a href="/'+native+'/privacy.html">'+esc(t.privacy)+'</a></p></footer></body></html>\n';
+ // Standalone PSEO previews can use the same regular-catalogue placement.
+ // Existing public renderer is unchanged; this option is never used in armed mode.
+ if(opts.index||!opts.commercePreview)return html;
+ const {family,model,approvedRoutes,manifest,snapshot,now,visitSeed}=opts.commercePreview;
+ return require("../../commerce/shared-placement-preview.cjs").compose({html,
+  page:{route:row.route,kind:"programmatic",family,model},approvedRoutes,manifest,snapshot,now,visitSeed}).html??html;
 }
 function insert(html,row,childLinks=[]){
  const lead='<p>'+esc(row.description)+'</p>';

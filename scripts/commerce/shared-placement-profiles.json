@@ -1,0 +1,30 @@
+{
+  "families": {
+    "cousances": {"maker":"cousances","category":"Cocottes","heading":{"fr":"Cocottes Cousances en boutique","en":"Cousances cocottes in the shop"}},
+    "copper": {"category":"Copper","heading":{"fr":"Cuivre vintage en boutique","en":"Vintage copper in the shop"}},
+    "fondue": {"maker":"le-creuset","category":"Fondues","heading":{"fr":"Services à fondue Le Creuset en boutique","en":"Le Creuset fondue sets in the shop"}},
+    "fondue-spares": {"maker":"le-creuset","category":"Spare Parts","heading":{"fr":"Pièces pour service à fondue en boutique","en":"Fondue spare parts in the shop"}},
+    "champagne": {"category":"Ice Buckets","heading":{"fr":"Seaux et rafraîchisseurs en boutique","en":"Champagne and ice buckets in the shop"}},
+    "archive-cocottes": {"category":"Cocottes"},
+    "archive-baking": {"category":"Baking & Serving Dishes"},
+    "archive-grills": {"category":"Grill Pans"}
+  },
+  "editorialOwners": {
+    "/fr/guides/cocotte-cousances-24-dimensions.html":"cousances",
+    "/fr/guides/vintage-french-copper-cookware.html":"copper",
+    "/en/guides/vintage-french-copper-cookware.html":"copper",
+    "/en/guides/vintage-le-creuset-fondue-sets.html":"fondue",
+    "/fr/guides/pieces-service-fondue-le-creuset-vintage.html":"fondue-spares",
+    "/en/guides/vintage-french-champagne-buckets.html":"champagne",
+    "/fr/guides/vintage-french-champagne-buckets.html":"champagne"
+  },
+  "archiveThemes": {
+    "reference-archive-cocottes":"archive-cocottes",
+    "reference-archive-baking-serving-dishes":"archive-baking",
+    "reference-vintage-grill-plates-and-pans":"archive-grills"
+  },
+  "excludeExistingShop": [
+    "/fr/shop/vintage-cousances.html",
+    "/en/shop/vintage-cousances.html"
+  ]
+}

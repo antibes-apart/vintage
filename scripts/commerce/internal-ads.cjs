@@ -103,6 +103,7 @@ function contextScore(product, context={}) {
   if ((context.maker != null && !maker) || (context.category != null && !category) ||
       (context.model != null && !model) || (!maker && !category) ||
       (maker && product.maker !== maker) || (category && product.category !== category) ||
+      (context.strictModel === true && (!model || product.model !== model)) ||
       (context.excludeId === product.id || (Array.isArray(context.excludeIds)&&context.excludeIds.includes(product.id)))) return 0;
   return (maker ? 4 : 0) + (category ? 2 : 0) + (model && product.model === model ? 8 : 0);
 }
