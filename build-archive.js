@@ -521,6 +521,57 @@ function supportingGallery(theme, lang, imageBase) {
     </div>`;
 }
 
+function shapeNavigation(themes, code, current) {
+  const links = themes.filter(t => t.shape !== current);
+  if (!links.length) return '';
+  const label = code === 'fr' ? 'Explorer par forme' : 'Browse by shape';
+  return `<nav class="archive-section" aria-label="${label}"><h2>${label}</h2>
+    <ul class="archive-findings">${links.map(t=>`<li><a href="${esc(t.route)}">${esc(t.copy[code][0])}</a></li>`).join('')}</ul></nav>`;
+}
+
+function shapePage(group, lang, ctx) {
+  const code = lang.code, fr = code === 'fr', s = i18n[code];
+  const [title, description, compare] = group.copy[code];
+  const enUrl = `${SITE_URL}/en/archive/${group.route}`;
+  const frUrl = `${SITE_URL}/fr/archive/${group.route}`;
+  const canonical = fr ? frUrl : enUrl;
+  const parts = chrome(lang, s, `../../en/archive/${group.route}`, `../../fr/archive/${group.route}`);
+  const data = {'@context':'https://schema.org','@type':'CollectionPage', name:title, description,
+    url:canonical, inLanguage:code, mainEntity:{'@type':'ItemList', itemListElement:group.objects.map((o,i)=>({
+      '@type':'ListItem', position:i+1, name:o[code].title, url:`${SITE_URL}/${code}/archive/${o.slug}.html`
+    }))}};
+  return `<!DOCTYPE html>
+<html lang="${code}">
+${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, frUrl,
+    image:photoUrl(ctx.imageBase, group.objects[0].photos[0].small?.key ?? group.objects[0].photos[0].key), data:[data]})}
+<body data-page="archive-hub">
+  ${parts.nav}
+  <main class="archive-page" data-shape-collection="${group.shape}">
+    <nav class="breadcrumbs" aria-label="${fr ? 'Fil d’Ariane' : 'Breadcrumb'}"><ol>
+      <li><a href="../index.html">${s.navCollection}</a></li>
+      <li><a href="./">${s.archiveBreadcrumb}</a></li>
+      <li aria-current="page">${esc(title)}</li>
+    </ol></nav>
+    <h1 class="page-title">${esc(title)}</h1>
+    <p class="archive-hub-intro">${esc(description)}</p>
+    <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
+    <section class="archive-section">
+      <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
+      <p>${esc(compare)}</p>
+    </section>
+    ${group.groups.map(g=>`<section class="archive-group" data-shape-group>
+      <h2>${esc(g.label[code])}</h2>
+      <div class="items-grid archive-grid">${g.objects.map(o=>archiveCard(o,code,ctx.imageBase,`${o.slug}.html`)).join('')}</div>
+    </section>`).join('')}
+    ${shapeNavigation(ctx.shapes, code, group.shape)}
+  </main>
+  ${parts.contact}
+  ${parts.footer}
+</body>
+</html>
+`;
+}
+
 function landingPage(theme, lang, ctx) {
   const code = lang.code;
   const fr = code === 'fr';
@@ -590,6 +641,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
 const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
 const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
@@ -673,6 +725,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <h1 class="page-title">${s.archiveHubTitle}</h1>
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
+    ${shapeNavigation(ctx.shapes, lang.code)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
@@ -711,7 +764,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
 `;
 }
 
-function sitemap(objects, imageBase, themes = []) {
+function sitemap(objects, imageBase, themes = [], shapes = []) {
   const latest = [...objects,...themes.flatMap(g=>g.galleryOnly??[])].map(o => o.date_modified).sort().pop();
   const url = (loc, lastmod, images = []) => `  <url>
     <loc>${loc}</loc>
@@ -722,6 +775,7 @@ function sitemap(objects, imageBase, themes = []) {
     ...LANGS.map(lang => url(`${SITE_URL}/${lang.code}/archive/`, latest)),
     ...themes.filter(g=>g.landing).flatMap(g => LANGS.map(lang => url(
       `${SITE_URL}/${lang.code}/archive/${g.landing.route}`, [...g.objects,...(g.galleryOnly??[])].map(o => o.date_modified).sort().pop()))),
+    ...shapes.flatMap(g => LANGS.map(lang => url(`${SITE_URL}/${lang.code}/archive/${g.route}`,g.modified))),
     ...objects.flatMap(o => LANGS.map(lang => url(`${SITE_URL}/${lang.code}/archive/${o.slug}.html`, o.date_modified,
       o.photos.map(photo => photoUrl(imageBase, photo.key)))))
   ];
@@ -850,8 +904,10 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);
   };
   const comparisons = archiveComparison.loadComparisons(sourceDir, outRoot, themes);
+  const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
+  const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const ctx = {
-    objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes,
+    objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
@@ -865,11 +921,12 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     for (const theme of themes.filter(g => g.landing)) {
       fs.writeFileSync(path.join(dir, theme.landing.route), landingPage(theme, lang, langCtx));
     }
+    for (const shape of shapes) fs.writeFileSync(path.join(dir, shape.route), shapePage(shape, lang, langCtx));
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateArchiveGuideOwners(outRoot, themes);
-  fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes));
+  fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes, shapes));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};
 }
