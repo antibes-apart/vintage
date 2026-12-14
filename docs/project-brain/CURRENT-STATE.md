@@ -6,3 +6,5 @@ CC-CRO-01 Dating Guide FR/EN pilot LIVE. 14 December 2026: owner approved PR #16
 Steps 16–20: shared PSEO placement hook and profile contract implemented in private. 21 existing bilingual outputs previewed (10 with eligible regular stock and 11 blank-by-policy); no rollout. Existing Dating Guide pilot remains live and unchanged. Next: release-ready shared integration for a focused Cousances plus EN fondue cohort, or Step 21 isolated reporting work while rollout approval is pending.
 
 Steps 18–20: ten-route release candidate assembled; exact-head GitHub checks and owner production approval pending. Retains the live pilot as-is and keeps non-eligible no-stock categories untouched.
+
+14 December 2026: PR #166 is LIVE for the ten approved existing URLs (Pages 49292495215). All ten returned 200 with one expected placement; 40 regular catalogue rows checked, no sold or Curated items, no new URLs or tracking. Closing validation of steps 21–25 stays on the offline reporting branch: CTA copy variant passed isolated tests; production experimentation awaits first-party measurement. Inventory-age preference remains neutral without verified first-live dates.
