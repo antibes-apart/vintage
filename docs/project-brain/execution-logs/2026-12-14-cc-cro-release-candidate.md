@@ -1,0 +1,2 @@
+# 14 Dec 2026 — Dating Guide release candidate
+Integrated the component into the existing guide build for FR/EN only, using a fresh compact projection of the public regular catalogue. 28 targeted Node tests and 14 Chromium scenarios passed. Scoped guide build: only two guide pages changed (24 others identical); rollback restored all 26 hashes and removed generated pilot assets. No changes to live site, SEO routes, product statuses, curated collection, analytics or databases. Exact-head GitHub checks and owner authorization precede deployment.

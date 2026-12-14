@@ -752,6 +752,14 @@ function buildGuideIndex(locale) {
   fs.writeFileSync(path.join(outDir, 'index.html'), canonGuideNavigation(html, locale.code));
 }
 
+// Release candidate: confined to the two existing Dating Guides. Keep optional
+// fallback for minimal fixtures that intentionally exclude feature files.
+const datingPilotSource = path.join(__dirname, 'scripts/commerce/dating-guide-ads-release.cjs');
+const datingPilotModule = fs.existsSync(datingPilotSource) ? require(datingPilotSource) : null;
+const datingPilot = process.env.CC_CRO_DATING_GUIDE === '0' ? null : datingPilotModule;
+if (datingPilot) datingPilot.writeAssets(__dirname);
+else datingPilotModule?.removeAssets(__dirname);
+
 /* ─── Generate ─── */
 let generated = 0;
 GUIDES.forEach(guide => {
@@ -818,6 +826,7 @@ GUIDES.forEach(guide => {
       ...Object.fromEntries(GUIDES.map(g => [`${g.strKey}Href`, g.file]))
     };
     html = substitute(html, ctx);
+    if (datingPilot && guide.file === datingPilot.FILENAME) html = datingPilot.releaseShell(html, locale.code);
 
     const outDir = path.join(__dirname, locale.dir);
     fs.mkdirSync(outDir, {recursive: true});

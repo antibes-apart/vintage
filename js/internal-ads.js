@@ -18,9 +18,8 @@
  if(typeof module==="object"&&module.exports){module.exports={shouldShow,dismissal};return;}
  const main=document.querySelector(".cc-cro-main");
  const article=main?.querySelector(":scope > .guide");
- const mobile=main?.querySelector('[data-cc-cro-slot="mobile"]');
- const desktop=main?.querySelector('[data-cc-cro-slot="desktop"]');
- if(!article||(!mobile&&!desktop))return;
+ const panels=()=>["mobile","desktop"].map(k=>main?.querySelector(`[data-cc-cro-slot="${k}"]`));
+ if(!article||(!main.dataset.ccCroPilot&&!panels().some(Boolean)))return;
  const dismissState=dismissal(()=>window.sessionStorage);
  let scheduled=false;
  const visible=element=>{
@@ -34,6 +33,7 @@
  };
  const update=()=>{
    scheduled=false;
+   const [mobile,desktop]=panels();
    const box=article.getBoundingClientRect();
    const span=Math.max(1,box.height-window.innerHeight);
    const active=document.activeElement;
@@ -50,11 +50,14 @@
    if(mobile){const show=state.mobile&&!dismissState.value;if(!show)focusFallback([mobile]);mobile.hidden=!show;}
  };
  const queue=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
- function dismiss(){dismissState.dismiss();focusFallback([mobile,desktop]);update();}
- for(const panel of [mobile,desktop]) {
-   panel?.querySelector("[data-cc-cro-dismiss]")?.addEventListener("click",dismiss);
-   panel?.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();dismiss();}});
- }
+ function dismiss(){dismissState.dismiss();focusFallback(panels());update();}
+ main.addEventListener("click",event=>{if(event.target.closest("[data-cc-cro-dismiss]"))dismiss();});
+ main.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&event.target.closest("[data-cc-cro-slot] [data-cc-cro-dismiss], .cc-cro-mobile, .cc-cro-desktop")){
+     event.preventDefault();dismiss();
+   }
+ });
+ main.addEventListener("cc:ads-updated",update);
  addEventListener("scroll",queue,{passive:true});
  addEventListener("resize",queue,{passive:true});
  addEventListener("load",queue,{once:true});
