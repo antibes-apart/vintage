@@ -6,7 +6,7 @@ const targets=[
  ["cc-grill-compare","reference-vintage-grill-plates-and-pans.html",3,4],
  ["cc-warmer-base-compare","reference-vintage-table-food-warmers.html",2,4],
  ["cc-cocotte-lid-compare","reference-archive-cocottes.html",3,3],
- ["cc-frying-pan-base-compare","index.html",2,4],
+ ["cc-frying-pan-base-compare","index.html",5,7],
  ["cc-saucepan-marks-compare","index.html",3,4]
 ];
 for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category routes",()=>{
@@ -20,6 +20,13 @@ for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category 
   a.equal((piece.match(/<article>/g)||[]).length,cards);
   a.equal((piece.match(/<img /g)||[]).length,pics);
   a.doesNotMatch(piece,/Product|Offer|Catawiki|data:image/);
+  if(id==="cc-frying-pan-base-compare"){
+   for(const specimen of [
+    "orange-frying-pan-with-a-single-pouring-lip-db7d5374aa",
+    "orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de",
+    "orange-round-ribbed-pan-twin-pouring-lips"
+   ])a.ok(piece.includes('href="'+specimen+'.html"'),specimen);
+  }
   const slug=file==="index.html"?"":file;
   const html=s.join('');
   a.ok(html.includes('rel="canonical" href="'+host+'/'+l+'/archive/'+slug+'"'));

@@ -536,6 +536,10 @@
             [
               "Comparer le relief et le décor",
               "Un fond à stries parallèles n’est pas le même détail qu’un motif circulaire contrasté. Ni l’un ni l’autre ne suffit à confirmer la matière ou la compatibilité."
+            ],
+            [
+              "Comparez le bord et le manche",
+              "Sur une vue de dessus, comptez les becs et situez chacun par rapport au manche principal. Un seul bec peut se trouver face au manche ; deux becs opposés donnent un bord différent."
             ]
           ],
           "note": "Exemples d’archive, non disponibles à la vente.",
@@ -555,6 +559,27 @@
                 "Motif visible au dessous",
                 "Intérieur sombre et lisse"
               ]
+            },
+            {
+              "title": "Poêle : un bec visible",
+              "body": "Repérez le bec sur le bord de la cuve ronde basse.",
+              "captions": [
+                "Bord et prise en photo"
+              ]
+            },
+            {
+              "title": "Casserole : bec à l’opposé du manche",
+              "body": "La vue de l’intérieur montre le bec à l’opposé du long manche.",
+              "captions": [
+                "Bord et prise en photo"
+              ]
+            },
+            {
+              "title": "Poêle-gril : deux becs opposés",
+              "body": "Les deux becs interrompent le bord rond. La petite prise est à l’opposé du manche.",
+              "captions": [
+                "Bord et prise en photo"
+              ]
             }
           ]
         },
@@ -569,6 +594,10 @@
             [
               "Compare texture and pattern",
               "Parallel underside ribs and a contrasting circular pattern are different clues. Neither establishes the material or hob compatibility."
+            ],
+            [
+              "Compare the rim with the grip",
+              "From a full overhead view, count the lips and locate each one relative to the main handle. A single lip may sit opposite the handle; two opposing lips leave a different rim layout."
             ]
           ],
           "note": "Archive examples, not available for sale.",
@@ -587,6 +616,27 @@
               "captions": [
                 "Pattern on the underside",
                 "Dark, smooth interior"
+              ]
+            },
+            {
+              "title": "Skillet: one visible lip",
+              "body": "Look for the lip on the rim of the low round bowl.",
+              "captions": [
+                "Rim and grip in the photo"
+              ]
+            },
+            {
+              "title": "Saucepan: lip opposite the grip",
+              "body": "The interior view shows the lip opposite the long grip.",
+              "captions": [
+                "Rim and grip in the photo"
+              ]
+            },
+            {
+              "title": "Grill pan: two opposing lips",
+              "body": "Two lips interrupt opposite sides of the rim. The helper grip sits opposite the long handle.",
+              "captions": [
+                "Rim and grip in the photo"
               ]
             }
           ]
@@ -622,6 +672,39 @@
               "sha256": "4ca7608d02143c199705d33bd66c8c87406e675d0cbe3e232a597297172874b8",
               "width": 465,
               "height": 620
+            }
+          ]
+        },
+        {
+          "specimen": "orange-frying-pan-with-a-single-pouring-lip-db7d5374aa",
+          "views": [
+            {
+              "path": "/img/archive-specimens/orange-frying-pan-with-a-single-pouring-lip-db7d5374aa/view-1-small.webp",
+              "width": 315,
+              "height": 420,
+              "sha256": "19262ed068195ce4cb35a6145432029434f802e8357ecd24e7b2c7b37f679771"
+            }
+          ]
+        },
+        {
+          "specimen": "orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de",
+          "views": [
+            {
+              "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-2-small.webp",
+              "width": 315,
+              "height": 420,
+              "sha256": "6d0d032fa23846791f89a5357a2eb0cefa92948e9858bb27ce0b437092df1949"
+            }
+          ]
+        },
+        {
+          "specimen": "orange-round-ribbed-pan-twin-pouring-lips",
+          "views": [
+            {
+              "path": "/img/archive-specimens/orange-round-ribbed-pan-twin-pouring-lips/view-2-small.webp",
+              "width": 315,
+              "height": 420,
+              "sha256": "b6bcc80849f49c4aaf0dee5c49e36241d6e6951dec5d269d3be6669ecc239272"
             }
           ]
         }
