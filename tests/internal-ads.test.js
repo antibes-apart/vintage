@@ -8,7 +8,7 @@ const item=(id,change={})=>({...{
  directSale:true,sold:false,price:"115€",cover:`items/${id}/cover.jpg`,images:[`items/${id}/cover.jpg`]
 },...change});
 const manifest=(items,selection=[])=>({items,selection});
-const stock=(ids,change={})=>({checkedAt:NOW,reservationAware:true,records:ids.map(x=>typeof x==="string"?{id:x,availability:"available"}:x),...change});
+const stock=(ids,change={})=>({checkedAt:NOW,source:"published-catalogue",records:ids.map(x=>typeof x==="string"?{id:x,availability:"available"}:x),...change});
 const options={locale:"fr",now:NOW,limit:1,visitSeed:"test-visit"};
 const guide={maker:"le-creuset",category:"Cocottes"};
 
@@ -34,7 +34,7 @@ test("explicit live availability required; rows, sources and clocks fail closed"
  const m=manifest([item("candidate")]);
  for(const snapshot of [null,stock([]),stock(["candidate","candidate"]),stock([{id:"candidate",availability:"reserved"}]),
   stock([{id:"candidate",availability:"sold"}]),stock([{id:"candidate",availability:"unavailable"}]),
-  stock(["candidate"],{reservationAware:false}),stock(["candidate"],{checkedAt:NOW+1}),
+  stock(["candidate"],{source:"untrusted"}),stock(["candidate"],{checkedAt:NOW+1}),
   stock(["candidate"],{checkedAt:NOW-SNAPSHOT_MAX_AGE_MS-1})])
   assert.deepEqual(recommend(m,snapshot,guide,options),[]);
 });
@@ -81,4 +81,12 @@ test("rotate eligible equals, weight verified old stock without making it exclus
 test("unverified age stays unknown and no output is selected without a visit seed",()=>{
  assert.equal(eligibleProducts(manifest([item("a")]),stock([{id:"a",availability:"available",addedAt:NOW+DAY}]),options)[0].addedAt,null);
  assert.deepEqual(recommend(manifest([item("a")]),stock(["a"]),guide,{...options,visitSeed:""}),[]);
+});
+test("owner Available/Sold workflow uses the fresh published manifest itself",()=>{
+ const {publishedStockSnapshot}=require("../scripts/commerce/internal-ads.cjs");
+ const fresh=manifest([item("regular"),item("sold",{sold:true}),item("invalid",{sold:undefined}),item("premium",{curated:true})]);
+ assert.deepEqual(eligibleProducts(fresh,publishedStockSnapshot(fresh,NOW),options).map(p=>p.id),["regular"]);
+ const next=manifest(fresh.items.map(p=>p.id==="regular"?{...p,sold:true}:p));
+ assert.deepEqual(eligibleProducts(next,publishedStockSnapshot(next,NOW),options),[]);
+ assert.deepEqual(eligibleProducts(next,publishedStockSnapshot(fresh,NOW),options),[]);
 });

@@ -1,7 +1,7 @@
 "use strict";
 
-// No I/O: callers must supply the public build manifest and a trusted, read-only,
-// reservation-aware snapshot. A static availability label is not that snapshot.
+// No I/O: callers must fetch/revalidate the authoritative public build manifest.
+// Owner stock states are Available and Sold; there is no reservation service.
 const ID = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const COVER = /^(?:[\w][\w.-]*)\.(?:jpg|jpeg|png|webp|avif)$/i;
 const PRICE = /^(?:€\s*[1-9]\d*(?:[.,]\d{1,2})?|[1-9]\d*(?:[.,]\d{1,2})?\s*€)$/;
@@ -13,7 +13,7 @@ const CATEGORIES = new Set([
 ]);
 
 function freshInventory(snapshot, now) {
-  if (snapshot?.reservationAware !== true || !Array.isArray(snapshot.records) ||
+  if (snapshot?.source !== "published-catalogue" || !Array.isArray(snapshot.records) ||
       !Number.isSafeInteger(snapshot.checkedAt) ||
       snapshot.checkedAt > now || now - snapshot.checkedAt > SNAPSHOT_MAX_AGE_MS) return null;
   const stock = new Map();
@@ -23,6 +23,15 @@ function freshInventory(snapshot, now) {
     stock.set(row.id, stock.has(row.id) ? null : row);
   }
   return stock;
+}
+
+function publishedStockSnapshot(manifest, checkedAt) {
+  // Call with the completed response's verified fetch/revalidation time, not
+  // a persisted manifest read back or a timestamp reset during rendering.
+  if (!Array.isArray(manifest?.items) || !Number.isSafeInteger(checkedAt)) return null;
+  return {source:"published-catalogue",checkedAt,records:manifest.items
+    .filter(x=>typeof x?.id==="string"&&ID.test(x.id))
+    .map(x=>({id:x.id,availability:x.sold===true?"sold":x.sold===false?"available":"unknown"}))};
 }
 
 function eligibleProducts(manifest, snapshot, {locale, now=Date.now()}={}) {
@@ -116,4 +125,4 @@ function recommend(manifest, snapshot, context={}, options={}) {
     .sort((a,b)=>b.score-a.score || a.draw-b.draw || a.product.id.localeCompare(b.product.id))
     .slice(0,limit).map(row=>row.product);
 }
-module.exports={eligibleProducts,categorize,contextScore,recommend,SNAPSHOT_MAX_AGE_MS};
+module.exports={eligibleProducts,categorize,contextScore,recommend,publishedStockSnapshot,SNAPSHOT_MAX_AGE_MS};

@@ -1,8 +1,8 @@
 "use strict";
 const {recommend}=require("./internal-ads.cjs");
 const I18N={
-  en:{store:"Browse the regular shop",label:"From the Cook & Collect shop",read:"Compare vintage cocotte lids",dismiss:"Close shop recommendation",demo:"Preview only — stock not confirmed"},
-  fr:{store:"Voir la boutique",label:"Dans la boutique Cook & Collect",read:"Comparer les couvercles de cocottes vintage",dismiss:"Fermer la recommandation boutique",demo:"Aperçu uniquement : stock non confirmé"}
+  en:{store:"Browse the regular shop",label:"From the Cook & Collect shop",read:"Compare vintage cocotte lids",dismiss:"Close shop recommendation",demo:"Preview only — catalogue snapshot"},
+  fr:{store:"Voir la boutique",label:"Dans la boutique Cook & Collect",read:"Comparer les couvercles de cocottes vintage",dismiss:"Fermer la recommandation boutique",demo:"Aperçu : catalogue à la date du test"}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function localized(locale) {

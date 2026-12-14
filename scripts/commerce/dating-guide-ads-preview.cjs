@@ -1,6 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
 const {placement,shopCTA,shop,localized}=require("./internal-ads-view.cjs");
+const {publishedStockSnapshot}=require("./internal-ads.cjs");
 const HOST="https://cookandcollect.eu";
 function one(html,pattern,replace) {
   const re=new RegExp(pattern.source,pattern.flags.includes("g")?pattern.flags:pattern.flags+"g");
@@ -51,9 +52,9 @@ if(require.main===module){
     throw Error("Usage: node script INPUT_DIR PUBLIC_MANIFEST /tmp/output sample|empty. Never use for site build.");
   const manifest=JSON.parse(fs.readFileSync(catalogPath,"utf8"));
   const now=Date.now();
-  // Visual fixture only. Do NOT report simulated status as real availability.
-  const snapshot=mode==="sample"?{checkedAt:now,reservationAware:true,records:manifest.items
-    .filter(p=>p.sold===false&&p.directSale===true&&!p.curated).map(p=>({id:p.id,availability:"available"}))}:null;
+  // The review file is not a fetch-at-visit adapter. Use the actual capture time
+  // of this local manifest and age out old review inputs rather than laundering them.
+  const snapshot=mode==="sample"?publishedStockSnapshot(manifest,Math.floor(fs.statSync(catalogPath).mtimeMs)):null;
   const seed=require("node:crypto").randomUUID();
   for(const locale of ["en","fr"]){
     const file=path.join(locale,"guides","le-creuset-dating-guide.html");

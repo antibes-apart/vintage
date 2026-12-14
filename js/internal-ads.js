@@ -6,13 +6,23 @@
    const desktop=width>=1320&&viewportHeight>=560;
    return {mobile:mobile&&tallEnough&&progress>=.25&&progress<.96&&!inlineVisible&&!interactiveFocus,desktop:desktop&&tallEnough};
  }
- if(typeof module==="object"&&module.exports){module.exports={shouldShow};return;}
+ const DISMISS_KEY="cc-cro:dating-guide:floating-dismissed:v1";
+ function dismissal(getStorage){
+   let dismissed=false;
+   try{dismissed=getStorage()?.getItem(DISMISS_KEY)==="1";}catch{}
+   return {get value(){return dismissed;},dismiss(){
+     dismissed=true;
+     try{getStorage()?.setItem(DISMISS_KEY,"1");}catch{}
+   }};
+ }
+ if(typeof module==="object"&&module.exports){module.exports={shouldShow,dismissal};return;}
  const main=document.querySelector(".cc-cro-main");
  const article=main?.querySelector(":scope > .guide");
  const mobile=main?.querySelector('[data-cc-cro-slot="mobile"]');
  const desktop=main?.querySelector('[data-cc-cro-slot="desktop"]');
  if(!article||(!mobile&&!desktop))return;
- let dismissed=false,scheduled=false;
+ const dismissState=dismissal(()=>window.sessionStorage);
+ let scheduled=false;
  const visible=element=>{
    const box=element.getBoundingClientRect();
    return box.bottom>0&&box.top<window.innerHeight;
@@ -34,13 +44,13 @@
      (focusBox.bottom>window.innerHeight-180 && focusBox.top<window.innerHeight && focusBox.left<window.innerWidth-74)
    ));
    const state=shouldShow({progress:-box.top/span,inlineVisible:[...main.querySelectorAll(".cc-cro-inline")].some(visible),interactiveFocus,tallEnough:box.height>window.innerHeight*1.5,width:window.innerWidth,viewportHeight:window.innerHeight});
-   const rail=!!desktop&&state.desktop&&!dismissed;
+   const rail=!!desktop&&state.desktop&&!dismissState.value;
    main.toggleAttribute("data-cc-cro-rail",rail);
    if(desktop){if(!rail)focusFallback([desktop]);desktop.hidden=!rail;}
-   if(mobile){const show=state.mobile&&!dismissed;if(!show)focusFallback([mobile]);mobile.hidden=!show;}
+   if(mobile){const show=state.mobile&&!dismissState.value;if(!show)focusFallback([mobile]);mobile.hidden=!show;}
  };
  const queue=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
- function dismiss(){dismissed=true;focusFallback([mobile,desktop]);update();}
+ function dismiss(){dismissState.dismiss();focusFallback([mobile,desktop]);update();}
  for(const panel of [mobile,desktop]) {
    panel?.querySelector("[data-cc-cro-dismiss]")?.addEventListener("click",dismiss);
    panel?.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();dismiss();}});

@@ -1,0 +1,30 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {createPreviewEvents}=require("../scripts/commerce/internal-ads-events.cjs");
+const common={placement:"mobile",locale:"fr",pageFamily:"dating-guide",productId:"regular-cocotte"};
+test("viewability and deduplication are separate from ad clicks and dismissals",()=>{
+ const events=[],record=createPreviewEvents(e=>events.push(e));
+ assert.equal(record({...common,kind:"impression",visibleRatio:.5,visibleMs:999}),false);
+ assert.equal(record({...common,kind:"impression",visibleRatio:.49,visibleMs:3000}),false);
+ assert.equal(record({...common,kind:"impression",visibleRatio:.5,visibleMs:1000,email:"discard-me@example.invalid"}),true);
+ assert.equal(record({...common,kind:"impression",visibleRatio:.7,visibleMs:3000}),false);
+ assert.equal(record({...common,kind:"click"}),true);
+ assert.equal(record({...common,kind:"dismissal"}),true);
+ assert.deepEqual(events.map(e=>e.kind),["impression","click","dismissal"]);
+ assert.ok(events.every(e=>!Object.hasOwn(e,"email")&&!Object.hasOwn(e,"visibleMs")));
+ assert.ok(!Object.hasOwn(events[2],"productId"));
+});
+test("only attributed visits and confirmed form success count; no implied sale",()=>{
+ const record=createPreviewEvents();
+ assert.equal(record({...common,kind:"product_visit"}),false);
+ assert.equal(record({...common,kind:"click"}),true);
+ assert.equal(record({...common,kind:"product_visit",productId:"different-item"}),false);
+ assert.equal(record({...common,kind:"offer",confirmed:true}),false);
+ assert.equal(record({...common,kind:"product_visit"}),true);
+ assert.equal(record({...common,kind:"enquiry",confirmed:false}),false);
+ assert.equal(record({...common,kind:"enquiry",confirmed:true}),true);
+ assert.equal(record({...common,kind:"enquiry",confirmed:true}),false);
+ assert.equal(record({...common,kind:"offer",confirmed:true}),true);
+ assert.equal(record({...common,kind:"sale",confirmed:true}),false);
+});

@@ -7,7 +7,7 @@ const now=Date.UTC(2026,11,14,9,40);
 const product=(id,change={})=>({id,title:"Le Creuset cocotte & reserved markup <img>",category:"Cocottes",price:"100€",
  sold:false,directSale:true,cover:`items/${id}/cover.jpg`,images:[`items/${id}/cover.jpg`],...change});
 const manifest={items:[product("regular"),product("curated",{curated:true}),product("excluded-list"),product("reserved"),product("sold",{sold:true})],selection:[{id:"excluded-list"}]};
-const snapshot={reservationAware:true,checkedAt:now,records:manifest.items.map(({id})=>({id,availability:id==="reserved"?"reserved":"available"}))};
+const snapshot={source:"published-catalogue",checkedAt:now,records:manifest.items.map(({id})=>({id,availability:id==="reserved"?"reserved":"available"}))};
 function fixture(locale){
  const curated=locale==="fr"?"curated-selection.html":"curatedselection";
  return `<!doctype html><html lang="${locale}"><head>
@@ -64,4 +64,32 @@ test("desktop rail appears only when there is space; tablet stays inline-only",(
  assert.deepEqual(shouldShow({...state,width:768}),{mobile:false,desktop:false});
  assert.deepEqual(shouldShow({...state,width:1319}),{mobile:false,desktop:false});
  assert.deepEqual(shouldShow({...state,width:1320}),{mobile:false,desktop:true});
+});
+
+test("dismissal persists on same-tab reload and locale switch, not in fresh storage",()=>{
+ const {dismissal}=require("../js/internal-ads.js");
+ const makeStorage=()=>{const map=new Map();return {getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)}};
+ const storage=makeStorage(), en=dismissal(()=>storage);
+ assert.equal(en.value,false);
+ en.dismiss();
+ assert.equal(en.value,true);
+ assert.equal(dismissal(()=>storage).value,true);
+ assert.equal(dismissal(()=>makeStorage()).value,false);
+});
+test("blocked or failing session storage does not prevent in-page dismissal",()=>{
+ const {dismissal}=require("../js/internal-ads.js");
+ for(const getter of [()=>{throw Error("blocked");},()=>({getItem:()=>null,setItem:()=>{throw Error("quota");}})]){
+  const state=dismissal(getter);assert.equal(state.value,false);
+  assert.doesNotThrow(()=>state.dismiss());assert.equal(state.value,true);
+ }
+});
+test("ad and duplicate status flags are fail-closed in all four placements",()=>{
+ for(const locale of ["fr","en"]){
+  const out=renderPreview(fixture(locale),{...base,locale,snapshot:{...snapshot,records:[
+   ...snapshot.records,{id:"regular",availability:"available"}
+  ]}});
+  assert.doesNotMatch(out,/data-cc-cro-slot|\/collection\/(?:curated|sold|reserved|excluded-list)\.html/);
+  const updated=renderPreview(fixture(locale),{...base,locale,manifest:{...manifest,items:manifest.items.map(p=>p.id==="regular"?{...p,sold:true}:p)}});
+  assert.doesNotMatch(updated,/data-cc-cro-slot/);
+ }
 });
