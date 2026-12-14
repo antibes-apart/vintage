@@ -7,20 +7,21 @@
    return {mobile:mobile&&tallEnough&&progress>=.25&&progress<.96&&!inlineVisible&&!interactiveFocus,desktop:desktop&&tallEnough};
  }
  const DISMISS_KEY="cc-cro:dating-guide:floating-dismissed:v1";
- function dismissal(getStorage){
+ function dismissal(getStorage,key=DISMISS_KEY){
    let dismissed=false;
-   try{dismissed=getStorage()?.getItem(DISMISS_KEY)==="1";}catch{}
+   try{dismissed=getStorage()?.getItem(key)==="1";}catch{}
    return {get value(){return dismissed;},dismiss(){
      dismissed=true;
-     try{getStorage()?.setItem(DISMISS_KEY,"1");}catch{}
+     try{getStorage()?.setItem(key,"1");}catch{}
    }};
  }
  if(typeof module==="object"&&module.exports){module.exports={shouldShow,dismissal};return;}
- const main=document.querySelector(".cc-cro-main");
- const article=main?.querySelector(":scope > .guide");
+ const main=document.querySelector(".cc-cro-main,[data-cc-cro-shape-page]");
+ const shapePage=!!main?.dataset.ccCroShapePage;
+ const article=shapePage?main:main?.querySelector(":scope > .guide");
  const panels=()=>["mobile","desktop"].map(k=>main?.querySelector(`[data-cc-cro-slot="${k}"]`));
- if(!article||(!main.dataset.ccCroPilot&&!panels().some(Boolean)))return;
- const dismissState=dismissal(()=>window.sessionStorage);
+ if(!article||(!shapePage&&!main.dataset.ccCroPilot&&!panels().some(Boolean)))return;
+ const dismissState=dismissal(()=>window.sessionStorage,shapePage?"cc-cro:archive-shape:floating-dismissed:v1":DISMISS_KEY);
  let scheduled=false;
  const visible=element=>{
    const box=element.getBoundingClientRect();

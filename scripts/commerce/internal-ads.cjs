@@ -7,6 +7,7 @@ const COVER = /^(?:[\w][\w.-]*)\.(?:jpg|jpeg|png|webp|avif)$/i;
 const PRICE = /^(?:€\s*[1-9]\d*(?:[.,]\d{1,2})?|[1-9]\d*(?:[.,]\d{1,2})?\s*€)$/;
 const DAY = 86_400_000;
 const SNAPSHOT_MAX_AGE_MS = 5 * 60_000;
+const SHAPES = new Set(["round","oval","rectangular"]);
 const CATEGORIES = new Set([
   "Cocottes","Skillets & Pans","Saucepans & Casseroles","Baking & Serving Dishes",
   "Terrines","Grill Pans","Fondues","Tea Light Holders","Copper","Spare Parts","Ice Buckets"
@@ -67,7 +68,7 @@ function eligibleProducts(manifest, snapshot, {locale, now=Date.now()}={}) {
     output.push({
       id, title, titleLanguage: frTitle ? "fr" : (item.language === "fr" ? "fr" : "en"),
       price: item.price.trim(), href: `/${locale}/collection/${id}.html`, image: `/${cover}`,
-      ...categorize(item), addedAt: Number.isSafeInteger(status.addedAt) && status.addedAt >= 0 &&
+      ...categorize(item), ...(SHAPES.has(item.catalogShape)?{shape:item.catalogShape}:{}), addedAt: Number.isSafeInteger(status.addedAt) && status.addedAt >= 0 &&
         status.addedAt <= snapshot.checkedAt ? status.addedAt : null
     });
   }
@@ -97,15 +98,17 @@ function categorize(item) {
 
 function contextScore(product, context={}) {
   if (!context || typeof context !== "object") return 0;
+  const shape = SHAPES.has(context.shape) ? context.shape : null;
   const maker = typeof context.maker === "string" && ID.test(context.maker) ? context.maker : null;
   const category = CATEGORIES.has(context.category) ? context.category : null;
   const model = typeof context.model === "string" && ID.test(context.model) ? context.model : null;
   if ((context.maker != null && !maker) || (context.category != null && !category) ||
-      (context.model != null && !model) || (!maker && !category) ||
+      (context.model != null && !model) || (context.shape != null && !shape) || (!maker && !category && !shape) ||
+      (shape && product.shape !== shape) ||
       (maker && product.maker !== maker) || (category && product.category !== category) ||
       (context.strictModel === true && (!model || product.model !== model)) ||
       (context.excludeId === product.id || (Array.isArray(context.excludeIds)&&context.excludeIds.includes(product.id)))) return 0;
-  return (maker ? 4 : 0) + (category ? 2 : 0) + (model && product.model === model ? 8 : 0);
+  return (shape ? 2 : 0) + (maker ? 4 : 0) + (category ? 2 : 0) + (model && product.model === model ? 8 : 0);
 }
 
 // A small deterministic uniform value keyed by ephemeral visit seed and product.

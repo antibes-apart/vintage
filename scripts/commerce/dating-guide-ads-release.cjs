@@ -3,6 +3,7 @@ const fs=require("node:fs"),path=require("node:path");
 const {eligibleProducts,publishedStockSnapshot}=require("./internal-ads.cjs");
 const {shopCTA,shop,localized}=require("./internal-ads-view.cjs");
 
+const shapeEvidence=require("./shape-stock-evidence.json");
 const FILENAME="le-creuset-dating-guide.html";
 function once(html,re,fn) {
   if([...html.matchAll(new RegExp(re.source,"g"))].length!==1)throw Error("Dating pilot boundary changed: "+re);
@@ -34,12 +35,15 @@ function compactCatalogue(manifest){
   const byId=new Map((Array.isArray(manifest?.items)?manifest.items:[]).map(x=>[x?.id,x]));
   return {version:1,items:regular.map(p=>{
     const raw=byId.get(p.id);
+    const reviewed=Object.hasOwn(shapeEvidence,p.id)?shapeEvidence[p.id]:null;
+    const shape=reviewed && typeof raw.description==="string" && raw.description.includes(reviewed.evidence)
+      ? reviewed.shape : null;
     // Never ship listing descriptions, sold or curated rows in this small projection.
     return {id:p.id,title:raw.title,
       ...(raw.language==="fr"?{language:"fr"}:{}),
       ...(typeof raw.fr?.title==="string"?{fr:{title:raw.fr.title}}:{}),
       ...(p.maker?{catalogBrand:p.maker}:{}),...(p.model?{catalogModel:p.model}:{}),
-      category:p.category,price:p.price,cover:raw.cover,images:[raw.cover],sold:false,directSale:true};
+      ...(shape?{catalogShape:shape}:{}),category:p.category,price:p.price,cover:raw.cover,images:[raw.cover],sold:false,directSale:true};
   }),selection:[]};
 }
 function writeAssets(root){
