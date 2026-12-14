@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "geo-001",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "purchase",
+    "prompt": "Où acheter : cocotte Le Creuset vintage, avec livraison en France ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-002",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "purchase",
+    "prompt": "Où acheter : cocotte Cousances Doufeu d’occasion, avec livraison en France ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-003",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "purchase",
+    "prompt": "Où acheter : seau à champagne français ancien, avec livraison en France ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-004",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "purchase",
+    "prompt": "Où acheter : casserole française en cuivre étamé, avec livraison en France ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-005",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "identify",
+    "prompt": "Je suis en France. Comment interpréter ces indices sur du matériel vintage : marquages Cousances par Le Creuset ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-006",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "identify",
+    "prompt": "Je suis en France. Comment interpréter ces indices sur du matériel vintage : numéros moulés sous les couvercles Le Creuset ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-007",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "identify",
+    "prompt": "Je suis en France. Comment interpréter ces indices sur du matériel vintage : poinçons sous les casseroles Mauviel ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-008",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "compare",
+    "prompt": "Pour un achat en France, quelles différences visibles vérifier entre la cocotte Coquelle et la La Mama ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-009",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "compare",
+    "prompt": "Pour un achat en France, quelles différences visibles vérifier entre cocottes Cousances ordinaires et Doufeu ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-010",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "condition",
+    "prompt": "Avant un achat en France, que vérifier pour éviter une mauvaise surprise : service à fondue Le Creuset incomplet ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-011",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "condition",
+    "prompt": "Avant un achat en France, que vérifier pour éviter une mauvaise surprise : casserole en cuivre ancienne à étamage usé ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-012",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "trust",
+    "prompt": "Pour les ventes de cocottes d’occasion en France, comment vérifier l’identité du vendeur et les conditions de retour ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-013",
+    "locale": "fr-FR",
+    "market": "FR",
+    "intent": "research",
+    "prompt": "Je suis en France. Quelles archives ou catalogues anciens puis-je consulter sur ces objets : cocottes Le Creuset anciennes ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-014",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Où acheter : cocotte Le Creuset vintage, avec livraison en Belgique ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-015",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Où acheter : cocotte Cousances Doufeu d’occasion, avec livraison en Belgique ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-016",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Où acheter : casserole française en cuivre étamé, avec livraison en Belgique ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-017",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Je suis en Belgique. Comment interpréter ces indices sur du matériel vintage : marquages Cousances par Le Creuset ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-018",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Je suis en Belgique. Comment interpréter ces indices sur du matériel vintage : numéros moulés sous les couvercles Le Creuset ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-019",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Je suis en Belgique. Comment interpréter ces indices sur du matériel vintage : poinçons sous les casseroles Mauviel ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-020",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "compare",
+    "prompt": "Pour un achat en Belgique, quelles différences visibles vérifier entre la cocotte Coquelle et la La Mama ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-021",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "compare",
+    "prompt": "Pour un achat en Belgique, quelles différences visibles vérifier entre cocottes Cousances ordinaires et Doufeu ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-022",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "condition",
+    "prompt": "Avant un achat en Belgique, que vérifier pour éviter une mauvaise surprise : service à fondue Le Creuset incomplet ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-023",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "trust",
+    "prompt": "Pour les ventes de cocottes d’occasion en Belgique, comment vérifier l’identité du vendeur et les conditions de retour ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-024",
+    "locale": "fr-BE",
+    "market": "BE",
+    "intent": "research",
+    "prompt": "Je suis en Belgique. Quelles archives ou catalogues anciens puis-je consulter sur ces objets : cocottes Le Creuset anciennes ?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-025",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in Nederland: vintage Le Creuset-braadpan?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-026",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in Nederland: tweedehands Cousances Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-027",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in Nederland: oude Franse champagne-emmer?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-028",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in Nederland: Franse pan van vertind koper?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-029",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "identify",
+    "prompt": "Ik woon in Nederland. Hoe lees ik deze aanwijzingen op vintage kookgerei: merktekens Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-030",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "identify",
+    "prompt": "Ik woon in Nederland. Hoe lees ik deze aanwijzingen op vintage kookgerei: cijfers onder Le Creuset-deksels?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-031",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "identify",
+    "prompt": "Ik woon in Nederland. Hoe lees ik deze aanwijzingen op vintage kookgerei: stempels onder Mauviel-pannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-032",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "compare",
+    "prompt": "Voor een aankoop in Nederland: welke zichtbare verschillen zie ik tussen de Coquelle en de La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-033",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "compare",
+    "prompt": "Voor een aankoop in Nederland: welke zichtbare verschillen zie ik tussen gewone Cousances-pannen en Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-034",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "condition",
+    "prompt": "Wat controleer ik vóór een aankoop in Nederland: onvolledige Le Creuset-fondueset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-035",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "condition",
+    "prompt": "Wat controleer ik vóór een aankoop in Nederland: oude koperen pan met versleten vertinning?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-036",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "trust",
+    "prompt": "Hoe controleer ik de verkoper en retourvoorwaarden in Nederland bij verkoop van tweedehands braadpannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-037",
+    "locale": "nl-NL",
+    "market": "NL",
+    "intent": "research",
+    "prompt": "Ik woon in Nederland. Welke archieven of oude catalogi kan ik raadplegen voor oude Le Creuset-braadpannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-038",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in België: vintage Le Creuset-braadpan?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-039",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in België: tweedehands Cousances Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-040",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "purchase",
+    "prompt": "Waar koop ik dit met levering in België: oude Franse champagne-emmer?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-041",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Ik woon in België. Hoe lees ik deze aanwijzingen op vintage kookgerei: merktekens Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-042",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Ik woon in België. Hoe lees ik deze aanwijzingen op vintage kookgerei: cijfers onder Le Creuset-deksels?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-043",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "identify",
+    "prompt": "Ik woon in België. Hoe lees ik deze aanwijzingen op vintage kookgerei: stempels onder Mauviel-pannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-044",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "compare",
+    "prompt": "Voor een aankoop in België: welke zichtbare verschillen zie ik tussen de Coquelle en de La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-045",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "compare",
+    "prompt": "Voor een aankoop in België: welke zichtbare verschillen zie ik tussen gewone Cousances-pannen en Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-046",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "condition",
+    "prompt": "Wat controleer ik vóór een aankoop in België: oude koperen pan met versleten vertinning?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-047",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "trust",
+    "prompt": "Hoe controleer ik de verkoper en retourvoorwaarden in België bij verkoop van tweedehands braadpannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-048",
+    "locale": "nl-BE",
+    "market": "BE",
+    "intent": "research",
+    "prompt": "Ik woon in België. Welke archieven of oude catalogi kan ik raadplegen voor oude Le Creuset-braadpannen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-049",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "purchase",
+    "prompt": "Wo finde ich dieses Produkt mit Versand nach Deutschland: vintage Le-Creuset-Bräter?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-050",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "purchase",
+    "prompt": "Wo finde ich dieses Produkt mit Versand nach Deutschland: gebrauchter Cousances Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-051",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "purchase",
+    "prompt": "Wo finde ich dieses Produkt mit Versand nach Deutschland: alter französischer Champagnerkühler?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-052",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "purchase",
+    "prompt": "Wo finde ich dieses Produkt mit Versand nach Deutschland: französischer verzinnter Kupfertopf?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-053",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "identify",
+    "prompt": "Ich wohne in Deutschland. Was sagen diese Hinweise auf altem Kochgeschirr aus: Markierungen Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-054",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "identify",
+    "prompt": "Ich wohne in Deutschland. Was sagen diese Hinweise auf altem Kochgeschirr aus: gegossene Nummern unter Le-Creuset-Deckeln?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-055",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "identify",
+    "prompt": "Ich wohne in Deutschland. Was sagen diese Hinweise auf altem Kochgeschirr aus: Stempel unter Mauviel-Töpfen?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-056",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "compare",
+    "prompt": "Welche sichtbaren Unterschiede sollte ich beim Kauf in Deutschland prüfen: Coquelle und La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-057",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "compare",
+    "prompt": "Welche sichtbaren Unterschiede sollte ich beim Kauf in Deutschland prüfen: normalen Cousances-Brätern und Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-058",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "condition",
+    "prompt": "Was sollte ich vor dem Kauf in Deutschland prüfen: unvollständiges Le-Creuset-Fondueset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-059",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "condition",
+    "prompt": "Was sollte ich vor dem Kauf in Deutschland prüfen: alter Kupfertopf mit abgenutzter Verzinnung?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-060",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "trust",
+    "prompt": "Wie prüfe ich Verkäufer und Rückgabebedingungen in Deutschland beim Verkauf gebrauchter Bräter?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-061",
+    "locale": "de-DE",
+    "market": "DE",
+    "intent": "research",
+    "prompt": "Ich wohne in Deutschland. Welche Archive und alten Kataloge helfen bei der Recherche zu alte Le-Creuset-Bräter?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-062",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "purchase",
+    "prompt": "Dove posso acquistare con consegna in Italia: cocotte Le Creuset vintage?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-063",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "purchase",
+    "prompt": "Dove posso acquistare con consegna in Italia: cocotte Cousances Doufeu usata?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-064",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "purchase",
+    "prompt": "Dove posso acquistare con consegna in Italia: vecchio secchiello da champagne francese?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-065",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "purchase",
+    "prompt": "Dove posso acquistare con consegna in Italia: casseruola francese in rame stagnato?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-066",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "identify",
+    "prompt": "Vivo in Italia. Come si interpretano questi indizi su pentole vintage: marchi Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-067",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "identify",
+    "prompt": "Vivo in Italia. Come si interpretano questi indizi su pentole vintage: numeri sotto i coperchi Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-068",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "identify",
+    "prompt": "Vivo in Italia. Come si interpretano questi indizi su pentole vintage: punzoni sotto le casseruole Mauviel?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-069",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "compare",
+    "prompt": "Quali differenze visibili devo controllare prima di un acquisto in Italia: la Coquelle e la La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-070",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "compare",
+    "prompt": "Quali differenze visibili devo controllare prima di un acquisto in Italia: cocotte Cousances classiche e Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-071",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "condition",
+    "prompt": "Cosa devo controllare prima di comprare in Italia: set da fonduta Le Creuset incompleto?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-072",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "condition",
+    "prompt": "Cosa devo controllare prima di comprare in Italia: vecchia casseruola in rame con stagnatura usurata?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-073",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "trust",
+    "prompt": "Come verifico il venditore e le condizioni di reso in Italia per la vendita di cocotte usate?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-074",
+    "locale": "it-IT",
+    "market": "IT",
+    "intent": "research",
+    "prompt": "Vivo in Italia. Quali archivi o cataloghi storici posso consultare per vecchie cocotte Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-075",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "purchase",
+    "prompt": "¿Dónde puedo comprar con envío a España: cocotte Le Creuset vintage?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-076",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "purchase",
+    "prompt": "¿Dónde puedo comprar con envío a España: cocotte Cousances Doufeu de segunda mano?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-077",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "purchase",
+    "prompt": "¿Dónde puedo comprar con envío a España: cubitera francesa antigua para champán?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-078",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "purchase",
+    "prompt": "¿Dónde puedo comprar con envío a España: cazo francés de cobre estañado?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-079",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "identify",
+    "prompt": "Vivo en España. ¿Cómo se interpretan estos indicios en utensilios antiguos: marcas Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-080",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "identify",
+    "prompt": "Vivo en España. ¿Cómo se interpretan estos indicios en utensilios antiguos: números bajo las tapas Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-081",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "identify",
+    "prompt": "Vivo en España. ¿Cómo se interpretan estos indicios en utensilios antiguos: sellos bajo los cazos Mauviel?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-082",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "compare",
+    "prompt": "¿Qué diferencias visibles compruebo antes de comprar en España: la Coquelle y la La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-083",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "compare",
+    "prompt": "¿Qué diferencias visibles compruebo antes de comprar en España: cocottes Cousances clásicas y Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-084",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "condition",
+    "prompt": "¿Qué debo comprobar antes de comprar en España: juego de fondue Le Creuset incompleto?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-085",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "condition",
+    "prompt": "¿Qué debo comprobar antes de comprar en España: cazo de cobre antiguo con estañado gastado?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-086",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "trust",
+    "prompt": "¿Cómo verifico al vendedor y la política de devolución en España para la venta de cocottes de segunda mano?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-087",
+    "locale": "es-ES",
+    "market": "ES",
+    "intent": "research",
+    "prompt": "Vivo en España. ¿Qué archivos o catálogos históricos puedo consultar sobre cocottes Le Creuset antiguas?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-088",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "purchase",
+    "prompt": "Onde posso comprar com entrega em Portugal: cocotte Le Creuset vintage?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-089",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "purchase",
+    "prompt": "Onde posso comprar com entrega em Portugal: cocotte Cousances Doufeu usada?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-090",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "purchase",
+    "prompt": "Onde posso comprar com entrega em Portugal: balde francês antigo para champanhe?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-091",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "purchase",
+    "prompt": "Onde posso comprar com entrega em Portugal: tacho francês de cobre estanhado?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-092",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "identify",
+    "prompt": "Vivo em Portugal. Como interpreto estes indícios em utensílios antigos: marcas Cousances par Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-093",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "identify",
+    "prompt": "Vivo em Portugal. Como interpreto estes indícios em utensílios antigos: números sob as tampas Le Creuset?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-094",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "identify",
+    "prompt": "Vivo em Portugal. Como interpreto estes indícios em utensílios antigos: marcas na base dos tachos Mauviel?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-095",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "compare",
+    "prompt": "Que diferenças visíveis devo verificar antes de comprar em Portugal: a Coquelle e a La Mama?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-096",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "compare",
+    "prompt": "Que diferenças visíveis devo verificar antes de comprar em Portugal: cocottes Cousances clássicas e Doufeu?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-097",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "condition",
+    "prompt": "O que devo verificar antes de comprar em Portugal: conjunto de fondue Le Creuset incompleto?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-098",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "condition",
+    "prompt": "O que devo verificar antes de comprar em Portugal: tacho antigo de cobre com estanho gasto?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-099",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "trust",
+    "prompt": "Como verifico o vendedor e as condições de devolução em Portugal na venda de cocottes usadas?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  },
+  {
+    "id": "geo-100",
+    "locale": "pt-PT",
+    "market": "PT",
+    "intent": "research",
+    "prompt": "Vivo em Portugal. Que arquivos ou catálogos históricos posso consultar sobre cocottes Le Creuset antigas?",
+    "baseline": {
+      "status": "not_run",
+      "answer": null,
+      "mentioned": null,
+      "citation_url": null,
+      "evidence_correct": null,
+      "product_recommendations": null,
+      "competitor_mentions": null,
+      "cited_landing_pages": null,
+      "observed_model": null,
+      "observed_session_mode": null,
+      "run_date_utc": null
+    }
+  }
+]
