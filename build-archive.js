@@ -535,6 +535,10 @@ function shapePage(group, lang, ctx) {
   const enUrl = `${SITE_URL}/en/archive/${group.route}`;
   const frUrl = `${SITE_URL}/fr/archive/${group.route}`;
   const canonical = fr ? frUrl : enUrl;
+  const shop = process.env.CC_CRO_DATING_GUIDE !== '0' && fs.existsSync(path.join(__dirname, 'js', 'cc-cro-dating-pilot.js'));
+  const owner = `/${code}/archive/${group.route}`;
+  const shopHeading = fr ? 'Pièces disponibles en boutique' : 'Available from our shop';
+  const shopAssets = shop ? '<link rel="stylesheet" href="/css/internal-ads.css"><script defer src="/js/cc-cro-dating-pilot.js"></script>\n</head>' : '</head>';
   const parts = chrome(lang, s, `../../en/archive/${group.route}`, `../../fr/archive/${group.route}`);
   const data = {'@context':'https://schema.org','@type':'CollectionPage', name:title, description,
     url:canonical, inLanguage:code, mainEntity:{'@type':'ItemList', itemListElement:group.objects.map((o,i)=>({
@@ -543,10 +547,10 @@ function shapePage(group, lang, ctx) {
   return `<!DOCTYPE html>
 <html lang="${code}">
 ${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, frUrl,
-    image:photoUrl(ctx.imageBase, group.objects[0].photos[0].small?.key ?? group.objects[0].photos[0].key), data:[data]})}
+    image:photoUrl(ctx.imageBase, group.objects[0].photos[0].small?.key ?? group.objects[0].photos[0].key), data:[data]}).replace('</head>', shopAssets)}
 <body data-page="archive-hub">
   ${parts.nav}
-  <main class="archive-page" data-shape-collection="${group.shape}">
+  <main class="archive-page" data-shape-collection="${group.shape}"${shop?` data-cc-cro-shape-page="${code}" data-cc-cro-owner="${esc(owner)}" data-cc-cro-heading="${esc(shopHeading)}"`:''}>
     <nav class="breadcrumbs" aria-label="${fr ? 'Fil d’Ariane' : 'Breadcrumb'}"><ol>
       <li><a href="../index.html">${s.navCollection}</a></li>
       <li><a href="./">${s.archiveBreadcrumb}</a></li>
@@ -554,7 +558,8 @@ ${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, 
     </ol></nav>
     <h1 class="page-title">${esc(title)}</h1>
     <p class="archive-hub-intro">${esc(description)}</p>
-    <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
+    <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html"${shop?' data-cc-cro-fallback':''}>${s.archiveHubBannerLink}</a></p>
+    ${shop?'<template data-cc-cro-mount="shape-shop"></template>':''}
     <section class="archive-section">
       <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
       <p>${esc(compare)}</p>
@@ -564,6 +569,7 @@ ${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, 
       <div class="items-grid archive-grid">${g.objects.map(o=>archiveCard(o,code,ctx.imageBase,`${o.slug}.html`)).join('')}</div>
     </section>`).join('')}
     ${shapeNavigation(ctx.shapes, code, group.shape)}
+    ${shop?'<template data-cc-cro-mount="mobile"></template>':''}
   </main>
   ${parts.contact}
   ${parts.footer}

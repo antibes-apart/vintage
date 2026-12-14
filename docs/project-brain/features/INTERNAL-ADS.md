@@ -99,3 +99,6 @@ Rollback for this cohort: rerun the normal build with `CC_CRO_SHARED_ROLLOUT=0`;
 ### Full CI checkpoint
 
 Run 49278304188 built the preview, but two existing guide checks failed: the English fondue fallback lost its specific Le Creuset collection destination, and the French Cousances 24 script guard treated the new catalogue runtime as tracking. The corrected candidate restores the specific fallback and permits only the exact first-party deferred catalogue script on the two opted-in guides, while still rejecting any additional script or tracking. Repeat full `test` and `build-preview` on the corrected head. No merge or production rollout authorized by this checkpoint.
+
+### Shape family candidate (round / oval / rectangular)
+The existing regular-shop renderer, current-inventory refresh, and dismissible mobile banner are reused on six FR/EN archive landing pages. A narrowly reviewed catalogue description fragment supports the vessel shape; without that evidence or fresh normal stock, no placement is rendered. The dated snapshot supported seven oval and two round listings; no confirmed rectangular matches. Shop links are distinct from the archive specimens and preserve the original canonical, localization and sitemap setup. No new URLs, analytics, inventory or price changes. Release requires exact PR CI and live verification.
