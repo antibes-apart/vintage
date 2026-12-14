@@ -134,7 +134,12 @@ function build(root,opts={}){
    const alts=publish&&r.cluster?newRows.filter(y=>y.cluster===r.cluster):[];
    const guide=x.registry.verified("/fr/guides/vintage-le-creuset.html")?readLocal(root,"/fr/guides/vintage-le-creuset.html"):null;
    const nav=guide?.match(/<body\b[^>]*>\s*(<nav>[\s\S]*?<\/nav>)/i)?.[1]?.replace(/href="index\.html"/g,'href="/fr/guides/"').replace(/<li class="lang-switch">[\s\S]*?<\/li>/i,"");
-   return standalone(r,alts,{index:publish,nativeNav:{fr:nav},related:publish&&r.evidenceIds?related[r.route]:[]});
+   const promo=!publish?opts.commercePreview:null;
+   const hint=promo&&Object.hasOwn(promo.profilesByIntent??{},r.intentId)?promo.profilesByIntent[r.intentId]:null;
+   const commercePreview=hint?{family:hint.family,model:hint.model,
+    approvedRoutes:new Set([r.route]),manifest:promo.manifest,snapshot:promo.snapshot,now:promo.now,
+    visitSeed:"pseo:"+r.route}:null;
+   return standalone(r,alts,{index:publish,nativeNav:{fr:nav},related:publish&&r.evidenceIds?related[r.route]:[],commercePreview});
   }}};
  const generated=engine.build({version:"CC-PSEO/1",mode:"private-preview-input",specimens:[]},config);
  const artifacts=new Map(generated.files.map(f=>["/"+f.path.replace(/^pages\//,""),f.html]));
