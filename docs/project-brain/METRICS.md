@@ -1,0 +1,2 @@
+# Verified metrics
+Historical Search Console Web snapshot (13 Nov–10 Dec 2026): 165 clicks, about 6,130 impressions, CTR 2.7%, average position 13.3. Sitewide, not attributed to CC-CRO-01. Source: [SEO roadmap and verification notes](../seo/C-SEO-AUDIT.md). No baseline ad impressions, attributed clicks, enquiries, offers or sales presently verified. When instrumentation is approved, keep viewable impressions, clicks, product visits and confirmed form success separate. Dismissals are not conversions, and enquiry/offer submission is not a sale.

@@ -11,3 +11,7 @@ node_modules/
 playwright-report/
 test-results/
 .DS_Store
+
+# Generated Dating Guide pilot assets
+/internal-ads-catalogue.json
+/js/cc-cro-dating-pilot.js

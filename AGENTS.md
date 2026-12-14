@@ -2,6 +2,8 @@
 
 Guidance for AI agents (and humans) working in this repository.
 
+> Start each session at [Project Brain](docs/project-brain/README.md): read current state, decisions and the relevant feature plan. Reconcile with the actual branch and live site before recording progress.
+>
 > Current work status and open tasks: **`IMPLEMENTATION_PLAN.md`** — check it
 > first and keep it updated (see "Conventions and gotchas" below).
 

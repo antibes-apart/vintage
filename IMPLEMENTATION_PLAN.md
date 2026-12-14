@@ -1,5 +1,7 @@
 # Implementation plan — SEO and conversion
 
+**Project entry point:** [Project Brain](docs/project-brain/README.md). CC-CRO-01 execution and statuses live in [INTERNAL-ADS.md](docs/project-brain/features/INTERNAL-ADS.md); do not mirror them here.
+
 **Current numbered execution queue:** [C-SEO-AUDIT permanent roadmap](docs/seo/C-SEO-AUDIT.md). Use its statuses and acceptance tests without rerunning the audit.
 
 ## Post-audit: existing URL improvements

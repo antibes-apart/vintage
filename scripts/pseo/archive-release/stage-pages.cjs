@@ -2,7 +2,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const { stageSpecimens }=require("./stage-specimens.cjs");
 const policy=require("./release-policy.json"), {catalog}=require("./release-input.cjs");
-const topFile=/^(?:[a-zA-Z0-9-]+\.html|CNAME|robots\.txt|sitemap(?:-archive)?\.xml|manifest\.json|legacy-redirects\.json|[a-zA-Z0-9-]+\.(?:png|ico|svg))$/;
+const topFile=/^(?:[a-zA-Z0-9-]+\.html|CNAME|robots\.txt|sitemap(?:-archive)?\.xml|manifest\.json|internal-ads-catalogue\.json|legacy-redirects\.json|[a-zA-Z0-9-]+\.(?:png|ico|svg))$/;
 const basedirs={css:/\.css$/i,fonts:/\.(?:woff2?|ttf|otf)$/i,img:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg|ico)$/i,js:/\.js$/i,items:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i,selection:/\.(?:png|jpe?g|bmp|gif|webp|avif|svg)$/i};
 const locale=/^(?:en|fr|nl|de|it|es|pt)$/;
 function stage(source,destination,settings=policy){
