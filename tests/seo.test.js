@@ -164,6 +164,13 @@ test('shop collection pages list only available pieces and link to existing page
   }
 });
 
+function assertOnlySharedCatalogueScript(html) {
+  const script = '<script defer src="/js/cc-cro-dating-pilot.js"></script>';
+  assert.ok(html.includes(script), 'catalogue script present');
+  assert.doesNotMatch(html.replace(script, ''), /<script\b/i, 'no additional scripts');
+  assert.doesNotMatch(html, /track\.js|\/events/);
+}
+
 test('guide product sections show only matching available pieces, or a fallback link', () => {
   const documentedSizeGuides = new Map(require('../scripts/pseo/size-guides-fr.cjs').prepare(root).map(row => [row.route, row.c.shopPath]));
   const available = new Map(items.filter(i => !i.sold).map(i => [i.id, i]));
@@ -185,9 +192,8 @@ test('guide product sections show only matching available pieces, or a fallback 
       if ([require('../guide-size-pilot.json').route, require('../guide-fondue-pilot.json').route].includes(`${code}/guides/${file}`)) {
         if (html.includes('data-cc-cro-shared=')) {
           assert.equal(code + '/guides/' + file, require('../guide-fondue-pilot.json').route);
-          assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/cc-cro-dating-pilot.js']);
-          assert.doesNotMatch(html, /track\.js|\/events/);
-          assert.match(section[0], /href="\/" data-cc-cro-fallback/);
+          assertOnlySharedCatalogueScript(html);
+          assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html" data-cc-cro-fallback/);
         } else {
           assert.doesNotMatch(html, /<script/, 'standalone editorial pilot does not add tracking');
           assert.match(section[0], /href="\.\.\/shop\/vintage-le-creuset\.html"/);
@@ -195,7 +201,12 @@ test('guide product sections show only matching available pieces, or a fallback 
       } else if (documentedSizeGuides.has(`${code}/guides/${file}`)) {
         assert.equal(ids.length, 0, 'documented photographs are not current offers');
         assert.ok(section[0].includes('href="' + documentedSizeGuides.get(`${code}/guides/${file}`) + '"'));
-        assert.doesNotMatch(html, /<script/, 'programmatic reference guide does not add tracking');
+        if (html.includes('data-cc-cro-shared=')) {
+          assert.equal(code + '/guides/' + file, 'fr/guides/cocotte-cousances-24-dimensions.html');
+          assertOnlySharedCatalogueScript(html);
+        } else {
+          assert.doesNotMatch(html, /<script/, 'programmatic reference guide does not add tracking');
+        }
       } else if (archiveReleaseByUrl.has(`${SITE}/${code}/guides/${file}`)) {
         assert.equal(ids.length, 0, 'archive guides do not imply stock');
         assert.match(section[0], new RegExp(`href="/${code}/"`), 'canonical collection fallback');

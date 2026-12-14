@@ -34,7 +34,11 @@ function releaseSharedShell(html,page,approvedRoutes){
     const title=old.match(/<h2\b[^>]*>[^<]*<\/h2>/)?.[0];
     const id=old.match(/aria-labelledby="([^"]+)"/)?.[1];
     if(!title||!id)throw Error("Legacy guide shop heading missing");
-    return `<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="${esc(id)}">${title}<p class="guide-shop-links"><a href="${shop(locale)}" data-cc-cro-fallback>${localized(locale).store}</a></p></section>`;
+    const makerCollection = "../shop/vintage-le-creuset.html";
+    const hasMakerCollection = locale === "en" && old.includes(`href="${makerCollection}"`);
+    const target = hasMakerCollection ? makerCollection : shop(locale);
+    const label = hasMakerCollection ? "Explore the Le Creuset collection" : localized(locale).store;
+    return `<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="${esc(id)}">${title}<p class="guide-shop-links"><a href="${esc(target)}" data-cc-cro-fallback>${esc(label)}</a></p></section>`;
    });
  }else{
    if(!/archive-(?:not-for-sale|hub-banner)/.test(result))throw Error("Missing archive-only label");
