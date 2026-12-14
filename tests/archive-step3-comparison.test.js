@@ -7,7 +7,7 @@ const targets=[
  ["cc-warmer-base-compare","reference-vintage-table-food-warmers.html",2,4],
  ["cc-cocotte-lid-compare","reference-archive-cocottes.html",3,3],
  ["cc-frying-pan-base-compare","index.html",5,7],
- ["cc-saucepan-marks-compare","index.html",3,4]
+ ["cc-saucepan-marks-compare","index.html",5,6]
 ];
 for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category routes",()=>{
  const other=l==="en"?"fr":"en";
@@ -25,6 +25,12 @@ for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category 
     "orange-frying-pan-with-a-single-pouring-lip-db7d5374aa",
     "orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de",
     "orange-round-ribbed-pan-twin-pouring-lips"
+   ])a.ok(piece.includes('href="'+specimen+'.html"'),specimen);
+  }
+  if(id==="cc-saucepan-marks-compare"){
+   for(const specimen of [
+    "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b",
+    "pale-saucepan-with-red-loop-ended-handle-e9d6a8088f"
    ])a.ok(piece.includes('href="'+specimen+'.html"'),specimen);
   }
   const slug=file==="index.html"?"":file;

@@ -729,6 +729,10 @@
             [
               "Comparer la silhouette",
               "Une vue du dessus permet aussi de vérifier la forme du bord et de la poignée du couvercle, sans en déduire un modèle ou un designer."
+            ],
+            [
+              "Vérifier l’extrémité du manche",
+              "Pour comparer une casserole à manche droit et une casserole à boucle, demandez une photo montrant le manche entier. La présence d’une boucle ne garantit pas qu’elle passe sur votre crochet."
             ]
           ],
           "note": "Exemples d’archive, non disponibles à la vente.",
@@ -754,6 +758,20 @@
               "captions": [
                 "Contour et prise du couvercle vus du dessus"
               ]
+            },
+            {
+              "title": "Casserole grise : manche droit",
+              "body": "La photo montre un long manche droit. Repérez son extrémité et sa jonction avec la cuve sur la même vue.",
+              "captions": [
+                "Manche droit et cuve"
+              ]
+            },
+            {
+              "title": "Casserole claire : manche rouge à boucle ouverte",
+              "body": "Une ouverture est visible à l’extrémité du manche rouge. Si vous comptez suspendre la casserole, demandez une vue de l’ouverture avec une règle.",
+              "captions": [
+                "Ouverture à l’extrémité du manche"
+              ]
             }
           ]
         },
@@ -772,6 +790,10 @@
             [
               "Check the outline too",
               "A top view also reveals the rim and the shape of the lid grip. Neither feature by itself identifies a model or designer."
+            ],
+            [
+              "Check the end of the handle",
+              "When comparing a straight handle with a loop-ended handle, ask for a photo of the full handle. A loop does not guarantee that it will fit your hook."
             ]
           ],
           "note": "Archive examples, not available for sale.",
@@ -796,6 +818,20 @@
               "body": "From above, the pale outline is angular and a dark grip runs across the lid. Shape alone does not establish a maker.",
               "captions": [
                 "Rim and lid grip from above"
+              ]
+            },
+            {
+              "title": "Grey saucepan: straight handle",
+              "body": "The photo shows a long, straight handle. Look for its end and where it joins the pan in the same view.",
+              "captions": [
+                "Straight handle and pan body"
+              ]
+            },
+            {
+              "title": "Pale saucepan: red handle with an open loop",
+              "body": "The end of the red handle has a visible opening. If you plan to hang the pan, ask for a photo of that opening next to a ruler.",
+              "captions": [
+                "Opening at the end of the handle"
               ]
             }
           ]
@@ -835,6 +871,28 @@
               "sha256": "82dc63238dee3394dab6a80edbfdfc34937dc75327a499fce897ca69458449e2",
               "width": 349,
               "height": 620
+            }
+          ]
+        },
+        {
+          "specimen": "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b",
+          "views": [
+            {
+              "path": "/img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1-small.webp",
+              "sha256": "71c4a59828ba6f81309f255a4f70592bb5010e8d430c143f6ac383a365ea9b28",
+              "width": 315,
+              "height": 420
+            }
+          ]
+        },
+        {
+          "specimen": "pale-saucepan-with-red-loop-ended-handle-e9d6a8088f",
+          "views": [
+            {
+              "path": "/img/archive-specimens/pale-saucepan-with-red-loop-ended-handle-e9d6a8088f/view-1-small.webp",
+              "sha256": "064eeab14b939153d0ec5e3f52f9e3081a592c5ebf0e743525d91f7cf0c41110",
+              "width": 315,
+              "height": 420
             }
           ]
         }
