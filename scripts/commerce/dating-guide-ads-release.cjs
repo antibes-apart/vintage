@@ -22,7 +22,7 @@ function releaseShell(html,locale) {
   out=once(out,/<section class="guide-section guide-shop" aria-labelledby="guide-shop-heading">[\s\S]*?<\/section>/,existing=>{
     const heading=existing.match(/<h2 id="guide-shop-heading">[^<]*<\/h2>/)?.[0];
     if(!heading)throw Error("Guide shop heading missing");
-    return `<section class="guide-section guide-shop" aria-labelledby="guide-shop-heading">${heading}<p class="guide-shop-links"><a href="${shop(locale)}">${x.store}</a></p></section>`;
+    return `<section class="guide-section guide-shop" aria-labelledby="guide-shop-heading">${heading}<p class="guide-shop-empty guide-shop-links"><a href="${shop(locale)}">${x.store}</a></p></section>`;
   });
   out=once(out,/<main>/,()=>`<main class="cc-cro-main" data-cc-cro-pilot="${locale}">`);
   out=once(out,/<\/article>\s*<\/main>/,()=>`</article>\n${marker("mobile")}\n${marker("desktop")}\n</main>`);
