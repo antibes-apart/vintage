@@ -1,2 +1,4 @@
 # 14 Dec 2026 — Dating Guide visual revision
 Replaced the earlier release candidate following owner-provided design references. Photo-led opening, larger native guide cards (two max), slender desktop rail and single compact mobile banner, regular inventory only. Local evidence: 30 targeted checks, 14 stock/no-JS browser scenarios, and 10 visual viewport cases. Old approval watch stopped; revised exact head goes through CI and owner approval before any production change.
+
+CI follow-up: restored the existing static fallback CSS marker without changing SEO checks. Updated two browser test paths to follow the new regular-shop link, retain the archive comparison assertion, and confirm the same existing view_item guide attribution on a real featured product. No tracking changes or tests suppressed. Exact-head full CI pending.

@@ -182,9 +182,13 @@ for (const [status, code, text] of [
 
 test('a product opened from a guide is attributed to that guide', async ({ page }) => {
   await page.goto('/en/guides/le-creuset-dating-guide.html');
-  const card = page.locator('.guide-shop .item-card').first();
+  const pilot = await page.locator('[data-cc-cro-pilot]').count();
+  const card = page.locator(pilot ? '.cc-cro-lead .cc-cro-card' : '.guide-shop .item-card').first();
+  await expect(card).toBeVisible();
   await card.scrollIntoViewIfNeeded();
-  const id = await card.getAttribute('data-item-id');
+  const href = await card.getAttribute('href');
+  expect(href).toMatch(/collection\/[a-z0-9-]+\.html$/);
+  const id = href.match(/collection\/([a-z0-9-]+)\.html$/)[1];
   const image = card.locator('img');
   await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await card.click();
