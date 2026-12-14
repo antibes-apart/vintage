@@ -90,3 +90,13 @@ test("owner Available/Sold workflow uses the fresh published manifest itself",()
  assert.deepEqual(eligibleProducts(next,publishedStockSnapshot(next,NOW),options),[]);
  assert.deepEqual(eligibleProducts(next,publishedStockSnapshot(fresh,NOW),options),[]);
 });
+test("an early featured item is not repeated in the editorial recommendations",()=>{
+ const db=manifest([item("early"),item("later")]),s=stock(["early","later"]);
+ assert.deepEqual(recommend(db,s,{...guide,excludeIds:["early"]},options).map(p=>p.id),["later"]);
+ assert.deepEqual(recommend(db,s,{...guide,excludeIds:["early","later"]},options),[]);
+});
+test("a branded lid alone is not used to promote its body as Le Creuset",()=>{
+ const a=item("yellow",{title:"Vintage yellow Dutch oven with Le Creuset lid, size G",catalogBrand:"le-creuset"});
+ assert.equal(categorize(a).maker,null);
+ assert.deepEqual(recommend(manifest([a]),stock(["yellow"]),guide,options),[]);
+});

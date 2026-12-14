@@ -27,15 +27,16 @@ function fixture(locale){
 }
 const base={manifest,snapshot,visitSeed:"test-visit",now};
 for(const locale of ["fr","en"]){
- test(locale+" preview keeps SEO and editorial elements and uses four placements with only regular stock",()=>{
+ test(locale+" preview keeps SEO and editorial elements and uses photo-led introduction and inline placements with only regular stock",()=>{
   const input=fixture(locale), out=renderPreview(input,{...base,locale});
   for(const re of [/<title>.*?<\/title>/,/<link rel="canonical".*?>/,/<link rel="alternate" hreflang="en".*?>/,/<link rel="alternate" hreflang="fr".*?>/,/<script type="application\/ld\+json">.*?<\/script>/,/<h1>.*?<\/h1>/,/<p class="guide-intro">.*?<\/p>/]) assert.equal(out.match(re)?.[0],input.match(re)?.[0]);
   assert.match(out,/name="robots" content="noindex,nofollow"/);
   assert.match(out,/Premium navigation unaffected/);
   assert.match(out,/data-dating-quick-links><a class="cc-cro-button" data-cc-cro-fallback href="https:\/\/cookandcollect\.eu\/(?:fr\/)?"/);
   assert.equal((out.match(/data-cc-cro-slot="inline"/g)||[]).length,2);
+  assert.match(out,/data-cc-cro-slot="lead"[\s\S]*?<img[^>]+cover\.jpg[\s\S]*?<p class="guide-intro">/);
   assert.equal((out.match(/data-cc-cro-slot="(?:mobile|desktop)"[^>]* hidden/g)||[]).length,2);
-  assert.equal((out.match(new RegExp(`href="https://cookandcollect.eu/${locale}/collection/regular.html"`,"g"))||[]).length,4);
+  assert.equal((out.match(new RegExp(`href="https://cookandcollect.eu/${locale}/collection/regular.html"`,"g"))||[]).length,5);
   assert.doesNotMatch(out,/\/collection\/(?:curated|excluded-list|sold|reserved)\.html|Legacy premium promotion|track\.js|<img><\/span>/);
   assert.match(out,/Le Creuset cocotte &amp; reserved markup &lt;img&gt;/);
   assert.match(out,/loading="lazy" decoding="async" alt=""/);

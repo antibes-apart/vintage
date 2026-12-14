@@ -7,7 +7,7 @@
  if(navigator.connection?.saveData)return;
  const path="/internal-ads-catalogue.json";
  const context={maker:"le-creuset",category:"Cocottes"};
- const slots=[["shape","inline"],["lid","inline"],["mobile","mobile"],["desktop","desktop"]]
+ const slots=[["lead","lead"],["shape","inline"],["lid","inline"],["mobile","mobile"],["desktop","desktop"]]
    .map(([key,format])=>({key,format,marker:main.querySelector(`[data-cc-cro-mount="${key}"]`),node:null,html:""}));
  if(slots.some(x=>!x.marker))return;
  const visitSeed=crypto.randomUUID?.()??Array.from(crypto.getRandomValues(new Uint32Array(2))).join("-");
@@ -23,8 +23,12 @@
    return true;
  }
  function render(catalogue,snapshot,now) {
-   const changes=slots.map(({key,format})=>catalogue?views.placement(catalogue,snapshot,
-    {locale,now,visitSeed:visitSeed+":"+((key==="mobile"||key==="desktop")?"rail":key),context,format}):"");
+   const appeared=new Set();
+   const changes=slots.map(({key,format})=>catalogue?views.placement(catalogue,snapshot,{
+     locale,now,visitSeed:visitSeed+":"+((key==="mobile"||key==="desktop")?"rail":key),
+     context:format==="inline"?{...context,excludeIds:[...appeared]}:context,format,section:key,
+     onProducts:items=>{if(format==="lead"||format==="inline")items.forEach(p=>appeared.add(p.id));}
+   }):"");
    if(slots.map((slot,i)=>set(slot,changes[i])).some(Boolean))main.dispatchEvent(new Event("cc:ads-updated"));
  }
  function clear(){expires=0;clearTimeout(expiryTimer);render(null,null,Date.now());}

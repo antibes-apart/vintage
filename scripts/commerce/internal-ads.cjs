@@ -79,6 +79,10 @@ function eligibleProducts(manifest, snapshot, {locale, now=Date.now()}={}) {
 function categorize(item) {
   const title = typeof item?.title === "string" ? item.title.toLowerCase() : "";
   const category = CATEGORIES.has(item?.category) ? item.category : null;
+  // A maker on a lid is not a maker attribution for the vessel, even if its
+  // shop routing label groups it with that brand. No change to the listing.
+  const partOnly = /\bwith (?:a )?le[ -]+creuset lid\b|\bcouvercle le[ -]+creuset\b/i.test(title);
+  if(partOnly) return {maker:null,category,model:null};
   let maker = typeof item?.catalogBrand === "string" && ID.test(item.catalogBrand) ? item.catalogBrand : null;
   if (!maker && !/\b(?:style|unmarked|unconfirmed|unknown|uncertain|non attribu|sans marque|labeled as|labelled as)\b/i.test(title)) {
     if (/\bcousances\b/.test(title)) maker="cousances";
@@ -99,7 +103,7 @@ function contextScore(product, context={}) {
   if ((context.maker != null && !maker) || (context.category != null && !category) ||
       (context.model != null && !model) || (!maker && !category) ||
       (maker && product.maker !== maker) || (category && product.category !== category) ||
-      context.excludeId === product.id) return 0;
+      (context.excludeId === product.id || (Array.isArray(context.excludeIds)&&context.excludeIds.includes(product.id)))) return 0;
   return (maker ? 4 : 0) + (category ? 2 : 0) + (model && product.model === model ? 8 : 0);
 }
 

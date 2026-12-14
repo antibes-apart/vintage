@@ -9,6 +9,7 @@ function one(html,pattern,replace) {
   return html.replace(re,replace);
 }
 const PROFILES=Object.freeze({
+  lead:{maker:"le-creuset",category:"Cocottes"},
   shape:{maker:"le-creuset",category:"Cocottes"},
   lid:{maker:"le-creuset",category:"Cocottes"},
   rail:{maker:"le-creuset",category:"Cocottes"}
@@ -20,9 +21,10 @@ function renderPreview(html,{locale,manifest,snapshot,visitSeed,now}) {
   if(!html.includes(`<link rel="canonical" href="${target}">`)||!html.includes(`<html lang="${locale}"`))
     throw Error("Unexpected guide locale or canonical");
   if (html.includes("data-cc-cro-slot") || html.includes('content="noindex')) throw Error("Expected live baseline HTML");
-  const block=(format,slot)=>placement(manifest,snapshot,{locale,now,visitSeed:visitSeed+":"+slot,context:PROFILES[slot],format,preview:true})
+  const block=(format,slot)=>placement(manifest,snapshot,{locale,now,visitSeed:visitSeed+":"+slot,context:PROFILES[slot],format,section:slot,preview:true})
     .replace(/(href|src)="\//g,`$1="${HOST}/`);
   let result=one(html,/<p class="guide-shop-links" data-dating-quick-links>[\s\S]*?<\/p>/,()=>shopCTA(locale).replace(/href="\//g,`href="${HOST}/`));
+  result=one(result,/<p class="guide-intro">/,m=>block("lead","lead")+m);
   for (const [step,slot] of [[2,"shape"],[6,"lid"]]) {
     const marker=new RegExp(`<section class="guide-section" id="dating-step-${step}"`);
     result=one(result,marker,m=>block("inline",slot)+"\n      "+m);

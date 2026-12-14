@@ -9,7 +9,7 @@ for(const lang of ['en','fr']){
   if(html.includes('data-cc-cro-pilot=')){
    assert.match(html,/<p class="guide-intro">[^<]+<\/p>\s*<p class="cc-cro-actions" data-dating-quick-links>/);
    assert.ok(html.includes('data-cc-cro-fallback href="'+(lang==='fr'?'/fr/':'/')+'"'));
-   assert.equal((html.match(/data-cc-cro-mount=/g)||[]).length,4);
+   assert.equal((html.match(/data-cc-cro-mount=/g)||[]).length,5);
    assert.doesNotMatch(html,/data-cc-cro-slot=|cc-cro-demo|guide-shop-grid/);
   } else {
    assert.match(html,/<p class="guide-intro">[^<]+<\/p>\s*<p class="guide-shop-links" data-dating-quick-links>/);

@@ -14,6 +14,7 @@ function releaseShell(html,locale) {
     throw Error("Unexpected production guide");
   const marker=(key)=>`<template data-cc-cro-mount="${key}"></template>`;
   let out=once(html,/<p class="guide-shop-links" data-dating-quick-links>[\s\S]*?<\/p>/,()=>shopCTA(locale));
+  out=once(out,/<p class="guide-intro">/,m=>marker("lead")+"\n      "+m);
   for (const [step,key] of [[2,"shape"],[6,"lid"]]) {
     out=once(out,new RegExp(`<section class="guide-section" id="dating-step-${step}"`),m=>marker(key)+"\n      "+m);
   }

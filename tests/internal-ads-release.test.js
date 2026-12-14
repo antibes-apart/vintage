@@ -27,8 +27,9 @@ const html=`<!doctype html><html lang="en"><head><title>guide</title><link rel="
 test("release shell preserves SEO and no-script CTA with no baked-in product cards or noindex",()=>{
  const out=releaseShell(html,"en");
  for(const re of [/<title>.*?<\/title>/,/<link rel="canonical"[^>]+>/,/<link rel="alternate"[^>]+>/,/<script type="application\/ld\+json">.*?<\/script>/,/<h1>.*?<\/h1>/,/<p class="guide-intro">.*?<\/p>/])assert.equal(out.match(re)?.[0],html.match(re)?.[0]);
- assert.equal((out.match(/data-cc-cro-mount=/g)||[]).length,4);
+ assert.equal((out.match(/data-cc-cro-mount=/g)||[]).length,5);
  assert.match(out,/data-cc-cro-fallback href="\//);
+ assert.match(out,/data-cc-cro-mount="lead"><\/template>\s*<p class="guide-intro">/);
  assert.match(out,/le-creuset-dating-guide.html/);
  assert.doesNotMatch(out,/noindex|cc-cro-demo|Legacy cards|Legacy<|data-cc-cro-slot|\/selection\//);
  assert.throws(()=>releaseShell(html,"fr"),/Unexpected production guide/);
@@ -44,7 +45,7 @@ test("generated browser bundle is dependency-free and feed matches the build con
   assert.deepEqual(feed,compactCatalogue(manifest));
   const bundle=fs.readFileSync(path.join(root,"js/cc-cro-dating-pilot.js"),"utf8");
   assert.doesNotThrow(()=>vm.runInNewContext(bundle,{document:{querySelector:()=>null}}));
-  assert.ok(Buffer.byteLength(bundle)<18_000);
+  assert.ok(Buffer.byteLength(bundle)<21_000);
   removeAssets(root);
   assert.ok(!fs.existsSync(path.join(root,"internal-ads-catalogue.json")));
   assert.ok(!fs.existsSync(path.join(root,"js/cc-cro-dating-pilot.js")));

@@ -50,8 +50,14 @@ async function main(){
    assert.equal(await page.locator("[data-cc-cro-fallback]").count(),1);
    assert.equal(await page.locator("meta[name=robots][content*=noindex]").count(),0);
    if(variant==="live"){
-    assert.equal(await page.locator("[data-cc-cro-slot]").count(),4);
-    assert.ok((await page.locator(".cc-cro-slot a").evaluateAll(els=>els.map(e=>e.getAttribute("href")))).every(x=>x.startsWith(`/${lang}/collection/`)));
+    assert.equal(await page.locator("[data-cc-cro-slot]").count(),5);
+    const lead=page.locator('.cc-cro-lead');
+    assert.equal(await lead.locator('img').count(),1);
+    assert.ok(await lead.evaluate(e=>Boolean(e.previousElementSibling.matches('[data-cc-cro-mount="lead"]')&&e.nextElementSibling.matches('.guide-intro'))));
+    const links=await page.locator(".cc-cro-lead .cc-cro-card,.cc-cro-inline .cc-cro-card").evaluateAll(a=>a.map(e=>e.getAttribute("href")));
+    assert.equal(links.length,new Set(links).size);
+    assert.ok((await page.locator(".cc-cro-slot a.cc-cro-card").evaluateAll(els=>els.map(e=>e.getAttribute("href")))).every(x=>x.startsWith(`/${lang}/collection/`)));
+    for(const slot of await page.locator(".cc-cro-inline").all()) assert.ok(await slot.locator('.cc-cro-card').count()<=2);
    }else assert.equal(await page.locator("[data-cc-cro-slot]").count(),0,`${lang}: ${variant}`);
    assert.equal(await page.locator(".cc-cro-demo").count(),0);
   }

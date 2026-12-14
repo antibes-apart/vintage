@@ -43,7 +43,7 @@
      active.matches("input,textarea,select,[contenteditable]") ||
      (focusBox.bottom>window.innerHeight-180 && focusBox.top<window.innerHeight && focusBox.left<window.innerWidth-74)
    ));
-   const state=shouldShow({progress:-box.top/span,inlineVisible:[...main.querySelectorAll(".cc-cro-inline")].some(visible),interactiveFocus,tallEnough:box.height>window.innerHeight*1.5,width:window.innerWidth,viewportHeight:window.innerHeight});
+   const state=shouldShow({progress:-box.top/span,inlineVisible:[...main.querySelectorAll(".cc-cro-inline, .cc-cro-lead")].some(visible),interactiveFocus,tallEnough:box.height>window.innerHeight*1.5,width:window.innerWidth,viewportHeight:window.innerHeight});
    const rail=!!desktop&&state.desktop&&!dismissState.value;
    main.toggleAttribute("data-cc-cro-rail",rail);
    if(desktop){if(!rail)focusFallback([desktop]);desktop.hidden=!rail;}
