@@ -95,3 +95,7 @@ Activated only the ten routes in `scripts/commerce/shared-placement-rollout.json
 Verified on ten actual production HTML inputs: title, H1, canonical, hreflang, schema and sitemap bytes equal; 24 scoped Chromium cases passed for 10 routes on phone and desktop and stale/empty feeds; all 14 original pilot browser cases and 34 targeted Node checks also passed. Full exact-head CI and scoped publication approval remain required. No new URL or indexation request. No new analytics in this candidate; Step 13 is separately gated for instrumentation and reliable attribution. Existing generic guide attribution stays unchanged, and no commercial uplift is claimed.
 
 Rollback for this cohort: rerun the normal build with `CC_CRO_SHARED_ROLLOUT=0`; it leaves all candidate owners untouched while keeping the live Dating Guides enabled.
+
+### Full CI checkpoint
+
+Run 49278304188 built the preview, but two existing guide checks failed: the English fondue fallback lost its specific Le Creuset collection destination, and the French Cousances 24 script guard treated the new catalogue runtime as tracking. The corrected candidate restores the specific fallback and permits only the exact first-party deferred catalogue script on the two opted-in guides, while still rejecting any additional script or tracking. Repeat full `test` and `build-preview` on the corrected head. No merge or production rollout authorized by this checkpoint.
