@@ -58,3 +58,11 @@ The Library check located a December 11 ledger and December 10 handover. They su
 The comparison photo shows a cast-in 29 on the lid underside. The pink and brown records describe listing references only, with no verified link to that photo or dimensions. The preview enriches one existing canonical owner in two languages. It uses two existing specimen records and one comparison photo; zero lot enrolments, specimen-record edits, new URLs, new media or commercial path changes. The two public sitemaps remain byte-identical. The Mission 1 unpublished batches still require the current object-only lot-to-disposition table, reviewed identity and rights manifest, and corresponding original photo bytes or authorized pinned object-only crops. The dated Library files do not establish the current transfer or publication eligibility.
 
 The standard build, 70 archive tests, complete Pages staging, and four bilingual browser checks at 390 and 1440 px passed. Removing the new section from the two generated pages reproduces the baseline HTML exactly.
+
+## Mission 5 and Mission 6 checkpoints
+
+[PR #182](https://github.com/antibes-apart/vintage/pull/182) shipped the bilingual kettle lid-removal comparison under CC-N100-058. Reviewed head `29c00d23ef9e46502dcb8a0f2f1e6b8f47921556` passed [CI 49659433469](https://github.com/antibes-apart/vintage/actions/runs/49659433469). Main `27233cc00d6150a845d91e62276c00dfcdeaf450` deployed successfully in [Pages run 49661849836](https://github.com/antibes-apart/vintage/actions/runs/49661849836).
+
+CC-N100-045 adds a drawer and shelf fit check to the existing Saucepan archive section on the two bilingual archive hubs. The brown lidded pan shows a short opposing grip. The second photo shows bowls of different sizes and one handle that exits the frame. Both thumbnails and their public records match the release manifest and the checked-in reviewed hashes. The section omits itself if either source loses its pin or eligible archive owner. It adds no dimensions, maker or material claims, stock links, images, specimen-record edits, lot enrolments or URLs. The standing straight-versus-loop comparison stays available.
+
+CC-N100-041/042 remain a separate private preview awaiting authorized media review and transfer. The terrine comparison is already live. A standalone gratin route remains held for lack of distinct evidence.

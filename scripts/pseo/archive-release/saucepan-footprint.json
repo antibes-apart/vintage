@@ -1,0 +1,22 @@
+[
+  {
+    "specimen": "brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5",
+    "group": "footprint",
+    "feature": "opposing-grip",
+    "recordSha256": "52486aec43a2b3a4d7e97344a2b01c924d6f4e27a5e607310de0dde08e765a22",
+    "asset": {
+      "path": "/img/archive-specimens/brown-lidded-pan-with-a-long-wood-toned-handle-1c7ed900f5/view-1-small.webp",
+      "sha256": "95b1fa5746752259a77a1932fbdb3c20729524eff840837738cd95df90b241d5"
+    }
+  },
+  {
+    "specimen": "pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5",
+    "group": "footprint",
+    "feature": "unequal-bowls",
+    "recordSha256": "a4dae03c0b8824f698ae274d402b49cb866a3cabd0c2cf2dd05d53533a7b1cb5",
+    "asset": {
+      "path": "/img/archive-specimens/pair-of-saucepans-with-pale-interiors-and-long-wood-tone-192e5607e5/view-1-small.webp",
+      "sha256": "a943d7375631ce5f7eb7d536344369352ed789aa1fcd8fab4066f6761ea73f5f"
+    }
+  }
+]
