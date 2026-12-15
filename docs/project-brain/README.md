@@ -6,3 +6,4 @@ Start each session here, then read [current state](CURRENT-STATE.md), [decisions
 - [Verified metrics and measurement boundaries](METRICS.md)
 - [CC-CRO-01: internal recommendations](features/INTERNAL-ADS.md)
 - [Existing implementation plan](../../IMPLEMENTATION_PLAN.md) and [numbered SEO roadmap](../seo/C-SEO-AUDIT.md) retain ownership of their existing execution steps.
+- [Cook & Collect next 100 steps](COOK-NEXT-100.md) is an append-only extension. The [CC-N100 tracker](COOK-NEXT-100-TRACKER.md) maps the original numbering to distinct operational IDs.

@@ -90,6 +90,46 @@
         "fr": "Les vues de dessus et du dessous documentent la forme de la cuve et ses deux becs. En cherchant un numéro sur une autre casserole, notez sur quelle vue ou pièce il figure."
       },
       "sourceSha256": "68d3e130a3960ada1718a142439684a4d28bf0252b9365068ffb85f53292392e"
+    },
+    {
+      "specimen": "orange-frying-pan-with-a-single-pouring-lip-db7d5374aa",
+      "owner": "archive-frying-pans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "Compare this single pouring lip with the other rim profiles.",
+        "fr": "Comparez ce bec verseur unique aux autres profils de bord."
+      },
+      "sourceSha256": "b03e574ef3251cce64a9c6ecaf671a8e5a577c11df8003fbca871272bf043781"
+    },
+    {
+      "specimen": "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b",
+      "owner": "archive-saucepans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "Compare this straight handle and lid knob with the other photographed fittings.",
+        "fr": "Comparez ce manche droit et ce bouton de couvercle aux autres éléments photographiés."
+      },
+      "sourceSha256": "9f9f5a08b921deb8a15577e2bd5cad92c3299a9547060e5869e229baaf7adaae"
+    },
+    {
+      "specimen": "pale-saucepan-with-red-loop-ended-handle-e9d6a8088f",
+      "owner": "archive-saucepans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "Compare this open hanging end with the other photographed handle shapes.",
+        "fr": "Comparez cette extrémité ouverte aux autres formes de manches photographiées."
+      },
+      "sourceSha256": "97da1722efb02dd7762dcbe643c09fa0a6ca2a22a797d00088eb20a87cf6183a"
+    },
+    {
+      "specimen": "pommery-blue-bucket-gold-vine-pattern",
+      "owner": "archive-champagne-buckets",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "Compare this ring-handled bucket with the broad basin and other opening profiles.",
+        "fr": "Comparez ce seau à anses en anneau à la vasque large et aux autres profils d’ouverture."
+      },
+      "sourceSha256": "0766f7b7742517d222f8b533a40e8ceae11c7e37d4924552b6a0283fa3d041b7"
     }
   ]
 }
