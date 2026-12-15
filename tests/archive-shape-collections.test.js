@@ -79,3 +79,23 @@ test('three bilingual archive shapes build six distinct public pages and no alia
   assert.equal(added,6);
   assert.ok(!xml.includes('vintage-square-cookware'));
 });
+
+
+test('visual cocotte comparison links only to existing shape and specimen owners', () => {
+  for (const locale of ['en', 'fr']) {
+    for (const shape of ['round', 'oval', 'rectangular']) {
+      const markup=read(locale+'/archive/vintage-'+shape+'-cookware.html');
+      const blocks=[...markup.matchAll(/<section[^>]*id="cc-cocotte-shape-compare"[\s\S]*?<\/section>/g)];
+      assert.equal(blocks.length,shape==='rectangular'?0:1);
+      if (!blocks.length) continue;
+      const links=[...blocks[0][0].matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+      assert.equal(links.length,3);
+      assert.equal(links[2],shape==='round'?'vintage-oval-cookware.html':'vintage-round-cookware.html');
+      for(const slug of links){
+        assert.match(slug,/^[a-z0-9-]+\.html$/);
+        assert.ok(read(locale+'/archive/'+slug).includes('rel="canonical" href="'+host+'/'+locale+'/archive/'+slug+'"'));
+      }
+      assert.match(blocks[0][0],/lid compatibility|compatibilité des couvercles/);
+    }
+  }
+});
