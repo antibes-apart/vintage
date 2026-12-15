@@ -661,6 +661,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
     ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
+    ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
       ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
@@ -685,6 +686,7 @@ const archiveComparison = require('./scripts/pseo/archive-release/comparison-blo
 const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
 const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
 const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mark-evidence.cjs');
+const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-lookup.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -949,6 +951,10 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
+    photoLookup: photoEvidence.selectPhotoEvidence({
+      specs: photoEvidence.rows, records: withPage, owners: themes.filter(t => t.id === photoEvidence.owner && t.landing),
+      pins: pinManifest.objects, linked, sourceDir, outRoot
+    }),
     cocotteSizeEvidence: cocotteSizeMark.selectSizeMarkEvidence(sourceDir, themes, comparisons, pinManifest.objects, linked),
     comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
