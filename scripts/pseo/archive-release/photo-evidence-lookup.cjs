@@ -20,13 +20,13 @@ function hasDigest(file, sha256) {
 
 // This projects observations, never inferred identities. A matching photo must
 // already belong to a canonical public archive record and the reviewed release.
-function selectPhotoEvidence({specs, records, owners, pins, linked, sourceDir, outRoot}) {
+function selectPhotoEvidence({specs, records, owners, pins, linked, sourceDir, outRoot, features = permitted}) {
   const members = new Set(owners.flatMap(group => group.objects.map(o => o.slug)));
   const bySlug = new Map(records.map(o => [o.slug, o]));
   const seen = new Set();
   const results = [];
   for (const spec of specs) {
-    if (!Object.hasOwn(permitted, spec.group) || !permitted[spec.group].includes(spec.feature) || !slug.test(spec.specimen)) continue;
+    if (!Object.hasOwn(features, spec.group) || !features[spec.group].includes(spec.feature) || !slug.test(spec.specimen)) continue;
     const record = bySlug.get(spec.specimen);
     const pin = Object.hasOwn(pins, spec.specimen) ? pins[spec.specimen] : null;
     const expectedDir = '/img/archive-specimens/' + spec.specimen + '/';

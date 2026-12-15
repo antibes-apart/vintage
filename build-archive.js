@@ -689,6 +689,7 @@ const archiveContextual = require('./scripts/pseo/archive-release/specimen-compa
 const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
 const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mark-evidence.cjs');
 const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-lookup.cjs');
+const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footprint.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -787,7 +788,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
           }).join('')}` : `
           <details id="browse-${g.id}" class="archive-category-details">
             <summary>${lang.code === 'fr' ? 'Ouvrir la galerie' : 'Open the gallery'}</summary>
-            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}
+            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}${saucepanFootprint.render(g.id, ctx.saucepanFootprint, lang.code, esc)}
             <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}</div>
             ${supportingGallery(g,lang.code,ctx.imageBase)}
           </details>`}
@@ -953,6 +954,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
+    saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     photoLookup: photoEvidence.selectPhotoEvidence({
       specs: photoEvidence.rows, records: withPage, owners: themes.filter(t => t.id === photoEvidence.owner && t.landing),
       pins: pinManifest.objects, linked, sourceDir, outRoot

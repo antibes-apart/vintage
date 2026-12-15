@@ -139,3 +139,5 @@ did not modify its logic or prompts.
 - The standard build and 68 archive tests passed. Only the four target archive HTML files changed in the before/after archive comparison. Both sitemaps and the reflective-interior control were byte-identical. Release remains pending.
 
 The [CC-N100 archive activation tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md) records the separate evidence-backed extension and unpublished-lot input gates.
+
+CC-N100-045 adds a bilingual saucepan footprint check to the existing archive hub. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md) for the photo evidence and release boundary.
