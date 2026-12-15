@@ -141,3 +141,5 @@ did not modify its logic or prompts.
 The [CC-N100 archive activation tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md) records the separate evidence-backed extension and unpublished-lot input gates.
 
 CC-N100-045 adds a bilingual saucepan footprint check to the existing archive hub. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md) for the photo evidence and release boundary.
+
+CC-N100-059 projects photographed decoration and underside evidence on the existing bilingual archive hubs. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).

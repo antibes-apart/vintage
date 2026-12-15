@@ -690,6 +690,7 @@ const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material
 const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mark-evidence.cjs');
 const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-lookup.cjs');
 const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footprint.cjs');
+const decoratedWare = require('./scripts/pseo/archive-release/decorated-ware-evidence.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -797,7 +798,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
       <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
       ${groups.map(g=>`<details id="${g.brand}">
-        <summary>${s[BRAND_LABEL[g.brand]]} <span>(${g.objects.length})</span></summary>
+        <summary>${s[BRAND_LABEL[g.brand]]} <span>(${g.objects.length})</span></summary>${decoratedWare.render(g.brand, ctx.decoratedWare, lang.code, esc)}
         <ul>${g.objects.map(o=>`<li><a href="${hrefFor(o)}">${esc(o[lang.code].title)}</a></li>`).join('')}</ul>
       </details>`).join('')}
     </section>
@@ -954,6 +955,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
+    decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     photoLookup: photoEvidence.selectPhotoEvidence({
       specs: photoEvidence.rows, records: withPage, owners: themes.filter(t => t.id === photoEvidence.owner && t.landing),
