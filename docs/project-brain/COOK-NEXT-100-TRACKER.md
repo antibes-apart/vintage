@@ -66,3 +66,11 @@ The standard build, 70 archive tests, complete Pages staging, and four bilingual
 CC-N100-045 adds a drawer and shelf fit check to the existing Saucepan archive section on the two bilingual archive hubs. The brown lidded pan shows a short opposing grip. The second photo shows bowls of different sizes and one handle that exits the frame. Both thumbnails and their public records match the release manifest and the checked-in reviewed hashes. The section omits itself if either source loses its pin or eligible archive owner. It adds no dimensions, maker or material claims, stock links, images, specimen-record edits, lot enrolments or URLs. The standing straight-versus-loop comparison stays available.
 
 CC-N100-041/042 remain a separate private preview awaiting authorized media review and transfer. The terrine comparison is already live. A standalone gratin route remains held for lack of distinct evidence.
+
+## CC-N100-045 deployment and CC-N100-059 decorated ware
+
+[PR #183](https://github.com/antibes-apart/vintage/pull/183) deployed the saucepan footprint check at main `6bf4d8aeaf07cfd7f3fcb8b5e8545bfae13e22bb` in [Pages run 49671898255](https://github.com/antibes-apart/vintage/actions/runs/49671898255). Release verification reported HTTP 200 for both hubs and both source pages and thumbnails per locale. The release added zero routes, media or lots.
+
+CC-N100-059 reviewed the released lever corkscrew, floral plate and red trivets as distinct intents. The corkscrew remains a single documented specimen. The trivets remain in the archive without a new comparison that overlaps the existing warmer and trivet owner. The plate joins the Gien vase in the existing Other makers archive directory for the narrower question of what a face photo and a separate underside photo establish. Three exact photo pins support two archive-record links. The plate remains unattributed. An aged or revoked record or image pin suppresses the comparison.
+
+The preview changes two existing bilingual hubs. It adds zero routes, lots, specimen-record edits, media or shopping links. The 041/042 private preview remains a separate asset-review and transfer item.

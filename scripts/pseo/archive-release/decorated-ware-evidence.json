@@ -1,0 +1,32 @@
+[
+  {
+    "specimen": "gien-marked-floral-vase-curved-rim",
+    "group": "surfaces",
+    "feature": "vase-front",
+    "recordSha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38",
+    "asset": {
+      "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-1-small.webp",
+      "sha256": "277832c61556b2b713988c263dbd125f6569ca6f5ab750422fc65542c1d7028c"
+    }
+  },
+  {
+    "specimen": "gien-marked-floral-vase-curved-rim",
+    "group": "surfaces",
+    "feature": "vase-underside",
+    "recordSha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38",
+    "asset": {
+      "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2-small.webp",
+      "sha256": "1bb8730b931f1a12e9489618aa85ac2cf47216c1800e85d845c89439d47561e3"
+    }
+  },
+  {
+    "specimen": "round-plate-with-dense-multicoloured-floral-decoration-e4c9408730",
+    "group": "surfaces",
+    "feature": "plate-front",
+    "recordSha256": "24a90018b18fd7118b49e37bcbd4edf8f33de0517724a77a2df26ce76a3700bf",
+    "asset": {
+      "path": "/img/archive-specimens/round-plate-with-dense-multicoloured-floral-decoration-e4c9408730/view-1-small.webp",
+      "sha256": "26b924e94baab264e8114053d39934fd06b50439e13533a104b113c574fe13e6"
+    }
+  }
+]
