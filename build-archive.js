@@ -508,13 +508,13 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
 `;
 }
 
-function supportingGallery(theme, lang, imageBase) {
-  if(!theme.galleryOnly?.length)return '';
+function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, title) {
+  if (!records?.length) return '';
   const fr=lang==='fr';
   return `
     <div class="archive-section archive-supporting-gallery">
-      <h3>${fr ? 'Autres détails documentés en photos' : 'More documented details in photographs'}</h3>
-      <div class="items-grid archive-grid">${theme.galleryOnly.map(o=>{
+      <h3>${esc(title ?? (fr ? 'Autres détails documentés en photos' : 'More documented details in photographs'))}</h3>
+      <div class="items-grid archive-grid">${records.map(o=>{
         const photo=o.photos[0], small=photo.small;
         return `<figure class="item-card" data-archive-gallery-only="${o.slug}" data-archive-owner="${theme.id}">
           <div class="image-wrapper">
@@ -630,7 +630,9 @@ function landingPage(theme, lang, ctx) {
       '@type': 'ListItem', position: i + 1, name: o[code].title, url: `${SITE_URL}/${code}/archive/${o.slug}.html`
     }))}
   };
-  const available = require('./scripts/pseo/archive-release/commerce.cjs')
+  const profile = ctx.galleryProfiles.get(theme.id);
+  const galleryRemainder = theme.galleryOnly?.filter(record => !profile?.records.includes(record));
+  const available = theme.landing.archiveOnly ? [] : require('./scripts/pseo/archive-release/commerce.cjs')
     .archiveAlternatives({category:theme.category,brand:'other'}, {items:ctx.catalogItems});
   const alternatives = available.length ? `
     <section class="archive-available">
@@ -662,7 +664,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
-    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
+    ${profile ? supportingGallery(theme, code, ctx.imageBase, profile.records, profile.title[code]) : ""}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
     ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
@@ -673,7 +675,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
     <section class="archive-group">
       <h2>${fr ? 'Galerie des pièces documentées' : 'Gallery of documented examples'}</h2>
       <div class="items-grid archive-grid">${theme.objects.map(o => archiveCard(o, code, ctx.imageBase, `${o.slug}.html`)).join('')}</div>
-      ${supportingGallery(theme,code,ctx.imageBase)}
+      ${supportingGallery(theme,code,ctx.imageBase,galleryRemainder)}
     </section>${alternatives}
   </main>
   ${parts.contact}
@@ -781,7 +783,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
         <h3 id="archive-group-${g.id}">${g.landing ? `<a href="${esc(g.landing.route)}">${esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</a>` : esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</h3>
         <p class="archive-category-examples">${g.objects.slice(0, 2).map(o=>`<a href="${hrefFor(o)}">${esc(o[lang.code].title)}</a>`).join(' · ')}</p>
         ${g.landing ? `
-          <a class="archive-category-open" href="${esc(g.landing.route)}">${lang.code === 'fr' ? 'Voir la galerie et le comparatif' : 'View the gallery and comparison'} <span aria-hidden="true">→</span></a>
+          <a class="archive-category-open"${g.landing.archiveOnly ? ` id="browse-${esc(g.id)}"` : ""} href="${esc(g.landing.route)}">${lang.code === 'fr' ? 'Voir la galerie et le comparatif' : 'View the gallery and comparison'} <span aria-hidden="true">→</span></a>
           ${[g,...ctx.themes.filter(c => c.parent === g.id)].map(c=>{
             const b=ctx.comparisons.get(c.id);
             return `${c.parent ? `<a id="${c.id}" href="${themeHref(c)}">${esc(c.titles[lang.code])}</a>` : ''}
@@ -954,6 +956,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
+    galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),

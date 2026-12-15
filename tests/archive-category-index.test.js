@@ -5,6 +5,7 @@ const root=path.join(__dirname,'..');
 const base='https://cookandcollect.eu';
 const pairs={
  'reference-archive-cocottes.html':'cc-cocotte-lid-compare',
+ 'reference-archive-frying-pans.html':'cc-frying-pan-base-compare',
  'reference-archive-baking-serving-dishes.html':'cc-baking-compare'
 };
 const read=(lang,file)=>fs.readFileSync(path.join(root,lang,'archive',file),'utf8');

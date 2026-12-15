@@ -122,6 +122,17 @@
       "match": {
         "category": "Skillets & Pans"
       },
+      "landing": {
+        "scope": {
+          "en": "Compare vintage frying-pan profiles, pouring rims and underside patterns in documented archive photographs. Start with shallow and high-sided examples, then browse the original specimen records.",
+          "fr": "Comparez le profil, les becs verseurs et le dessous de poêles vintage sur des photos d’archive. Commencez par deux profils, l’un peu profond et l’autre à bords hauts, puis consultez les fiches des pièces."
+        },
+        "compare": {
+          "en": "Use a side view to compare how far the wall rises above the cooking surface. Ask for the interior depth from the cooking surface to the rim, then the flat cooking width. A photograph taken at an angle cannot supply either measurement.",
+          "fr": "Comparez de profil la hauteur des bords au-dessus de la surface de cuisson. Demandez la profondeur intérieure entre le fond et le rebord, puis la largeur du fond plat. Une photo prise en biais ne donne aucune de ces deux mesures."
+        },
+        "archiveOnly": true
+      },
       "min": 3,
       "titles": {
         "en": "Archived skillets and frying pans",

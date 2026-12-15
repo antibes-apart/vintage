@@ -6,12 +6,12 @@ const targets=[
  ["cc-grill-compare","reference-vintage-grill-plates-and-pans.html",3,4],
  ["cc-warmer-base-compare","reference-vintage-table-food-warmers.html",2,4],
  ["cc-cocotte-lid-compare","reference-archive-cocottes.html",3,3],
- ["cc-frying-pan-base-compare","index.html",5,7],
+ ["cc-frying-pan-base-compare","reference-archive-frying-pans.html",5,7],
  ["cc-saucepan-marks-compare","index.html",5,6]
 ];
 for(const l of ["en","fr"])test(l+" step 3 modules are scoped to their category routes",()=>{
  const other=l==="en"?"fr":"en";
- const routes=new Set(targets.map(x=>x[1]));a.equal(routes.size,4);
+ const routes=new Set(targets.map(x=>x[1]));a.equal(routes.size,5);
  for(const [id,file,cards,pics] of targets){
   const read=f=>fs.readFileSync(path.join(root,l,"archive",f),"utf8");
   const s=read(file).split('<div role="region" class="cc-compare" id="'+id+'"');

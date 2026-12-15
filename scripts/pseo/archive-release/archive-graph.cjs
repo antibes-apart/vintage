@@ -69,7 +69,9 @@ function projection(file, all, linked, pinned, brands, categories, existing=[], 
     const matches=eligible.filter(matchesOwner);
     let landing;
     if (o.landing !== undefined) {
-      exact(o.landing,['scope','compare']);
+      exact(o.landing,['scope','compare','archiveOnly']);
+      if (o.landing.archiveOnly !== undefined && typeof o.landing.archiveOnly !== 'boolean')
+        throw Error('Invalid archive-only setting');
       if (!(localized(o.landing.scope,420)&&localized(o.landing.compare,480))||o.min<3)throw Error('Invalid archive landing intent');
       // A reviewed existing guide takes precedence over a new canonical route.
       if (!guides && !old.has(o.id)) {
