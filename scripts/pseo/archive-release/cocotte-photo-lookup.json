@@ -1,0 +1,62 @@
+[
+  {
+    "group": "handles",
+    "feature": "flat",
+    "specimen": "round-chartreuse-cocotte-flat-ended-handles",
+    "recordSha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85",
+    "asset": {
+      "path": "/img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-4-small.webp",
+      "sha256": "c39685857e4b1a86396f40be44bd63f82e1aa6109c25377a8e525e15429bed88"
+    }
+  },
+  {
+    "group": "handles",
+    "feature": "loop",
+    "specimen": "tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0",
+    "recordSha256": "9951ebe2cae97d4144efe30de7c77cd8baf8b3a220638a775ccc6b0c8004d047",
+    "asset": {
+      "path": "/img/archive-specimens/tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0/view-1-small.webp",
+      "sha256": "a6009b0cb8fc8d91142e3df4ac045d8266da7f64306c40c9fa1c42b0f83db375"
+    }
+  },
+  {
+    "group": "lid",
+    "feature": "recessed",
+    "specimen": "blue-handled-cocotte-with-recessed-lid-5711f2a13d",
+    "recordSha256": "81af94e715978a96ebc31f82ff12f6f501bb2d0db4aaf09b2b5653c46b5c6171",
+    "asset": {
+      "path": "/img/archive-specimens/blue-handled-cocotte-with-recessed-lid-5711f2a13d/view-1-small.webp",
+      "sha256": "915d95087c4384859f63af54f471e270324a9478602f1ab8d364e849ce9348bd"
+    }
+  },
+  {
+    "group": "lid",
+    "feature": "recessed",
+    "specimen": "orange-oval-vessel-with-a-recessed-orange-lid-4d35443823",
+    "recordSha256": "65f982405f53dfc948439ad848cfef5b9634686a234e6089526130434626b60e",
+    "asset": {
+      "path": "/img/archive-specimens/orange-oval-vessel-with-a-recessed-orange-lid-4d35443823/view-1-small.webp",
+      "sha256": "99b81be4d949032e1d9ec80f94f0c0fd7228030ef1693946f988e7ecc02170f6"
+    }
+  },
+  {
+    "group": "marks",
+    "feature": "lid-only",
+    "specimen": "small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876",
+    "recordSha256": "415d6dab02afb11650afb25b79642e5ae1a52cd4784cc7e828fff0a4cefcac99",
+    "asset": {
+      "path": "/img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1-small.webp",
+      "sha256": "461c56bc64d89032e4835205f16840361d9ab53da051bb1efbb7c0ef5efe1ec9"
+    }
+  },
+  {
+    "group": "marks",
+    "feature": "base-no-text",
+    "specimen": "round-chartreuse-cocotte-flat-ended-handles",
+    "recordSha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85",
+    "asset": {
+      "path": "/img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-3-small.webp",
+      "sha256": "e6b4e530dd6d1623c8b97d08a6d0fcc7b36c05dfcd858b2a7f42d1062d1f1baf"
+    }
+  }
+]
