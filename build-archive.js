@@ -636,7 +636,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
-    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}
+    ${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
       ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
@@ -660,6 +660,7 @@ const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
 const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
 const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
+const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mark-evidence.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -924,6 +925,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const ctx = {
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
+    cocotteSizeEvidence: cocotteSizeMark.selectSizeMarkEvidence(sourceDir, themes, comparisons, pinManifest.objects, linked),
     comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };

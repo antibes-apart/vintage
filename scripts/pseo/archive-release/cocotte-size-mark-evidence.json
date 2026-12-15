@@ -1,0 +1,30 @@
+{
+  "mark": {
+    "number": "29",
+    "comparisonId": "cc-cocotte-lid-compare",
+    "asset": "/img/archive-comparisons/archive-cocottes/radial-wavy-ridges-1.webp",
+    "sha256": "9dd7605e8ec03c2a1429118d5b75c8ab968464d82d624a0cda128ff8b2c28f93"
+  },
+  "references": [
+    {
+      "specimen": "le-creuset-cocotte-listed-ref-29-86218b8f25",
+      "finding": 5,
+      "number": "29",
+      "recordSha256": "1ff6530f397ed857e712aa7a51b10ff42faa6ad01abdbd600d7bfce46579e5b7",
+      "label": {
+        "en": "Pink exterior, pale knob",
+        "fr": "Extérieur rose, bouton clair"
+      }
+    },
+    {
+      "specimen": "le-creuset-cocotte-listed-ref-29-3b435fd82c",
+      "finding": 6,
+      "number": "29",
+      "recordSha256": "d84c4c4037f5525599cf0626739e3340c23dd635232d750d7a8fcef3d065143f",
+      "label": {
+        "en": "Brown exterior, dark knob",
+        "fr": "Extérieur brun, bouton sombre"
+      }
+    }
+  ]
+}

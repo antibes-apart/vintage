@@ -41,3 +41,20 @@ CC-N100-011–100 remain in the original extension queue. Carry existing complet
 ## Preview acceptance evidence
 
 The normal build, all 68 archive tests, complete Pages staging and 16 browser route, link, anchor and layout combinations passed. The browser checks cover EN and FR at 390 px and 1440 px. The only archive HTML diffs are the new comparison blocks.
+
+## Mission 1 release checkpoint
+
+CC-N100-010 deployed the four qualified enrichments across eight existing URLs in [PR #176](https://github.com/antibes-apart/vintage/pull/176). Exact head `eab4ceb3acb47694e2d710e90fa8e45934714012` passed [CI 49613680117](https://github.com/antibes-apart/vintage/actions/runs/49613680117). The matching tree merged as `4857e4260e4d9455877529afd7821c4798c67ec4` and [Pages run 49614876739](https://github.com/antibes-apart/vintage/actions/runs/49614876739) succeeded. Public HTTP checks for all eight pages and both sitemaps returned 403 through the Cloud proxy. The exact-tree preview supplies the route-level evidence. Indexed, organic and commercial measures remain unknown.
+
+The Library check located a December 11 ledger and December 10 handover. They supply historical context. The current per-lot review and media scope needed for the 50 + 100 unpublished batches remain outstanding. Start Mission 2 at CC-N100-011–012 by checking the existing bilingual cocotte comparison and Dating Guide owners against documented size and photographed mark evidence.
+
+## Mission 2 — cocotte identifiers and lid fit
+
+| ID | Dependency | Concrete output and acceptance | Status and next action |
+|---|---|---|---|
+| CC-N100-011 | The existing bilingual cocotte comparison owns archive lid and shape questions. The Le Creuset 25 guide already owns its measured specimens, Cousances comparisons cover their own examples and the Dating Guides cover dating. | Add a bilingual replacement-lid measurement workflow to the existing archive owner. Distinguish seating dimensions on both oval axes from total width including handles. | Previewed. No source-backed dimensions are supplied for the selected number 29 examples. |
+| CC-N100-012 | Exact approved comparison photo for the lid-side 29, plus two distinct pinned public records whose listing references are 29. | Data stores the photo and record fingerprints, with an exact finding index for each written reference. The renderer omits the section when membership, released record or comparison photo evidence changes. | Previewed. Next CC-N100-013 can use the existing shape owners where there is sufficient documented evidence. |
+
+The comparison photo shows a cast-in 29 on the lid underside. The pink and brown records describe listing references only, with no verified link to that photo or dimensions. The preview enriches one existing canonical owner in two languages. It uses two existing specimen records and one comparison photo; zero lot enrolments, specimen-record edits, new URLs, new media or commercial path changes. The two public sitemaps remain byte-identical. The Mission 1 unpublished batches still require the current object-only lot-to-disposition table, reviewed identity and rights manifest, and corresponding original photo bytes or authorized pinned object-only crops. The dated Library files do not establish the current transfer or publication eligibility.
+
+The standard build, 70 archive tests, complete Pages staging, and four bilingual browser checks at 390 and 1440 px passed. Removing the new section from the two generated pages reproduces the baseline HTML exactly.
