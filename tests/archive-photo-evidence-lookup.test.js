@@ -60,6 +60,7 @@ for (const locale of ['en','fr']) {
     const file = `${locale}/archive/reference-archive-cocottes.html`;
     const html = read(file);
     const panel = html.match(/<section class="archive-section cc-compare" id="cc-cocotte-photo-lookup"[\s\S]+?<\/section>/)[0];
+    assert.equal(html.split('href="#cc-cocotte-photo-lookup"').length,2);
     assert.deepEqual([...panel.matchAll(/data-cc-photo-view="([^"]+)"/g)].map(([,s])=>s),['handles','lid','marks']);
     assert.equal((panel.match(/<img /g)||[]).length,6);
     assert.equal((panel.match(/data-cc-evidence-state="ambiguous"/g)||[]).length,1);

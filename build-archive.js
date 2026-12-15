@@ -652,6 +652,8 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
     </ol></nav>
     <h1 class="page-title">${esc(title)}</h1>
     <p class="archive-hub-intro">${esc(description)}</p>
+    ${theme.id === photoEvidence.owner && ctx.photoLookup.length
+      ? `<p><a href="#cc-cocotte-photo-lookup">${fr ? 'Comparer à partir d’une photo' : 'Compare from a photo'}</a></p>` : ''}
     <p class="archive-hub-banner">${archiveOnly(code)} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     <section class="archive-section">
       <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
