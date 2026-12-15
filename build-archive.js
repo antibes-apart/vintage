@@ -59,6 +59,11 @@ const BRAND_GUIDE = {
   copper: {file: 'vintage-french-copper-cookware.html', label: 'guideLinkCopper'}
 };
 const MAX_RELATED = 4;
+// Reviewed specimens where the documented copper tone is a visual observation.
+const CATALOGUE_LINK_ONLY_SPECIMENS = new Set([
+  'nesting-group-of-copper-coloured-saucepans-09f6fad57f',
+  'pair-of-copper-toned-round-pots-with-lids-a10839223d'
+]);
 
 /* ─── Validation ─── */
 
@@ -446,9 +451,13 @@ function objectPage(object, lang, ctx) {
       </div>
     </section>` : '';
   const promoted = isPromoted(object);
-  const available = promoted
-    ? require('./scripts/pseo/archive-release/commerce.cjs').archiveAlternatives(object, {items:ctx.catalogItems}, SHOP_BRAND[object.brand], MAX_RELATED)
-    : availableFor(object, ctx.forSale);
+  const catalogueLinkOnly = promoted && CATALOGUE_LINK_ONLY_SPECIMENS.has(object.slug);
+  let available = [];
+  if (!catalogueLinkOnly) {
+    available = promoted
+      ? require('./scripts/pseo/archive-release/commerce.cjs').archiveAlternatives(object, {items:ctx.catalogItems}, SHOP_BRAND[object.brand], MAX_RELATED)
+      : availableFor(object, ctx.forSale);
+  }
   const availableHeading = promoted
     ? (lang.code === 'fr' ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop')
     : s.archiveAvailableTitle;

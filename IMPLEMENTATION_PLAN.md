@@ -132,3 +132,8 @@ did not modify its logic or prompts.
 - The 13 curated product pages (`/{en,fr}/collection/<curated id>.html`) discovered and indexed via the sitemap.
 - Google-selected canonical for the home page is `/`.
 - Positions/CTR for "cousances", "doufeu cousances", "le creuset enzo mari", "le creuset fondue set vintage".
+
+## Archive specimen commercial relevance
+
+- Local candidate. Two promoted specimens with a documented copper-colour observation keep their neutral catalogue link and omit the related shop cards in EN and FR. The scoped configuration uses the reviewed specimen IDs.
+- The standard build and 68 archive tests passed. Only the four target archive HTML files changed in the before/after archive comparison. Both sitemaps and the reflective-interior control were byte-identical. Release remains pending.
