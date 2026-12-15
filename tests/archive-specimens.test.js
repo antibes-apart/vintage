@@ -116,3 +116,24 @@ test("gallery-only use is bilingual, pinned, owner-scoped and does not create an
  record.category="Cocottes";save();
  assert.throws(build,/does not match scoped owner/);
 });
+
+test("reviewed copper-colour specimens keep the catalogue link without shop alternatives in both locales", () => {
+  const linkOnly = [
+    "nesting-group-of-copper-coloured-saucepans-09f6fad57f",
+    "pair-of-copper-toned-round-pots-with-lids-a10839223d"
+  ];
+  const control = "shallow-pan-with-a-reflective-interior-and-long-handle-efd861986c";
+  for (const locale of ["en", "fr"]) {
+    for (const slug of [...linkOnly, control]) {
+      const html = fs.readFileSync(path.join(root, locale, "archive", slug + ".html"), "utf8");
+      assert.match(html, /class="archive-guide-link"><a href="\.\.\/index\.html">/);
+      assert.match(html, /class="archive-not-for-sale"/);
+      assert.doesNotMatch(html, /"@type":"Offer"/);
+      if (slug === control) {
+        assert.match(html, /<section class="archive-available"/);
+      } else {
+        assert.doesNotMatch(html, /<section class="archive-available"/);
+      }
+    }
+  }
+});
