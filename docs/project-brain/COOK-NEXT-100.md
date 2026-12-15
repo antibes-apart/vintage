@@ -135,3 +135,8 @@ Start immediately after the currently active scoped implementation. Research upc
 
 ## Baseline limitation
 The exact December 15 ZIP and 00-READ-ME-FIRST.md were not accessible when drafting this extension. It is based on the available December 10 architecture reports, December 15 next-five/GEO review and prior project context. Dot must reconcile against the current authoritative handover before applying changes; preserve completed work and existing monitoring. All page and traffic targets are planning scenarios, not measured forecasts.
+
+## CC-N100-013 — Visual cocotte shape encyclopedia, first slice
+- Dependency: existing bilingual round and oval owners, distinct photographed Cocottes already published and admitted by the approved shape selector. Rectangular gallery does not currently have a pinned Cocottes group and receives no addition.
+- Deliverable: one reusable comparison section on both existing shape owners in FR/EN; links the two approved photographed cocottes and the opposite shape gallery; explains outline and handle clearance without guessing maker, model, date or lid fit. Zero routes, photos, inventory or private lots added.
+- Acceptance: existing shape cardinalities, archive-only presentation, reciprocal hreflang, canonicals and sitemap membership remain unchanged; new regression verifies exact scope and canonical destinations. Status: implemented for review; do not claim production until checks and deployment verification. Next: CC-N100-014 La Mama documented variants, after evidence reconciliation.
