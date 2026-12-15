@@ -109,3 +109,8 @@ from the current head office, which sources disagree on; FO5 is a new finding ke
 - DRU "Confetti" designed by Wim Gilles: vintage-shop pages only.
 - DRU cookware ended in the 1960s because of natural gas: Wikipedia only, contradicted by the 1973/1982 dates.
 - Le Creuset founder spelt "Auberg": not verifiable (our Le Creuset guide uses "Aubecq").
+
+## 2026-12-15 — Evidence categories, not new company-history claims
+- **Body-mark evidence:** on the owned [Cousances bridge-handle specimen](https://cookandcollect.eu/en/archive/cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28.html), the record and image 4 report COUSANCES FRANCE and 9 on the exterior body base; 9 is recorded on the lid as well. Translation does not infer a production year or factory pairing.
+- **Number and title only:** on the owned [oval Automijoteur specimen](https://cookandcollect.eu/en/archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad.html), the record and gallery document 31 under the lid. Nomar Paul Bocuse is identified explicitly as the archive label, not a verified signature or endorsement; no additional maker proof, design role or production date asserted.
+- **Corporate context:** ST4 above supports a historic group association; it does not prove which workshop cast or enamelled the particular archived vessel. No visually similar Staub specimen is fabricated.
