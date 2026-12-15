@@ -2880,7 +2880,7 @@ const fr = {
   guideCastIronConnectP2: 'Staub et Fontignac partagent une fonderie. Fontignac était une marque d’ustensiles de cuisine des Fonderies Franco-Belges, à Merville (Nord) ; en 2002, Staub a repris cette activité culinaire avec la fonderie, où sont aujourd’hui coulées les cocottes Staub. Le groupe allemand Zwilling J.A. Henckels a lui-même repris Staub en 2008.',
   guideCastIronConnectNote: 'Nous n’avons trouvé aucun lien documenté entre Invicta ou DRU et les autres fabricants de ce guide. Des formes et des couleurs proches sont courantes en fonte émaillée et ne prouvent pas, à elles seules, un lien entre deux fabricants.',
   guideCastIronEvidenceNav: "Quelles preuves pour attribuer un fabricant ?",
-  guideCastIronEvidenceTitle: "Marquage, titre d’annonce et histoire d’une entreprise : trois preuves différentes",
+  guideCastIronEvidenceTitle: "Marquage, titre d’annonce et histoire d’une entreprise : trois types d’informations",
   guideCastIronEvidenceLead: "Deux cocottes ovales foncées peuvent se ressembler en photo. Avant de reprendre un nom de fabricant, distinguez ce que la photo montre de ce qui figure seulement dans la description.",
   guideCastIronEvidenceCousancesTitle: "Cousances : un nom moulé sur la cuve",
   guideCastIronEvidenceCousances: "Sous cette cocotte, on lit « COUSANCES FRANCE » et « 9 ». L’inscription atteste le nom porté par la cuve, mais ne date pas la pièce. Le numéro figure aussi sur le couvercle, sans prouver que les deux pièces étaient appariées à l’origine.",
