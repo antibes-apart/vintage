@@ -538,6 +538,29 @@ function shapeNavigation(themes, code, current) {
     <ul class="archive-findings">${links.map(t=>`<li><a href="${esc(t.route)}">${esc(t.copy[code][0])}</a></li>`).join('')}</ul></nav>`;
 }
 
+// A display-only comparison of already approved Cocottes, never a new page or stock assertion.
+function cocotteShapeComparison(current, lang, shapes) {
+  const fr = lang === 'fr';
+  if (!['round', 'oval'].includes(current)) return '';
+  const pick = shape => shapes.find(g => g.shape === shape)?.objects.find(o => o.category === 'Cocottes');
+  const round = pick('round'), oval = pick('oval');
+  if (!round || !oval) return '';
+  const opposite = current === 'round' ? 'oval' : 'round';
+  const cross = shapes.find(g => g.shape === opposite);
+  const title = fr ? 'Comparer une cocotte ronde et une cocotte ovale' : 'Compare a round and an oval cocotte';
+  const examples = [[round, fr ? 'Cocotte ronde' : 'Round cocotte'], [oval, fr ? 'Cocotte ovale' : 'Oval cocotte']];
+  const note = fr
+    ? 'Regardez la cuve du dessus : le grand axe d’une ovale est plus long que le petit. Pour comparer l’encombrement, mesurez aussi la largeur totale avec les anses. Un contour similaire ne prouve ni le fabricant, ni le modèle, ni la compatibilité des couvercles.'
+    : 'Look at the vessel from above: the long axis of an oval cocotte is longer than its short axis. To compare the space each piece needs, also measure the full span across the handles. A similar outline does not establish a maker, model or lid compatibility.';
+  return `<section class="archive-section" id="cc-cocotte-shape-compare">
+      <h2>${title}</h2>
+      <p>${note}</p>
+      <ul class="archive-findings">${examples.map(([o,label]) =>
+        `<li><strong>${label} :</strong> <a href="${esc(o.slug)}.html">${esc(o[lang].title)}</a></li>`).join('')}</ul>
+      <p><a href="${esc(cross.route)}">${fr ? 'Voir l’autre galerie par forme' : 'Browse the other shape gallery'}</a></p>
+    </section>`;
+}
+
 function shapePage(group, lang, ctx) {
   const code = lang.code, fr = code === 'fr', s = i18n[code];
   const [title, description, compare] = group.copy[code];
@@ -573,6 +596,7 @@ ${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, 
       <h2>${fr ? 'Points à comparer' : 'What to compare'}</h2>
       <p>${esc(compare)}</p>
     </section>
+    ${cocotteShapeComparison(group.shape, code, ctx.shapes)}
     ${group.groups.map(g=>`<section class="archive-group" data-shape-group>
       <h2>${esc(g.label[code])}</h2>
       <div class="items-grid archive-grid">${g.objects.map(o=>archiveCard(o,code,ctx.imageBase,`${o.slug}.html`)).join('')}</div>
