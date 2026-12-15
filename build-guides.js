@@ -786,6 +786,8 @@ GUIDES.forEach(guide => {
       .replace('{{guideHead}}', renderGuideHead(guide, locale.code, strings, guide.strKey));
 
     if (guide.strKey === 'guideCopper') {
+      const {renderKettleLidEvidence} = require('./scripts/pseo/kettle-lid-evidence.cjs');
+      html = html.replace('{{copperKettleEvidence}}', () => renderKettleLidEvidence(__dirname, locale.code));
       const showSelector = locale.code === 'en';
       html = html
         .replace('{{copperSelectorHead}}', () => showSelector
