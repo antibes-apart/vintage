@@ -760,6 +760,8 @@ const datingPilot = process.env.CC_CRO_DATING_GUIDE === '0' ? null : datingPilot
 if (datingPilot) datingPilot.writeAssets(__dirname);
 else datingPilotModule?.removeAssets(__dirname);
 
+const { renderModelGuide, renderDatingModelLink } = require('./scripts/pseo/le-creuset-model-field-guide.cjs');
+
 /* ─── Generate ─── */
 let generated = 0;
 GUIDES.forEach(guide => {
@@ -794,7 +796,12 @@ GUIDES.forEach(guide => {
           : '');
     }
 
+    if (guide.strKey === 'guideLeCreuset') {
+      html = html.replace('{{modelFieldGuide}}', () => renderModelGuide(locale.code));
+    }
+
     if (guide.strKey === 'guideLeCreusetDating') {
+      html = html.replace('{{datingModelLink}}', () => renderDatingModelLink(locale.code));
       const intro = '<p class="guide-intro">{{guideLeCreusetDatingIntro}}</p>';
       if (html.split(intro).length !== 2) throw Error('Dating guide intro placement changed');
       html = html.replace(intro, () => intro + '\n      ' + datingQuickLinks(locale.code));
