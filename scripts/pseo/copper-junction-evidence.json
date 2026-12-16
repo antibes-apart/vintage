@@ -1,0 +1,22 @@
+{
+  "specimen": "e-dehillerin-copper-saute-pan-29-cm-paris-france",
+  "title": "E. Dehillerin Tinned Copper Sauté Pan, 29 cm, Paris, France",
+  "views": [
+    {
+      "file": "08.jpg",
+      "sha256": "1cf0d73c5b79baa4a224274ed33b59b92737ce92e03fc841023b0918ebf27d6f",
+      "alt": {
+        "en": "Exterior of the sauté pan at the partially framed handle foot",
+        "fr": "Extérieur de la sauteuse au niveau de la platine du manche, partiellement cadrée"
+      }
+    },
+    {
+      "file": "06.jpg",
+      "sha256": "eaa55b7dbe238a7da32f8d724fec37959a9a123c2162411a1a41806087eaeaca",
+      "alt": {
+        "en": "Three rounded heads on the inner wall of the same sauté pan",
+        "fr": "Trois têtes arrondies sur la paroi intérieure de la même sauteuse"
+      }
+    }
+  ]
+}

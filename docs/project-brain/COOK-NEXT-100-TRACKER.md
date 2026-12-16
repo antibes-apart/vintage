@@ -100,3 +100,11 @@ CC-N100-048/050 organizes six of the 17 already-public fondue gallery records by
 The proposed release adds zero lots, routes or media. It revises the two existing bilingual archive hubs only.
 
 The full build, 228 local tests and 2,625-file production staging passed. Comparing every staged file against main shows only the two hubs changed. Both sitemaps and both fondue guides are byte-identical.
+
+## CC-N100-048/050 deployment and CC-N100-055–057 copper handle attachment
+
+[PR #187](https://github.com/antibes-apart/vintage/pull/187) deployed at main `c9ef185c4842922eb78adb731ac1f95f4418c607` in [Pages run 49720826347](https://github.com/antibes-apart/vintage/actions/runs/49720826347). Public acceptance confirmed HTTP 200 on both archive hubs, the existing configuration comparison, and 17 unique gallery records per locale (four open sides, two side walls and eleven general). Sitemap counts were 246 main and 392 archive.
+
+CC-N100-055–057 pairs two pinned, already-public photos of the exact E. Dehillerin guide specimen within the existing FR and EN copper guides. The exterior frame has a fully visible head and a second cut off at the edge. The matching interior view shows three rounded heads. The juxtaposition establishes why an isolated listing angle is insufficient and gives the collector a precise same-object photo request. The heading and photos sit inside the existing construction section, separate from the kettle lid-removal evidence. Both photos must match the reviewed bytes and record identity; inventory status is independent. Zero new URLs, specimens, lots, media or stock placements.
+
+The complete 2,625-file staged diff contains only the two existing copper guide pages. The standard build and 229 local tests passed. Both sitemaps and the catalogue manifest are byte-identical against main.
