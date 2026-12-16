@@ -116,9 +116,13 @@ test('reviewed gallery profiles require exact owner and photo pins',()=>{
  const themes=get(graph);
  const owner='archive-frying-pans';
  const outRoot=path.resolve(__dirname,'..');
- const profile=selectProfileGroups(sourceDir,outRoot,themes,pins).get(owner);
+ const groups=selectProfileGroups(sourceDir,outRoot,themes,pins);
+ const [profile]=groups.get(owner);
  assert.equal(profile.records.length,2);
- const id=profile.records[0].slug;
+ const fondue=groups.get('archive-fondue-sets');
+ assert.deepEqual(fondue.map(group=>group.records.length),[4,2]);
+ assert.equal(new Set(fondue.flatMap(group=>group.records.map(record=>record.slug))).size,6);
+ const id=fondue[1].records[0].slug;
  const drifted={...pins,[id]:{...pins[id],assets:[]}};
  assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,drifted),/requires its reviewed record and image/);
 });

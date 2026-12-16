@@ -530,6 +530,16 @@ function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, 
     </div>`;
 }
 
+function profileGalleries(theme, lang, imageBase, profiles) {
+  return profiles.map(profile =>
+    supportingGallery(theme, lang, imageBase, profile.records, profile.title[lang])).join('');
+}
+
+function remainingGalleryRecords(theme, profiles) {
+  const grouped = new Set(profiles.flatMap(profile => profile.records));
+  return theme.galleryOnly?.filter(record => !grouped.has(record));
+}
+
 function shapeNavigation(themes, code, current) {
   const links = themes.filter(t => t.shape !== current);
   if (!links.length) return '';
@@ -630,8 +640,8 @@ function landingPage(theme, lang, ctx) {
       '@type': 'ListItem', position: i + 1, name: o[code].title, url: `${SITE_URL}/${code}/archive/${o.slug}.html`
     }))}
   };
-  const profile = ctx.galleryProfiles.get(theme.id);
-  const galleryRemainder = theme.galleryOnly?.filter(record => !profile?.records.includes(record));
+  const profiles = ctx.galleryProfiles.get(theme.id) ?? [];
+  const galleryRemainder = remainingGalleryRecords(theme, profiles);
   const available = theme.landing.archiveOnly ? [] : require('./scripts/pseo/archive-release/commerce.cjs')
     .archiveAlternatives({category:theme.category,brand:'other'}, {items:ctx.catalogItems});
   const alternatives = available.length ? `
@@ -664,7 +674,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
-    ${profile ? supportingGallery(theme, code, ctx.imageBase, profile.records, profile.title[code]) : ""}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
+    ${profileGalleries(theme, code, ctx.imageBase, profiles)}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
     ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
@@ -791,9 +801,9 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
           }).join('')}` : `
           <details id="browse-${g.id}" class="archive-category-details">
             <summary>${lang.code === 'fr' ? 'Ouvrir la galerie' : 'Open the gallery'}</summary>
-            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}${saucepanFootprint.render(g.id, ctx.saucepanFootprint, lang.code, esc)}
+            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}${saucepanFootprint.render(g.id, ctx.saucepanFootprint, lang.code, esc)}${profileGalleries(g, lang.code, ctx.imageBase, ctx.galleryProfiles.get(g.id) ?? [])}
             <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}</div>
-            ${supportingGallery(g,lang.code,ctx.imageBase)}
+            ${supportingGallery(g,lang.code,ctx.imageBase,remainingGalleryRecords(g, ctx.galleryProfiles.get(g.id) ?? []))}
           </details>`}
       </section>`).join('')}
     </div>
