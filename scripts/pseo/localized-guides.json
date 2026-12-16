@@ -205,5 +205,83 @@
     }
   ],
   "last": "Ni el color ni una foto del conjunto permiten confirmar la compatibilidad entre piezas. Usa las imágenes para comprobar qué te ofrecen, no para deducir cómo funciona el conjunto."
+},
+{
+  "locale": "pt",
+  "archiveCategory": "Cocottes",
+  "workflow": "enamel-photo-inspection",
+  "slug": "cacarola-ferro-fundido-usada-verificar-esmalte",
+  "title": "Caçarola de ferro fundido usada: como avaliar o esmalte nas fotos",
+  "description": "Veja três caçarolas de arquivo e aprenda a pedir fotografias do fundo interior, da base exterior e do rebordo antes de comprar em segunda mão.",
+  "intro": "Vai comprar uma caçarola de ferro fundido esmaltado em segunda mão? Uma fotografia tirada com a tampa posta não mostra o estado do interior. Peça fotografias da mesma peça, sem filtros e com luz natural. O objetivo é saber o que se vê e o que ainda precisa de confirmação, não decidir se a peça é segura para cozinhar só com base nas imagens.",
+  "caseHeading": "Três exemplos: fundo interior, base exterior e rebordo",
+  "caseDisclaimer": "Estas caçarolas pertencem ao arquivo. Não estão à venda nesta página.",
+  "readCase": "Ver a ficha de arquivo (em inglês)",
+  "roleLabels": {
+    "inside-floor": "Fundo interior da caçarola aberta",
+    "inside-with-lid": "Interior claro e tampa virada",
+    "outside-base": "Base exterior da mesma caçarola",
+    "rim-overhead": "Rebordo visto de cima",
+    "rim-close-up": "Pormenor junto ao rebordo"
+  },
+  "cases": [
+    {
+      "id": "fundo-interior",
+      "kind": "interior",
+      "title": "Pontos no fundo interior: peça um pormenor",
+      "text": "Na caçarola laranja veem-se pontos escuros no fundo interior. A fotografia não permite dizer se são manchas, resíduos ou zonas onde falta esmalte. Peça uma imagem mais próxima com luz lateral, além da vista de cima.",
+      "views": [
+        "PT-LC5"
+      ]
+    },
+    {
+      "id": "interior-e-base",
+      "kind": "distinction",
+      "title": "Base exterior e fundo interior não são a mesma superfície",
+      "text": "Nesta caçarola oval, a fotografia da base mostra uma superfície azul e não mostra o interior. Só a outra vista mostra o fundo interior claro e a parte de baixo da tampa. Quando pedir fotografias, diga explicitamente de que lado quer ver o fundo.",
+      "views": [
+        "PT-B2",
+        "PT-B3"
+      ]
+    },
+    {
+      "id": "rebordo-e-detalhe",
+      "kind": "rim",
+      "title": "Um traço junto ao rebordo merece duas vistas",
+      "text": "Na caçarola oval escura, o grande plano mostra um traço fino a descer a partir do rebordo. A vista geral situa o rebordo; o pormenor, por si só, não permite saber se o traço é uma fissura nem até onde vai. Peça imagens de ambos os lados na mesma zona.",
+      "views": [
+        "PT-N3",
+        "PT-N6"
+      ]
+    }
+  ],
+  "methodHeading": "O que escrever ao vendedor",
+  "steps": [
+    "Pode enviar uma fotografia de cima da caçarola aberta, com todo o fundo interior visível?",
+    "Pode fotografar de perto as zonas assinaladas, com luz lateral, e mostrar a base exterior numa imagem separada?",
+    "Se houver um traço ou uma falha no rebordo, pode mostrar a zona por dentro e por fora e confirmar o estado por escrito? Se ficar por esclarecer, não trate o estado como confirmado."
+  ],
+  "modern": {
+    "label": "uma caçarola atual com interior negro",
+    "url": "https://www.lecreuset.pt/pt_PT/p/cacarola-com-interior-negro-de-ferro-fundido/CI1109a.html",
+    "before": "A Le Creuset mostra",
+    "after": "no seu catálogo. Um interior escuro, por si só, não demonstra desgaste nem ausência de esmalte. O exemplo atual não identifica nem certifica uma peça vintage."
+  },
+  "moreHeading": "Outros guias e peças à venda",
+  "links": [
+    {
+      "href": "/pt/guides/tacho-cobre-antigo-estanhado-ou-sem-estanho.html",
+      "label": "Como observar o interior de um tacho antigo de cobre (em português)"
+    },
+    {
+      "href": "/fr/guides/vintage-cocotte-photo-checklist.html",
+      "label": "Lista mais ampla de fotografias a pedir (em francês)"
+    },
+    {
+      "href": "/en/shop/vintage-le-creuset.html",
+      "label": "Ver a coleção Le Creuset (em inglês)"
+    }
+  ],
+  "last": "Antes de decidir, confirme o estado da peça e o custo de envio para a sua morada diretamente na página do artigo."
 }
 ]

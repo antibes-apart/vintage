@@ -21,3 +21,20 @@ for(const lang of ['en','fr']){
   await expect(page.locator('.archive-not-for-sale')).toBeVisible();
  });
 }
+
+for(const lang of ['en','fr']){
+ test(lang+' readers can open the standalone Portuguese enamel photo guide',async({page})=>{
+  const pt='/pt/guides/cacarola-ferro-fundido-usada-verificar-esmalte.html';
+  await page.goto(`/${lang}/guides/`);
+  await page.locator(`[data-localized-guide-link] a[href="${pt}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','pt');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+pt);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+  await expect(page.getByRole('img')).toHaveCount(5);
+  for(const img of await page.getByRole('img').all()) await expect(img).toHaveAttribute('alt',/\S/);
+  await expect(page.getByRole('heading',{name:'O que escrever ao vendedor'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole('link',{name:'Ver a ficha de arquivo (em inglês)'}).first().click();
+  await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+ });
+}
