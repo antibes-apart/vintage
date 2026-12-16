@@ -118,3 +118,11 @@ The CC-N100-041/042 public archive subset reuses five of the 12 gallery records 
 The proposed output revises two existing archive pages, reuses five public records in the new groups, and adds zero URLs, lots or media. The separate private 041/042 examples remain held for exact media review and transfer.
 
 The standard build, 229 local tests and 2,625-file Pages staging passed. The full staged diff against main changes just the two baking and serving pages. Both sitemaps, the catalogue manifest and the existing comparison and commerce blocks match their previous bytes.
+
+[PR #189](https://github.com/antibes-apart/vintage/pull/189) deployed at main `4e6f76e8a4a28f0cbbc369ce6ca8707083cf6a8a` in [Pages run 49729812739](https://github.com/antibes-apart/vintage/actions/runs/49729812739). Both existing owners returned HTTP 200 with correct canonicals and reciprocal alternates; the five grouped photos, 18 unique gallery records across both subfamilies per language, and prior terrine panel were verified. No new URLs, media, archive lots or stock.
+
+## CC-N100-047 grill-plate storage and handle evidence
+
+Keep the existing bilingual grill category and its comparison. Reuse four of the nine existing gallery photographs through the pinned profile renderer. Two distinct wire-handled griddles show different positions; the photos are not a before/after test of a mechanism. Two other views show opposite projecting grips for a useful outside-to-outside measurement. The remaining five views keep their general gallery placement. No implied dimensions, compatibility, folding function or purchase availability; no new archive records, media or routes. Quietly keep 041/042 private media separate until its exact rights and transfer gates are met.
+
+The standard build and all 229 local tests passed. Pages staging compares the same 2,625 files against the baseline; only the two existing grill archive pages change. The sitemaps and catalogue manifest are unchanged. Publication waits on exact-commit CI and browser checks.
