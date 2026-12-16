@@ -145,3 +145,5 @@ CC-N100-045 adds a bilingual saucepan footprint check to the existing archive hu
 CC-N100-059 projects photographed decoration and underside evidence on the existing bilingual archive hubs. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 CC-N100-046 gives the existing frying-pan archive group a bilingual canonical, with a reviewed gallery comparison and legacy hub links. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
+
+CC-N100-051/054 adds scoped Piper inscription evidence to the existing Champagne archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).

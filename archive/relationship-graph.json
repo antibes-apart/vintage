@@ -162,6 +162,7 @@
           {
             "any": [
               "moet-chandon",
+              "piper-heidsieck",
               "pommery",
               "veuve-clicquot"
             ],
@@ -288,6 +289,20 @@
       "kind": "champagne-house",
       "specimen": "moet-black-cartouche-bucket-ring-handles",
       "value": "moet-chandon"
+    },
+    {
+      "basis": "public-photo-inscription-scoped",
+      "kind": "champagne-house",
+      "specimen": "piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784",
+      "value": "piper-heidsieck",
+      "evidence": {
+        "subject": "one-visible-vessel",
+        "recordSha256": "aa8a6540282c7ab3b1c8060c3c55bbc69f157048878bbf91f5804e61c7ed4d47",
+        "asset": {
+          "path": "/img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1.webp",
+          "sha256": "773ede89c108fa6f6eb1c8d49e5ad35b3c366487cf5d2741bf58e34759cbefb1"
+        }
+      }
     },
     {
       "basis": "public-specimen-description-scoped",
