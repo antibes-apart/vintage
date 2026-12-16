@@ -1,0 +1,42 @@
+{
+  "D6": {
+    "specimen": "le-creuset-round-casserole-with-integrated-bridge-handle-e67c3e",
+    "recordSha256": "e260ecc7112bee87f84895bff4a4407038bfa9e12d22b9bbde0fa5351555c753",
+    "index": 6,
+    "photoSha256": "875ebfdd5f1ff72362aaceed45db02095f1b4f58ae85562e9b90f6de83a041a9",
+    "side": "body",
+    "alt": "Onderkant van de ronde oranje braadpan met een ruitvormig merkteken"
+  },
+  "LC333": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 3,
+    "photoSha256": "ef686966f73590226a413fcb86fe704e2d131a60ea1cb22130fe4fcd311b451d",
+    "side": "body",
+    "alt": "Blauwe onderkant van de ovale braadpan met nummer 33"
+  },
+  "LC335": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 5,
+    "photoSha256": "9a8b19e7ab2811789d03cb89308f09ff604853e8036e9e42cba3728c7dcfae47",
+    "side": "lid",
+    "alt": "Ovale braadpan met het omgekeerde deksel gedeeltelijk in beeld"
+  },
+  "C164": {
+    "specimen": "cousances-vintage-oval-matte-black-cast-iron-cocotte-b6cc32",
+    "recordSha256": "7a64ad6609049553ae315b92651af7a4a16ae98050e68ef0c8211e49a2689f4a",
+    "index": 4,
+    "photoSha256": "d89ee092da1a558be048f88d12308aecd6e4460461ff94c2d64dcaf9fdf9edb4",
+    "side": "lid",
+    "alt": "Onderkant van het ovale Cousances-deksel met een 16"
+  },
+  "C165": {
+    "specimen": "cousances-vintage-oval-matte-black-cast-iron-cocotte-b6cc32",
+    "recordSha256": "7a64ad6609049553ae315b92651af7a4a16ae98050e68ef0c8211e49a2689f4a",
+    "index": 5,
+    "photoSha256": "c6d7a482e6d9b36c4368f542205cc433e31d94ec12bd8d77c36f94f0eb256042",
+    "side": "body",
+    "alt": "Geribbelde buitenbodem van de Cousances-braadpan met een 16"
+  }
+}
