@@ -91,3 +91,9 @@ GEO plan steps 03/04 have a hosted build candidate for France/EUR; step 09 remai
 - Measurement: use authorized Business Hub Agent Insights for aggregate usage and existing website referral/conversion data when available. Start the launch comparison at Dec 16 23:03 Paris, distinguish prior organic mentions from agent activity, and report clicks, commercial enquiries and confirmed sales separately. Do not infer agent-attributed orders or measure outgoing website clicks without evidence. Public feed market expansion is separate.
 
 Local validation: 277 unit checks passed and a 2,633-file Pages stage changed only the two guide indexes; stripping the new link yields byte-identical copies. The browser test is included for PR CI; the local Chromium executable was unavailable.
+
+### 2026-12-16 23:16 Paris — site navigation placement supersedes guide-only proposal
+
+- Owner selected the exact official public URL and requested placement in the site menu for easier access. The compact “ChatGPT” link follows Guides in the shared collection, guide and archive navigation and replaces (does not duplicate) the guide-index body links. No new routes, redirects, cookies, scripts, catalogue changes or feed changes.
+- Acceptance: one official link within the primary menu across root and FR/EN collection, product, guide and archive entries; responsive fit at 320px and desktop; keyboard activation; exact PR unit/browser/build checks and live verification after release.
+- Release hold remains: the public agent offered a known sold white terrine for €85. Re-test this item against its current Sold page after the owner updates the agent, unless the owner explicitly approves promotion knowing the issue. No direct Business Hub access or settings changes.

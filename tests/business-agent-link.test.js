@@ -4,16 +4,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const publicUrl='https://chatgpt.com/b/cookandcollect-eu';
-for (const [locale, label] of [['fr','Poser une question à Cook &amp; Collect dans ChatGPT'],['en','Ask Cook &amp; Collect in ChatGPT']]) {
- test(locale+': existing guides hub has one localized, script-free public agent link',()=>{
-  const read=(file)=>fs.readFileSync(path.join(__dirname,'..',locale,'guides',file),'utf8');
-  const html=read('index.html');
-  assert.equal(html.split(publicUrl).length-1,1);
-  assert.ok(html.includes('<p class="guide-intro" data-cc-business-agent><a href="'+publicUrl+'">'+label+'</a></p>'));
-  assert.ok(html.indexOf('data-cc-business-agent')<html.indexOf('<section class="guide-index-grid"'));
-  assert.ok(html.includes('<link rel="canonical" href="https://cookandcollect.eu/'+locale+'/guides/">'));
-  for(const lang of ['fr','en']) assert.ok(html.includes('hreflang="'+lang+'" href="https://cookandcollect.eu/'+lang+'/guides/"'));
-  assert.doesNotMatch(read('le-creuset-dating-guide.html'),/data-cc-business-agent/);
- });
+const routes=["/","/en/index.html","/fr/index.html","/en/guides/","/fr/guides/","/en/archive/reference-archive-cocottes.html","/fr/archive/reference-archive-cocottes.html","/en/collection/vintage-le-creuset-cast-iron-cocotte-rare-floral-d.html","/fr/collection/vintage-le-creuset-cast-iron-cocotte-rare-floral-d.html"];
+const url='https://chatgpt.com/b/cookandcollect-eu';
+
+for (const route of routes) {
+  test(route+': official agent link appears once, inside the existing site navigation',()=>{
+    const file=route.slice(1)+(route.endsWith('/')?'index.html':'');
+    const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+    assert.equal(html.split(url).length-1,1);
+    const nav=html.match(/<ul class="nav-links">([\s\S]*?)<\/ul>/)?.[1];
+    assert.ok(nav);
+    assert.ok(nav.includes('<li data-cc-business-agent><a href="'+url+'">ChatGPT</a></li>'));
+    assert.match(html,/<link rel="canonical"/);
+  });
 }
