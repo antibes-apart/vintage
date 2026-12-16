@@ -51,6 +51,16 @@ function stage(source,destination,settings=policy){
   if(approved.has(r.route)&&(!managed||!locPaths.includes(r.route)||/name="robots"[^>]*noindex/i.test(html)))
    throw Error("Archive guide is not an indexable approved artifact: "+r.route);
  }
+ const localized=new Set(require("../localized-evidence-guides.cjs").routes());
+ for(const [route,f] of p){
+  if(!/^\/(?:en|fr|nl|de|it|es|pt)\/guides\/.+\.html$/.test(route))continue;
+  const html=fs.readFileSync(path.join(root,f),"utf8");
+  if((html.includes('name="cc-localized-guide"')||localized.has(route))&&(!localized.has(route)||!locPaths.includes(route)||
+    !html.includes('name="cc-localized-guide" content="'+route+'"')||
+    !html.includes('rel="canonical" href="https://cookandcollect.eu'+route+'"')||
+    /rel="alternate"|name="robots"[^>]*noindex/i.test(html)))
+   throw Error("Localized guide is not its registered standalone canonical: "+route);
+ }
  const distinctModules=[...new Map([...modules].reverse().map(x=>[x.owner,x])).values()];
  for(const m of distinctModules){
   const f=p.get(m.owner);if(!f)continue;

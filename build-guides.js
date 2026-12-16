@@ -48,6 +48,7 @@ for (const locale of ['en','fr']) Object.assign(i18n[locale], inspectionCopy[loc
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
 const NL_GUIDE = require('./guide-pilot.json');
+const localizedEvidenceGuides = require('./scripts/pseo/localized-evidence-guides.cjs');
 const comparisonsFile = path.join(__dirname, 'scripts/pseo/reviewed-comparisons.cjs');
 const SIZE_GUIDE = fs.existsSync(comparisonsFile) ? require(comparisonsFile).loadReviewedComparisons().enSize : require('./guide-size-pilot.json');
 const FONDUE_GUIDE = require('./guide-fondue-pilot.json');
@@ -740,6 +741,7 @@ function buildGuideIndex(locale) {
     .replace('</main>', '<p class="guide-index-intro" data-guide-archive-link><a href="' +
       cocotteArchive + '">' + datingNavCopy[locale.code].archive + '</a></p></main>')
     .replace('</main>', `<p class="guide-index-intro"><a href="../../${NL_GUIDE.route}" lang="nl" hreflang="nl">Cousances Doufeu herkennen en kiezen</a> (${locale.code === 'fr' ? 'en néerlandais' : 'in Dutch'})</p></main>`)
+    .replace('</main>', () => localizedEvidenceGuides.discovery(locale.code) + '</main>')
     .replace('</body>', `  ${trackScriptTag(base)}\n</body>`);
 
   if (locale.code === 'fr' && frSizeMode === 'preview') {
@@ -886,6 +888,7 @@ if (pendingImages.size) {
 
 // Publish this informational Dutch route only when the separately reviewed release is approved.
 const nlGuide = tpl(NL_GUIDE.template).replace('{{nlPilotCanonical}}', SITE_URL + '/' + NL_GUIDE.route);
+localizedEvidenceGuides.write(__dirname);
 const nlOut = path.join(__dirname, NL_GUIDE.route);
 fs.mkdirSync(path.dirname(nlOut), { recursive: true });
 fs.writeFileSync(nlOut, nlGuide);

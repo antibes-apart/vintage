@@ -1886,6 +1886,10 @@ sitemapUrls.push(`${SITE_URL}/fr/index.html`);
 
 // One Dutch editorial pilot, not a language alternate of the FR/EN shop pages.
 sitemapUrls.push(SITE_URL + '/' + require('./guide-pilot.json').route);
+const guideLocalesModule = path.join(__dirname, 'scripts/pseo/localized-evidence-guides.cjs');
+if (fs.existsSync(guideLocalesModule)) {
+  for (const route of require(guideLocalesModule).routes()) sitemapUrls.push(SITE_URL + route);
+}
 // An English-only comparison, not an alternate of either existing guide.
 // Minimal standalone build fixtures omit this pilot; full build-guides still
 // requires its data and checks the evidence before an artifact is uploaded.

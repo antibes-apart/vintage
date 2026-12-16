@@ -1,0 +1,55 @@
+[
+  {
+    "locale": "nl",
+    "archiveCategory": "Cocottes",
+    "slug": "vintage-le-creuset-braadpan-markeringen",
+    "title": "Letter of nummer op een vintage Le Creuset-braadpan?",
+    "description": "Lees markeringen op een oude Le Creuset-braadpan: kijk apart naar bodem en deksel, en meet na. Drie voorbeelden met archieffoto’s.",
+    "intro": "Zie je een letter of een nummer onder een oude Le Creuset-braadpan? Begin met de plaats van de markering: staat die onder op de pan of aan de binnenkant van het deksel? Noteer wat je op elk onderdeel ziet en meet de pan apart. De markering alleen vertelt je niet hoe oud de pan is, hoeveel erin past of welk los deksel erop past.",
+    "caseHeading": "Drie braadpannen uit het archief, van onderen bekeken",
+    "caseDisclaimer": "Dit zijn gedocumenteerde archiefstukken, geen pannen die hier te koop worden aangeboden.",
+    "readCase": "Bekijk de archieffiche (Engels)",
+    "sideLabels": {"body":"Buitenkant van de bodem","lid":"Onderkant van het deksel"},
+    "cases": [
+      {
+        "id": "letter-d",
+        "title": "Een D bij de ronde Le Creuset",
+        "text": "Op de buitenbodem staat een ruit. De archieffiche vermeldt daarin een D en noteert ook een D op het deksel. Dat beschrijft deze braadpan. Zoek er niet automatisch een maat in centimeters of een bouwjaar bij.",
+        "views": ["D6"]
+      },
+      {
+        "id": "ovaal-33",
+        "title": "Een 33 bij de ovale Le Creuset",
+        "text": "De blauwe buitenbodem draagt het nummer 33. De fiche noteert hetzelfde nummer onder het deksel, maar op de overzichtsfoto staat dat deksel maar deels in beeld. Vraag bij zo’n foto om een afzonderlijk detail. Voor dit exemplaar noteert het archief ongeveer 33 cm lengte en 26 cm breedte; het nummer alleen geeft dus niet alle maten.",
+        "views": ["LC333","LC335"]
+      },
+      {
+        "id": "cousances-16",
+        "title": "Een 16 bij de Cousances",
+        "text": "De archieffoto’s tonen een 16 onder het deksel en op de geribbelde buitenbodem. De merknaam staat onder dit deksel. Schrijf de naam en het cijfer op met hun plaats erbij. Een 16 op een losse Cousances-foto zegt niet of het onderdeel bij een Le Creuset-braadpan past.",
+        "views": ["C164","C165"]
+      }
+    ],
+    "methodHeading": "Wat vraag je na bij aankoop?",
+    "steps": [
+      "Vraag twee scherpe foto’s van dezelfde pan: één van de buitenbodem en één van de volledige onderkant van het omgekeerde deksel. Laat een onduidelijke letter of een slecht leesbaar cijfer als zodanig staan.",
+      "Meet de opening van de pan zonder de handgrepen. Bij een ovale pan heb je de lengte én breedte nodig. Noteer of het meetlint langs de binnenrand of de buitenrand ligt.",
+      "Zoek je een vervangend deksel? Vraag ook naar de maat van de rand waarmee het deksel in of op de pan rust. De vorm, die rand en de gemeten maten zijn belangrijker dan twee gelijke cijfers."
+    ],
+    "modern": {
+      "label": "matenoverzicht voor braadpannen",
+      "url": "https://www.lecreuset.nl/nl_NL/matenoverzicht-braadpannen/cap0148.html",
+      "before": "Le Creuset onderscheidt ronde en ovale vormen in zijn huidige",
+      "after": "en behandelt de bodemdiameter en de lengte als afzonderlijke afmetingen. Het overzicht gaat over het huidige assortiment: gebruik het niet als omrekentabel voor vintage letters of cijfers."
+    },
+    "moreHeading": "Verder lezen en bekijken",
+    "links": [
+      {"href":"/nl/guides/cousances-doufeu.html","label":"Een Cousances Doufeu herkennen (Nederlands)"},
+      {"href":"/en/guides/le-creuset-dating-guide.html","label":"Uitgebreide Le Creuset-dateringsgids (Engels)"},
+      {"href":"/fr/guides/vintage-cocotte-photo-checklist.html","label":"Vier foto’s om vóór aankoop te vragen (Frans)"},
+      {"href":"/en/shop/vintage-le-creuset.html","label":"De huidige Le Creuset-collectie bekijken (Engels)"},
+      {"href":"/en/shipping.html","label":"Verzendinformatie bekijken (Engels)"}
+    ],
+    "last": "Wil je naar Nederland of België laten leveren? Vraag de verzendkosten voor de specifieke pan en bestemming op de productpagina."
+  }
+]
