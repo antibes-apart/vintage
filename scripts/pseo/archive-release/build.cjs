@@ -163,6 +163,10 @@ function build(root,opts={}){
    esc
   });
   for(const [route,html] of links)artifacts.set(route,html);
+  const paired=require("./localized-paired-photo-panels.cjs").apply(root,{
+   active:newRows,read:q=>artifacts.get(q)??readLocal(root,q),verified:x.registry.verified
+  });
+  for(const [route,html] of paired)artifacts.set(route,html);
  }
  const manifest={schema:"cc.archive.release-manifest/2",mode,rows:roster.map(r=>({route:r.route,canonical:BASE+r.route,existingOwner:r.mode==="module"?r.route:null,locale:r.locale,mode:r.mode,state:r.state,reasons:r.reasons,
   plannedIndex:r.selected&&publish?(r.mode==="new"?"index":"preserve"):"not-in-release",selected:r.selected,coverage:r.admission??null,
