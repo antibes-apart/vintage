@@ -154,5 +154,63 @@
         }
       ]
     }
+  ],
+  "vintage-grill-plates-and-pans": [
+    {
+      "title": {
+        "en": "Wire handles: ask for a side view",
+        "fr": "Poignées en fil : demander une vue de profil"
+      },
+      "description": {
+        "en": "The rectangular griddles below are different pieces. One photo shows a wire handle above the rim; the other shows a wire handle lying across the cooking surface. Neither photo establishes that the handle on the other piece moves, locks or comes off. If shelf height matters, ask for a side photo and the height of that exact piece in its intended storage position.",
+        "fr": "Les deux plaques rectangulaires ci-dessous sont des pièces différentes. Une photo montre une poignée en fil au-dessus du bord ; l’autre en montre une couchée sur la surface striée. Cela ne prouve pas que la poignée de l’autre pièce pivote, se verrouille ou se retire. Pour un rangement sur étagère, demandez une vue de profil et la hauteur de la pièce dans la position où vous comptez la ranger."
+      },
+      "records": [
+        {
+          "specimen": "gallery-9da5010c400769",
+          "recordSha256": "4723fbb638ca4e0a0d807f9822563489209d8e31a444fd2d75592ec94b4accbb",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-9da5010c400769/view-1-small.webp",
+            "sha256": "6b65d37d0f18dbd2302276417c2b9e9db42d73728adbc35544eb295fbc9dc541"
+          }
+        },
+        {
+          "specimen": "gallery-c3c1da99cc3556",
+          "recordSha256": "63094d13340711d35ca40f423013ce30f474e4b4277e5ccd21864c2abf18b2ad",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-c3c1da99cc3556/view-1-small.webp",
+            "sha256": "998a926e040e26770aa6360437e59c20c9ff0d51572961edee6fc7a843c97b81"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Two side grips: measure the full span",
+        "fr": "Deux anses latérales : mesurer l’encombrement total"
+      },
+      "description": {
+        "en": "Both photos show a grip projecting to either side. For a narrow shelf or cupboard, ask for the outside-to-outside width, including both grips, rather than only the width of the cooking surface.",
+        "fr": "Les deux photos montrent une anse qui dépasse de chaque côté. Pour une étagère ou un placard étroit, demandez la largeur hors tout, d’une extrémité d’anse à l’autre, et pas seulement celle de la surface striée."
+      },
+      "records": [
+        {
+          "specimen": "gallery-d8cb8af4fc30e2",
+          "recordSha256": "e47b0dd8caf0cc2448bca341dc77d69dffc856c80d9a1562442663f909ca578e",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-d8cb8af4fc30e2/view-1-small.webp",
+            "sha256": "15ca26b4f1ca0d7fb5d34aeeadd30666754a4c0ce09c0b0a4260e17d572df5b1"
+          }
+        },
+        {
+          "specimen": "gallery-e9e4652ccadb81",
+          "recordSha256": "f966ac0c628761f3e5378423b722573b274e18fd43bc6b90545c3256909bfc4f",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-e9e4652ccadb81/view-1-small.webp",
+            "sha256": "26579354d3fb673cc67d8c2b3c9b7ef8a5711691b42bbf8463c120b1ed45dc87"
+          }
+        }
+      ]
+    }
   ]
 }
