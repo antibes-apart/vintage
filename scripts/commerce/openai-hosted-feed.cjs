@@ -32,16 +32,28 @@ const validImage=(rel,b)=>{
  return /\.avif$/i.test(rel)&&b.toString('ascii',4,8)==='ftyp'&&/avif|avis/.test(b.toString('ascii',8,32));
 };
 
+const countryList=list=>Array.isArray(list)&&list.length>0&&
+ list.every(code=>typeof code==='string'&&/^[A-Z]{2}$/.test(code)&&!['EU','UK','ZZ'].includes(code))&&
+ new Set(list).size===list.length;
+
+function salesMarkets(settings,preview){
+ const profile=preview?previewMarket:settings.merchantProfile;
+ if(!profile||profile.profile!=='merchant-confirmed'||profile.storeCountry!=='FR'||
+  profile.currency!=='EUR'||profile.locale!=='en'||!countryList(profile.approvedTargets)||
+  !profile.approvedTargets.includes('FR')) throw Error('Hosted product feed needs reviewed FR/EUR market settings');
+ if(profile.approvedTargets.length>1&&profile.multiCountryCsvConfirmed!==true)
+  throw Error('Additional markets need confirmed Business Hub multi-country CSV support');
+ const destinations=settings.supportedSalesTargets;
+ if(!countryList(destinations)||!destinations.includes('FR')||
+  (!preview&&destinations.some(code=>!profile.approvedTargets.includes(code))))
+  throw Error('Unexpected public shipping scope');
+ return {config:profile,targets:destinations.filter(code=>profile.approvedTargets.includes(code))};
+}
+
 function report(source,{preview=false,settings=rollout,facts=approvedFacts,staged=null}={}){
  const root=fs.realpathSync(source);
  if(!preview&&!settings.enabled)return {enabled:false,rows:[],csv:null};
- if(!preview&&(!settings.merchantProfile||settings.merchantProfile.profile!=='merchant-confirmed'||
-  settings.merchantProfile.storeCountry!=='FR'||settings.merchantProfile.currency!=='EUR'||
-  settings.merchantProfile.locale!=='en'||!Array.isArray(settings.merchantProfile.approvedTargets)||
-  settings.merchantProfile.approvedTargets.length!==1||settings.merchantProfile.approvedTargets[0]!=='FR')) throw Error('Hosted product feed needs reviewed FR/EUR market settings');
- const targets=settings.supportedSalesTargets;
- if(!Array.isArray(targets)||targets.length!==1||targets[0]!=='FR')throw Error('Unexpected public shipping scope');
- const config=preview?previewMarket:settings.merchantProfile;
+ const {config,targets}=salesMarkets(settings,preview);
  const bytes=safeRead(root,'manifest.json');
  const stock=JSON.parse(bytes);
  const review=Object.create(null), rawItems=new Map(), reviewFailures=new Map(), excluded=[], selection=new Map(stock.selection.map(x=>[x.id,x]));
