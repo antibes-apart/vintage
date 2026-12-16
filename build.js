@@ -887,7 +887,7 @@ function relatedAvailableItems(item, limit = 4) {
     .map(entry => entry.other);
 }
 
-const SELLER = {'@type': 'Organization', name: 'Cook & Collect', url: `${SITE_URL}/`};
+const SELLER = {'@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Cook & Collect', url: `${SITE_URL}/`};
 
 // Documented details of a curated piece (selection/<slug>/info.json), in the
 // page language with an English fallback.
