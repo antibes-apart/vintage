@@ -100,3 +100,33 @@ test('Portuguese enamel guide stays a standalone canonical with five archive vie
   for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${pt.route}" lang="pt"`));
   for(const {specimen} of engine.evidence(root,pt)) assert.match(read(`/en/archive/${specimen}.html`),/archive-not-for-sale/);
 });
+
+test('Italian copper mark proof binds all three distinct reviewed photographs and rejects bad scope',()=>{
+ const it=engine.registered().find(g=>g.workflow==='copper-mark-reading');
+ assert.deepEqual(engine.evidence(root,it).map(x=>x.views[0].side),['name-place','name-origin','one-clear-second-faint']);
+ assert.throws(()=>engine.evidence(root,{...it,locale:'es'}),/scope/);
+ assert.throws(()=>engine.evidence(root,{...it,cases:it.cases.slice(0,2)}),/scope/);
+ const copy=structuredClone(input);
+ copy.ITCM3.photoSha256='0'.repeat(64);
+ assert.throws(()=>engine.evidence(root,it,copy),/photograph changed/);
+ copy.ITCM3.assetPath='selection/unreviewed/cover.jpg';
+ assert.throws(()=>engine.evidence(root,it,copy),/Invalid copper mark/);
+ assert.throws(()=>engine.evidence(root,{...it,cases:it.cases.map(c=>({...c,related:'/en/shop/unreviewed.html'}))}),/evidence link/);
+});
+
+test('Italian mark reading is a distinct sole canonical with real exploration links, not a commerce listing',()=>{
+ const it=engine.registered().find(g=>g.workflow==='copper-mark-reading');
+ const html=read(it.route);
+ assert.match(html,/<html lang="it">/);
+ assert.ok(html.includes(`<link rel="canonical" href="${domain+it.route}">`));
+ assert.doesNotMatch(html,/rel="alternate"|hreflang|noindex|\{\{\w+\}\}|data-item-id=|€|\/selection\//);
+ assert.equal((html.match(/data-copper-mark=/g)||[]).length,3);
+ assert.match(html,/non basta a trascrivere la scritta con sicurezza/);
+ for(const l of [...it.links.map(x=>x.href),...it.cases.map(x=>x.related)]) {
+   assert.ok(html.includes(`href="${l}"`));
+   assert.ok(read(l).includes('<link rel="canonical"'));
+ }
+ for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${it.route}" lang="it"`));
+ assert.equal(read('sitemap.xml').split(`<loc>${domain+it.route}</loc>`).length,2);
+ assert.ok(!read('sitemap-archive.xml').includes(it.route));
+});

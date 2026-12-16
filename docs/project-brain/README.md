@@ -16,3 +16,4 @@ Start each session here, then read [current state](CURRENT-STATE.md), [decisions
 - [December 16 fondue archive: reciprocal specimen comparison links](execution-logs/2026-12-16-fondue-context-links.md).
 - [Portuguese enamel photo guide](execution-logs/2026-12-16-portuguese-enamel-check.md)
 - [Catalogue-to-archive shape context](execution-logs/2026-12-16-catalogue-shape-context.md)
+- [December 16 Italian guide to reading marks on French copper cookware](execution-logs/2026-12-16-it-copper-marks.md).

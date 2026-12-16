@@ -168,5 +168,29 @@
     "photoSha256": "139b44ce58bd668dbbf87b529b90d50f44af1c2c9e04f1c4ca143b34de81ae0c",
     "role": "rim-close-up",
     "alt": "Pormenor de um traço fino junto ao rebordo"
+  },
+  "ITCM1": {
+    "role": "name-place",
+    "assetPath": "img/guides/copper-cookware/dehillerin-saute/2-mark.jpeg",
+    "photoSha256": "6e7750f073e483125e0d40af2f4cef6266d3e520b433f930bf0a92044e2ce260",
+    "width": 1600,
+    "height": 1463,
+    "alt": "Punzone ovale E. Dehillerin Paris sulla parete esterna accanto al manico"
+  },
+  "ITCM2": {
+    "role": "name-origin",
+    "assetPath": "img/guides/copper-cookware/mauviel-saute/2-mark.jpeg",
+    "photoSha256": "0f749410930c166c599c4130916e93607019329886a0baef623136a6686bb7a1",
+    "width": 1200,
+    "height": 1600,
+    "alt": "Scritta Mauviel Made in France sulla parete esterna vicino al manico"
+  },
+  "ITCM3": {
+    "role": "one-clear-second-faint",
+    "assetPath": "img/guides/copper-cookware/mauviel-dehillerin-confiturier/2-mark.jpeg",
+    "photoSha256": "4214a49216aa42485d89332ae8f4329ddfd9822f5e8685601653e4a4e346dcdc",
+    "width": 981,
+    "height": 448,
+    "alt": "Scritta Mauviel Made in France a sinistra dell’attacco e traccia poco leggibile a destra"
   }
 }
