@@ -800,6 +800,11 @@ GUIDES.forEach(guide => {
           : '');
     }
 
+    if (guide.strKey === 'guideCastIron') {
+      const {render} = require('./scripts/pseo/archive-bridge-handle-evidence.cjs');
+      html = html.replace('{{bridgeHandleEvidence}}', () => render(__dirname, locale.code));
+    }
+
     if (guide.strKey === 'guideLeCreuset') {
       html = html.replace('{{modelFieldGuide}}', () => renderModelGuide(locale.code));
     }

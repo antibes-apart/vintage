@@ -1,0 +1,34 @@
+[
+  {
+    "specimen": "le-creuset-round-casserole-with-integrated-bridge-handle-e67c3e",
+    "record_sha256": "e260ecc7112bee87f84895bff4a4407038bfa9e12d22b9bbde0fa5351555c753",
+    "views": [
+      {
+        "index": 1,
+        "public_url": "https://images.cookandcollect.eu/archive/le-creuset-round-casserole-with-integrated-bridge-handle-e67c3e/1-b52264a9-800.jpg",
+        "sha256": "b52264a9a50f497ae169f6866206da3df1c64e83c5acf5cddbf48d2aeacf328a"
+      },
+      {
+        "index": 6,
+        "public_url": "https://images.cookandcollect.eu/archive/le-creuset-round-casserole-with-integrated-bridge-handle-e67c3e/6-875ebfdd-800.jpg",
+        "sha256": "875ebfdd5f1ff72362aaceed45db02095f1b4f58ae85562e9b90f6de83a041a9"
+      }
+    ]
+  },
+  {
+    "specimen": "cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28",
+    "record_sha256": "355c66fef0aac24b8534eedac885222d757f8cd864a10bb9a4c8c0f536d4d3b7",
+    "views": [
+      {
+        "index": 1,
+        "public_url": "https://images.cookandcollect.eu/archive/cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28/1-71f3f6a0-800.jpg",
+        "sha256": "71f3f6a03dbd672f4c61e01e46505144d3b1405e73bb2c54b715b1f08553a407"
+      },
+      {
+        "index": 4,
+        "public_url": "https://images.cookandcollect.eu/archive/cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28/4-be58ba2a-800.jpg",
+        "sha256": "be58ba2a5c1e6896200e2215cbbff3730e3721300e5607d42678e1ff7474e767"
+      }
+    ]
+  }
+]
