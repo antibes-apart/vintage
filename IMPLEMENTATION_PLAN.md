@@ -151,3 +151,5 @@ CC-N100-051/054 adds scoped Piper inscription evidence to the existing Champagne
 CC-N100-048/050 groups six released fondue support photos within the existing archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 CC-N100-055–057 adds a documented outside-and-inside handle comparison within the existing FR and EN copper guides. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
+
+CC-N100-041/042 adds two groups for recess and basin photographs within the existing bilingual baking and serving archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
