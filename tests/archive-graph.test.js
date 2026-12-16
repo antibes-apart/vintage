@@ -43,3 +43,22 @@ test('rejects unsafe owner targets and uncited graph assertions',t=>{
   assert.throws(()=>project(t,{owners:[g]},[],{}),/Invalid archive owner route/);
   assert.throws(()=>project(t,{typedEdges:[{specimen:'plain',kind:'manufacturer',value:'some',basis:'marketplace-title'}]},[],{}),/Unscoped archive graph edge/);
 });
+
+test('a photographed house inscription admits one scoped record only while its exact release pins match', t => {
+  const slug = 'piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784';
+  const root = path.resolve(__dirname, '../archive');
+  const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const graph = read('relationship-graph.json');
+  const owner = graph.owners.find(row => row.id === 'archive-champagne-buckets');
+  const edges = graph.typedEdges.filter(edge => edge.kind === 'champagne-house');
+  const records = edges.map(edge => read(edge.specimen + '/info.json'));
+  const release = read('public-photo-release.json').objects;
+  const pins = Object.fromEntries(records.map(record => [record.slug, release[record.slug]]));
+  const scoped = pins[slug];
+  const cfg = {owners: [owner], typedEdges: edges};
+  const members = current => project(t, cfg, records, current)[0].memberSlugs;
+  assert.equal(members(pins).length, 4);
+  assert.equal(members(pins).filter(member => member === slug).length, 1);
+  assert.equal(members({...pins, [slug]: {...scoped, record_sha256: '0'.repeat(64)}}).length, 3);
+  assert.equal(members({...pins, [slug]: {...scoped, assets: []}}).length, 3);
+});

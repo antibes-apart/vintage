@@ -1,13 +1,17 @@
 {
   "archive_findings": [
     {
-      "en": "The group photo shows lettered buckets of similar shape with visibly different finishes; the lettering is not a maker attribution.",
-      "fr": "La photo de groupe montre des seaux de forme comparable portant un lettrage, avec des finitions différentes ; ce lettrage ne désigne pas nécessairement le fabricant."
+      "en": "The silver-toned vessel in front reads “PIPER”, “BRUT”, “PIPER-HEIDSIECK” and “CHAMPAGNE”. The lettering on the rear right is only partly visible. No lettering can be read on the rear left in this view.",
+      "fr": "Sur le seau de teinte argentée au premier plan, on lit « PIPER », « BRUT », « PIPER-HEIDSIECK » et « CHAMPAGNE ». Le lettrage à droite au fond est partiellement visible. Aucun lettrage n’est lisible à gauche au fond sur cette vue."
+    },
+    {
+      "en": "Two red exteriors are visible behind the silver-toned vessel. Compare the finish and the lettering separately. To check a claimed edition or original set, ask for the front and underside of each vessel and documentation that identifies it.",
+      "fr": "Deux extérieurs rouges sont visibles derrière le seau de teinte argentée. Comparez la finition et le lettrage séparément. Pour vérifier une édition ou un ensemble d’origine revendiqués, demandez une vue de face et du dessous de chaque seau ainsi qu’un document qui l’identifie."
     }
   ],
   "brand": "other",
   "category": "Ice Buckets",
-  "date_modified": "2026-12-11",
+  "date_modified": "2026-12-16",
   "date_published": "2026-12-11",
   "dimensions": [],
   "en": {
@@ -15,23 +19,23 @@
     "intro": [
       "Archive specimen, not for sale."
     ],
-    "meta_description": "Piper-lettered champagne coolers in red and silver-toned finishes. Archive specimen, not for sale.",
-    "title": "Piper-lettered champagne coolers in red and silver-toned finishes"
+    "meta_description": "Archive photo of three Champagne coolers in red and silver tones. Piper-Heidsieck lettering is legible on the front vessel.",
+    "title": "Three Champagne coolers with red and silver-toned finishes"
   },
   "fr": {
     "condition": "L’état actuel et l’aptitude à l’usage ne sont pas vérifiés.",
     "intro": [
       "Exemplaire d’archive, non disponible à la vente."
     ],
-    "meta_description": "Seaux à champagne marqués Piper aux finitions rouge et argentée. Exemplaire d’archive, non disponible à la vente.",
-    "title": "Seaux à champagne marqués Piper aux finitions rouge et argentée"
+    "meta_description": "Photo d’archive de trois seaux à champagne de teintes rouge et argentée. Le lettrage Piper-Heidsieck est lisible sur le seau au premier plan.",
+    "title": "Trois seaux à champagne aux finitions rouge et argentée"
   },
   "markings": [],
   "photos": [
     {
       "alt": {
-        "en": "Piper-lettered champagne coolers in red and silver-toned finishes",
-        "fr": "Seaux à champagne marqués Piper aux finitions rouge et argentée"
+        "en": "Silver-toned cooler with red Piper lettering in front of two red coolers",
+        "fr": "Seau de teinte argentée au lettrage rouge Piper devant deux seaux rouges"
       },
       "height": 840,
       "key": "img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1.webp",

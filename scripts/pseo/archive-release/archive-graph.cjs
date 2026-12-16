@@ -24,20 +24,39 @@ function galleryAssignments(file,pinned={}){
   }
   return assigned;
 }
+function hasScopedInscription(edge, pin, record) {
+  const evidence = edge.evidence;
+  exact(evidence, ['subject', 'recordSha256', 'asset']);
+  exact(evidence.asset, ['path', 'sha256']);
+  if (edge.kind !== 'champagne-house' || evidence.subject !== 'one-visible-vessel')
+    throw Error('Invalid photographed inscription scope');
+  const asset = evidence.asset;
+  return pin?.record_sha256 === evidence.recordSha256 &&
+    record.photos.some(photo => '/' + photo.key === asset.path) &&
+    pin.assets.some(reviewed => reviewed.path === asset.path && reviewed.sha256 === asset.sha256);
+}
+
 function projection(file, all, linked, pinned, brands, categories, existing=[], assigned=galleryAssignments(file,pinned)) {
   if(!fs.existsSync(file)) return existing;
   const cfg=JSON.parse(fs.readFileSync(file,'utf8'));
   exact(cfg,['schema','typedEdges','owners','galleryOnly']);
   if(cfg.schema!=='CC-ARCHIVE-GRAPH/1'||!Array.isArray(cfg.typedEdges)||!Array.isArray(cfg.owners)||cfg.owners.length>100)throw Error('Invalid archive graph');
-  const current=new Set(all.map(x=>x.slug)), edges=new Map();
-  for(const e of cfg.typedEdges){
-    exact(e,['specimen','kind','value','basis']);
-    if(!slug(e.specimen)||!KINDS.has(e.kind)||!slug(e.value)||e.basis!=='public-specimen-description-scoped')throw Error('Unscoped archive graph edge');
-    if(!current.has(e.specimen)) continue;
-    if(!edges.has(e.specimen))edges.set(e.specimen,new Set());
-    edges.get(e.specimen).add(e.kind+':'+e.value);
+  const records = new Map(all.map(record => [record.slug, record]));
+  const current = new Set(records.keys());
+  const edges = new Map();
+  for (const edge of cfg.typedEdges) {
+    exact(edge, ['specimen', 'kind', 'value', 'basis', 'evidence']);
+    if (!slug(edge.specimen) || !KINDS.has(edge.kind) || !slug(edge.value)) throw Error('Unscoped archive graph edge');
+    const record = records.get(edge.specimen);
+    if (edge.basis === 'public-photo-inscription-scoped') {
+      if (!record || !hasScopedInscription(edge, pinned[edge.specimen], record)) continue;
+    } else if (edge.basis !== 'public-specimen-description-scoped' || edge.evidence !== undefined) {
+      throw Error('Unscoped archive graph edge');
+    }
+    if (!record) continue;
+    if (!edges.has(edge.specimen)) edges.set(edge.specimen, new Set());
+    edges.get(edge.specimen).add(edge.kind + ':' + edge.value);
   }
-  const records = new Map(all.map(x=>[x.slug,x]));
   for(const specimen of assigned.keys()){
     const x=records.get(specimen);
     if(!x||!Object.hasOwn(pinned,x.slug)||linked.has(x.slug)||x.shop_item||
