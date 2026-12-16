@@ -508,11 +508,11 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
 `;
 }
 
-function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, title, description) {
+function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, title, description, id) {
   if (!records?.length) return '';
   const fr=lang==='fr';
   return `
-    <div class="archive-section archive-supporting-gallery">
+    <div class="archive-section archive-supporting-gallery"${id ? ` id="${esc(id)}"` : ''}>
       <h3>${esc(title ?? (fr ? 'Autres détails documentés en photos' : 'More documented details in photographs'))}</h3>${description ? `<p>${esc(description)}</p>` : ''}
       <div class="items-grid archive-grid">${records.map(o=>{
         const photo=o.photos[0], small=photo.small;
@@ -532,7 +532,7 @@ function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, 
 
 function profileGalleries(theme, lang, imageBase, profiles) {
   return profiles.map(profile =>
-    supportingGallery(theme, lang, imageBase, profile.records, profile.title[lang], profile.description?.[lang])).join('');
+    supportingGallery(theme, lang, imageBase, profile.records, profile.title[lang], profile.description?.[lang], profile.id)).join('');
 }
 
 function remainingGalleryRecords(theme, profiles) {
@@ -680,7 +680,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
       ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
       <ul class="archive-findings">${g.objects.map(o=>`<li><a href="${o.slug}.html">${esc(o[code].title)}</a></li>`).join('')}</ul>
-      ${supportingGallery(g,code,ctx.imageBase)}
+      ${profileGalleries(g, code, ctx.imageBase, ctx.galleryProfiles.get(g.id) ?? [])}${supportingGallery(g, code, ctx.imageBase, remainingGalleryRecords(g, ctx.galleryProfiles.get(g.id) ?? []))}
     </section>`).join('')}
     <section class="archive-group">
       <h2>${fr ? 'Galerie des pièces documentées' : 'Gallery of documented examples'}</h2>

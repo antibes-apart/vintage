@@ -123,8 +123,13 @@ test('reviewed gallery profiles require exact owner and photo pins',()=>{
  assert.deepEqual(fondue.map(group=>group.records.length),[4,2]);
  assert.equal(new Set(fondue.flatMap(group=>group.records.map(record=>record.slug))).size,6);
  const baking=groups.get('archive-baking-serving-dishes');
- assert.deepEqual(baking.map(group=>group.records.length),[2,3]);
+ assert.deepEqual(baking.map(group=>group.records.length),[2,3,3,2]);
+ assert.deepEqual(groups.get('le-creuset-baking-dishes').map(group=>group.records.length),[3,3]);
  assert.ok(baking.every(group=>group.description.en&&group.description.fr));
+ const childId=groups.get('le-creuset-baking-dishes')[0].records[0].slug;
+ const childPin=pins[childId];
+ const missingFull={...pins,[childId]:{...childPin,assets:childPin.assets.filter(a=>a.path.includes('-small.'))}};
+ assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,missingFull),/requires its reviewed record and image/);
  const id=baking[0].records[0].slug;
  const drifted={...pins,[id]:{...pins[id],assets:[]}};
  assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,drifted),/requires its reviewed record and image/);
