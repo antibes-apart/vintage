@@ -131,5 +131,79 @@
     }
   ],
   "last": "Die verlinkte Kollektion zeigt ganze Stücke und ist keine Zusage, dass ein einzelner Ersatzdeckel verfügbar ist."
+},
+{
+  "locale": "es",
+  "archiveCategory": "Fondues",
+  "workflow": "fondue-parts",
+  "slug": "fondue-vintage-soporte-quemador",
+  "title": "Qué mirar en un juego de fondue vintage: soporte y quemador",
+  "description": "Antes de comprar un juego de fondue vintage, mira el recipiente, el soporte vacío y la pieza que se ofrece como quemador. Tres ejemplos de archivo.",
+  "intro": "En una foto con el juego de fondue montado se ve la olla, pero no siempre se distingue dónde se apoya ni qué hay debajo. Pide fotos de las piezas separadas antes de decidir. Aquí tienes tres ejemplos que muestran por qué una sola vista no basta.",
+  "caseHeading": "Tres formas de mirar el soporte en una foto",
+  "caseDisclaimer": "Son piezas documentadas en el archivo, no están a la venta. Las imágenes no confirman que el conjunto esté completo ni que todas las piezas sean originales o compatibles.",
+  "readCase": "Ver la ficha de archivo (en inglés)",
+  "roleLabels": {
+    "assembled": "Conjunto montado",
+    "pot-underside": "Base del recipiente, con el soporte al fondo",
+    "empty-support": "Soporte sin el recipiente, visto desde arriba",
+    "side-assembled": "Conjunto montado, visto de perfil",
+    "upper-assembled": "Vista oblicua del soporte con el recipiente encima"
+  },
+  "cases": [
+    {
+      "id": "piezas-separadas",
+      "kind": "separated",
+      "title": "El soporte vacío no es el quemador",
+      "text": "En el conjunto con flores, la primera foto muestra la olla encima del soporte. En la segunda, está boca abajo y deja ver su base; el soporte aparece al fondo. La tercera aísla el soporte circular. A la derecha asoma otra pieza, pero el encuadre no permite verla entera. Para saber qué ofrece el vendedor como quemador, pídele una foto aparte.",
+      "views": [
+        "ES-assembled",
+        "ES-pot-underside",
+        "ES-empty-support"
+      ]
+    },
+    {
+      "id": "vista-lateral",
+      "kind": "side",
+      "title": "De perfil se ve el espacio bajo la olla",
+      "text": "La foto de la olla amarilla deja ver una pieza circular bajo el soporte. Esta posición no demuestra si la pieza se puede separar ni si forma parte de lo que se vende. Pide una foto de esa pieza fuera del soporte y una confirmación por escrito de lo que incluye el anuncio.",
+      "views": [
+        "ES-side-assembled"
+      ]
+    },
+    {
+      "id": "soporte-con-barras",
+      "kind": "upper",
+      "title": "Las barras del soporte no muestran todo lo que hay debajo",
+      "text": "En la vista oblicua de la olla azul se ven barras alrededor del recipiente. La foto no aísla una pieza que se pueda reconocer como quemador. No des por hecho que falta: pide otra foto y que el vendedor señale exactamente la pieza que incluye.",
+      "views": [
+        "ES-upper-assembled"
+      ]
+    }
+  ],
+  "methodHeading": "Qué pedirle al vendedor",
+  "steps": [
+    "Una foto de la base de la olla y otra del soporte sin la olla, tomadas de las mismas piezas del anuncio.",
+    "Una foto de la pieza que el vendedor llama quemador, separada y entera. Si no se distingue en la foto del conjunto, pregunta si está incluida.",
+    "Una foto de todo lo incluido, con las piezas a la vista. Confirma por separado si la tapa y los tenedores forman parte del lote."
+  ],
+  "modern": {
+    "label": "ficha de un juego actual de Le Creuset",
+    "url": "https://www.lecreuset.es/es_ES/p/set-fondue-de-hierro-fundido/60020002202460.html",
+    "before": "La",
+    "after": "menciona un quemador y describe una base. Sirve de referencia para el vocabulario, pero no identifica las piezas vintage de estas imágenes."
+  },
+  "moreHeading": "Más ejemplos y guías",
+  "links": [
+    {
+      "href": "/en/guides/vintage-le-creuset-fondue-sets.html",
+      "label": "Cómo revisar tres modelos de fondue Le Creuset (guía en inglés)"
+    },
+    {
+      "href": "/fr/guides/pieces-service-fondue-le-creuset-vintage.html",
+      "label": "Qué medir si buscas una pieza de recambio (guía en francés)"
+    }
+  ],
+  "last": "Ni el color ni una foto del conjunto permiten confirmar la compatibilidad entre piezas. Usa las imágenes para comprobar qué te ofrecen, no para deducir cómo funciona el conjunto."
 }
 ]

@@ -1,0 +1,13 @@
+# December 16, 2026: German and Champagne deployments; Spanish fondue preview
+
+[PR #196](https://github.com/antibes-apart/vintage/pull/196) shipped the German lid-fit guide at `35b7f9438f915074af63cdb45d0c6629f51d01ea`. [GitHub Pages 49789861662](https://github.com/antibes-apart/vintage/actions/runs/49789861662) passed test, build and deploy. Fourteen direct public checks confirmed the sole German canonical, three existing non-sale references, two guide-index links, six exact CDN views, and 250 main / 392 archive sitemap URLs.
+
+[PR #197](https://github.com/antibes-apart/vintage/pull/197) shipped the Italian and German Champagne handle comparisons at `ce4375f0c2673ef11dffd3789db3deec27b1d9c5`. [GitHub Pages 49792603077](https://github.com/antibes-apart/vintage/actions/runs/49792603077) passed test, build and deploy. Twelve direct checks confirmed both sections and true reciprocal alternates, two non-sale archive links, four exact image bytes, both copper owners and unchanged 250 / 392 sitemap counts. These checks verify publication, not indexing or sales.
+
+## CC-N100-078: a Spanish photo guide for buying a used fondue set
+
+The existing Spanish guide covers copper lining. Existing French and English fondue resources cover buying and replacing specific parts or reviewing models. This guide illustrates how to tell the supporting base from the separate item a seller identifies as a burner. It uses related links to the French and English guides without treating them as translations. The [manufacturer’s Spanish guide](https://www.lecreuset.es/es_ES/p/set-fondue-de-hierro-fundido/60020002202460.html) is vocabulary context for a current set only.
+
+The same documented archive set is shown mounted, upside down and with its support empty. Two other archived sets show side and angled views. A part not separately visible is not necessarily missing. The guide asks the seller for pictures and for a list of the items included; it does not infer operation, completeness, safety, compatibility, fuel, historical identity or stock. Five exact first-party photo pins and three non-sale archive links; both CDN derivatives and published site-file pins are checked. No catalogue, pricing, warranty, GEO, inventory or recommendation changes. Search demand has not been measured.
+
+Exact local build against the verified #197 base: 254 local tests, 2,630 staged files. Only a new Spanish canonical, two guide-index links and one main sitemap addition (250→251; archive remains at 392) change. Prior DE, IT and NL guides are byte-identical. Exact native browser CI and post-deploy custom-domain verification are still required.
