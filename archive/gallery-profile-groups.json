@@ -153,6 +153,92 @@
           }
         }
       ]
+    },
+    {
+      "id": "baking-view-base",
+      "title": {
+        "en": "Turn the dish over: base and overall footprint",
+        "fr": "Retourner le plat : fond et encombrement"
+      },
+      "description": {
+        "en": "An underside photo shows the part that rests on a shelf and where the grips extend beyond it. For each dish in a lot, ask for the length including both grips and the widest point across the rim. The foot alone is not the shelf footprint.",
+        "fr": "La vue de dessous montre la partie qui repose sur l’étagère et les prises qui en dépassent. Pour chaque pièce d’un lot, demandez la longueur prises comprises et la largeur maximale au bord. La taille du fond ne suffit pas pour savoir si le plat rentre."
+      },
+      "records": [
+        {
+          "specimen": "gallery-59fec85fd9d1c1",
+          "recordSha256": "4585a550483e285021d08fd9cb5a7c371c657f5ca78611a004ffa015f8aa76fb",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-59fec85fd9d1c1/view-1-small.webp",
+            "sha256": "71e3f2d88a0ac0beafa94d3de277c8b9e84ef8050703329c019250845c23d4a4"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-59fec85fd9d1c1/view-1.webp",
+            "sha256": "8ab1fccc415724b65aaf9ff8765fb4eb52548fbcc7c109a33954ffdfe2568fd6"
+          }
+        },
+        {
+          "specimen": "gallery-984f33a788038e",
+          "recordSha256": "e589e5e0f178401234dad46a80ffffcf85cbc208092441c2aab3b7b75c5d97c6",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-984f33a788038e/view-1-small.webp",
+            "sha256": "0869ae2221b474ab3c50fdd3cc392a2f1d62422edc4c7122519b0a297956ccb7"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-984f33a788038e/view-1.webp",
+            "sha256": "4f20bf1393fba7ed1ccd813807479e0c62cff9afc6d9139c14ca2a91c67f75d2"
+          }
+        },
+        {
+          "specimen": "gallery-c26f29b6d20206",
+          "recordSha256": "ee4665cd877be77652a6e8d1a37329be9bf54793ef0d1762af2ea26a283d0e55",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-c26f29b6d20206/view-1-small.webp",
+            "sha256": "9d4baed4c46cd35d07db73da3e5e3af9e6449245a47040e2570fbd5af15368a9"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-c26f29b6d20206/view-1.webp",
+            "sha256": "dc5e804e9b693e082af6d35e13ab83195f6bb59ff382cffae75135065d6e9a57"
+          }
+        }
+      ]
+    },
+    {
+      "id": "baking-view-opening",
+      "title": {
+        "en": "Look down into each dish: opening and rim",
+        "fr": "Regarder chaque plat du dessus : ouverture et rebord"
+      },
+      "description": {
+        "en": "For two dishes sold together, ask for a straight-down photo and the inside rim dimensions of each one. The opening is not the base measurement. Ask for the height in a separate side view if stacking matters.",
+        "fr": "Pour deux plats vendus ensemble, demandez une vue à la verticale et les dimensions à l’intérieur du rebord de chacun. L’ouverture et le fond ne se mesurent pas au même endroit. Pour les empiler, demandez aussi la hauteur sur une vue de profil."
+      },
+      "records": [
+        {
+          "specimen": "gallery-d1770c6a30a983",
+          "recordSha256": "bdbc7232f50f992e433ff02cb171b87ce2f26bf7fa9387aab47959eee536285f",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-d1770c6a30a983/view-1-small.webp",
+            "sha256": "174eee94c2389a6f41a127ae27a2f1780ee9e9f025c681b28b2da6bac746c542"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-d1770c6a30a983/view-1.webp",
+            "sha256": "0c814fa98e7385d62528f5d458112f11459728b4bc48dc3d50c7d4df90cd3920"
+          }
+        },
+        {
+          "specimen": "gallery-fe1fe5fb9cf073",
+          "recordSha256": "e2e9da513228719656bbe45ed8f0f7ca8abd80439134c36596d2cd3240112c28",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-fe1fe5fb9cf073/view-1-small.webp",
+            "sha256": "f20fbb92de86e81c32cb730ad1269e7c605736cbf41900426716310e3a45f439"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-fe1fe5fb9cf073/view-1.webp",
+            "sha256": "709bc48b3f4baff3b24b65972b248166a1b2fe3fe0c5d55f273e79bc912dabc1"
+          }
+        }
+      ]
     }
   ],
   "vintage-grill-plates-and-pans": [
@@ -208,6 +294,106 @@
           "thumbnail": {
             "path": "/img/archive-specimens/gallery-e9e4652ccadb81/view-1-small.webp",
             "sha256": "26579354d3fb673cc67d8c2b3c9b7ef8a5711691b42bbf8463c120b1ed45dc87"
+          }
+        }
+      ]
+    }
+  ],
+  "le-creuset-baking-dishes": [
+    {
+      "id": "baking-view-oval-feet",
+      "title": {
+        "en": "Oval examples: the foot and the end grips",
+        "fr": "Plats ovales : le pied et les prises aux extrémités"
+      },
+      "description": {
+        "en": "These undersides show why two oval dishes can occupy different amounts of shelf space. Ask the seller to measure between the outer tips, not across the base alone. A similar foot or handle does not establish a model or size.",
+        "fr": "Ces vues de dessous montrent pourquoi deux plats ovales peuvent occuper une place différente sur une étagère. Demandez la mesure d’une extrémité à l’autre, et pas seulement celle du fond. Un pied ou une prise de forme proche ne permet pas d’identifier un modèle ni une taille."
+      },
+      "records": [
+        {
+          "specimen": "gallery-05630b13aa8fa0",
+          "recordSha256": "5f6b07108aa29dcffd551282219fed18341d353db4b62533438349cca5da9b73",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-05630b13aa8fa0/view-1-small.webp",
+            "sha256": "52703bf14e68d98a21946601c95b8b8590c0aaa93b4d3c01effda6e0e226ffc1"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-05630b13aa8fa0/view-1.webp",
+            "sha256": "a9dcfaed2967e01ce4746a6652e35f05e78a4317a7d64a97bf21046db858b2b0"
+          }
+        },
+        {
+          "specimen": "gallery-a9e6b33519439e",
+          "recordSha256": "423102fc6c54b66488b32fd51c1c0578328175ec85425a2182f02a7e47c0293d",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-a9e6b33519439e/view-1-small.webp",
+            "sha256": "9795c1e5a051484bc55c893f4eb54e527326c1afd7d327f9d9254e4f7fdc049a"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-a9e6b33519439e/view-1.webp",
+            "sha256": "4fe0a67a5d196a0f567592e38cbfe85602f7dfec25f2b9d3835d683534a0af1a"
+          }
+        },
+        {
+          "specimen": "gallery-cd2087e00e68c8",
+          "recordSha256": "b2268891384ca06e45a3ba0ab6dae217bb888bdc53658045ad5fba0621c65ff6",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-cd2087e00e68c8/view-1-small.webp",
+            "sha256": "efa0dd8e45894048cc554f160211837c59f60e778105de26320b055bfbd242c9"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-cd2087e00e68c8/view-1.webp",
+            "sha256": "e0e24767674e8a781599dcfd3f74baf33108146ba532584afadd28f75e7475a6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "baking-view-vessel",
+      "title": {
+        "en": "Open dishes: distinguish depth from footprint",
+        "fr": "Plats ouverts : distinguer la profondeur de l’encombrement"
+      },
+      "description": {
+        "en": "From above or at an angle you can compare the opening and end grips. For a useful depth measurement, ask from the inside floor to the rim; for clearance on a shelf, ask for the total height separately. Neither can be read from these photos.",
+        "fr": "La vue du dessus ou de trois quarts aide à comparer l’ouverture et les prises. Pour connaître la profondeur utile, demandez la mesure du fond intérieur au rebord ; pour le rangement, demandez séparément la hauteur hors tout. Ces photos ne donnent aucune de ces mesures."
+      },
+      "records": [
+        {
+          "specimen": "gallery-aa3a062c769514",
+          "recordSha256": "29b02de78e62c61fb0cd07f502bedb249e0ea02daf3d4dd95025ff59e964e4b4",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-aa3a062c769514/view-1-small.webp",
+            "sha256": "ec333140633e38218181eb588609595910ea8fef023d848c85023be6fecba850"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-aa3a062c769514/view-1.webp",
+            "sha256": "1d2dd95b5d0cc1ebc5e91822b65908fa53b95dad5cd90843f4537cc48b56e903"
+          }
+        },
+        {
+          "specimen": "gallery-b45e5f557976f3",
+          "recordSha256": "358b92175c7828d9079663623c98350d2d1cd87d038f751ac900d0aee603ae5c",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-b45e5f557976f3/view-1-small.webp",
+            "sha256": "96b6daec2c634ec105655551c11f755aa965e143b7276b7c7ba4a30d5ec477e6"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-b45e5f557976f3/view-1.webp",
+            "sha256": "4083f380aa929cad0cd59aa46722730ee847bb8d0670c98cdb50d2035ae61277"
+          }
+        },
+        {
+          "specimen": "gallery-c5a57a4e9f6422",
+          "recordSha256": "9190233dffeaca1741f63444cbeb12c551f231a70ac4d3399fc2c786d664f6e8",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-c5a57a4e9f6422/view-1-small.webp",
+            "sha256": "7fb889550752566ca119eebeb91bcffa0a65a646f9baef66fe65875cd0076b38"
+          },
+          "fullImage": {
+            "path": "/img/archive-specimens/gallery-c5a57a4e9f6422/view-1.webp",
+            "sha256": "f99176985705a9a9184296e14ba9281bfdb12e350c034121f8f552cd4341cc49"
           }
         }
       ]

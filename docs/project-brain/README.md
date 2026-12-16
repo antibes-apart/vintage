@@ -11,3 +11,4 @@ Start each session here, then read [current state](CURRENT-STATE.md), [decisions
 - [December 16 localization release evidence: Dutch markings and German lid fit](execution-logs/2026-12-16-de-lid-fit.md).
 - [December 16 Italian and German Champagne cooler inspection](execution-logs/2026-12-16-it-de-champagne-handles.md).
 - [December 16 Spanish fondue inspection and prior localization deployments](execution-logs/2026-12-16-es-fondue-parts.md).
+- [December 16 baking and serving archive: photographed footprint and depth](execution-logs/2026-12-16-baking-views.md).
