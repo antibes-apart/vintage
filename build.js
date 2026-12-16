@@ -1235,6 +1235,7 @@ function renderCollectionPage(item, code, guideHrefs) {
         ${soldNote}
         ${notForSaleNote}
         ${renderPurchaseActions(item, code, canonicalUrl)}
+        ${require('./scripts/commerce/similar-piece.cjs').renderSimilarPiece(item, code, title, canonicalUrl)}
         ${description ? `<p class="item-description"${descLang}>${escapeHtml(description)}</p>` : ''}
         ${item.curated ? renderCuratedDetails(item, code) : ''}${productReferenceHTML ? '\n        ' + productReferenceHTML : ''}
         ${isPurchasable(item) ? `<div class="shipping-note"><span class="shipping-icon">&#9992;</span> ${strings.shippingNote} <a href="../shipping.html">${escapeHtml(strings.collectionViewShipping)}</a></div>` : ''}
