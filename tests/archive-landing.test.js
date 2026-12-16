@@ -15,11 +15,11 @@ const get=(file,all=published,objects=pins)=>projection(file,all,new Map(),objec
 const site='https://cookandcollect.eu';
 const publicTitle='Related pieces in the shop';
 
-test('one production renderer emits both distinct bilingual comparison topics and archive backlinks',t=>{
+test('one production renderer emits distinct bilingual comparison topics and archive backlinks',t=>{
  const outRoot=fs.mkdtempSync(path.join(os.tmpdir(),'cc-landings-'));
  t.after(()=>fs.rmSync(outRoot,{recursive:true,force:true}));
  const themes=get(graph).filter(g=>g.landing);
- assert.deepEqual(themes.map(x=>x.id),['archive-baking-serving-dishes','archive-cocottes',...slugs]);
+ assert.deepEqual(themes.map(x=>x.id),['archive-baking-serving-dishes','archive-cocottes','archive-frying-pans',...slugs]);
  assert.ok(themes.every(x=>x.objects.length>=3));
  assert.deepEqual(themes.flatMap(x=>x.memberSlugs).length,new Set(themes.flatMap(x=>x.memberSlugs)).size);
  const read=(...parts)=>fs.readFileSync(path.join(outRoot,...parts),'utf8');
@@ -48,11 +48,13 @@ test('one production renderer emits both distinct bilingual comparison topics an
   }
  }
  const item={id:'grill-available-demo',title:'A grill',category:'Grill Pans',images:[]};
- options.manifest.items=[item,{...item,id:'grill-reserved-demo',reserved:true},{...item,id:'grill-sold-demo',sold:true},{...item,id:'other-demo',category:'Other'}];
+ options.manifest.items=[{...item,id:'frying-available-demo',category:'Skillets & Pans'},item,{...item,id:'grill-reserved-demo',reserved:true},{...item,id:'grill-sold-demo',sold:true},{...item,id:'other-demo',category:'Other'}];
  buildArchive(options);
  const inStock=read('en','archive','reference-'+slugs[0]+'.html');
  assert.ok(inStock.includes(publicTitle)&&inStock.includes('href="../collection/grill-available-demo.html"'));
  assert.doesNotMatch(inStock,/grill-reserved-demo|grill-sold-demo|other-demo/);
+ const frying=read('en','archive','reference-archive-frying-pans.html');
+ assert.doesNotMatch(frying,/archive-available|frying-available-demo/);
  assert.equal(read('sitemap-archive.xml'),xml);
  // Remove one actual already-authorized record, then add it back through the normal build.
  const target=themes.find(g=>g.id===slugs[0]).objects[0].slug;
@@ -107,4 +109,16 @@ test('explicit existing-owner mapping suppresses competing standalone, and equiv
  assert.throws(()=>get(file,fixtureRecords,fixtureObjects),/Duplicate archive landing selector/);
  fs.writeFileSync(file,JSON.stringify({...configWithoutGallery,owners:[eligible]}));
  assert.throws(()=>get(file,[...fixtureRecords,{slug:'reference-'+eligible.id}],fixtureObjects),/collides with specimen route/);
+});
+
+test('reviewed gallery profiles require exact owner and photo pins',()=>{
+ const {selectProfileGroups}=require('../scripts/pseo/archive-release/gallery-profile-groups.cjs');
+ const themes=get(graph);
+ const owner='archive-frying-pans';
+ const outRoot=path.resolve(__dirname,'..');
+ const profile=selectProfileGroups(sourceDir,outRoot,themes,pins).get(owner);
+ assert.equal(profile.records.length,2);
+ const id=profile.records[0].slug;
+ const drifted={...pins,[id]:{...pins[id],assets:[]}};
+ assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,drifted),/requires its reviewed record and image/);
 });

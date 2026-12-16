@@ -74,3 +74,11 @@ CC-N100-041/042 remain a separate private preview awaiting authorized media revi
 CC-N100-059 reviewed the released lever corkscrew, floral plate and red trivets as distinct intents. The corkscrew remains a single documented specimen. The trivets remain in the archive without a new comparison that overlaps the existing warmer and trivet owner. The plate joins the Gien vase in the existing Other makers archive directory for the narrower question of what a face photo and a separate underside photo establish. Three exact photo pins support two archive-record links. The plate remains unattributed. An aged or revoked record or image pin suppresses the comparison.
 
 The preview changes two existing bilingual hubs. It adds zero routes, lots, specimen-record edits, media or shopping links. The 041/042 private preview remains a separate asset-review and transfer item.
+
+## CC-N100-059 deployment and CC-N100-046 frying-pan archive owner
+
+[PR #184](https://github.com/antibes-apart/vintage/pull/184) deployed on main `b40e8f82ad90a27a6299312933a5f540f1580bf1` in [Pages run 49675758967](https://github.com/antibes-apart/vintage/actions/runs/49675758967). Release verification reported HTTP 200 on both archive hubs, both specimen destinations and all three pinned photos per locale. Each hub contained one decorated-ware section and retained the #183 saucepan section.
+
+CC-N100-046 gives the existing frying-pan category a dedicated, archive-only canonical in each language. The high-sided view and shallow view are two already-released gallery records. Their exact record and image hashes and gallery owner gate their placement as a profile comparison. The page helps collectors separate wall height and the width of the flat cooking surface. It retains the existing underside and rim comparison and moves all eight public gallery-only records to the category owner. Gallery records keep their existing photo scope and receive no individual URLs.
+
+The complete staged diff adds two canonical URLs, revises the two hubs and 34 localized specimen pages through navigation or comparison links, and updates the archive sitemap from 390 to 392 URLs. The main sitemap has 246 URLs and is byte-identical. Zero newly represented lots, media files, sellable stock or new shopping placements. The 041/042 private preview remains separate.

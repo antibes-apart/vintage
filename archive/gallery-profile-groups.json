@@ -1,0 +1,26 @@
+{
+  "archive-frying-pans": {
+    "title": {
+      "en": "Shallow and high-sided profiles",
+      "fr": "Profils peu profonds et à bords hauts"
+    },
+    "records": [
+      {
+        "specimen": "gallery-dc964368f33e2f",
+        "recordSha256": "a2d2c23dba9765624081da709ec6317ebacd717fa1dcea58a0259f6fd9c301ec",
+        "thumbnail": {
+          "path": "/img/archive-specimens/gallery-dc964368f33e2f/view-1-small.webp",
+          "sha256": "c40ebbce6a0da0f885d92119009205890f9fc9a4ff50dfca87e2878ed6bcf2ca"
+        }
+      },
+      {
+        "specimen": "gallery-a52ecb03951c97",
+        "recordSha256": "a96c272f23b028f60af271eeb8f5061d781f1612ed3492aa4da9668b833d49ca",
+        "thumbnail": {
+          "path": "/img/archive-specimens/gallery-a52ecb03951c97/view-1-small.webp",
+          "sha256": "7b6c255810dc01803338bb19647a2aa69e46f79f1206143a097d37de4bff9d17"
+        }
+      }
+    ]
+  }
+}
