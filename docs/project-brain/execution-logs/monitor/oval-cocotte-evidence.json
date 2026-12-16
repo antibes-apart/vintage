@@ -1,0 +1,66 @@
+[
+  {
+    "id": "le-creuset-vintage-cast-iron-casserole-model-f-ena",
+    "axis": "opening-long",
+    "status": "held",
+    "method": "unconfirmed",
+    "unit": "cm",
+    "range": [],
+    "photos": [
+      {
+        "subject": "le-creuset-vintage-cast-iron-casserole-model-f-ena",
+        "file": "14.jpg",
+        "sha256": "9f67f69e704b3cc8b61ac8fc0cb6252dd76d8532ca429cb05e36448f916661a4"
+      }
+    ],
+    "why": "tape hook at grip-side; inner-rim zero not established"
+  },
+  {
+    "id": "le-creuset-vintage-cast-iron-casserole-model-f-ena",
+    "axis": "opening-short",
+    "status": "held",
+    "method": "unconfirmed",
+    "unit": "cm",
+    "range": [],
+    "photos": [
+      {
+        "subject": "le-creuset-vintage-cast-iron-casserole-model-f-ena",
+        "file": "13.jpg",
+        "sha256": "5d76a68dfd1232fb22d8ad49c995ae02b25ea4cf2389c34e6987207f75bd4358"
+      }
+    ],
+    "why": "top-down photo; exact inside rim contacts not established"
+  },
+  {
+    "id": "cocotte-fontignac-vintage-31-cm-fonte-maille",
+    "axis": "opening-long",
+    "status": "held",
+    "method": "unconfirmed",
+    "unit": "cm",
+    "range": [],
+    "photos": [
+      {
+        "subject": "cocotte-fontignac-vintage-31-cm-fonte-maille",
+        "file": "8.jpg",
+        "sha256": "80fe8aa41bf3ccce7e635945ed6e84ca409bc50c6fd2829ee83f6618aeba6ab0"
+      }
+    ],
+    "why": "tape hook at grip-side; inner-rim zero not established"
+  },
+  {
+    "id": "cocotte-fontignac-vintage-31-cm-fonte-maille",
+    "axis": "opening-short",
+    "status": "held",
+    "method": "unconfirmed",
+    "unit": "cm",
+    "range": [],
+    "photos": [
+      {
+        "subject": "cocotte-fontignac-vintage-31-cm-fonte-maille",
+        "file": "10.jpg",
+        "sha256": "31a4cc6559fb2543857b226db3bddb2b61c1efc87a721e311dc97442fce40d0f"
+      }
+    ],
+    "why": "top-down photo; exact inside rim contacts not established"
+  }
+]
