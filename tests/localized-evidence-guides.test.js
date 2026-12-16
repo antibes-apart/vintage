@@ -73,3 +73,30 @@ test('staging admits the registered Dutch guide, rejects a synthetic language tw
     assert.throws(()=>stage(site,path.join(tmp,'marker'),{approvedRoutes:[]}),/standalone canonical/);
   }finally{fs.rmSync(tmp,{force:true,recursive:true});}
 });
+
+test('Portuguese enamel guide requires three distinct archive objects and correctly paired views',()=>{
+  const pt=engine.registered().find(g=>g.locale==='pt');
+  const reviewed=engine.evidence(root,pt);
+  assert.deepEqual(reviewed.map(c=>c.views.map(v=>v.side)),[['inside-floor'],['inside-with-lid','outside-base'],['rim-overhead','rim-close-up']]);
+  assert.equal(new Set(reviewed.map(c=>c.specimen)).size,3);
+  assert.throws(()=>engine.evidence(root,{...pt,cases:pt.cases.slice(0,2)}),/three distinct/);
+  const mismatch=structuredClone(input);
+  mismatch['PT-B3']={...mismatch['PT-N6'],role:'outside-base',alt:'Vista deslocada'};
+  assert.throws(()=>engine.evidence(root,pt,mismatch),/same specimen/);
+  const repeated=structuredClone(input);
+  repeated['PT-LC5']={...repeated['PT-B2'],role:'inside-floor'};
+  assert.throws(()=>engine.evidence(root,{...pt,cases:[pt.cases[0],pt.cases[2],pt.cases[2]]},repeated),/three distinct|duplicate|photo mismatch/i);
+});
+test('Portuguese enamel guide stays a standalone canonical with five archive views and no offer',()=>{
+  const pt=engine.registered().find(g=>g.locale==='pt');
+  const html=read(pt.route);
+  assert.match(html,/<html lang="pt">/);
+  assert.ok(html.includes(`<link rel="canonical" href="${domain+pt.route}">`));
+  assert.doesNotMatch(html,/rel="alternate"|hreflang|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+  assert.equal([...html.matchAll(/<img /g)].length,5);
+  assert.match(html,/não identifica nem certifica uma peça vintage/);
+  assert.equal(read('sitemap.xml').split(`<loc>${domain+pt.route}</loc>`).length,2);
+  assert.ok(!read('sitemap-archive.xml').includes(pt.route));
+  for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${pt.route}" lang="pt"`));
+  for(const {specimen} of engine.evidence(root,pt)) assert.match(read(`/en/archive/${specimen}.html`),/archive-not-for-sale/);
+});

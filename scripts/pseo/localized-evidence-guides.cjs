@@ -11,14 +11,15 @@ const cdn = 'https://images.cookandcollect.eu/';
 const localeMeta = {
   nl: { navigation:'Hoofdnavigatie', discoveryLabel: {en:'in Dutch',fr:'en néerlandais'} },
   de: { navigation:'Hauptnavigation', discoveryLabel: {en:'in German',fr:'en allemand'} },
-  es: { navigation:'Navegación principal', discoveryLabel: {en:'in Spanish',fr:'en espagnol'} }
+  es: { navigation:'Navegación principal', discoveryLabel: {en:'in Spanish',fr:'en espagnol'} },
+  pt: { navigation:'Navegação principal', discoveryLabel: {en:'in Portuguese',fr:'en portugais'} }
 };
 const slugRE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hex = /^[a-f0-9]{64}$/;
 const categories = new Set(['Cocottes','Skillets & Pans','Saucepans & Casseroles','Baking & Serving Dishes','Terrines','Grill Pans','Fondues','Tea Light Holders','Copper','Spare Parts','Ice Buckets']);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const internal = /^\/(en|fr|nl|de|es)\/(?:guides\/|archive\/|shop\/)?[a-z0-9-]+\.html$/;
+const internal = /^\/(en|fr|nl|de|es|pt)\/(?:guides\/|archive\/|shop\/)?[a-z0-9-]+\.html$/;
 const sideEvidence = {
  body: /(?:underside of (?:the )?base|exterior (?:ribbed )?base|underside of (?:the )?(?:pan|body))/i,
  lid: /(?:lid underside|underside of (?:the )?lid)/i
@@ -26,7 +27,8 @@ const sideEvidence = {
 const references = {
  nl:/^https:\/\/www\.lecreuset\.nl\/nl_NL\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\.html$/,
  de:/^https:\/\/www\.lecreuset\.de\/de_DE\/p\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.html$/,
- es:/^https:\/\/www\.lecreuset\.es\/es_ES\/p\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.html$/
+ es:/^https:\/\/www\.lecreuset\.es\/es_ES\/p\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.html$/,
+ pt:/^https:\/\/www\.lecreuset\.pt\/pt_PT\/p\/cacarola-com-interior-negro-de-ferro-fundido\/CI1109a\.html$/
 };
 const fitRoles = {
  round:['round-overhead'],
@@ -36,6 +38,7 @@ const fitRoles = {
 
 const workflows = {
  'lid-fit':fitRoles,
+ 'enamel-photo-inspection':{interior:['inside-floor'], distinction:['inside-with-lid','outside-base'], rim:['rim-overhead','rim-close-up']},
  'fondue-parts':{
   separated:['assembled','pot-underside','empty-support'],
   side:['side-assembled'],
@@ -93,6 +96,9 @@ function evidence(root, guide, pins=sourcePins) {
  });
  if(guide.workflow==='lid-fit'&&(cases.length!==3||Object.keys(fitRoles).some(k=>!cases.some(c=>c.kind===k))))
   throw Error('Lid-fit comparison requires round, oval, and seat views');
+ if(guide.workflow==='enamel-photo-inspection'&&(cases.length!==3||Object.keys(typed).some(k=>!cases.some(c=>c.kind===k))||
+     new Set(cases.map(c=>c.specimen)).size!==3))
+  throw Error('Enamel photo inspection requires three distinct archive specimens');
  if(guide.workflow==='fondue-parts'&&(cases.length!==3||Object.keys(typed).some(k=>!cases.some(c=>c.kind===k))))
   throw Error('Fondue parts comparison requires separated, side and upper views');
  if(new Set(cases.map(c=>c.id)).size!==cases.length)throw Error('Duplicate localized evidence case');
