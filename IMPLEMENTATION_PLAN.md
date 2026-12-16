@@ -149,3 +149,5 @@ CC-N100-046 gives the existing frying-pan archive group a bilingual canonical, w
 CC-N100-051/054 adds scoped Piper inscription evidence to the existing Champagne archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 CC-N100-048/050 groups six released fondue support photos within the existing archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
+
+CC-N100-055–057 adds a documented outside-and-inside handle comparison within the existing FR and EN copper guides. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
