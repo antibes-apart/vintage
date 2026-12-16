@@ -122,7 +122,10 @@ test('reviewed gallery profiles require exact owner and photo pins',()=>{
  const fondue=groups.get('archive-fondue-sets');
  assert.deepEqual(fondue.map(group=>group.records.length),[4,2]);
  assert.equal(new Set(fondue.flatMap(group=>group.records.map(record=>record.slug))).size,6);
- const id=fondue[1].records[0].slug;
+ const baking=groups.get('archive-baking-serving-dishes');
+ assert.deepEqual(baking.map(group=>group.records.length),[2,3]);
+ assert.ok(baking.every(group=>group.description.en&&group.description.fr));
+ const id=baking[0].records[0].slug;
  const drifted={...pins,[id]:{...pins[id],assets:[]}};
  assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,drifted),/requires its reviewed record and image/);
 });

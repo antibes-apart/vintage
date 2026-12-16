@@ -108,3 +108,13 @@ The full build, 228 local tests and 2,625-file production staging passed. Compar
 CC-N100-055–057 pairs two pinned, already-public photos of the exact E. Dehillerin guide specimen within the existing FR and EN copper guides. The exterior frame has a fully visible head and a second cut off at the edge. The matching interior view shows three rounded heads. The juxtaposition establishes why an isolated listing angle is insufficient and gives the collector a precise same-object photo request. The heading and photos sit inside the existing construction section, separate from the kettle lid-removal evidence. Both photos must match the reviewed bytes and record identity; inventory status is independent. Zero new URLs, specimens, lots, media or stock placements.
 
 The complete 2,625-file staged diff contains only the two existing copper guide pages. The standard build and 229 local tests passed. Both sitemaps and the catalogue manifest are byte-identical against main.
+
+## CC-N100-055–057 deployment and CC-N100-041/042 public baking gallery
+
+[PR #188](https://github.com/antibes-apart/vintage/pull/188) deployed at main `28f285f79cfc57c1111e37b0c8b26e7c0ec2a0e9` in [Pages run 49725629755](https://github.com/antibes-apart/vintage/actions/runs/49725629755). Public checks confirmed HTTP 200 on both copper guides and both reused photos in each locale, self-canonicals, reciprocal alternates, one junction section per guide, the retained kettle section and sitemap counts of 246 and 392.
+
+The CC-N100-041/042 public archive subset reuses five of the 12 gallery records on the existing bilingual baking and serving owner. Two photographs show several recesses on one surface. Three show separate dishes with one open basin each. The groups explain which interior measurements can answer a collector’s size question. The other seven gallery records and all six in the Le Creuset subfamily retain their placements and evidence scopes. The photos are pinned to their exact released gallery records. No recipe, capacity, intended use or original grouping is attributed.
+
+The proposed output revises two existing archive pages, reuses five public records in the new groups, and adds zero URLs, lots or media. The separate private 041/042 examples remain held for exact media review and transfer.
+
+The standard build, 229 local tests and 2,625-file Pages staging passed. The full staged diff against main changes just the two baking and serving pages. Both sitemaps, the catalogue manifest and the existing comparison and commerce blocks match their previous bytes.

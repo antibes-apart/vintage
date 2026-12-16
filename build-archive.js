@@ -508,12 +508,12 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
 `;
 }
 
-function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, title) {
+function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, title, description) {
   if (!records?.length) return '';
   const fr=lang==='fr';
   return `
     <div class="archive-section archive-supporting-gallery">
-      <h3>${esc(title ?? (fr ? 'Autres détails documentés en photos' : 'More documented details in photographs'))}</h3>
+      <h3>${esc(title ?? (fr ? 'Autres détails documentés en photos' : 'More documented details in photographs'))}</h3>${description ? `<p>${esc(description)}</p>` : ''}
       <div class="items-grid archive-grid">${records.map(o=>{
         const photo=o.photos[0], small=photo.small;
         return `<figure class="item-card" data-archive-gallery-only="${o.slug}" data-archive-owner="${theme.id}">
@@ -532,7 +532,7 @@ function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, 
 
 function profileGalleries(theme, lang, imageBase, profiles) {
   return profiles.map(profile =>
-    supportingGallery(theme, lang, imageBase, profile.records, profile.title[lang])).join('');
+    supportingGallery(theme, lang, imageBase, profile.records, profile.title[lang], profile.description?.[lang])).join('');
 }
 
 function remainingGalleryRecords(theme, profiles) {

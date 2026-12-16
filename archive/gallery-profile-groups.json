@@ -88,5 +88,71 @@
         }
       ]
     }
+  ],
+  "archive-baking-serving-dishes": [
+    {
+      "title": {
+        "en": "Several recesses on one surface",
+        "fr": "Plusieurs creux sur une même surface"
+      },
+      "description": {
+        "en": "Look down into the separate recesses. If you need a specific fit, ask for the opening and depth of an individual recess.",
+        "fr": "Observez les creux séparés sur une vue du dessus. Pour vérifier un format précis, demandez la largeur de l’ouverture et la profondeur d’un creux."
+      },
+      "records": [
+        {
+          "specimen": "gallery-090b16d5bfa60e",
+          "recordSha256": "f1ff9fd49efce43abfe70703cd66092059cfd0a21d6901c4cbb26047dc1f8dff",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-090b16d5bfa60e/view-1-small.webp",
+            "sha256": "c41c9f438cf43236da91fc931fceba4d65a5e8f9e398bd3b3bdb908714a66dc6"
+          }
+        },
+        {
+          "specimen": "gallery-4bef4a06e6d310",
+          "recordSha256": "2e41032498fb4cf4bc6f1a6eea8721741662d867302e3419b5f109bff03df36e",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-4bef4a06e6d310/view-1-small.webp",
+            "sha256": "678ebe326d25841273d96a19c98606a6ef48af23859fa9ae67c19b9265c2e478"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "One open basin per dish",
+        "fr": "Une cuve ouverte par plat"
+      },
+      "description": {
+        "en": "Each dish shows one continuous basin. Ask for the dimensions inside the rim and the usable depth. The outer outline alone does not give those measurements.",
+        "fr": "Chaque plat présente une seule cuve ouverte. Demandez les dimensions à l’intérieur du rebord et la profondeur utile. Le contour extérieur ne suffit pas pour connaître ces mesures."
+      },
+      "records": [
+        {
+          "specimen": "gallery-6b6c74279ade3e",
+          "recordSha256": "8a816bda3b3361096b28e4c224df635e5d95dd3c09ead311ace3f2ee90f5dbc4",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-6b6c74279ade3e/view-1-small.webp",
+            "sha256": "3600967698a22b6eb63585fcf8dda15630e1bb3bd3739c75a123d5c5f1480c59"
+          }
+        },
+        {
+          "specimen": "gallery-aac8a27365e51b",
+          "recordSha256": "a921dc71e60125dde76d648fcdd826f18820d79bbbe3389124c7d0fc337b7ef2",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-aac8a27365e51b/view-1-small.webp",
+            "sha256": "3dbd73f0e7853f6483d2bb1ade14f093df10e873b4fd21fecbbbb90f3de5846b"
+          }
+        },
+        {
+          "specimen": "gallery-c1a2cf96bb553c",
+          "recordSha256": "66e3767f23ae695517c0fca41e76d57a36eb3a2a20126ff388fc0515fa0bbef2",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-c1a2cf96bb553c/view-1-small.webp",
+            "sha256": "5c3620fb98e3dd9231e0d5551117622c7f73be7245a313da40bd7d949daca3a4"
+          }
+        }
+      ]
+    }
   ]
 }
