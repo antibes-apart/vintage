@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "merchantProfile": {
+    "profile": "merchant-confirmed",
+    "storeCountry": "FR",
+    "currency": "EUR",
+    "locale": "en",
+    "approvedTargets": ["FR"]
+  },
+  "supportedSalesTargets": ["FR"]
+}

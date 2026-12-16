@@ -17,3 +17,4 @@ Start each session here, then read [current state](CURRENT-STATE.md), [decisions
 - [Portuguese enamel photo guide](execution-logs/2026-12-16-portuguese-enamel-check.md)
 - [Catalogue-to-archive shape context](execution-logs/2026-12-16-catalogue-shape-context.md)
 - [December 16 Italian guide to reading marks on French copper cookware](execution-logs/2026-12-16-it-copper-marks.md).
+- [ChatGPT Commerce & GEO workstream and France/EUR hosted catalogue checklist](../CHATGPT_COMMERCE_GEO_PLAN.md).

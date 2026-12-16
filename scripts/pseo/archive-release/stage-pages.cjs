@@ -77,10 +77,11 @@ function stage(source,destination,settings=policy){
  for(const rel of p.values()){
   const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);
  }
- return p.size;
+ return p.size+Number(p.has("/manifest.json")&&require("../../commerce/openai-hosted-feed.cjs").writeToStage(root,out,p));
 }
 if(require.main===module){
  if(!process.argv[2])throw Error("Provide a fresh Pages staging directory");
+ if(!fs.existsSync(path.join(process.cwd(),"manifest.json")))throw Error("Build the public catalogue before staging Pages");
  console.log("Staged "+stage(process.cwd(),process.argv[2])+" public files.");
 }
 module.exports={stage};
