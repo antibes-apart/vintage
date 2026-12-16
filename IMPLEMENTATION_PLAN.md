@@ -147,3 +147,5 @@ CC-N100-059 projects photographed decoration and underside evidence on the exist
 CC-N100-046 gives the existing frying-pan archive group a bilingual canonical, with a reviewed gallery comparison and legacy hub links. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 CC-N100-051/054 adds scoped Piper inscription evidence to the existing Champagne archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
+
+CC-N100-048/050 groups six released fondue support photos within the existing archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).

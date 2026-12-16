@@ -90,3 +90,13 @@ The complete staged diff adds two canonical URLs, revises the two hubs and 34 lo
 CC-N100-051/054 gives the existing Champagne archive owner a photo-scoped Piper-Heidsieck relationship. The foreground silver-toned vessel carries the legible inscription. The right rear lettering is partial and the left rear lettering unreadable in this view. The finishes are visual observations. The record asks for same-vessel front and base photos and documentary evidence before attributing an edition or original set. The relationship requires the exact public record and original image release pins. The existing Moët, Pommery and Veuve Clicquot relationships remain in place. One existing archive record is enriched and linked in both languages. Zero new URLs, lots or media. The 041/042 private preview remains separate.
 
 The full staged comparison against main finds 22 existing HTML changes across the bilingual Piper record, archive hubs, Champagne guide counts and nearby archive cards. The archive sitemap retains 392 URLs and updates modification metadata. The 246-URL main sitemap is byte-identical. The normal build, 228 local tests and complete Pages allowlist passed.
+
+## CC-N100-051/054 deployment and CC-N100-048/050 fondue supports
+
+[PR #186](https://github.com/antibes-apart/vintage/pull/186) deployed at main `67262bb1fbe5a74d6ec30847091c572e9248e76b` in [Pages run 49717236428](https://github.com/antibes-apart/vintage/actions/runs/49717236428). Public acceptance confirmed the FR/EN guide-to-archive journey, the existing Piper record and photo, preserved canonicals and Pommery comparison, and 246 main and 392 archive sitemap URLs.
+
+CC-N100-048/050 organizes six of the 17 already-public fondue gallery records by what viewers can see around the support: open sides or side walls around the base. Eleven other views remain in the same archive gallery, without assignments inferred from partial photos. Both groups use exact record and image pins and share the existing archive gallery renderer. Each record has a single placement. The existing three-specimen comparison and the EN buying and FR accessories guides retain their scopes. Gallery views show pictured configurations without establishing a complete original set, fit or functionality. The commercial accessory backlog and 041/042 private preview remain separate.
+
+The proposed release adds zero lots, routes or media. It revises the two existing bilingual archive hubs only.
+
+The full build, 228 local tests and 2,625-file production staging passed. Comparing every staged file against main shows only the two hubs changed. Both sitemaps and both fondue guides are byte-identical.

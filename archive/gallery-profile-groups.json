@@ -22,5 +22,71 @@
         }
       }
     ]
-  }
+  },
+  "archive-fondue-sets": [
+    {
+      "title": {
+        "en": "Supports with open sides",
+        "fr": "Supports ouverts sur les côtés"
+      },
+      "records": [
+        {
+          "specimen": "gallery-364ca643439dd8",
+          "recordSha256": "2899748537e27f64f28b99174e946458f784078c677a664252ce25939b40d19a",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-364ca643439dd8/view-1-small.webp",
+            "sha256": "3d800d4739fab69452beee14006e86d20990ec6f797f749e9a1ab530ac0ff348"
+          }
+        },
+        {
+          "specimen": "gallery-8bd75f4fc04421",
+          "recordSha256": "142f86c36c93a7820cc33effd9132218a53f4bb84888a485a7b0cb35ea7e50e9",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-8bd75f4fc04421/view-1-small.webp",
+            "sha256": "928e8ce20c6b7f448838900561110c7f68c85f293ccf538969a802cc7f54fe15"
+          }
+        },
+        {
+          "specimen": "gallery-7933f250963751",
+          "recordSha256": "b49ad2ab7b9e7236ddecb6a8665f42ecd279e9634b8a20446b3061491c76c174",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-7933f250963751/view-1-small.webp",
+            "sha256": "cdede306c72ecd40b3b9554511bc2ac331069a34d3b5df6b3685a44b274f2470"
+          }
+        },
+        {
+          "specimen": "gallery-bce36f3fdee793",
+          "recordSha256": "ad64833198a067586a1c4c6ed91fdd9dd9883304efb372543df9e96d76c8e3f8",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-bce36f3fdee793/view-1-small.webp",
+            "sha256": "e2f45f722ca52a47754066b76a749909d0f80690cd6e37183e329f647edb2d12"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Supports with side walls around the base",
+        "fr": "Supports à parois autour de la base"
+      },
+      "records": [
+        {
+          "specimen": "gallery-2b6e46190c7d98",
+          "recordSha256": "f57c40b281c8cbc4e3d099d1922656999fefebf042e35e89309758c657f10812",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-2b6e46190c7d98/view-1-small.webp",
+            "sha256": "bd6a8330d81e2746178cf3b69fc6ad12e27385552428a5b07a2843f3876de663"
+          }
+        },
+        {
+          "specimen": "gallery-c37311bb88b825",
+          "recordSha256": "eab53dd404ed9895a5ead9e4b9892dded3948f731ac8b2afaaf9ae8bb5fce647",
+          "thumbnail": {
+            "path": "/img/archive-specimens/gallery-c37311bb88b825/view-1-small.webp",
+            "sha256": "9f699da6db4789948ff100f66a10f83232c474b74a2e8af6f91dce918c95ffc2"
+          }
+        }
+      ]
+    }
+  ]
 }
