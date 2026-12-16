@@ -5,7 +5,7 @@ const {releaseSharedShell}=require("../scripts/commerce/shared-placement-release
 const cohort=require("../scripts/commerce/shared-placement-rollout.json");
 const root=path.join(__dirname,".."),SITE="https://cookandcollect.eu";
 const routes=[...cohort.guides,...["fr","en"].flatMap(l=>[...cohort.archiveThemes,...cohort.archiveSpecimens].map(s=>`/${l}/archive/${s}.html`))];
-test("real full build activates only the ten reviewed existing FR/EN routes",()=>{
+test("real full build activates only the reviewed existing FR/EN routes",()=>{
  const pilot=new Set(["en","fr"].map(l=>`/${l}/guides/le-creuset-dating-guide.html`));
  for(const locale of ["fr","en"]){
   const sections=["guides","archive","shop"];

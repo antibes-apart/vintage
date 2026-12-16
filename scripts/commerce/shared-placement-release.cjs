@@ -1,7 +1,7 @@
 "use strict";
 
 const fs=require("node:fs"),path=require("node:path");
-const {resolve}=require("./shared-placement-preview.cjs");
+const {resolve,atExistingShopCta}=require("./shared-placement-preview.cjs");
 const {shop,localized}=require("./internal-ads-view.cjs");
 const cohort=require("./shared-placement-rollout.json");
 const SITE="https://cookandcollect.eu";
@@ -14,7 +14,7 @@ function exactly(html,re,fn){
 function releaseSharedShell(html,page,approvedRoutes){
  const profile=resolve(page,approvedRoutes);
  if(profile.status!=="eligible")throw Error("Shared placement route not eligible: "+page.route+" "+profile.status);
- const {locale,mode,context,heading}=profile;
+ const {locale,mode,context,heading,keepShopCta}=profile;
  if(!html.includes(`<html lang="${locale}"`)||
     !html.includes(`rel="canonical" href="${SITE}${page.route}"`)||
     /cc-shared-placement-preview|data-cc-cro-pilot|data-cc-cro-shared|name="robots"[^>]*noindex/i.test(html))
@@ -23,7 +23,7 @@ function releaseSharedShell(html,page,approvedRoutes){
  let excludeIds=[];
  // Replace only the old commercial strip; never remove archive evidence or
  // gallery markup. Keep the existing headings and a progressive shop fallback.
- if(mode==="guide"){
+ if(mode==="guide"&&!keepShopCta){
    result=exactly(result,/<section class="guide-section guide-shop[^"]*"[^>]*>[\s\S]*?<\/section>/,old=>{
     if(old.includes("data-mixed-piece-cards")){
       // These item cards document markings alongside an archive specimen.
@@ -40,7 +40,7 @@ function releaseSharedShell(html,page,approvedRoutes){
     const label = hasMakerCollection ? "Explore the Le Creuset collection" : localized(locale).store;
     return `<section class="guide-section guide-shop guide-shop-empty" aria-labelledby="${esc(id)}">${title}<p class="guide-shop-links"><a href="${esc(target)}" data-cc-cro-fallback>${esc(label)}</a></p></section>`;
    });
- }else{
+ }else if(mode==="archive"){
    if(!/archive-(?:not-for-sale|hub-banner)/.test(result))throw Error("Missing archive-only label");
    const old=/<section class="archive-available"[^>]*>[\s\S]*?<\/section>/;
    if(old.test(result))result=exactly(result,old,()=>"");
@@ -48,9 +48,10 @@ function releaseSharedShell(html,page,approvedRoutes){
  const htmlAttrs=`data-cc-cro-shared="${locale}" data-cc-cro-owner="${esc(page.route)}" data-cc-cro-category="${esc(context.category)}" data-cc-cro-heading="${esc(heading??localized(locale).label)}"`+
   (excludeIds.length?` data-cc-cro-exclude="${excludeIds.map(esc).join(",")}"`:"")+
   (context.maker?` data-cc-cro-maker="${esc(context.maker)}"`:"")+
-  (context.model?` data-cc-cro-model="${esc(context.model)}"`:"");
+  (context.model?` data-cc-cro-model="${esc(context.model)}"`:"")+
+  (keepShopCta?` data-cc-cro-keep-shop="1" data-list="guide:${esc(path.basename(page.route,".html"))}"`:"");
  const content=`<div class="cc-cro-shared-wrap" ${htmlAttrs}><template data-cc-cro-mount="shared"></template></div>`;
- result=exactly(result,/<\/main>/,()=>content+"\n</main>");
+ result=keepShopCta?atExistingShopCta(result,keepShopCta,content+"\n",true):exactly(result,/<\/main>/,()=>content+"\n</main>");
  return exactly(result,/<\/head>/,()=>'<link rel="stylesheet" href="/css/internal-ads.css"><script defer src="/js/cc-cro-dating-pilot.js"></script>\n</head>');
 }
 function rollout(root,settings=cohort){

@@ -5,11 +5,14 @@
     "fondue": {"maker":"le-creuset","category":"Fondues","heading":{"fr":"Services à fondue Le Creuset en boutique","en":"Le Creuset fondue sets in the shop"}},
     "fondue-spares": {"maker":"le-creuset","category":"Spare Parts","heading":{"fr":"Pièces pour service à fondue en boutique","en":"Fondue spare parts in the shop"}},
     "champagne": {"category":"Ice Buckets","heading":{"fr":"Seaux et rafraîchisseurs en boutique","en":"Champagne and ice buckets in the shop"}},
+    "cocotte-checklist": {"maker":"le-creuset","category":"Cocottes","heading":{"fr":"Cocottes Le Creuset disponibles","en":"Available Le Creuset cocottes"}},
     "archive-cocottes": {"category":"Cocottes"},
     "archive-baking": {"category":"Baking & Serving Dishes"},
     "archive-grills": {"category":"Grill Pans"}
   },
   "editorialOwners": {
+    "/en/guides/vintage-cocotte-photo-checklist.html":"cocotte-checklist",
+    "/fr/guides/vintage-cocotte-photo-checklist.html":"cocotte-checklist",
     "/fr/guides/cocotte-cousances-24-dimensions.html":"cousances",
     "/fr/guides/vintage-french-copper-cookware.html":"copper",
     "/en/guides/vintage-french-copper-cookware.html":"copper",
@@ -17,6 +20,10 @@
     "/fr/guides/pieces-service-fondue-le-creuset-vintage.html":"fondue-spares",
     "/en/guides/vintage-french-champagne-buckets.html":"champagne",
     "/fr/guides/vintage-french-champagne-buckets.html":"champagne"
+  },
+  "keepShopCta": {
+    "/en/guides/vintage-cocotte-photo-checklist.html":"../shop/vintage-le-creuset.html",
+    "/fr/guides/vintage-cocotte-photo-checklist.html":"../shop/vintage-le-creuset.html"
   },
   "archiveThemes": {
     "reference-archive-cocottes":"archive-cocottes",
