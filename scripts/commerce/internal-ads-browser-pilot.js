@@ -9,6 +9,7 @@
  if(pilot?location.pathname!==`/${locale}/guides/le-creuset-dating-guide.html`:
      location.pathname!==main.dataset.ccCroOwner||!new RegExp(`^/${locale}/(?:guides|archive)/[a-z0-9-]+\\.html$`).test(location.pathname))return;
  const shape=shapePage?.dataset.shapeCollection;
+ const keepShop=shared?.dataset.ccCroKeepShop==="1";
  if(shapePage&&(!["round","oval","rectangular"].includes(shape)||location.pathname!==`/${locale}/archive/vintage-${shape}-cookware.html`))return;
  if(navigator.connection?.saveData)return;
  const path="/internal-ads-catalogue.json";
@@ -38,6 +39,7 @@
    const changes=slots.map(({key,format})=>catalogue?views.placement(catalogue,snapshot,{
      locale,now,visitSeed:visitSeed+":"+((key==="mobile"||key==="desktop")?"rail":key),
      context:format==="inline"?{...context,excludeIds:[...appeared]}:context,format,section:key,heading:(shared||shapePage)?.dataset.ccCroHeading,
+     shopLink:!keepShop,selectItem:keepShop,
      onProducts:items=>{if(format==="lead"||format==="inline")items.forEach(p=>appeared.add(p.id));}
    }):"");
    if(slots.map((slot,i)=>set(slot,changes[i])).some(Boolean))main.dispatchEvent(new Event("cc:ads-updated"));

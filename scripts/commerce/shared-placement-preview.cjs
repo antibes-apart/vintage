@@ -27,7 +27,7 @@ function resolve({route,kind,family,record,model},approvedRoutes){
   const cfg=profile(id);
   if(!cfg)return {status:"unconfigured-family"};
   if(model!==undefined&&(typeof model!=="string"||!/^[-a-z0-9]{1,60}$/.test(model)))return {status:"invalid-model"};
-  return {status:"eligible",mode:"guide",locale,context:{category:cfg.category,...(cfg.maker?{maker:cfg.maker}:{}),...(model?{model,strictModel:true}:{})},heading:cfg.heading?.[locale]};
+  return {status:"eligible",mode:"guide",locale,context:{category:cfg.category,...(cfg.maker?{maker:cfg.maker}:{}),...(model?{model,strictModel:true}:{})},heading:cfg.heading?.[locale], ...(Object.hasOwn(profiles.keepShopCta,route)?{keepShopCta:profiles.keepShopCta[route]}:{})};
  }
  if(scope==="archive"&&kind==="archive-theme"){
   const cfg=profile(Object.hasOwn(profiles.archiveThemes,slug)?profiles.archiveThemes[slug]:null);
@@ -44,10 +44,21 @@ function onlyOne(html,re,replace){
  if([...html.matchAll(new RegExp(re.source,"g"))].length!==1)throw Error("Preview boundary changed: "+re);
  return html.replace(re,replace);
 }
+// Preserve a just-reviewed editorial fallback and never put a second product
+// grid next to it. Only a single regular category CTA is a valid boundary.
+function atExistingShopCta(html, href, insert, mark=false) {
+ if(!/^\.\.\/shop\/[a-z0-9-]+\.html$/.test(href))throw Error("Invalid existing shop CTA route");
+ return onlyOne(html,/<section class="guide-section guide-shop guide-shop-empty"[^>]*>[\s\S]*?<\/section>/,old=>{
+   const links=old.match(/<a\b[^>]*>/g)??[];
+   if(links.length!==1||links[0].match(/\shref="([^"]+)"/)?.[1]!==href||/data-item-id=|data-cc-cro-/.test(old))
+     throw Error("Existing CTA no longer matches approved fallback");
+   return insert+(mark?old.replace(links[0],links[0].slice(0,-1)+" data-cc-cro-fallback>"):old);
+ });
+}
 function compose({html,page,approvedRoutes,manifest,snapshot,now,visitSeed}){
  const result=resolve(page,approvedRoutes);
  if(result.status!=="eligible")return {...result,html:undefined,picks:[]};
- const {locale,context,mode,heading}=result;
+ const {locale,context,mode,heading,keepShopCta}=result;
  if(typeof html!=="string"||!html.includes(`<html lang="${locale}"`)||
   !html.includes(`rel="canonical" href="${SITE}${page.route}"`)||html.includes(PREVIEW))
   return {status:"source-owner-mismatch",html:undefined,picks:[]};
@@ -57,7 +68,7 @@ function compose({html,page,approvedRoutes,manifest,snapshot,now,visitSeed}){
  let out=html;
  if(mode==="guide"){
    const old=/<section class="guide-section guide-shop[^"]*"[^>]*>[\s\S]*?<\/section>/;
-   if(old.test(out))out=onlyOne(out,old,block=>{
+   if(!keepShopCta&&old.test(out))out=onlyOne(out,old,block=>{
     if(!block.includes("data-mixed-piece-cards"))return "";
     excludeIds=[...block.matchAll(/href="\.\.\/collection\/([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
     return block;
@@ -67,8 +78,8 @@ function compose({html,page,approvedRoutes,manifest,snapshot,now,visitSeed}){
    if(old.test(out))out=onlyOne(out,old,()=>"");
    if(!/archive-(?:not-for-sale|hub-banner)/.test(out))return {status:"archive-label-missing",html:undefined,picks:[]};
  }
- const ads=placement(manifest,snapshot,{locale,context:{...context,excludeIds},format:"inline",heading,now,visitSeed,preview:true,onProducts:v=>{picks=v.map(p=>p.id);}});
- out=onlyOne(out,/<\/main>/,()=>ads
+ const ads=placement(manifest,snapshot,{locale,context:{...context,excludeIds},format:"inline",heading,now,visitSeed,preview:true, shopLink:!keepShopCta,onProducts:v=>{picks=v.map(p=>p.id);}});
+ out=keepShopCta?atExistingShopCta(out,keepShopCta,ads):onlyOne(out,/<\/main>/,()=>ads
    ? (mode==="archive"?`<p class="cc-shared-archive-note">${COPY[locale].disclaimer}</p>`:"")+ads+"\n</main>"
    : "</main>");
  // Remove the existing tracking script from a private file, rather than send
@@ -125,4 +136,4 @@ if(require.main===module){
  const result=run({siteRoot,recordsRoot,outRoot,mainXml,archiveXml,manifestPath});
  console.log(JSON.stringify(result.reduce((counts,r)=>(counts[r.status]=(counts[r.status]??0)+1,counts),{})));
 }
-module.exports={resolve,compose,plan,run};
+module.exports={resolve,compose,plan,run,atExistingShopCta};

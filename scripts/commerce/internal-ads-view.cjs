@@ -17,7 +17,7 @@ function shopCTA(locale) {
   const archive=`/${locale}/archive/reference-archive-cocottes.html#cc-cocotte-lid-compare`;
   return `<p class="cc-cro-actions" data-dating-quick-links><a class="cc-cro-button" data-cc-cro-fallback href="${shop(locale)}">${x.store}</a><a href="${archive}">${x.read}</a></p>`;
 }
-function placement(manifest,snapshot,{locale,now,visitSeed,context,format,section,heading:override,preview=false,onProducts}) {
+function placement(manifest,snapshot,{locale,now,visitSeed,context,format,section,heading:override,preview=false,onProducts,shopLink=true,selectItem=false}) {
   const x=localized(locale);
   if (!["lead","inline","mobile","desktop"].includes(format)) throw Error("Unsupported placement");
   const items=recommend(manifest,snapshot,context,{locale,now,visitSeed,limit:["inline","desktop"].includes(format)?2:1});
@@ -25,7 +25,7 @@ function placement(manifest,snapshot,{locale,now,visitSeed,context,format,sectio
   onProducts?.(items);
   const floating=format==="mobile"||format==="desktop";
   const heading=typeof override==="string"&&override.trim()?esc(override):format==="lead"?x.lead:format==="inline"?(section==="lid"?x.lid:x.shape):x.rail;
-  const cards=items.map(p=>`<li><a class="cc-cro-card" href="${esc(p.href)}"><img src="${esc(p.image)}" width="${format==="mobile"?64:320}" height="${format==="mobile"?64:240}" loading="lazy" decoding="async" alt=""><span class="cc-cro-card-copy"><span class="cc-cro-card-name" lang="${p.titleLanguage}">${esc(p.title)}</span><strong>${esc(p.price)}</strong>${floating?"":`<span class="cc-cro-availability">${x.available}</span>`}<span class="cc-cro-card-link">${x.view} <span aria-hidden="true">→</span></span></span></a></li>`).join("");
-  return `<aside class="cc-cro-slot cc-cro-${format}" data-cc-cro-slot="${format}" aria-label="${heading}"${floating?" hidden":""}><div class="cc-cro-slot-heading"><span>${heading}</span>${floating?`<button type="button" class="cc-cro-close" data-cc-cro-dismiss aria-label="${x.dismiss}">×</button>`:""}</div>${preview?`<p class="cc-cro-demo">${x.demo}</p>`:""}<ul>${cards}</ul>${format==="inline"||format==="desktop"?`<a class="cc-cro-shop-link" href="${shop(locale)}">${x.store} <span aria-hidden="true">→</span></a>`:""}</aside>`;
+  const cards=items.map(p=>`<li><a class="cc-cro-card" href="${esc(p.href)}"${selectItem?` data-select-item data-item-id="${esc(p.id)}"`:""}><img src="${esc(p.image)}" width="${format==="mobile"?64:320}" height="${format==="mobile"?64:240}" loading="lazy" decoding="async" alt=""><span class="cc-cro-card-copy"><span class="cc-cro-card-name" lang="${p.titleLanguage}">${esc(p.title)}</span><strong>${esc(p.price)}</strong>${floating?"":`<span class="cc-cro-availability">${x.available}</span>`}<span class="cc-cro-card-link">${x.view} <span aria-hidden="true">→</span></span></span></a></li>`).join("");
+  return `<aside class="cc-cro-slot cc-cro-${format}" data-cc-cro-slot="${format}" aria-label="${heading}"${floating?" hidden":""}><div class="cc-cro-slot-heading"><span>${heading}</span>${floating?`<button type="button" class="cc-cro-close" data-cc-cro-dismiss aria-label="${x.dismiss}">×</button>`:""}</div>${preview?`<p class="cc-cro-demo">${x.demo}</p>`:""}<ul>${cards}</ul>${shopLink&&(format==="inline"||format==="desktop")?`<a class="cc-cro-shop-link" href="${shop(locale)}">${x.store} <span aria-hidden="true">→</span></a>`:""}</aside>`;
 }
 module.exports={placement,shopCTA,shop,localized};
