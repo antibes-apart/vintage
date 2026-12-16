@@ -4,11 +4,40 @@ const {createHash}=require('node:crypto');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const SLUG=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const keys=(obj,expected)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).sort().join(',')===expected.slice().sort().join(',');
+// The comparison loader has already verified the reviewed cards and photo bytes.
+function targetRoute(themes,theme){
+ const route=theme.parent?themes.find(g=>g.id===theme.parent)?.landing?.route:theme.landing?.route??'index.html';
+ return typeof route==='string'&&/^[a-z0-9-]+[.]html$/.test(route)?route:null;
+}
+function append(out,specimen,route,block,context){
+ const keep=out.get(specimen)||[];
+ keep.push({context,route:route+'#'+block.id,title:{fr:block.copy.fr.title,en:block.copy.en.title}});
+ out.set(specimen,keep);
+}
+function derivedLinks(out,seen,themes,comparisons,pins){
+ for(const [owner,block] of comparisons){
+  const theme=themes.find(g=>g.id===owner);
+  if(!theme||!Array.isArray(block.cards)||!/^cc-[a-z0-9-]+$/.test(block.id))continue;
+  const route=targetRoute(themes,theme);
+  if(!route||!['en','fr'].every(l=>clean(block.copy?.[l]?.title)))continue;
+  for(const [i,card] of block.cards.entries()){
+   const slug=card.specimen;
+   if(typeof slug!=='string'||!SLUG.test(slug)||seen.has(slug+':'+owner))continue;
+   const o=theme.objects.find(r=>r.slug===slug),pin=pins[slug],asset=card.views?.[0];
+   if(!o||o.shop_item||!pin?.record_sha256||pin.gallery_owner||card.views?.length!==1||
+       !asset?.path?.startsWith('/img/archive-specimens/'+slug+'/')||
+       !pin.assets?.some(a=>a.path===asset.path&&a.sha256===asset.sha256))continue;
+   const captions=Object.fromEntries(['en','fr'].map(l=>[l,block.copy[l].cards?.[i]?.captions?.[0]]));
+   if(!Object.values(captions).every(clean))continue;
+   append(out,slug,route,block,{en:captions.en+':',fr:captions.fr+' :'});
+   seen.add(slug+':'+owner);
+  }
+ }
+}
 const clean=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=340&&!/[<>\x00-\x1f]/.test(x);
 function loadLinks(dir,themes,comparisons,pins){
  const file=path.join(dir,'specimen-comparison-links.json'),out=new Map();
- if(!fs.existsSync(file))return out;
- const data=JSON.parse(fs.readFileSync(file,'utf8'));
+ const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schema:'cc.archive-specimen-context/1',links:[]};
  if(!keys(data,['schema','links'])||data.schema!=='cc.archive-specimen-context/1'||!Array.isArray(data.links)||data.links.length>300)
   throw Error('Invalid specimen comparison link manifest');
  const seen=new Set();
@@ -26,12 +55,11 @@ function loadLinks(dir,themes,comparisons,pins){
    // A revoked/moved/evidence-aged object is never given a misleading link.
    continue;
   }
-  const route=theme.parent?themes.find(g=>g.id===theme.parent)?.landing?.route:theme.landing?.route??'index.html';
-  if(!route||!/^([a-z0-9-]+)\.html$/.test(route))continue;
-  const keep=out.get(x.specimen)||[];
-  keep.push({context:x.context,route:route+'#'+block.id,title:{fr:block.copy.fr.title,en:block.copy.en.title}});
-  out.set(x.specimen,keep);
+  const route=targetRoute(themes,theme);
+  if(!route)continue;
+  append(out,x.specimen,route,block,x.context);
  }
+ derivedLinks(out,seen,themes,comparisons,pins);
  return out;
 }
 function renderLinks(links,locale,escape){
