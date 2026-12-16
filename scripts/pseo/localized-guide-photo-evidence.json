@@ -86,5 +86,47 @@
     "photoSha256": "79d34bcbce4b30b1bc04321bdbfc407ff4f1421eb9c122228232f0ec6b923597",
     "role": "side-profile-view",
     "alt": "Seitenansicht desselben schwarzen Bräters mit freiliegendem Rand und Maßband"
+  },
+  "ES-assembled": {
+    "specimen": "nomar-cast-iron-fondue-set-with-floral-motif-c719f0",
+    "recordSha256": "f0432974ffc956fc1dbcf5623a63c87c0a4368bdf9e5ea7d3c7d956ec9013c74",
+    "index": 1,
+    "photoSha256": "450353797f407e40da2615aec59d3d6ac02f76f1869cb26d0599b4f956fe6119",
+    "role": "assembled",
+    "alt": "Conjunto de fondue con decoración floral colocado sobre su soporte"
+  },
+  "ES-pot-underside": {
+    "specimen": "nomar-cast-iron-fondue-set-with-floral-motif-c719f0",
+    "recordSha256": "f0432974ffc956fc1dbcf5623a63c87c0a4368bdf9e5ea7d3c7d956ec9013c74",
+    "index": 3,
+    "photoSha256": "48f3ba7ec8b9b66002c4555c53033b29107b986439b115632fdd1a35d07275aa",
+    "role": "pot-underside",
+    "alt": "Recipiente boca abajo con el soporte al fondo y piezas metálicas a la derecha"
+  },
+  "ES-empty-support": {
+    "specimen": "nomar-cast-iron-fondue-set-with-floral-motif-c719f0",
+    "recordSha256": "f0432974ffc956fc1dbcf5623a63c87c0a4368bdf9e5ea7d3c7d956ec9013c74",
+    "index": 4,
+    "photoSha256": "fcba63e2ffe6231e5cba0af9ed834a4a6c39f6e92a99b03f7dcbdacec9de9d86",
+    "role": "empty-support",
+    "alt": "Soporte circular vacío visto desde arriba"
+  },
+  "ES-side-assembled": {
+    "specimen": "yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139",
+    "recordSha256": "15524dce7c6816d9981b6d78456f2ab25fcc7ff9876f0bc5ad206b2fe0d707d3",
+    "index": 1,
+    "photoSha256": "f2c62a5e131be789d1278cc56545af3a4b06f11715ac17ada390273a2ad16dc5",
+    "role": "side-assembled",
+    "alt": "Recipiente amarillo de perfil, con un soporte negro y una pieza circular visible debajo",
+    "assetPath": "img/archive-specimens/yellow-fondue-pot-with-a-black-stand-and-forks-5fbceda139/view-1.webp"
+  },
+  "ES-upper-assembled": {
+    "specimen": "blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355",
+    "recordSha256": "97a87a9c4e61288b35f43212ccf8e51573a086f816afb12917d538effa29c26c",
+    "index": 1,
+    "photoSha256": "0a66880e48b6384be0e1504fdce7cab22aa385f5edea6e21e4f296f3e232a393",
+    "role": "upper-assembled",
+    "alt": "Recipiente azul visto de frente y ligeramente desde arriba, con barras visibles en el soporte",
+    "assetPath": "img/archive-specimens/blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355/view-1.webp"
   }
 }
