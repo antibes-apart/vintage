@@ -750,6 +750,9 @@ function buildGuideIndex(locale) {
 
   const ctx = {
     ...strings,
+    guideAgentLabel: locale.code === 'fr'
+      ? 'Poser une question à Cook &amp; Collect dans ChatGPT'
+      : 'Ask Cook &amp; Collect in ChatGPT',
     LANG: locale.code,
     BASE: base,
     legalHref: `${rootPrefix}${locale.legalFile}`,
