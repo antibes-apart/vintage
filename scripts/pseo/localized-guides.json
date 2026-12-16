@@ -283,5 +283,77 @@
     }
   ],
   "last": "Antes de decidir, confirme o estado da peça e o custo de envio para a sua morada diretamente na página do artigo."
-}
+},
+  {
+    "locale": "it",
+    "archiveCategory": "Copper",
+    "workflow": "copper-mark-reading",
+    "slug": "punzoni-pentole-rame-francese",
+    "title": "Punzoni sulle pentole di rame francesi: come leggerli",
+    "description": "Tre fotografie Cook & Collect per leggere i punzoni sulle pentole di rame francesi: nome e città, paese indicato e segni poco leggibili.",
+    "intro": "Hai trovato una pentola di rame con un punzone? Trascrivi quello che riesci a leggere e indica dove si trova. Un nome, una città e la dicitura « Made in France » sono indizi diversi. Da soli non bastano per stabilire l’anno, identificare l’officina o sapere chi ha prodotto la pentola.",
+    "caseHeading": "Tre fotografie di punzoni e iscrizioni",
+    "caseDisclaimer": "Le fotografie provengono dalla documentazione di Cook & Collect. Qui servono per confrontare le iscrizioni, non per indicare disponibilità o prezzo.",
+    "readCase": "Leggi la scheda di approfondimento (in inglese)",
+    "roleLabels": {
+      "name-place": "Nome e città accanto all’attacco del manico",
+      "name-origin": "Nome e indicazione di provenienza",
+      "one-clear-second-faint": "Due zone nello stesso scatto, con leggibilità diversa"
+    },
+    "cases": [
+      {
+        "id": "dehillerin-paris",
+        "kind": "name-place",
+        "title": "« E. Dehillerin / Paris »: nome e città",
+        "text": "Il punzone ovale, accanto all’attacco del manico, riporta « E. Dehillerin » e « Paris ». Trascrivi entrambe le righe. « Paris » fa parte dell’iscrizione: non basta a dire che la pentola è stata fabbricata a Parigi.",
+        "views": [
+          "ITCM1"
+        ],
+        "related": "/en/guides/e-dehillerin-copper-cookware.html"
+      },
+      {
+        "id": "mauviel-france",
+        "kind": "name-origin",
+        "title": "« Mauviel / Made in France »: leggi entrambe le righe",
+        "text": "In questo esemplare, sopra « Made in France » si legge anche « Mauviel ». Se nell’annuncio compare solo un ritaglio con « Made in France », chiedi uno scatto più ampio. La sola dicitura di provenienza non identifica il produttore.",
+        "views": [
+          "ITCM2"
+        ],
+        "related": "/en/guides/mauviel-vintage-copper-cookware.html"
+      },
+      {
+        "id": "segno-poco-leggibile",
+        "kind": "one-clear-second-faint",
+        "title": "Un segno chiaro e uno debole nella stessa foto",
+        "text": "Ai due lati dell’attacco del manico si vedono due segni. A sinistra si leggono « Mauviel » e « Made in France »; a destra il contorno è visibile, ma questa foto non basta a trascrivere la scritta con sicurezza. Chiedi un dettaglio con luce radente prima di riportare un secondo nome.",
+        "views": [
+          "ITCM3"
+        ],
+        "related": "/en/guides/mauviel-vintage-copper-cookware.html"
+      }
+    ],
+    "methodHeading": "Quali foto chiedere prima di acquistare",
+    "steps": [
+      "Chiedi una foto d’insieme in cui si veda la posizione del punzone. Se ci sono più segni, chiedi che compaiano nella stessa inquadratura e poi in due dettagli separati.",
+      "Per le lettere poco leggibili, chiedi un’altra foto con luce radente e da un’altra angolazione. Nella trascrizione lascia in sospeso le lettere che non riesci a distinguere.",
+      "Se vuoi valutare il rivestimento interno, chiedi foto separate dell’interno e del bordo. Il punzone esterno non lo documenta."
+    ],
+    "methodNote": "Se il venditore propone una data o attribuisce il pezzo a una determinata officina, chiedi su quale documento si basa: il punzone è un punto di partenza, non una conferma.",
+    "moreHeading": "Approfondimenti",
+    "links": [
+      {
+        "href": "/it/guides/casseruola-rame-vintage-stagnata-o-non-stagnata.html",
+        "label": "Come osservare il rivestimento interno di una casseruola di rame"
+      },
+      {
+        "href": "/fr/guides/vintage-french-copper-cookware.html",
+        "label": "Guida al rame da cucina francese (in francese)"
+      },
+      {
+        "href": "/en/guides/vintage-french-copper-cookware.html",
+        "label": "Guida al rame da cucina francese (in inglese)"
+      }
+    ],
+    "last": "Per confrontare un’iscrizione, annota il testo esatto, la sua posizione e ciò che la foto non permette di leggere."
+  }
 ]

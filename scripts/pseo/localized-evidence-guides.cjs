@@ -12,6 +12,7 @@ const localeMeta = {
   nl: { navigation:'Hoofdnavigatie', discoveryLabel: {en:'in Dutch',fr:'en néerlandais'} },
   de: { navigation:'Hauptnavigation', discoveryLabel: {en:'in German',fr:'en allemand'} },
   es: { navigation:'Navegación principal', discoveryLabel: {en:'in Spanish',fr:'en espagnol'} },
+  it: { navigation:'Navigazione principale', discoveryLabel: {en:'in Italian',fr:'en italien'} },
   pt: { navigation:'Navegação principal', discoveryLabel: {en:'in Portuguese',fr:'en portugais'} }
 };
 const slugRE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -19,7 +20,7 @@ const hex = /^[a-f0-9]{64}$/;
 const categories = new Set(['Cocottes','Skillets & Pans','Saucepans & Casseroles','Baking & Serving Dishes','Terrines','Grill Pans','Fondues','Tea Light Holders','Copper','Spare Parts','Ice Buckets']);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const internal = /^\/(en|fr|nl|de|es|pt)\/(?:guides\/|archive\/|shop\/)?[a-z0-9-]+\.html$/;
+const internal = /^\/(en|fr|nl|de|es|pt|it)\/(?:guides\/|archive\/|shop\/)?[a-z0-9-]+\.html$/;
 const sideEvidence = {
  body: /(?:underside of (?:the )?base|exterior (?:ribbed )?base|underside of (?:the )?(?:pan|body))/i,
  lid: /(?:lid underside|underside of (?:the )?lid)/i
@@ -36,7 +37,11 @@ const fitRoles = {
  seat:['inside-rim-view','detached-lid-view','side-profile-view']
 };
 
+const copperMarkRoles = ['name-place','name-origin','one-clear-second-faint'];
+const copperMarkAsset = /^img\/guides\/copper-cookware\/[a-z0-9-]+\/2-mark\.jpeg$/;
+const editorialGuide = /^\/en\/guides\/[a-z0-9-]+\.html$/;
 const workflows = {
+ 'copper-mark-reading':{},
  'lid-fit':fitRoles,
  'enamel-photo-inspection':{interior:['inside-floor'], distinction:['inside-with-lid','outside-base'], rim:['rim-overhead','rim-close-up']},
  'fondue-parts':{
@@ -56,7 +61,26 @@ function registered(settings=registry) {
 }
 const routes = (settings=registry) => registered(settings).map(({route})=>route);
 
+function copperMarks(root,guide,pins) {
+ const cases=guide.cases;
+ if(guide.locale!=='it'||guide.archiveCategory!=='Copper'||cases.length!==copperMarkRoles.length||
+   new Set(cases.map(c=>c.id)).size!==cases.length) throw Error('Invalid copper mark guide scope');
+ const seen=new Set();
+ return cases.map((c,i)=>{
+  const pin=pins[c.views?.[0]],role=copperMarkRoles[i];
+  if(!slugRE.test(c.id)||c.kind!==role||c.views?.length!==1||pin?.role!==role||!copperMarkAsset.test(pin.assetPath)||
+    !hex.test(pin.photoSha256)||seen.has(pin.assetPath)||!guide.roleLabels[role]||!editorialGuide.test(c.related)||
+    !['height','width'].every(d=>Number.isInteger(pin[d])&&pin[d]>0)||typeof pin.alt!=='string'||!pin.alt.trim())
+   throw Error('Invalid copper mark photograph or evidence link');
+  if(sha(fs.readFileSync(path.join(root,pin.assetPath)))!==pin.photoSha256) throw Error('Copper mark photograph changed');
+  if(!fs.existsSync(path.join(root,c.related.slice(1)))) throw Error('Missing published copper evidence guide');
+  seen.add(pin.assetPath);
+  return {...c,views:[{src:'/'+pin.assetPath,width:pin.width,height:pin.height,alt:pin.alt,side:role}]};
+ });
+}
+
 function evidence(root, guide, pins=sourcePins) {
+ if(guide.workflow==='copper-mark-reading')return copperMarks(root,guide,pins);
  const config=JSON.parse(fs.readFileSync(path.join(root,'archive/public-photo-release.json'),'utf8')).objects;
  const gallery=galleryAssignments(path.join(root,'archive/relationship-graph.json'),config);
  const photos=new Set();
@@ -114,17 +138,19 @@ function guideLinks(links) {
 
 function render(root, guide, template, pins=sourcePins) {
  const canonical=domain+guide.route, locale=guide.locale, view=evidence(root,guide,pins);
- if(!references[locale]?.test(guide.modern.url)) throw Error('Invalid maker reference link');
+ const copper=guide.workflow==='copper-mark-reading';
+ if(copper ? typeof guide.methodNote!=='string'||!guide.methodNote.trim() : !references[locale]?.test(guide.modern.url))
+  throw Error('Invalid maker reference or observation note');
  const captions=guide.workflow?guide.roleLabels:guide.sideLabels;
  const cards=view.map(c=>`<section class="guide-subsection" aria-labelledby="${esc(c.id)}-title">
  <h3 id="${esc(c.id)}-title">${esc(c.title)}</h3>
  <p>${esc(c.text)}</p>
- <div class="guide-figure-pair">${c.views.map(v=>`<figure class="guide-figure guide-figure-full"${guide.workflow==='lid-fit'?` data-measurement-view="${esc(v.side)}"`:guide.workflow==='fondue-parts'?` data-component-view="${esc(v.side)}"`:''}>
+ <div class="guide-figure-pair">${c.views.map(v=>`<figure class="guide-figure guide-figure-full"${guide.workflow==='lid-fit'?` data-measurement-view="${esc(v.side)}"`:guide.workflow==='fondue-parts'?` data-component-view="${esc(v.side)}"`:copper?` data-copper-mark="${esc(v.side)}"`:''}>
  <img src="${esc(v.src)}" width="${v.width}" height="${v.height}" loading="lazy" decoding="async" alt="${esc(v.alt)}">
  <figcaption>${esc(captions[v.side])}</figcaption></figure>`).join('')}</div>
- <p><a href="/en/archive/${esc(c.specimen)}.html">${esc(guide.readCase)}</a></p>
+ <p>${copper?`<a href="${esc(c.related)}">${esc(guide.readCase)}</a>`:`<a href="/en/archive/${esc(c.specimen)}.html">${esc(guide.readCase)}</a>`}</p>
  </section>`).join('\n');
- const modern=`${esc(guide.modern.before)} <a href="${esc(guide.modern.url)}">${esc(guide.modern.label)}</a> ${esc(guide.modern.after)}`;
+ const modern=copper?esc(guide.methodNote):`${esc(guide.modern.before)} <a href="${esc(guide.modern.url)}">${esc(guide.modern.label)}</a> ${esc(guide.modern.after)}`;
  const fields={
   locale,route:esc(guide.route),title:esc(guide.title),description:esc(guide.description),canonical:esc(canonical),
   navLabel:esc(localeMeta[locale].navigation),intro:esc(guide.intro),caseHeading:esc(guide.caseHeading),
