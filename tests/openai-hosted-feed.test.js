@@ -159,3 +159,22 @@ test('explicit reviewed brand and used condition on an existing source JSON can 
  data.openaiDiscovery.reviewed=true;data.openaiDiscovery.condition='new';f.set(src,data);
  assert.equal(f.get().rows.length,1);
 }));
+
+test('European target rollout requires explicit multi-country acceptance and keeps one FR-store EUR row per object',()=>sandbox(dir=>{
+ const f=fixture(dir);
+ const first=f.get();
+ // Fixture values exercise the mapping; they are not asserted merchant approvals.
+ const destinations=['FR','NL','BE'];
+ const candidate={...config,merchantProfile:{...market,approvedTargets:[...destinations,'DE']},supportedSalesTargets:destinations};
+ assert.throws(()=>f.get(candidate),/confirmed Business Hub multi-country CSV/);
+ const confirmed={...candidate,merchantProfile:{...candidate.merchantProfile,multiCountryCsvConfirmed:true}};
+ const expanded=f.get(confirmed);
+ assert.deepEqual(expanded.rows.map(({target_countries,...row})=>row),first.rows.map(({target_countries,...row})=>row));
+ for(const row of expanded.rows)assert.deepEqual(row.target_countries,['BE','FR','NL']);
+ assert.match(expanded.csv,/"BE,FR,NL","FR"/);
+ for(const unsupported of ['US','EU','de','ZZ']){
+  assert.throws(()=>f.get({...confirmed,supportedSalesTargets:['FR',unsupported]}),/Unexpected public shipping/);
+ }
+ assert.throws(()=>f.get({...confirmed,supportedSalesTargets:['FR','FR']}),/Unexpected public shipping/);
+ assert.equal(engine.report(dir,{settings:confirmed,facts:f.facts,preview:true}).csv,first.csv);
+}));
