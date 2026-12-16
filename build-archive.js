@@ -491,7 +491,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-eyebrow">${s.archiveEyebrow}</p>
         <h1 class="item-title">${esc(t.title)}</h1>
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
-        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}
+        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     <section class="archive-section">
@@ -703,6 +703,7 @@ const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mar
 const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-lookup.cjs');
 const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footprint.cjs');
 const decoratedWare = require('./scripts/pseo/archive-release/decorated-ware-evidence.cjs');
+const assembledSets = require('./scripts/pseo/archive-release/assembled-set-evidence.cjs');
 
 const archiveNavLabels = {
   'archive-cocottes': {fr:'Cocottes',en:'Cocottes and Dutch ovens'},
@@ -770,7 +771,7 @@ function hubPage(lang, ctx) {
 <html lang="${lang.code}">
 ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, canonical, enUrl, frUrl,
     image: firstImage, data: [collection, breadcrumb]})
-      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size ? archiveComparison.css : '')+'</style>\n</head>')}
+      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size || ctx.assembledSets.length ? archiveComparison.css : '')+'</style>\n</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -807,6 +808,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
           </details>`}
       </section>`).join('')}
     </div>
+    ${assembledSets.render(ctx.assembledSets, lang.code, esc)}
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
       <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
       ${groups.map(g=>`<details id="${g.brand}">
@@ -969,6 +971,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
+    assembledSets: assembledSets.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     photoLookup: photoEvidence.selectPhotoEvidence({
       specs: photoEvidence.rows, records: withPage, owners: themes.filter(t => t.id === photoEvidence.owner && t.landing),

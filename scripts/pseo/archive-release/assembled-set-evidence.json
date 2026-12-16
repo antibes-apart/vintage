@@ -1,0 +1,81 @@
+{
+  "profiles": [
+    {
+      "id": "serving-sets",
+      "category": "Other",
+      "brand": "other",
+      "copy": {
+        "en": {
+          "title": "Vintage serving sets: what is included?",
+          "intro": "Start with a piece-by-piece list, not the word “set”. Ask for a count by shape, then ask for separate views of lids or parts that a group photo hides. Repeated decoration or a matching finish is not proof of an original complete set.",
+          "cta": "Compare photographed sets",
+          "record": "View the archive specimen",
+          "note": "These archive examples are not for sale."
+        },
+        "fr": {
+          "title": "Services vintage : quelles pièces sont comprises ?",
+          "intro": "Ne vous fiez pas au seul mot « service ». Demandez un inventaire par type de pièce, puis des photos séparées des couvercles ou des éléments masqués. Un décor ou une finition identiques ne prouvent pas que le service d’origine est complet.",
+          "cta": "Comparer les services photographiés",
+          "record": "Voir la fiche d’archive",
+          "note": "Ces exemples d’archive ne sont pas à vendre."
+        }
+      },
+      "specimens": [
+        {
+          "specimen": "pale-floral-tea-and-coffee-service-group-46731a13a1",
+          "group": "serving-sets",
+          "feature": "floral-tableware",
+          "recordSha256": "3f0290e5763359a3f3e8e53d2bf6a81aa286a529757c4402c2dd4d1fecfac49a",
+          "asset": {
+            "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1-small.webp",
+            "sha256": "9e79ed80790c0184a2e8e82ed3d2e81f364de2ad93785746ba26ab51718839ea"
+          },
+          "caption": {
+            "en": "Cups, saucers and pouring vessels",
+            "fr": "Tasses, soucoupes et verseuses"
+          },
+          "notes": {
+            "en": "The group photo shows cups, saucers and taller vessels. Ask for the cup and saucer counts separately: a stack makes it hard to match them one for one.",
+            "fr": "La photo montre des tasses, des soucoupes et des verseuses. Demandez le nombre de tasses et de soucoupes séparément : quand les pièces sont empilées, on ne peut pas vérifier les paires."
+          }
+        },
+        {
+          "specimen": "tea-or-coffee-service-7fadf8f5ee",
+          "group": "serving-sets",
+          "feature": "reflective-vessels",
+          "recordSha256": "b4a85c4862e75d01de79e62fa54a8e6d27203de6b26a5511b158cf750e2f7b62",
+          "asset": {
+            "path": "/img/archive-specimens/tea-or-coffee-service-7fadf8f5ee/view-1-small.webp",
+            "sha256": "b28d8485d5924e2380c50c4c3fa5a7f6dfe9fff4927144aae926cd5b9b52c87a"
+          },
+          "caption": {
+            "en": "Three reflective vessels",
+            "fr": "Trois récipients brillants"
+          },
+          "notes": {
+            "en": "One vessel is pictured open and two with lids. Ask which lids are included, and for a close-up of each lid seated on its vessel. The photo does not show whether an additional lid exists.",
+            "fr": "Un récipient est présenté ouvert et deux avec leurs couvercles. Demandez quels couvercles sont compris et une photo rapprochée de chacun en place. La vue ne dit pas s’il existe un autre couvercle."
+          }
+        },
+        {
+          "specimen": "reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709",
+          "group": "serving-sets",
+          "feature": "shaker-and-cups",
+          "recordSha256": "d87879cbe883bd7bf254b116ef4f6cbcffec0224a359059fee9238189ce3cb14",
+          "asset": {
+            "path": "/img/archive-specimens/reflective-cocktail-shaker-with-a-group-of-cups-d9b8a06709/view-1-small.webp",
+            "sha256": "fe2bb4e37725fb821738933e4e4babe735d1d5ce46e56724c5431c1d4fe956a6"
+          },
+          "caption": {
+            "en": "Shaker and cups",
+            "fr": "Shaker et gobelets"
+          },
+          "notes": {
+            "en": "The shaker and cups are pictured together. If the shaker is included, ask which parts come with it and request a photo with those parts laid out. A lid visible from above does not show what is underneath it.",
+            "fr": "Le shaker et les gobelets sont photographiés ensemble. Si le shaker fait partie du lot, demandez quelles pièces sont fournies, avec une photo où elles sont disposées séparément. La vue du couvercle ne montre pas ce qui se trouve dessous."
+          }
+        }
+      ]
+    }
+  ]
+}
