@@ -1846,6 +1846,7 @@ fs.writeFileSync(path.join(__dirname, 'legacy-redirects.json'), JSON.stringify(l
    canonical English home), no en/index.html (canonicalised to "/"), no legacy
    item.html?id= query URLs. */
 const GUIDE_FILES = [
+  'vintage-cocotte-photo-checklist.html',
   'e-dehillerin-copper-cookware.html',
   'european-enamelled-cast-iron-makers.html',
   'french-design-decorative-objects.html',

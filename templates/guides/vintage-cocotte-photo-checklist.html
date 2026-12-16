@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{guideCocotteInspectMetaDesc}}">
+  <title>{{guideCocotteInspectDocTitle}}</title>
+  <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{BASE}}css/style.css?v=27">
+{{guideHead}}
+</head>
+<body data-page="guide" class="guide-page">
+  {{nav}}
+  <main>
+    <article class="guide">
+      <header class="guide-header">
+        <nav class="guide-breadcrumb" aria-label="{{guideCocotteInspectBreadcrumbLabel}}">
+          <ol>
+            <li><a href="../index.html">{{navCollection}}</a></li>
+            <li><a href="{{guidesHref}}">{{guideCocotteInspectBreadcrumbGuides}}</a></li>
+            <li><a href="{{guideCastIronHref}}">{{guideCastIronBreadcrumbCurrent}}</a></li>
+            <li aria-current="page">{{guideCocotteInspectBreadcrumbCurrent}}</li>
+          </ol>
+        </nav>
+        <h1 class="guide-title">{{guideCocotteInspectH1}}</h1>
+      </header>
+      <p class="guide-intro">{{guideCocotteInspectIntro}}</p>
+      {{guideCocotteInspectBody}}
+    </article>
+  </main>
+  {{contactButtons}}
+  {{footer}}
+</body>
+</html>
