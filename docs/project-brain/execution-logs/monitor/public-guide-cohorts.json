@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "cohort_id": "cc-dec16-five-guides",
+  "property": "sc-domain:cookandcollect.eu",
+  "pages": [
+    {"url": "https://cookandcollect.eu/en/guides/vintage-cocotte-photo-checklist.html", "locale": "en", "family": "cocotte-photo-checklist", "status": "live_indexable", "released_on": "2026-12-16", "release_pr": 193},
+    {"url": "https://cookandcollect.eu/fr/guides/vintage-cocotte-photo-checklist.html", "locale": "fr", "family": "cocotte-photo-checklist", "status": "live_indexable", "released_on": "2026-12-16", "release_pr": 193},
+    {"url": "https://cookandcollect.eu/nl/guides/vintage-le-creuset-braadpan-markeringen.html", "locale": "nl", "family": "le-creuset-markings-nl", "status": "live_indexable", "released_on": "2026-12-16", "release_pr": 195},
+    {"url": "https://cookandcollect.eu/de/guides/gusseisenbraeter-ersatzdeckel-richtig-messen.html", "locale": "de", "family": "replacement-lid-de", "status": "live_indexable", "released_on": "2026-12-16", "release_pr": 196},
+    {"url": "https://cookandcollect.eu/es/guides/fondue-vintage-soporte-quemador.html", "locale": "es", "family": "fondue-components-es", "status": "live_indexable", "released_on": "2026-12-16", "release_pr": 198}
+  ]
+}
