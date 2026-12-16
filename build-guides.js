@@ -42,6 +42,8 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const inspectionCopy = require('./scripts/pseo/cocotte-inspection-i18n.json');
+for (const locale of ['en','fr']) Object.assign(i18n[locale], inspectionCopy[locale]);
 
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
@@ -135,6 +137,14 @@ const GUIDES = [
     card: {image: 'img/guides/le-creuset/archive/vintage-le-creuset-collection-cook-collect.jpeg'},
     datePublished: '2026-10-28',
     dateModified: '2026-10-28'
+  },
+  {
+    strKey: 'guideCocotteInspect',
+    parent: 'guideCastIron',
+    template: 'guides/vintage-cocotte-photo-checklist.html',
+    file: 'vintage-cocotte-photo-checklist.html',
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16'
   },
   // ── Specialist guides under the copper pillar ──
   // Each one owns the detailed case study for its maker/supplier; the pillar
@@ -798,6 +808,11 @@ GUIDES.forEach(guide => {
         .replace('{{copperSelectorBody}}', () => showSelector
           ? '\n\n' + tpl('guides/copper-mark-selector.html').trimEnd()
           : '');
+    }
+
+    if (guide.strKey === 'guideCocotteInspect') {
+      const {render} = require('./scripts/pseo/cocotte-inspection-guide.cjs');
+      html = html.replace('{{guideCocotteInspectBody}}', () => render(__dirname, locale.code));
     }
 
     if (guide.strKey === 'guideCastIron') {
