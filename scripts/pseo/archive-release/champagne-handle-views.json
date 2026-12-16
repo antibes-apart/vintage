@@ -1,0 +1,58 @@
+{
+  "id": "cc-champagne-handle-views",
+  "category": "Ice Buckets",
+  "owners": {
+    "it": {
+      "route": "/it/guides/secchiello-champagne-vintage-marchi.html",
+      "intentId": "ch-vessel-marking-it"
+    },
+    "de": {
+      "route": "/de/guides/champagnerkuehler-vintage-stempel.html",
+      "intentId": "ch-vessel-marking-de"
+    }
+  },
+  "cases": [
+    {
+      "id": "pommery",
+      "specimen": "pommery-blue-bucket-gold-vine-pattern",
+      "recordSha256": "0766f7b7742517d222f8b533a40e8ceae11c7e37d4924552b6a0283fa3d041b7",
+      "views": [
+        {
+          "role": "exterior",
+          "asset": {
+            "path": "/img/archive-specimens/pommery-blue-bucket-gold-vine-pattern/view-2-small.webp",
+            "sha256": "c85b837fcd352f92e96039208269341593d05ac1a491c27d08aa6b9698da4001"
+          }
+        },
+        {
+          "role": "interior",
+          "asset": {
+            "path": "/img/archive-specimens/pommery-blue-bucket-gold-vine-pattern/view-3-small.webp",
+            "sha256": "be8e5f2472c180b409dc17284590a42bbb2f6d517ddbb98b940908040c31d12f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veuve-clicquot",
+      "specimen": "veuve-clicquot-ponsardin-bucket-shield-ring-handles",
+      "recordSha256": "9829f41cccfb01041b61e5e7feb76791c68ed66bc513d272e236b4a91abc5e1f",
+      "views": [
+        {
+          "role": "exterior",
+          "asset": {
+            "path": "/img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-2-small.webp",
+            "sha256": "a8e1b0289686684f43951a441be7802a66f64750c18870fe0ddd5f6060871e6a"
+          }
+        },
+        {
+          "role": "interior",
+          "asset": {
+            "path": "/img/archive-specimens/veuve-clicquot-ponsardin-bucket-shield-ring-handles/view-4-small.webp",
+            "sha256": "ff7b642f5cb133bb12af28ca5bb61169325b889c5731f99b90122f290554553d"
+          }
+        }
+      ]
+    }
+  ]
+}
