@@ -926,6 +926,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   if (!/^(https:\/\/[^/\s]+\/|\/)([^\s]*\/)?$/.test(imageBase)) {
     throw new Error('imageBase must be an https:// address or a path starting with "/", ending with "/"');
   }
+  const {updateCatalogueShapeContext} = require('./scripts/pseo/archive-release/catalogue-shape-context.cjs');
   const baseRecords = loadObjects(sourceDir);
   const pinPath = path.join(sourceDir, 'public-photo-release.json');
   const pinManifest = fs.existsSync(pinPath) ? JSON.parse(fs.readFileSync(pinPath, 'utf8')) : {objects:{}};
@@ -951,6 +952,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
   if (!all.length) {
     updateShopArchiveLinks(outRoot, []);
+    updateCatalogueShapeContext(outRoot, manifest, []);
     updateRobots(outRoot, false);
     return {pages: 0, objects: 0, linked: 0};
   }
@@ -994,6 +996,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
   updateShopArchiveLinks(outRoot, withPage, themes);
+  updateCatalogueShapeContext(outRoot, manifest, shapes);
   updateArchiveGuideOwners(outRoot, themes);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes, shapes));
   updateRobots(outRoot, true);
