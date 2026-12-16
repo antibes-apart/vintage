@@ -9,12 +9,12 @@ const engine=require('../scripts/pseo/localized-evidence-guides.cjs');
 const input=require('../scripts/pseo/localized-guide-photo-evidence.json');
 const {stage}=require('../scripts/pseo/archive-release/stage-pages.cjs');
 const root=path.resolve(__dirname,'..');
-const guide=engine.registered()[0];
+const guide=engine.registered().find(g=>g.locale==='nl');
 const domain='https://cookandcollect.eu';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('standalone localized registry and public archive evidence fail closed in a new family',()=>{
-  assert.deepEqual(engine.routes(),[guide.route]);
+  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,1);
   assert.throws(()=>engine.registered([guide,guide]),/Duplicate/);
   assert.throws(()=>engine.registered([{...guide,slug:'../x'}]),/Invalid/);
   assert.throws(()=>engine.registered([{...guide,locale:'nl-BE'}]),/Invalid/);
