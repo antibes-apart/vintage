@@ -38,5 +38,53 @@
     "photoSha256": "c6d7a482e6d9b36c4368f542205cc433e31d94ec12bd8d77c36f94f0eb256042",
     "side": "body",
     "alt": "Geribbelde buitenbodem van de Cousances-braadpan met een 16"
+  },
+  "DE-G4": {
+    "specimen": "french-cast-iron-round-cocotte-in-green-marked-24-and-france-b5986b",
+    "recordSha256": "fd68e8ec32bcff547a178a78bf04def725735e2910e85bef5bf093cd9242b5ea",
+    "index": 4,
+    "photoSha256": "43c0571e2759578c19148d7eeb114358cd49fc3db3bccc85cc61d8330768a561",
+    "role": "round-overhead",
+    "alt": "Runder Bräter von oben mit einem quer darüber liegenden Maßband"
+  },
+  "DE-O4": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 4,
+    "photoSha256": "f6569583afbda88dde61b390b1cdfb66fd6668a949f4c1a2ccb2f102578079b7",
+    "role": "oval-short-axis-view",
+    "alt": "Ovaler Bräter mit einem Maßband quer zur langen Ausrichtung"
+  },
+  "DE-O5": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 5,
+    "photoSha256": "9a8b19e7ab2811789d03cb89308f09ff604853e8036e9e42cba3728c7dcfae47",
+    "role": "oval-long-axis-view",
+    "alt": "Derselbe ovale Bräter mit dem Maßband entlang der langen Ausrichtung"
+  },
+  "DE-C2": {
+    "specimen": "cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28",
+    "recordSha256": "355c66fef0aac24b8534eedac885222d757f8cd864a10bb9a4c8c0f536d4d3b7",
+    "index": 2,
+    "photoSha256": "e38049d33589ff8da5a153d84df43734763dd3fdd3008439e7470e33968531b1",
+    "role": "inside-rim-view",
+    "alt": "Innenraum des schwarzen ovalen Bräters mit sichtbarem Rand"
+  },
+  "DE-C3": {
+    "specimen": "cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28",
+    "recordSha256": "355c66fef0aac24b8534eedac885222d757f8cd864a10bb9a4c8c0f536d4d3b7",
+    "index": 3,
+    "photoSha256": "9a01521b5f1a6cdded3f1b9b07b6f47fbea4e6930272bcb32a03541ae3776bb0",
+    "role": "detached-lid-view",
+    "alt": "Schwarzer ovaler Bräter mit umgedrehtem, separat liegendem Deckel"
+  },
+  "DE-C7": {
+    "specimen": "cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28",
+    "recordSha256": "355c66fef0aac24b8534eedac885222d757f8cd864a10bb9a4c8c0f536d4d3b7",
+    "index": 7,
+    "photoSha256": "79d34bcbce4b30b1bc04321bdbfc407ff4f1421eb9c122228232f0ec6b923597",
+    "role": "side-profile-view",
+    "alt": "Seitenansicht desselben schwarzen Bräters mit freiliegendem Rand und Maßband"
   }
 }

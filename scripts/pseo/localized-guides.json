@@ -51,5 +51,85 @@
       {"href":"/en/shipping.html","label":"Verzendinformatie bekijken (Engels)"}
     ],
     "last": "Wil je naar Nederland of België laten leveren? Vraag de verzendkosten voor de specifieke pan en bestemming op de productpagina."
-  }
+  },
+{
+  "locale": "de",
+  "archiveCategory": "Cocottes",
+  "workflow": "lid-fit",
+  "slug": "gusseisenbraeter-ersatzdeckel-richtig-messen",
+  "title": "Ersatzdeckel für einen Gusseisenbräter: richtig messen",
+  "description": "So messen Sie einen runden oder ovalen Gusseisenbräter vor dem Deckelkauf. Drei Archivbeispiele erklären Öffnung, Auflage und Deckelrand.",
+  "intro": "Ein Ersatzdeckel soll am Rand des Bräters aufliegen oder mit seinem Absatz in die Öffnung greifen. Die Zahl am Boden oder die Gesamtbreite mit Griffen reicht dafür nicht. Messen Sie den eigenen Bräter und bitten Sie den Verkäufer, den losen Deckel an der dazugehörigen Stelle zu messen.",
+  "caseHeading": "Drei Archivbeispiele: Welche Ansicht hilft beim Messen?",
+  "caseDisclaimer": "Die Fotos zeigen dokumentierte Archivstücke, keine Verkaufsangebote. Sie zeigen die Blickrichtung; die Maßbänder sind keine verlässlichen Messwerte für einen Ersatzdeckel.",
+  "readCase": "Archivstück ansehen (Englisch)",
+  "roleLabels": {
+    "round-overhead": "Rund: Draufsicht mit quer liegendem Maßband",
+    "oval-short-axis-view": "Oval: Ansicht entlang der kurzen Achse",
+    "oval-long-axis-view": "Derselbe Bräter entlang der langen Achse",
+    "inside-rim-view": "Rand von innen",
+    "detached-lid-view": "Unterseite des separat liegenden Deckels",
+    "side-profile-view": "Rand im seitlichen Profil"
+  },
+  "cases": [
+    {
+      "id": "rund-durchmesser",
+      "kind": "round",
+      "title": "Rund: den Durchmesser an der Auflage messen",
+      "text": "Die Draufsicht zeigt eine Achse über der Öffnung. Man erkennt nicht zuverlässig, an welcher Höhe die Enden des Maßbands ansetzen. Messen Sie am eigenen Bräter durch die Mitte auf Höhe der Auflage. Notieren Sie, ob Sie von Innenkante zu Innenkante oder von Außenkante zu Außenkante gemessen haben. Messen Sie ohne Griffe.",
+      "views": [
+        "DE-G4"
+      ]
+    },
+    {
+      "id": "oval-zwei-achsen",
+      "kind": "oval",
+      "title": "Oval: lange und kurze Achse getrennt messen",
+      "text": "Diese Fotos zeigen denselben ovalen Bräter aus zwei Messrichtungen. Ein einzelnes Maß erfasst die Form nicht. Messen Sie beide Achsen an derselben Höhe und mit denselben Bezugspunkten. Bitten Sie auch beim losen Deckel um beide Maße an der passenden Kante, statt die breiteste Stelle des Deckels mit der Öffnung zu vergleichen.",
+      "views": [
+        "DE-O4",
+        "DE-O5"
+      ]
+    },
+    {
+      "id": "auflage-deckelrand",
+      "kind": "seat",
+      "title": "Auflage am Bräter und Absatz am Deckel vergleichen",
+      "text": "Am schwarzen Archivstück sind der offene Bräterrand und der umgedrehte Deckel getrennt zu sehen. Die seitliche Ansicht zeigt zusätzlich das Profil des Bräters. Bitten Sie um eine seitliche Nahaufnahme beider Kontaktflächen. Ähnliche Maße allein zeigen nicht, ob der Deckel bündig aufliegt, in die Öffnung greift oder am Absatz anstößt.",
+      "views": [
+        "DE-C2",
+        "DE-C3",
+        "DE-C7"
+      ]
+    }
+  ],
+  "methodHeading": "Diese Angaben helfen vor dem Kauf",
+  "steps": [
+    "Bräter: Form notieren, Öffnung auf Höhe der Auflage messen und innen/außen angeben. Bei ovalen Formen lange und kurze Achse getrennt aufnehmen.",
+    "Deckel: Die Kante oder den Absatz messen lassen, der tatsächlich aufliegt oder in die Öffnung greift. Nicht nur das Außenmaß über den ganzen Deckel erfragen.",
+    "Zu beiden Teilen eine Draufsicht mit Maßband sowie eine seitliche Nahaufnahme der Kontaktkante erbitten. Bei verbleibender Unsicherheit nach einer bestätigten Probepassung für genau diese Teile fragen."
+  ],
+  "modern": {
+    "label": "aktuellen ovalen Bräter aus Gusseisen",
+    "url": "https://www.lecreuset.de/de_DE/p/ovaler-brater-aus-gusseisen/21178310524480.html",
+    "before": "Le Creuset führt den",
+    "after": "als eigene Form im Sortiment. Solche Angaben zu heutigen Modellen sagen nicht, welcher historische Deckel zu einem alten Bräter passt."
+  },
+  "moreHeading": "Weiterführende Archiv- und Kaufhilfen",
+  "links": [
+    {
+      "href": "/en/archive/reference-archive-cocottes.html",
+      "label": "Bräter und Deckel im Archiv vergleichen (Englisch)"
+    },
+    {
+      "href": "/fr/guides/vintage-cocotte-photo-checklist.html",
+      "label": "Vier Fotos vor dem Kauf erfragen (Französisch)"
+    },
+    {
+      "href": "/en/shop/vintage-le-creuset.html",
+      "label": "Aktuelle Le Creuset-Kollektion ansehen (Englisch)"
+    }
+  ],
+  "last": "Die verlinkte Kollektion zeigt ganze Stücke und ist keine Zusage, dass ein einzelner Ersatzdeckel verfügbar ist."
+}
 ]
