@@ -979,8 +979,9 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const comparisons = archiveComparison.loadComparisons(sourceDir, outRoot, themes);
   const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
+  const listedViews = bakingListed.select({records:withPage,pins:pinManifest.objects,themes,sourceDir,outRoot});
   const ctx = {
-    duplicateSnippets: duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}),
+    duplicateSnippets: new Map([...duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}), ...bakingListed.snippetLabels(listedViews, withPage)]),
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
     markRegister: markRegister.derive(sourceDir, withPage),
     objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
@@ -990,7 +991,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     assembledSets: assembledSets.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     grillViewEvidence: grillViewEvidence.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     terrineNavigation: terrineNavigation.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, comparisons}),
-    bakingListed: bakingListed.select({records:withPage,pins:pinManifest.objects,themes,sourceDir,outRoot}),
+    bakingListed: listedViews,
     bakingMarks: bakingMarks.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     saucepanLidSeat: saucepanLidSeat.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
