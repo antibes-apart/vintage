@@ -73,3 +73,37 @@ for(const l of ['en','fr'])test(l+' facet projection adds only the existing arch
  assert.equal(catalogue(l,owner,known).length,owner.length);
  assert.ok(data.every(x=>x.length===3&&x.every(y=>typeof y==='string'&&/^[a-z0-9-]+$/.test(y))));
 });
+
+test('gallery rows accept only the existing archive fragment form and reject duplicate targets',()=>{
+ const {galleryCatalogue}=require('../js/archive-title-finder.js');
+ const element=(href,title='Titre émaillé 29',type='cocottes',group='other')=>({
+  getAttribute:()=>href,textContent:title,dataset:{ccGalleryType:type,ccGalleryGroup:group}
+ });
+ const root='/fr/archive/';
+ const items=[element('#cc-archive-gallery-inline'),element('canonical.html#cc-archive-gallery-outside'),
+  element('#cc-archive-gallery-pair'),element('canonical.html#cc-archive-gallery-pair'),
+  element('../shop.html#cc-archive-gallery-pretender'),element('/en/archive/#cc-archive-gallery-other'),
+  element('canonical.html?x=1#cc-archive-gallery-query'),element('#id'),element('sold.html')];
+ for(const endpoint of [root,root+'index.html']){
+  const rows=galleryCatalogue('fr',items,origin+endpoint,new Set(['cocottes']),new Set(['other']));
+  assert.deepEqual(rows.map(x=>x.href),[root+'#cc-archive-gallery-inline',root+'canonical.html#cc-archive-gallery-outside']);
+  assert.ok(rows.every(x=>x.gallery));
+  assert.equal(matches(rows,'emaille 29',{type:'cocottes',group:'other'}).length,2);
+  assert.equal(matches(rows,'129',{type:'cocottes'}).length,0);
+ }
+});
+
+for(const l of ['en','fr'])test(l+' finder admits each existing gallery-only target with a searchable title',()=>{
+ const {galleryCatalogue}=require('../js/archive-title-finder.js');
+ const expected=Object.keys(require('../archive/relationship-graph.json').galleryOnly).sort();
+ const html=fs.readFileSync(l+'/archive/index.html','utf8');
+ const block=html.match(/<section id="cc-archive-gallery-directory"[\s\S]+?<\/section>/)[0];
+ const anchors=[...block.matchAll(/<a href="([^"]*)" data-cc-gallery-type="([^"]*)" data-cc-gallery-group="([^"]*)">([^<]+)<\/a>/g)]
+  .map(([,href,type,group,title])=>({getAttribute:()=>href,textContent:title,dataset:{ccGalleryType:type,ccGalleryGroup:group}}));
+ const rows=galleryCatalogue(l,anchors,origin+'/'+l+'/archive/',new Set(anchors.map(a=>a.dataset.ccGalleryType)),
+  new Set(anchors.map(a=>a.dataset.ccGalleryGroup)));
+ assert.deepEqual(rows.map(x=>x.href.split('#cc-archive-gallery-')[1]).sort(),expected);
+ assert.ok(rows.every(x=>x.title&&x.type&&x.group));
+ assert.match(html,/id="cc-archive-photos-option" hidden/);
+ assert.ok(!fs.readFileSync('sitemap-archive.xml','utf8').includes('#cc-archive-gallery-'));
+});

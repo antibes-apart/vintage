@@ -30,10 +30,14 @@ function project(objects,linked){
  }
  return rows;
 }
-function render(objects,linked,code,esc){
+function render(objects,linked,code,esc,themes=[]){
  const rows=project(objects,linked),fr=code==='fr',i=fr?1:0;
  if(!rows.length)return '';
  const types=new Set(rows.map(r=>r[1])), groups=new Set(rows.map(r=>r[2]));
+ for(const theme of themes)for(const r of theme.galleryOnly??[]){
+  if(Object.hasOwn(categories,r.category))types.add(categories[r.category][0]);
+  if(Object.hasOwn(groupLabels,r.brand))groups.add(r.brand);
+ }
  const opts=(entries,idFn,labelFn)=>entries.map(e=>'<option value="'+esc(idFn(e))+'">'+esc(labelFn(e))+'</option>').join('');
  const typeOptions=opts(Object.values(categories).filter(x=>types.has(x[0])),x=>x[0],x=>x[i+1]);
  const groupOptions=opts(Object.entries(groupLabels).filter(([id])=>groups.has(id)),x=>x[0],x=>x[1][i]);
@@ -48,6 +52,7 @@ function render(objects,linked,code,esc){
   '<fieldset id="cc-archive-facets" hidden><legend>'+(fr?'Filtres facultatifs':'Optional filters')+'</legend>',
   '<label for="cc-archive-type">'+(fr?'Type de pièce':'Object type')+'<select id="cc-archive-type"><option value="">'+(fr?'Tous les types':'All types')+'</option>'+typeOptions+'</select></label>',
   '<label for="cc-archive-group">'+(fr?'Groupe d’archive':'Archive group')+'<select id="cc-archive-group"><option value="">'+(fr?'Tous les groupes':'All groups')+'</option>'+groupOptions+'</select></label>',
+  '<label id="cc-archive-photos-option" hidden for="cc-archive-photos"><input type="checkbox" id="cc-archive-photos"> '+(fr?'Inclure les exemples uniquement en galerie':'Include photo-only gallery examples')+'</label>',
   '</fieldset><p role="status"></p><ul></ul>',
   '<button type="button" id="cc-archive-more" hidden>'+(fr?'Afficher plus de fiches':'Show more records')+'</button>',
   '</section>',
@@ -55,4 +60,4 @@ function render(objects,linked,code,esc){
   '<script defer src="../../js/archive-title-finder.js"></script>'
  ].join('\n');
 }
-module.exports={categories,project,render};
+module.exports={categories,groupLabels,project,render};

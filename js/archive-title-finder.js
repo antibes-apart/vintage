@@ -58,9 +58,29 @@
   }catch{/* facets unavailable; retain title-only browsing */}
   return out;
  }
+ function galleryCatalogue(locale, links, base, typeOptions, groupOptions){
+  if(!['en','fr'].includes(locale)||links.length>3000)return [];
+  const all=new Map(),seen=new Set(),root='/'+locale+'/archive/';
+  for(const a of links){
+   try{
+    const rel=a.getAttribute('href');
+    if(!/^(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html)?#cc-archive-gallery-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rel))continue;
+    const u=new URL(rel,base);
+    if(u.origin!==new URL(base).origin||!((rel.startsWith('#')&&[root,root+'index.html'].includes(u.pathname))||(!rel.startsWith('#')&&u.pathname===root+rel.split('#')[0])))continue;
+    if(seen.has(u.hash)){all.delete(u.hash);continue;}
+    seen.add(u.hash);
+    const title=a.textContent.trim(),name=normalize(title);
+    if(!name||title.length>240)continue;
+    const type=a.dataset.ccGalleryType,group=a.dataset.ccGalleryGroup;
+    all.set(u.hash,{href:(rel.startsWith('#')?root:u.pathname)+u.hash,title,name,terms:name.split(' '),gallery:true,
+     type:typeOptions.has(type)?type:undefined,group:groupOptions.has(group)?group:undefined});
+   }catch{/* malformed gallery link */}
+  }
+  return [...all.values()];
+ }
  function mount(doc){
   const area=doc.querySelector('#cc-archive-finder');if(!area)return;
-  const input=area.querySelector('input'), clear=area.querySelector('#cc-archive-clear'), status=area.querySelector('[role=status]'),
+  const input=area.querySelector('#cc-archive-query'), clear=area.querySelector('#cc-archive-clear'), status=area.querySelector('[role=status]'),
    results=area.querySelector('ul'), more=area.querySelector('#cc-archive-more'),
    type=area.querySelector('#cc-archive-type'), group=area.querySelector('#cc-archive-group');
   if(!input||!clear||!status||!results||!more||!type||!group)return;
@@ -81,16 +101,20 @@
   if(!items.length)return;
   const fr=locale==='fr';
   if(items.some(r=>r.type&&r.group))area.querySelector('#cc-archive-facets').hidden=false;
+  const photos=area.querySelector('#cc-archive-photos'), photoOption=area.querySelector('#cc-archive-photos-option');
+  const gallery=galleryCatalogue(locale,doc.querySelectorAll('#cc-archive-gallery-directory [data-cc-gallery-index] a[href]'),
+   doc.location.href,new Set([...type.options].map(x=>x.value)),new Set([...group.options].map(x=>x.value)));
+  if(photos&&photoOption&&gallery.length)photoOption.hidden=false;
   let hits=[],shown=0;
   const append=focusNew=>{
    let first;
    const end=Math.min(shown+PAGE,hits.length);
    for(const hit of hits.slice(shown,end)){
     const li=doc.createElement('li'), a=doc.createElement('a');
-    a.href=hit.href;a.textContent=hit.title;li.append(a);results.append(li);first??=a;
+    a.href=hit.href;a.textContent=hit.title+(hit.gallery?(fr?' (en galerie)':' (gallery example)'):'');li.append(a);results.append(li);first??=a;
    }
    shown=end;more.hidden=shown>=hits.length;
-   if(shown)status.textContent=fr?shown+' sur '+hits.length+' fiches affichées.':shown+' of '+hits.length+' records shown.';
+   if(shown)status.textContent=fr?shown+' sur '+hits.length+' résultats affichés.':shown+' of '+hits.length+' results shown.';
    if(focusNew&&first)first.focus();
   };
   const refresh=()=>{
@@ -99,16 +123,17 @@
    if(normalize(input.value).length<2&&!filters.type&&!filters.group){
     status.textContent=fr?'Saisissez au moins deux caractères ou choisissez un filtre.':'Enter at least two characters or choose a filter.';return;
    }
-   hits=matches(items,input.value,filters);
+   hits=matches(photos?.checked?[...items,...gallery]:items,input.value,filters);
    if(!hits.length){status.textContent=fr?'Aucun titre trouvé. Changez de mot ou élargissez les filtres.':'No title found. Try a different word or broaden the filters.';return;}
    append(false);
   };
   input.addEventListener('input',refresh);
   type.addEventListener('change',refresh);group.addEventListener('change',refresh);
-  clear.addEventListener('click',()=>{input.value='';type.value='';group.value='';refresh();input.focus();});
+  photos?.addEventListener('change',refresh);
+  clear.addEventListener('click',()=>{input.value='';type.value='';group.value='';if(photos)photos.checked=false;refresh();input.focus();});
   more.addEventListener('click',()=>append(true));
   area.hidden=false;
  }
- if(typeof module==='object')module.exports={normalize,catalogue,find,matches,readFacets};
+ if(typeof module==='object')module.exports={normalize,catalogue,find,matches,readFacets,galleryCatalogue};
  else mount(document);
 }());

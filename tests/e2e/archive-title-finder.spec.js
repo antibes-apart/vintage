@@ -5,7 +5,7 @@ for(const l of ['en','fr'])test(l+' archive title search finds exact record and 
  await page.goto('/'+l+'/archive/');
  const area=page.locator('#cc-archive-finder');
  await expect(area).toBeVisible();
- const input=area.locator('input');
+ const input=area.locator('#cc-archive-query');
  await input.fill(l==='fr'?'bouilloire blanche':'white kettle');
  await expect(area.locator('a[href="/'+l+'/archive/white-kettle-with-black-upright-handle-and-separate-lid-86ded97061.html"]')).toBeVisible();
  await input.fill('zzznotacatalogueword');
@@ -55,5 +55,25 @@ for(const l of ['en','fr'])test(l+' archive facets and show-more reach existing 
  await area.locator('#cc-archive-clear').click();
  await expect(type).toHaveValue('');
  await expect(group).toHaveValue('');
- await expect(area.locator('input')).toBeFocused();
+ await expect(area.locator('#cc-archive-query')).toBeFocused();
+});
+
+for(const l of ['en','fr'])for(const width of [320,1440])test(l+' gallery result opens the actual photo at '+width+'px',async({page})=>{
+ await page.setViewportSize({width,height:740});
+ const hub='/'+l+'/archive/';
+ for(const family of ['archive-fondue-sets','vintage-grill-plates-and-pans']){
+  await page.goto(hub);
+  const existing=page.locator('#cc-archive-gallery-directory [data-cc-gallery-index="'+family+'"] a').first();
+  const href=await existing.getAttribute('href'), title=(await existing.textContent()).trim();
+  const finder=page.locator('#cc-archive-finder'), result=finder.locator('a[href="'+hub+href+'"]');
+  await finder.locator('#cc-archive-query').fill(title);
+  await expect(result).toHaveCount(0);
+  await finder.locator('#cc-archive-photos').check();
+  await expect(result).toBeVisible();
+  await expect(result).toContainText(l==='fr'?'(en galerie)':'(gallery example)');
+  await result.click();
+  const target=page.locator('#'+href.split('#')[1]);
+  await expect(target).toBeVisible();
+  await expect(target.locator('.archive-gallery-status')).toBeVisible();
+ }
 });
