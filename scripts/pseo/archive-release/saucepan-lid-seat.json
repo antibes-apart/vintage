@@ -1,0 +1,97 @@
+{
+  "id": "cc-saucepan-lid-seat",
+  "owner": "archive-saucepans",
+  "cases": [
+    {
+      "specimen": "orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de",
+      "recordSha256": "e4ef7270a89dce9623fd0f669fb57871bb93017ec6a9e2b7ff88e5be6f098cfc",
+      "views": [
+        {
+          "feature": "lid-overview",
+          "asset": {
+            "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-1-small.webp",
+            "sha256": "a40a1cfd861c5a24e4b8c2817bb1a23f82d14a1040aab8e1d702c50af63ed87c"
+          }
+        },
+        {
+          "feature": "exposed-rim",
+          "asset": {
+            "path": "/img/archive-specimens/orange-lidded-saucepan-with-an-exposed-pouring-lip-47d28078de/view-2-small.webp",
+            "sha256": "6d0d032fa23846791f89a5357a2eb0cefa92948e9858bb27ce0b437092df1949"
+          }
+        }
+      ]
+    },
+    {
+      "specimen": "saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e",
+      "recordSha256": "68d3e130a3960ada1718a142439684a4d28bf0252b9365068ffb85f53292392e",
+      "views": [
+        {
+          "feature": "two-lip-first",
+          "asset": {
+            "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-1-small.webp",
+            "sha256": "5b6fb24d00b55ac2f6135c6c81af808b1879b1946bc2d60163cabda8798522e6"
+          }
+        },
+        {
+          "feature": "two-lip-second",
+          "asset": {
+            "path": "/img/archive-specimens/saucepan-with-pale-yellow-handle-and-two-pouring-lips-21ff02c37e/view-2-small.webp",
+            "sha256": "a4629dbdb020fe0cb090ce147428231d2c2dee75385842c6434c209f3c6a82c8"
+          }
+        }
+      ]
+    },
+    {
+      "specimen": "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b",
+      "recordSha256": "9f9f5a08b921deb8a15577e2bd5cad92c3299a9547060e5869e229baaf7adaae",
+      "views": [
+        {
+          "feature": "seated-overview",
+          "asset": {
+            "path": "/img/archive-specimens/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b/view-1-small.webp",
+            "sha256": "71c4a59828ba6f81309f255a4f70592bb5010e8d430c143f6ac383a365ea9b28"
+          }
+        }
+      ]
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "Buying a replacement lid for a vintage saucepan",
+      "lead": "On a saucepan with a pouring lip, measure where the lid actually rests rather than across the spout. A photo of a lid on the pan does not show the underside or prove that it fits.",
+      "headings": [
+        "Single visible lip",
+        "Two opposed pouring lips",
+        "Lid shown in place"
+      ],
+      "observations": [
+        "The second view shows the pale interior and the lip opposite the handle. Ask for the same overhead view with the lid removed before comparing rim dimensions.",
+        "These views document two lips on opposite sides. Ask for the span at the lid seat in two directions and mark where the spouts interrupt the rim; a single widest measurement cannot show that profile.",
+        "The overview shows the lid knob and a lighter edge around the lid. It does not show the underside or the depth of the seating ledge. Ask for a side view at rim height and a separate underside photo."
+      ],
+      "ask": "Ask for three views: straight down onto the pan without the lid, a profile at rim height, and the lid underside with a ruler across the part that rests in or on the rim. Compare the seating dimensions, not the lid’s overall width. Do not assume a lid with the same nominal size will fit.",
+      "note": "These are archive examples, not items for sale. The photos do not establish original pairing, fit or suitability for use.",
+      "link": "See the archive record",
+      "back": "Compare saucepan lid and rim photos"
+    },
+    "fr": {
+      "title": "Acheter un couvercle de remplacement pour une casserole vintage",
+      "lead": "Si la casserole a un bec verseur, mesurez la zone où repose le couvercle, sans inclure le bec. Une photo du couvercle posé ne montre pas son dessous et ne suffit pas à vérifier qu’il s’adapte.",
+      "headings": [
+        "Un bec visible",
+        "Deux becs opposés",
+        "Couvercle posé sur la casserole"
+      ],
+      "observations": [
+        "La deuxième vue montre l’intérieur clair et le bec opposé au manche. Demandez la même vue du dessus, sans couvercle, avant de comparer les mesures du rebord.",
+        "Ces vues documentent deux becs opposés. Demandez les mesures de la zone d’appui dans deux directions et repérez où les becs interrompent le rebord. La seule largeur maximale ne décrit pas ce profil.",
+        "Sur la vue d’ensemble, on voit le bouton et un pourtour plus clair. Ni le dessous ni la profondeur de l’appui ne sont visibles. Demandez une photo de profil à hauteur du rebord et une autre du dessous du couvercle."
+      ],
+      "ask": "Demandez trois photos : la casserole de dessus sans couvercle, le profil à hauteur du rebord et le dessous du couvercle avec une règle sur la partie qui vient s’appuyer sur le rebord ou à l’intérieur. Comparez les mesures d’appui, pas la largeur hors tout du couvercle. Deux couvercles de même taille nominale ne sont pas forcément interchangeables.",
+      "note": "Ces exemplaires d’archive ne sont pas à vendre. Les photos ne prouvent ni l’association d’origine, ni la compatibilité, ni l’aptitude à l’usage.",
+      "link": "Voir la fiche d’archive",
+      "back": "Comparer les photos de couvercles et de rebords"
+    }
+  }
+}
