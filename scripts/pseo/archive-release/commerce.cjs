@@ -16,16 +16,23 @@ function resolver(catalog={}){
  }
  return p=>p.includes("/archive/")?"archive":ROUTE.test(p)?positions[p.match(ROUTE)[2]]??"unconfirmed":null;
 }
-// Only documented same-category matches. No material/size/model compatibility inference.
-function archiveAlternatives(object, catalog={}, matchesTrustedBrand=()=>false, max=4){
- if(typeof object?.category!=="string"||object.category==="Other") return [];
- const items=Array.isArray(catalog.items)?catalog.items:[];
+// Match only the same documented category and explicitly available regular stock.
+function archiveAlternatives(object,catalog={},matchesTrustedBrand=()=>false,max=4){
+ if(typeof object?.category!=="string"||object.category==="Other"||!Array.isArray(catalog.items)||
+   (catalog.selection!==undefined&&!Array.isArray(catalog.selection)))return [];
+ const curated=new Set((catalog.selection??[]).map(x=>x?.id).filter(x=>typeof x==="string"));
  const unique=new Map();
- for(const x of items){
-  if(typeof x?.id!=="string"||!/^[-a-z0-9]+$/.test(x.id))continue;
+ for(const x of catalog.items){
+  if(typeof x?.id!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.id))continue;
   const r=unique.get(x.id)||{x,blocked:false};
-  const status=String(x.status??"").toLowerCase();
-  r.blocked=r.blocked||x.sold===true||x.reserved===true||x.hidden===true||x.forSale===false||x.directSale===false||['sold','reserved','hidden','unavailable'].includes(status)||r.x.category!==x.category;
+  const status=typeof x.status==='string'?x.status.toLowerCase():x.status;
+  const eligible=x.directSale===true&&
+   (x.sold===false&&(status===undefined||status==='available')||x.sold===undefined&&status==='available')&&
+   (x.curated===undefined||x.curated===false)&&!curated.has(x.id)&&
+   (x.reserved===undefined||x.reserved===false)&&
+   (x.hidden===undefined||x.hidden===false)&&
+   (x.forSale===undefined||x.forSale===true);
+  r.blocked=r.blocked||!eligible||r.x.category!==x.category;
   unique.set(x.id,r);
  }
  return [...unique.values()].filter(r=>!r.blocked&&r.x.id!==object.shop_item&&r.x.category===object.category)

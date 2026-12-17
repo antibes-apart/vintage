@@ -47,7 +47,7 @@ test('one production renderer emits distinct bilingual comparison topics and arc
    assert.ok(read(lang,'archive',o.slug+'.html').includes('href="'+g.landing.route+'"'));
   }
  }
- const item={id:'grill-available-demo',title:'A grill',category:'Grill Pans',images:[]};
+ const item={id:'grill-available-demo',title:'A grill',category:'Grill Pans',images:[],sold:false,directSale:true};
  options.manifest.items=[{...item,id:'frying-available-demo',category:'Skillets & Pans'},item,{...item,id:'grill-reserved-demo',reserved:true},{...item,id:'grill-sold-demo',sold:true},{...item,id:'other-demo',category:'Other'}];
  buildArchive(options);
  const inStock=read('en','archive','reference-'+slugs[0]+'.html');
