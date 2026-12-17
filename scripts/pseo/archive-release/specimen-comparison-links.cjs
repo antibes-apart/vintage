@@ -14,7 +14,12 @@ function append(out,specimen,route,block,context){
  keep.push({context,route:route+'#'+block.id,title:{fr:block.copy.fr.title,en:block.copy.en.title}});
  out.set(specimen,keep);
 }
-function derivedLinks(out,seen,themes,comparisons,pins){
+const documentedOutsideOwner=new Set([
+ 'wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd',
+ 'reflective-bucket-with-a-raised-interior-partition-0e61442058',
+ 'reflective-bucket-with-arched-handle-and-gold-tone-cartouche-9ad8154e2d'
+]);
+function derivedLinks(out,seen,themes,comparisons,pins,dir,canonical){
  for(const [owner,block] of comparisons){
   const theme=themes.find(g=>g.id===owner);
   if(!theme||!Array.isArray(block.cards)||!/^cc-[a-z0-9-]+$/.test(block.id))continue;
@@ -23,7 +28,14 @@ function derivedLinks(out,seen,themes,comparisons,pins){
   for(const [i,card] of block.cards.entries()){
    const slug=card.specimen;
    if(typeof slug!=='string'||!SLUG.test(slug)||seen.has(slug+':'+owner))continue;
-   const o=theme.objects.find(r=>r.slug===slug),pin=pins[slug],asset=card.views?.[0];
+   const pin=pins[slug],asset=card.views?.[0];
+   let o=theme.objects.find(r=>r.slug===slug);
+   // Exact pictured examples may cross house taxonomy without inventing
+   // membership. These three have their own archive canonicals and exact pins.
+   if(!o&&owner==='archive-champagne-buckets'&&block.id==='cc-pommery-bucket-basin'&&documentedOutsideOwner.has(slug)){
+     const candidate=canonical.find(r=>r.slug===slug&&r.category==='Ice Buckets');
+     if(candidate&&!pin?.gallery_owner&&hash(fs.readFileSync(path.join(dir,slug,'info.json')))===pin?.record_sha256)o=candidate;
+   }
    if(!o||o.shop_item||!pin?.record_sha256||pin.gallery_owner||card.views?.length!==1||
        !asset?.path?.startsWith('/img/archive-specimens/'+slug+'/')||
        !pin.assets?.some(a=>a.path===asset.path&&a.sha256===asset.sha256))continue;
@@ -35,7 +47,7 @@ function derivedLinks(out,seen,themes,comparisons,pins){
  }
 }
 const clean=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=340&&!/[<>\x00-\x1f]/.test(x);
-function loadLinks(dir,themes,comparisons,pins){
+function loadLinks(dir,themes,comparisons,pins,canonical=[]){
  const file=path.join(dir,'specimen-comparison-links.json'),out=new Map();
  const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schema:'cc.archive-specimen-context/1',links:[]};
  if(!keys(data,['schema','links'])||data.schema!=='cc.archive-specimen-context/1'||!Array.isArray(data.links)||data.links.length>300)
@@ -59,7 +71,7 @@ function loadLinks(dir,themes,comparisons,pins){
   if(!route)continue;
   append(out,x.specimen,route,block,x.context);
  }
- derivedLinks(out,seen,themes,comparisons,pins);
+ derivedLinks(out,seen,themes,comparisons,pins,dir,canonical);
  return out;
 }
 function renderLinks(links,locale,escape){
