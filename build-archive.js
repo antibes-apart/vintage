@@ -424,8 +424,8 @@ function objectPage(object, lang, ctx) {
           <li>${esc(f[lang.code])}</li>`).join('')}
         </ul>` : '';
   const identification = markings || findings ? `
-      <section class="archive-section">
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}
+      <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
       <section class="archive-section">
@@ -700,6 +700,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
 const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
@@ -802,6 +803,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     ${shapeNavigation(ctx.shapes, lang.code)}
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc)}
+    ${markRegister.render(ctx.markRegister,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
@@ -986,6 +988,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const ctx = {
+    markRegister: markRegister.derive(sourceDir, withPage),
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
