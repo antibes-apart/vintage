@@ -13,7 +13,12 @@ function select(inputs, configured = profiles) {
     if (!slug.test(id) || count(id) !== 1 || specimens.length < 2 || specimens.length > 6 ||
         distinct.size !== specimens.length || features.size !== specimens.length ||
         specimens.some(s => s.group !== id || !slug.test(s.feature))) return [];
-    const objects = inputs.records.filter(o => o.brand === brand && o.category === category);
+    // Shared documentary profiles may span categories, but each reviewed record
+    // must still match its exact typed category; existing single-category profiles are unchanged.
+    const expectedCategory = new Map(specimens.map(s => [s.specimen, category ?? s.category]));
+    if (specimens.some(s => typeof expectedCategory.get(s.specimen) !== 'string' ||
+      !expectedCategory.get(s.specimen))) return [];
+    const objects = inputs.records.filter(o => o.brand === brand && o.category === expectedCategory.get(o.slug));
     const photos = selectPhotoEvidence({...inputs, owners: [{objects}], specs: specimens,
       features: {[id]: [...features]}});
     // A partial profile would alter the comparison and leave inaccurate links.

@@ -1,0 +1,3 @@
+# Cook next batch — lever corkscrew photos before buying
+
+On the existing FR/EN decorative objects guide, an independent buying question beyond attribution or décor: which angle shows both lever arms, which shows the worm coming out of the bell, and why a side view does not prove that the mechanism moves. Three already public exact views from one pinned archive record, no new photos or URL. The canonical archive record explicitly remains not for sale. No date, maker attribution, working-condition or completeness guarantee. The renderer suppresses the panel if any record or thumbnail hash is no longer exact. No stock or sales module changes. Production awaits independently verified CI and current-main integration.
