@@ -14,7 +14,7 @@ const domain='https://cookandcollect.eu';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('standalone localized registry and public archive evidence fail closed in a new family',()=>{
-  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,1);
+  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,2);
   assert.throws(()=>engine.registered([guide,guide]),/Duplicate/);
   assert.throws(()=>engine.registered([{...guide,slug:'../x'}]),/Invalid/);
   assert.throws(()=>engine.registered([{...guide,locale:'nl-BE'}]),/Invalid/);
@@ -129,4 +129,14 @@ test('Italian mark reading is a distinct sole canonical with real exploration li
  for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${it.route}" lang="it"`));
  assert.equal(read('sitemap.xml').split(`<loc>${domain+it.route}</loc>`).length,2);
  assert.ok(!read('sitemap-archive.xml').includes(it.route));
+});
+
+test('Dutch handle guide pins four views and is reachable from current Dutch marking guidance',()=>{
+ const handle=engine.registered().find(g=>g.workflow==='pan-handle-inspection');
+ assert.deepEqual(engine.evidence(root,handle).map(c=>c.views.map(v=>v.side)),[['side-overview','joint-detail'],['contrasting-grip'],['two-pans']]);
+ const html=read(handle.route);
+ assert.equal((html.match(/<img /g)||[]).length,4);
+ assert.doesNotMatch(html,/rel="alternate"|data-item-id/);
+ assert.ok(read(guide.route).includes(handle.route));
+ assert.equal(read('sitemap.xml').split('<loc>'+domain+handle.route+'</loc>').length,2);
 });
