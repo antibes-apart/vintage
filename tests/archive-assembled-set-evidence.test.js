@@ -46,3 +46,23 @@ for (const locale of ['en', 'fr']) {
     }
   });
 }
+
+test('nested storage cross-category profile rejects a wrong category or missing source',()=>{
+ const nested=profiles.find(p=>p.id==='nested-storage');
+ const rows=nested.specimens.map(row=>require(path.join(sourceDir,row.specimen,'info.json')));
+ const data={...input,records:rows};
+ assert.equal(select(data).find(x=>x.id==='cc-nested-storage').cards.length,2);
+ assert.deepEqual(select({...data,records:[{...rows[0],category:rows[1].category},rows[1]]}),[]);
+ assert.deepEqual(select({...data,records:[rows[0]]}),[]);
+ for(const l of ['en','fr']){
+  const read=file=>fs.readFileSync(path.join(root,l,'archive',file),'utf8');
+  const html=read('index.html');
+  assert.equal(html.split('id="cc-nested-storage"').length,2);
+  assert.equal(html.split('id="cc-serving-sets"').length,2);
+  for(const s of nested.specimens){
+   assert.ok(html.includes('src="'+s.asset.path+'"'));
+   assert.ok(read(s.specimen+'.html').includes('href="./#cc-nested-storage"'));
+  }
+ }
+ assert.ok(!fs.readFileSync(path.join(root,'sitemap-archive.xml'),'utf8').includes('#cc-nested-storage'));
+});

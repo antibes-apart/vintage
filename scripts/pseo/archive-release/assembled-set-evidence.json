@@ -76,6 +76,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "nested-storage",
+      "brand": "other",
+      "specimens": [
+        {
+          "specimen": "nesting-group-of-copper-coloured-saucepans-09f6fad57f",
+          "category": "Saucepans & Casseroles",
+          "group": "nested-storage",
+          "feature": "upright-stems",
+          "recordSha256": "1a17d2d1b381d0ef01cfe9be45f95d8f9a57fda3c42876ce224657e2eb33f26a",
+          "asset": {
+            "path": "/img/archive-specimens/nesting-group-of-copper-coloured-saucepans-09f6fad57f/view-2-small.webp",
+            "sha256": "6065d84c63a59d44b72439b55db98ce23daf08f777da0224c8676e2731431b15"
+          },
+          "caption": {
+            "en": "Nested pans with handles projecting upward",
+            "fr": "Casseroles emboîtées, manches relevés"
+          },
+          "notes": {
+            "en": "The pans are shown nested, but the handles project up and beyond the body. Ask for the full height and length with the pans arranged this way, handles included. A diameter alone misses both.",
+            "fr": "Les casseroles sont emboîtées, mais les manches dépassent en hauteur et hors de la cuve. Demandez la hauteur et la longueur totales dans cette position, manches compris. Le diamètre seul ne suffit pas."
+          }
+        },
+        {
+          "specimen": "nested-rectangular-reflective-serving-trays-5f8c81c767",
+          "category": "Baking & Serving Dishes",
+          "group": "nested-storage",
+          "feature": "stepped-rims",
+          "recordSha256": "d37c497d2b8ea169b721f18e806173378e0e26bc74ccc0e6207cdf7dd840c9b4",
+          "asset": {
+            "path": "/img/archive-specimens/nested-rectangular-reflective-serving-trays-5f8c81c767/view-1-small.webp",
+            "sha256": "b7fd71eba1d63dd27c0b019af33eaa516d53246f3df6d9f149b5a914ba7642b8"
+          },
+          "caption": {
+            "en": "Trays nested inside the largest rim",
+            "fr": "Plateaux emboîtés dans le plus grand rebord"
+          },
+          "notes": {
+            "en": "From above you can see which outer rim sets the footprint, but not how high the rims rise together. Ask for the largest outside length and width and a side view with the height of the whole stack.",
+            "fr": "La vue du dessus montre quel rebord fixe l’encombrement au sol, mais pas la hauteur de l’ensemble. Demandez la longueur et la largeur hors tout, puis une vue de profil de la pile avec sa hauteur."
+          }
+        }
+      ],
+      "copy": {
+        "en": {
+          "title": "Will nested pans or trays fit in your cupboard?",
+          "intro": "Nesting can save floor space without reducing height. Measure the inside of your cupboard or drawer, then ask for the outside dimensions of the pieces in the position you will store them.",
+          "cta": "Check nested storage dimensions",
+          "record": "View the archive specimen",
+          "note": "Archive examples, not for sale. The photos show an arrangement, not measured dimensions, compatibility or original set contents."
+        },
+        "fr": {
+          "title": "Casseroles et plateaux emboîtés : rentreront-ils dans votre placard ?",
+          "intro": "Emboîter des pièces peut réduire leur emprise au sol sans réduire leur hauteur. Mesurez l’intérieur de votre placard ou tiroir, puis demandez les dimensions hors tout des pièces dans la position de rangement.",
+          "cta": "Comparer l’encombrement des pièces emboîtées",
+          "record": "Voir la fiche d’archive",
+          "note": "Exemples d’archive, non disponibles à la vente. Les photos montrent une disposition, pas des dimensions mesurées, une compatibilité ou un ensemble d’origine."
+        }
+      }
     }
   ]
 }

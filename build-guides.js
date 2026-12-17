@@ -797,6 +797,11 @@ GUIDES.forEach(guide => {
       .replace('{{footer}}', FOOTER)
       .replace('{{guideHead}}', renderGuideHead(guide, locale.code, strings, guide.strKey));
 
+    if (guide.strKey === 'guideDecorative') {
+      html = html.replace('{{guideCorkscrewEvidence}}', () =>
+        require('./scripts/pseo/corkscrew-evidence.cjs').render(__dirname, locale.code));
+    }
+
     if (guide.strKey === 'guideCopper') {
       const {renderCopperJunctionEvidence} = require('./scripts/pseo/copper-junction-evidence.cjs');
       html = html.replace('{{copperJunctionEvidence}}', () => renderCopperJunctionEvidence(__dirname, locale.code));
