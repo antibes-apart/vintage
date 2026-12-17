@@ -180,6 +180,13 @@ function build(root,opts={}){
   });
   for(const [route,html] of directory)artifacts.set(route,html);
 
+  const collectorPaths=require("./collector-evidence-paths.cjs").apply({
+   read:q=>artifacts.get(q)??readLocal(root,q),
+   isOwner:(html,route)=>Boolean(html)&&knownCanon(html).length===1&&knownCanon(html)[0]===BASE+route&&!robots(html),
+   esc
+  });
+  for(const [route,html] of collectorPaths)artifacts.set(route,html);
+
  }
  const manifest={schema:"cc.archive.release-manifest/2",mode,rows:roster.map(r=>({route:r.route,canonical:BASE+r.route,existingOwner:r.mode==="module"?r.route:null,locale:r.locale,mode:r.mode,state:r.state,reasons:r.reasons,
   plannedIndex:r.selected&&publish?(r.mode==="new"?"index":"preserve"):"not-in-release",selected:r.selected,coverage:r.admission??null,
