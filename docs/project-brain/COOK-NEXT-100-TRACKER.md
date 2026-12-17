@@ -214,3 +214,9 @@ Four focused tests passed on generated output. The corresponding 14 existing ref
 On the existing FR/EN cocotte-reference owner, a separate comparison uses six exact public records to distinguish reported diameter (three records), two horizontal axes (two), and a single horizontal axis (one). Preserve cm values, locale precision and “about”; a measurement may not specify the point of reference, handles or fitted lid. No inferred missing axis, diameter for an oval, sizing conversion, capacity or lid compatibility. Storage and fitted replacement require different measurements. All references remain archive-only, and the original photo guide and shop pathways are unchanged. No new links to stock, pages, lots or photos.
 
 Four generated-page checks passed; this advances CC-N100-064 without claiming that all dimensions or any current stock are verified. No copied query data, externally supplied personal information, trade claims or search-demand estimate. Exact independent CI and origin proof remain pending before publication.
+
+## December 17 continuation — exact archive-fragment release gate
+
+The actual Pages stage refuses a same-site FR/EN archive fragment when its target canonical file is not staged, or its named ID is absent or ambiguous. It resolves relative and HTTPS archive links and does not treat scripts, comments or data attributes as targets. The guard does not insert a public page, crawl external URLs, inspect visitors, or alter either sitemap or catalogue feed. This is a technical CC-N100-009/098 advance, not a second release or an indexing report.
+
+The in-memory exact build/stage passed 218 existing archive-fragment checks and 286 checks with the queued marked and measured references, with two fixture tests proving negative cases. Full GitHub CI and release remain pending. Only deliver this additional stage safeguard after the stacked finder and facts candidates are reconciled with production.
