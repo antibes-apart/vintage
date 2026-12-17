@@ -386,7 +386,7 @@ const archiveReferenceEnquiry = require('./scripts/commerce/archive-reference-en
 
 function objectPage(object, lang, ctx) {
   const s = i18n[lang.code];
-  const t = object[lang.code];
+  const t = {...object[lang.code],...ctx.duplicateSnippets.get(object.slug)?.[lang.code]};
   const enUrl = `${SITE_URL}/en/archive/${object.slug}.html`;
   const frUrl = `${SITE_URL}/fr/archive/${object.slug}.html`;
   const canonical = lang.code === 'en' ? enUrl : frUrl;
@@ -700,6 +700,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const duplicateSnippet = require('./scripts/pseo/archive-release/archive-duplicate-snippets.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
@@ -989,6 +990,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const ctx = {
+    duplicateSnippets: duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}),
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
     markRegister: markRegister.derive(sourceDir, withPage),
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
