@@ -32,6 +32,37 @@ function select({records,pins,themes,sourceDir,outRoot,read=fs.readFileSync}){
  }).filter(Boolean);
  return accepted.length===pairs.length?accepted:[];
 }
+// The labels refine duplicate search titles; they do not establish an official colour or a size.
+const snippets = {
+  'baking-dish-listed-ref-25-64df806c39': {en:'ochre centre underneath',fr:'dessous à centre ocre'},
+  'baking-dish-listed-ref-25-8e89543302': {en:'dark centre underneath',fr:'dessous à centre sombre'},
+  'baking-dish-listed-ref-29-e2d82102fa': {en:'pale handles in the photo',fr:'anses claires sur la photo'},
+  'baking-dish-listed-ref-29-e825a23d1c': {en:'yellow handles in the photo',fr:'anses jaunes sur la photo'},
+};
+function snippetLabels(groups, records) {
+ const result=new Map(), bySlug=new Map(records.map(row=>[row.slug,row]));
+ for (const {views} of groups) {
+  if(views.length!==2)continue;
+  const partners=views.map(v=>bySlug.get(v.slug));
+  const localized=partners.map((row,i)=>{
+   const label=snippets[views[i].slug];
+   if(!row||!label)return null;
+   return Object.fromEntries(['en','fr'].flatMap(lang=>{
+    const base=row[lang];
+    if(!base?.title||!base.meta_description)return [];
+    const peers=records.filter(other=>other[lang]?.title===base.title);
+    if(peers.length!==2||!partners.every(peer=>peers.includes(peer)))return [];
+    const title=base.title+' · '+label[lang];
+    const meta_description=base.meta_description+' '+views[i][lang]+'.';
+    if(title.length>110||meta_description.length>160||records.some(other=>other[lang]?.title===title))return [];
+    return [[lang,{title,meta_description}]];
+   }));
+  });
+  if(localized.some(x=>!x?.en||!x.fr)||['en','fr'].some(lang=>localized[0][lang].title===localized[1][lang].title))continue;
+  localized.forEach((value,i)=>result.set(views[i].slug,value));
+ }
+ return result;
+}
 function render(id,groups,lang,esc){
  if(id!==owner||!groups.length)return '';
  const fr=lang==='fr';
@@ -45,4 +76,4 @@ function link(groups,slug,lang){
  if(!groups.some(g=>g.views.some(v=>v.slug===slug)))return '';
  return '<p class="archive-guide-link"><a href="reference-'+owner+'.html#'+section+'">'+(lang==='fr'?'Comparer vues du dessous et vues intérieures':'Compare underside and interior archive views')+'</a></p>';
 }
-module.exports={pairs,select,render,link,section};
+module.exports={pairs,select,snippetLabels,render,link,section};
