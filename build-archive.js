@@ -424,11 +424,11 @@ function objectPage(object, lang, ctx) {
           <li>${esc(f[lang.code])}</li>`).join('')}
         </ul>` : '';
   const identification = markings || findings ? `
-      <section class="archive-section">
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}
+      <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
-      <section class="archive-section">
+      <section class="archive-section"${ctx.cocotteFacts.bySlug.has(object.slug) ? ` id="${cocotteFacts.fragment}"` : ""}>
         <h2>${s.archiveDimensionsTitle}</h2>
         <table class="archive-table">
           <tbody>${object.dimensions.map(d => `
@@ -437,7 +437,7 @@ function objectPage(object, lang, ctx) {
               <td>${esc(d.value[lang.code])}</td>
             </tr>`).join('')}
           </tbody>
-        </table>
+        </table>${cocotteFacts.link(ctx.cocotteFacts, object.slug, lang.code)}
       </section>` : '';
   const guide = BRAND_GUIDE[object.brand];
   const catalogueLinkOnly = CATALOGUE_LINK_ONLY_SPECIMENS.has(object.slug);
@@ -680,7 +680,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
     ${profileGalleries(theme, code, ctx.imageBase, profiles)}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
-    ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}${terrineNavigation.render(theme.id, ctx.terrineNavigation, code, esc)}${bakingMarks.render(theme.id, ctx.bakingMarks, code, esc)}${grillViewEvidence.render(theme.id, ctx.grillViewEvidence, code, esc)}
+    ${cocotteFacts.render(theme.id,ctx.cocotteFacts,code,esc)}${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}${terrineNavigation.render(theme.id, ctx.terrineNavigation, code, esc)}${bakingMarks.render(theme.id, ctx.bakingMarks, code, esc)}${grillViewEvidence.render(theme.id, ctx.grillViewEvidence, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
       ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
@@ -700,6 +700,8 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
+const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
 const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
@@ -802,6 +804,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     ${shapeNavigation(ctx.shapes, lang.code)}
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc)}
+    ${markRegister.render(ctx.markRegister,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
@@ -986,6 +989,8 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const ctx = {
+    cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
+    markRegister: markRegister.derive(sourceDir, withPage),
     objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
