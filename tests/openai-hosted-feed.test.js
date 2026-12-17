@@ -121,13 +121,21 @@ test('real built catalogue dry run contains reviewed examples in both lanes, wit
  assert.equal(engine.report(root,{settings:{enabled:false}}).enabled,false);
 });
 
-test('the exact Pages staging entry point includes only the approved feed path, and disabled mode writes nothing',()=>sandbox(dir=>{
+test('the exact Pages staging entry point includes the unchanged France feed and a separate, stock-matched Europe candidate',()=>sandbox(dir=>{
  const dst=path.join(dir,'stage');stage(root,dst);
  assert.ok(fs.existsSync(path.join(dst,'manifest.json')));
  assert.ok(fs.existsSync(path.join(dst,engine.ROUTE)));
  assert.equal(fs.readFileSync(path.join(dst,engine.ROUTE),'utf8'),engine.report(root,{preview:true}).csv);
+ const source=engine.report(root,{preview:true});
+ const candidate=engine.projectEurope(source.rows);
+ assert.equal(fs.readFileSync(path.join(dst,engine.EUROPE_ROUTE),'utf8'),serialize(candidate,'csv'));
+ const otherFields=({target_countries,...rest})=>rest;
+ assert.deepEqual(candidate.map(otherFields),source.rows.map(otherFields));
+ for(const row of candidate)assert.deepEqual(row.target_countries,['AT','BE','DE','ES','GB','IT','NL','PL','PT','RO']);
  const disabled=path.join(dir,'disabled');
  assert.equal(engine.writeToStage(root,disabled,new Map(),{enabled:false}),false);
+ assert.equal(engine.writeFeedsToStage(root,disabled,new Map(),{enabled:false}),0);
+ assert.ok(!fs.existsSync(path.join(disabled,engine.EUROPE_ROUTE)));
  assert.ok(!fs.existsSync(path.join(disabled,engine.ROUTE)));
  assert.ok(!fs.existsSync(path.join(dst,'scripts/commerce/openai-review-product-facts.json')));
 }));
@@ -158,4 +166,16 @@ test('explicit reviewed brand and used condition on an existing source JSON can 
  assert.equal(f.get().rows.length,1);
  data.openaiDiscovery.reviewed=true;data.openaiDiscovery.condition='new';f.set(src,data);
  assert.equal(f.get().rows.length,1);
+}));
+
+test('Europe project disallows overlap, unsupported markets and malformed inputs',()=>sandbox(dir=>{
+ const f=fixture(dir);
+ const france=f.get().rows;
+ for(const invalid of [['FR'],['US'],['EU'],['BE','BE'],[]])assert.throws(()=>engine.projectEurope(france,invalid),/Europe candidate scope/);
+ assert.throws(()=>engine.projectEurope([{...france[0],target_countries:['FR','NL']}]),/validated France/);
+ const sold=f.stock.items[0];
+ sold.sold=true;f.build();
+ const rows=engine.projectEurope(f.get().rows);
+ assert.deepEqual(rows.map(row=>row.item_id),[f.two.id]);
+ assert.deepEqual(engine.projectEurope([]),[]);
 }));
