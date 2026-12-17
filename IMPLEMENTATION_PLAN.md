@@ -10,6 +10,10 @@
 - Build the reusable Cousances Model 16 comparison on the existing English shop; connect both product pages to it. Connect the existing French 24 guide to both products and the shop without changing its factual evidence.
 - Keep existing titles, URL structure, archive placement, and sitemap membership. No new standalone identification page and no change to analytics collection. Measure organic cohorts separately after release.
 
+## Archive reference profiles
+
+- ✅ Serving tray vs table support: three photographed archive-only examples on both existing language hubs; see the [December 17 release log](docs/project-brain/execution-logs/2026-12-17-serving-tray-or-warmer.md) for gates.
+
 ## Archive next release: specimen-to-comparison links
 
 - Add evidence-bound contextual links on nine already-public specimens (18 FR/EN pages). The locale-specific destination is an existing comparison; the build omits the link if reviewed evidence, its source pin, or membership changes.
@@ -26,7 +30,7 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-12
+Last updated: 2026-12-17
 
 **Live acceptance:** owner confirmed on 2026-11-16 that both "Enquire to Purchase"
 and "Make an Offer" work and their emails arrive. Website commit `5b345f1`,

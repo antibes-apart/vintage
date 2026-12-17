@@ -136,6 +136,85 @@
           "note": "Exemples d’archive, non disponibles à la vente. Les photos montrent une disposition, pas des dimensions mesurées, une compatibilité ou un ensemble d’origine."
         }
       }
+    },
+    {
+      "id": "serving-tray-or-warmer",
+      "brand": "other",
+      "specimens": [
+        {
+          "specimen": "floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49",
+          "category": "Baking & Serving Dishes",
+          "group": "serving-tray-or-warmer",
+          "feature": "matching-underplate",
+          "recordSha256": "efd477cbb43ed9519721c4b6c2f3090279e190c11e455def6c06bd732fd9bdde",
+          "asset": {
+            "path": "/img/archive-specimens/floral-lidded-serving-dish-on-a-scalloped-platter-5ff97d9b49/view-1-small.webp",
+            "sha256": "9e4fb49963af1f642455abe91081826d6b89c2e168e3a12a32164ba7e15a831f"
+          },
+          "caption": {
+            "en": "Lidded dish pictured on a matching platter",
+            "fr": "Plat à couvercle photographié sur un plateau assorti"
+          },
+          "notes": {
+            "en": "Two scalloped outlines are visible, one around the vessel and one underneath. Ask the seller to show the vessel lifted off and to confirm which pieces are included. Matching decoration alone does not establish an original set.",
+            "fr": "On distingue deux contours festonnés, l’un autour du récipient, l’autre en dessous. Demandez une photo du récipient soulevé et la liste des pièces incluses. Un décor assorti ne prouve pas qu’il s’agit d’un ensemble d’origine."
+          }
+        },
+        {
+          "specimen": "square-reflective-serving-tray-with-a-ribbed-rim-2cae4218da",
+          "category": "Baking & Serving Dishes",
+          "group": "serving-tray-or-warmer",
+          "feature": "recessed-flat-centre",
+          "recordSha256": "e4c0bc8e91329f303fae847359fd88c1b7b3892c7a14b0dd2b624edf448ce0fd",
+          "asset": {
+            "path": "/img/archive-specimens/square-reflective-serving-tray-with-a-ribbed-rim-2cae4218da/view-1-small.webp",
+            "sha256": "15c1651d7c98dfc679080e47a620ed6bd2726fd6045735f540dae9b8d18ae005"
+          },
+          "caption": {
+            "en": "Tray with a recessed centre inside a wide rim",
+            "fr": "Plateau à centre en creux et large bord"
+          },
+          "notes": {
+            "en": "The wide ribbed rim surrounds a smooth recessed centre. If a dish needs to sit inside it, ask for the dimensions of the smooth centre, not the outside of the rim, and request a straight-on photo from above.",
+            "fr": "Le large bord cannelé entoure un centre lisse en creux. Si vous voulez y poser un plat, demandez les dimensions du centre lisse, non celles du bord extérieur, et une photo prise bien à la verticale."
+          }
+        },
+        {
+          "specimen": "oval-reflective-warmer-with-perforated-rim-451ed1d392",
+          "category": "Tea Light Holders",
+          "group": "serving-tray-or-warmer",
+          "feature": "perforated-side",
+          "recordSha256": "d95711852c7ec081fe057372f7783254b4d436ec20e1aebacf30e1ab40af57f7",
+          "asset": {
+            "path": "/img/archive-specimens/oval-reflective-warmer-with-perforated-rim-451ed1d392/view-1-small.webp",
+            "sha256": "9ebb6bb55a84f7096a211841059de9d66db9ad6a1707e1b3412625ba92f55ec2"
+          },
+          "caption": {
+            "en": "Low oval stand with an openwork edge",
+            "fr": "Support ovale bas à bord ajouré"
+          },
+          "notes": {
+            "en": "The archive labels this a warmer. The openwork edge, central surface and low base are visible. Ask for the underside and a side view to see whether there is a separate base or internal space. The photo does not show a heat source or establish that the object can be heated.",
+            "fr": "La fiche d’archive le classe parmi les chauffe-plats. Le bord ajouré, la surface centrale et la base basse sont visibles. Demandez le dessous et le profil pour voir s’il existe un socle séparé ou un espace intérieur. La photo ne montre pas de source de chaleur et ne permet pas de confirmer que l’objet peut être chauffé."
+          }
+        }
+      ],
+      "copy": {
+        "en": {
+          "title": "Serving platter, standalone tray or table warmer?",
+          "intro": "When a listing shows something beneath a dish, look for a second outline, a recessed centre or a separate base. These three archive photos show what to ask for before you decide what the seller is offering.",
+          "cta": "Compare serving platters, trays and table warmers",
+          "record": "View the archive specimen",
+          "note": "Archive examples, not for sale. A single photo cannot certify material, original purpose, fit or suitability for heating."
+        },
+        "fr": {
+          "title": "Plateau assorti, plateau seul ou chauffe-plat ?",
+          "intro": "Si une annonce montre un objet sous un plat, repérez un second contour, un centre en creux ou un socle distinct. Ces trois photos d’archive montrent quoi demander pour savoir ce que le vendeur propose.",
+          "cta": "Comparer les plateaux de service et les chauffe-plats",
+          "record": "Voir la fiche d’archive",
+          "note": "Exemples d’archive, non disponibles à la vente. Une seule photo ne confirme ni la matière, ni l’usage d’origine, ni la compatibilité ou l’aptitude à être chauffé."
+        }
+      }
     }
   ]
 }
