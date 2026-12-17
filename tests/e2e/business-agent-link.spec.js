@@ -17,7 +17,10 @@ for (const route of routes) {
     await expect(link).toHaveAttribute('href',publicUrl);
     const guides=nav.locator('li:has(+ li[data-cc-business-agent]) > a');
     await expect(guides).toHaveText('Guides');
-    await expect(guides).toHaveAttribute('href',/(?:^|\/)index\.html$/);
+    const guidesUrl=new URL(await guides.getAttribute('href'), page.url());
+    const locale=route.startsWith('/fr/') ? 'fr' : 'en';
+    expect(guidesUrl.origin).toBe(new URL(page.url()).origin);
+    expect(guidesUrl.pathname.replace(/index\.html$/, '')).toBe('/'+locale+'/guides/');
     const navFits=await nav.evaluate(el=>[...el.querySelectorAll('li')].every(item=>{
       const r=item.getBoundingClientRect();
       return r.left>=0 && r.right<=document.documentElement.clientWidth;
