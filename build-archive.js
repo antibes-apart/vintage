@@ -381,6 +381,8 @@ function themeHref(theme) {
   return theme.landing ? theme.landing.route : `./#${theme.id}`;
 }
 
+const archiveReferenceEnquiry = require('./scripts/commerce/archive-reference-enquiry.cjs');
+
 function objectPage(object, lang, ctx) {
   const s = i18n[lang.code];
   const t = object[lang.code];
@@ -493,7 +495,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-eyebrow">${s.archiveEyebrow}</p>
         <h1 class="item-title">${esc(t.title)}</h1>
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
-        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}
+        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     <section class="archive-section">
@@ -997,6 +999,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
       pins: pinManifest.objects, linked, sourceDir, outRoot
     }),
     cocotteSizeEvidence: cocotteSizeMark.selectSizeMarkEvidence(sourceDir, themes, comparisons, pinManifest.objects, linked),
+    referenceEnquiries: archiveReferenceEnquiry.select({records: withPage, pins: pinManifest.objects, linked, sourceDir}),
     comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects, withPage),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };

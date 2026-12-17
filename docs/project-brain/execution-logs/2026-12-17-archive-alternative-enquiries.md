@@ -1,0 +1,13 @@
+# December 17: alternative enquiries from a documented archive reference
+
+## Previous release verified
+
+[PR #216](https://github.com/antibes-apart/vintage/pull/216) passed [CI 50083154003](https://github.com/antibes-apart/vintage/actions/runs/50083154003), including desktop/mobile browser tests and build-preview. The exact squash `a54fec7954e73f6459b9c59219888d7e92f6f836` passed [Pages 50084821378](https://github.com/antibes-apart/vintage/actions/runs/50084821378) test, build and deploy. Fourteen origin checks verified both bilingual hub panels, preservation of earlier comparisons, six archive-only pages and exact backlinks, three photo hashes, unchanged 254/392 sitemap counts and unchanged France feed bytes. This reused three existing public archive specimens without adding routes, photos, lots, or stock.
+
+## CC-N100-086 — repeated buyer intent on the archive
+
+Four reviewed Le Creuset cocottes make a narrow bilingual pilot for readers looking for a similar piece: the pictured references distinguish a ribbed lid, an angular white body, an oval yellow body, and a recessed centre handle. The archive object remains explicitly not for sale. A customer can open an editable WhatsApp draft containing only the localized archive title and canonical URL. The customer's own request can specify which detail matters; there is no promise of stock, equivalent dimensions, same model, reservation, follow-up, or already-sent message.
+
+A reusable cohort registry requires an exact record fingerprint and typed brand/category in the reviewed public release. Unpinned/changed, gallery-only, catalogue-linked and non-cohort records get no action. The existing sold-item enquiry uses the same fixed official contact formatter but keeps its original wording, scope and output. Prices, stock and enrichment fields are not inputs to the new draft. No new data collection or outbound message is triggered during tests; no new tracking or paid service.
+
+Acceptance: French and English desktop/mobile; original non-sale label, single localized alternate action with an accessible description and minimum 48-pixel target, exact public reference only. Negative scope includes other cocottes and all unreviewed archive records; the purchase, offer and sold-shop paths must stay byte-identical. Full Pages comparison should show exactly eight additive FR/EN specimen changes; keep the two sitemaps and CSV identical. Exact PR test/build-preview and main test/build/deploy plus real-origin verification remain mandatory. No claimed enquiry, order or ranking uplift. Next: review ordinary attributable enquiries before broadening; pursue a separate evidenced archive family rather than adding the action indiscriminately.

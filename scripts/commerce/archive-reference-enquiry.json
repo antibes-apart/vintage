@@ -1,0 +1,14 @@
+{
+  "cohorts": [
+    {
+      "brand": "le-creuset",
+      "category": "Cocottes",
+      "records": {
+        "le-creuset-cocotte-listed-ref-24-7733c6868a": "e0f4ca867e7402cfcc9de32bd99cebc7eff064c759b43580d188ae37b722e8eb",
+        "le-creuset-cocotte-listed-ref-35-angular-white-aa2a8cc4f4": "474a89054321281b083acb7cf423fe7d280f97ee4fbfc00d876a99566c107399",
+        "le-creuset-cocotte-oval-yellow-ccf704eaee": "0f5f29843fca43ff22435978e4a8da92f7497c2684e313c7cc88608d77f147a9",
+        "le-creuset-cocotte-yellow-listed-ref-25-26d321626e": "9a8c8217e9a7e184661c3664bf99e641aca9aa8190f38282af8f23d2715cb96a"
+      }
+    }
+  ]
+}
