@@ -785,6 +785,15 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     ${shapeNavigation(ctx.shapes, lang.code)}
+    <section class="archive-section" id="cc-archive-finder" hidden aria-labelledby="cc-archive-finder-title">
+      <h2 id="cc-archive-finder-title">${lang.code === 'fr' ? 'Rechercher dans les titres d’archive' : 'Search archive titles'}</h2>
+      <p>${lang.code === 'fr' ? 'Recherche dans les titres, sans identification automatique. Les exemples d’archive ne sont pas à vendre.' : 'Search titles, not an identification tool. Archive specimens are not for sale.'}</p>
+      <label for="cc-archive-query">${lang.code === 'fr' ? 'Mot, nom ou numéro dans un titre' : 'Word, name or number in a title'}</label><br>
+      <input id="cc-archive-query" type="search" maxlength="80" autocomplete="off" spellcheck="false" style="max-width:100%">
+      <button type="button">${lang.code === 'fr' ? 'Effacer' : 'Clear'}</button>
+      <p role="status"></p><ul></ul>
+    </section>
+    <script defer src="../../js/archive-title-finder.js"></script>
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
