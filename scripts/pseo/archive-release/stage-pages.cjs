@@ -77,7 +77,7 @@ function stage(source,destination,settings=policy){
  for(const rel of p.values()){
   const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);
  }
- return p.size+Number(p.has("/manifest.json")&&require("../../commerce/openai-hosted-feed.cjs").writeToStage(root,out,p));
+ return p.size+(p.has("/manifest.json")?require("../../commerce/openai-hosted-feed.cjs").writeFeedsToStage(root,out,p):0);
 }
 if(require.main===module){
  if(!process.argv[2])throw Error("Provide a fresh Pages staging directory");

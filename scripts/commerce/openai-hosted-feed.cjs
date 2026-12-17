@@ -6,6 +6,10 @@ const {SITE,bytesHash,eur,mapDiscovery,serialize}=require('./openai-discovery-fe
 const rollout=require('./openai-hosted-rollout.json');
 const approvedFacts=require('./openai-reviewed-product-facts.json');
 const ROUTE='feeds/openai-products.csv';
+const EUROPE_ROUTE='feeds/openai-products-europe.csv';
+// Owner-requested destinations for the independently hosted candidate, not
+// Business Hub permissions. France must remain exclusive to the connected feed.
+const EUROPE_TARGETS=Object.freeze(['AT','BE','DE','ES','GB','IT','NL','PL','PT','RO']);
 const previewMarket=Object.freeze({profile:'merchant-confirmed',storeCountry:'FR',currency:'EUR',locale:'en',approvedTargets:['FR']});
 const unavailable=/^(?:sold|reserved|withdrawn|removed|draft|hidden|unavailable|out[_ -]of[_ -]stock)$/i;
 const blockedCondition=/\b(?:never used|unused|brand new|new old stock|new in (?:the |its )?(?:original )?(?:box|packaging)|jamais utilis[ée]e?|neuf|neuve)\b/i;
@@ -102,15 +106,36 @@ function report(source,{preview=false,settings=rollout,facts=approvedFacts,stage
     diagnostics:{previewOnly:preview,...result.diagnostics,marketProfileConfirmed:!preview&&result.diagnostics.marketProfileConfirmed,eligibleByLane:lanes,parityOmissions:diagnostics.omissions}};
 }
 
-function writeToStage(root,destination,staged,settings=rollout){
- const result=report(root,{staged,settings});
- if(!result.enabled)return false;
- // An empty snapshot is header-only; stale rows are never copied.
- // Receiver acceptance of empty snapshots must be verified before connecting.
- const filename=path.join(destination,ROUTE);
+function writeCsv(destination,route,csv){
+ const filename=path.join(destination,route);
  fs.mkdirSync(path.dirname(filename),{recursive:true});
- fs.writeFileSync(filename,result.csv,{flag:'wx'});
- return true;
+ fs.writeFileSync(filename,csv,{flag:'wx'});
+}
+
+function projectEurope(rows,targets=EUROPE_TARGETS){
+ if(!Array.isArray(targets)||!targets.length||targets.some(c=>!EUROPE_TARGETS.includes(c))||
+  new Set(targets).size!==targets.length)throw Error('Invalid non-France Europe candidate scope');
+ const destination=[...targets].sort();
+ return rows.map(row=>{
+  if(row.store_country!=='FR'||!Array.isArray(row.target_countries)||
+   row.target_countries.length!==1||row.target_countries[0]!=='FR')
+   throw Error('Expected a validated France inventory row');
+  return {...row,target_countries:destination};
+ });
+}
+
+function writeToStage(root,destination,staged,settings=rollout){
+ return writeFeedsToStage(root,destination,staged,settings,{europe:false})>0;
+}
+
+function writeFeedsToStage(root,destination,staged,settings=rollout,{europe=true}={}){
+ const result=report(root,{staged,settings});
+ if(!result.enabled)return 0;
+ // An empty snapshot is header-only; stale rows are never copied.
+ const candidate=europe?serialize(projectEurope(result.rows),'csv'):null;
+ writeCsv(destination,ROUTE,result.csv);
+ if(europe)writeCsv(destination,EUROPE_ROUTE,candidate);
+ return europe?2:1;
 }
 
 if(require.main===module){
@@ -118,4 +143,4 @@ if(require.main===module){
  const result=report(process.argv.slice(3).find(s=>s!=='--excluded')||process.cwd(),{preview:true});
  console.log(JSON.stringify(process.argv.includes('--excluded')?{...result.diagnostics,excluded:result.excluded}:result.diagnostics,null,2));
 }
-module.exports={ROUTE,factBasis,report,writeToStage};
+module.exports={ROUTE,EUROPE_ROUTE,factBasis,report,projectEurope,writeToStage,writeFeedsToStage};
