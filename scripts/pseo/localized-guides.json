@@ -430,5 +430,76 @@
       }
     ],
     "last": "Controleer op de afzonderlijke productpagina of de aangeboden pan beschikbaar is. De voorbeelden hierboven blijven archiefstukken."
+  },
+  {
+    "locale": "de",
+    "archiveCategory": "Skillets & Pans",
+    "workflow": "pan-handle-inspection",
+    "slug": "alte-bratpfanne-griff-pruefen",
+    "title": "Alte Bratpfanne kaufen: Stiel und Griff auf Fotos prüfen",
+    "description": "Drei Archivbeispiele zeigen, welche Fotos beim Kauf einer alten Bratpfanne helfen: der Anschluss an der Pfanne, der Griff am Stiel und die Unterseite.",
+    "intro": "Ein Foto vom Ende des Griffs zeigt oft nicht, wie er befestigt ist. Fragen Sie getrennt nach der Stelle, an der der Stiel an der Pfanne sitzt, und nach dem Übergang zwischen Stiel und Griff. Das gilt auch dann, wenn die Pfanne als Vintage-Modell oder mit Holzgriff angeboten wird.",
+    "caseHeading": "Was die Archivfotos tatsächlich zeigen",
+    "caseDisclaimer": "Die abgebildeten Stücke dienen als Referenz und stehen nicht zum Verkauf.",
+    "readCase": "Archivdatensatz ansehen (Englisch)",
+    "roleLabels": {
+      "side-overview": "Ganze Pfanne mit Stiel",
+      "joint-detail": "Übergang vom Stiel zum Griff",
+      "contrasting-grip": "Abgesetzter Griffbereich",
+      "two-pans": "Zwei Pfannen auf einer Aufnahme"
+    },
+    "cases": [
+      {
+        "id": "rote-pfanne",
+        "kind": "connection",
+        "title": "Übersicht und Nahaufnahme beantworten verschiedene Fragen",
+        "text": "Im ersten Bild sehen Sie die rote Pfanne im Ganzen. Das zweite zeigt den Übergang vom roten Stiel zum Holzgriff. Es zeigt damit nicht im Detail, wie der Stiel an der Pfannenwand sitzt. Bitten Sie um jeweils eine Nahaufnahme beider Stellen.",
+        "views": [
+          "DEHG1",
+          "DEHG2"
+        ]
+      },
+      {
+        "id": "dunkle-pfanne",
+        "kind": "grip",
+        "title": "Ein holzfarbener Griff belegt weder Material noch Befestigung",
+        "text": "Das hellere Griffstück hebt sich vom dunklen Stiel ab. Auf diesem Bild ist nicht sicher zu erkennen, woraus es besteht oder wie es befestigt ist. Fragen Sie nach einem seitlichen Foto und nach einer Ansicht von unten.",
+        "views": [
+          "DEHG3"
+        ]
+      },
+      {
+        "id": "zwei-pfannen",
+        "kind": "set",
+        "title": "Bei mehreren Pfannen jede einzeln prüfen",
+        "text": "Die beiden Pfannen sind sichtbar unterschiedlich groß. Lassen Sie sich die Griffe jeder Pfanne einzeln zeigen. Ein Detailfoto der größeren Pfanne sagt nichts über den Griff der kleineren aus.",
+        "views": [
+          "DEHG4"
+        ]
+      }
+    ],
+    "methodHeading": "Vor dem Kauf: drei Fragen an den Verkäufer",
+    "steps": [
+      "Können Sie die gesamte Pfanne mit dem Stiel von der Seite fotografieren?",
+      "Können Sie den Stielansatz an der Pfanne und den Übergang zum Griff jeweils aus der Nähe und von unten zeigen?",
+      "Wackelt der Griff? Falls etwas repariert oder ersetzt wurde, können Sie die Stelle beschreiben und auf dem Foto zeigen?"
+    ],
+    "methodNote": "Ein Foto dokumentiert sichtbare Details. Es bestätigt nicht, dass die Befestigung fest, unverändert oder sicher zu benutzen ist. Entscheidend ist die angebotene Pfanne, nicht eine ähnliche aus dem Archiv.",
+    "moreHeading": "Weitere Beispiele und aktuelles Angebot",
+    "links": [
+      {
+        "href": "/en/archive/reference-archive-frying-pans.html",
+        "label": "Archiv mit weiteren Bratpfannen (Englisch)"
+      },
+      {
+        "href": "/en/shop/vintage-le-creuset.html",
+        "label": "Aktuelles Angebot von Le Creuset (Englisch)"
+      },
+      {
+        "href": "/en/shipping.html",
+        "label": "Hinweise zum internationalen Versand (Englisch)"
+      }
+    ],
+    "last": "Verfügbarkeit und Zustand stehen auf der jeweiligen Angebotsseite. Die gezeigten Archivstücke bleiben Referenzstücke."
   }
 ]
