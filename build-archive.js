@@ -980,7 +980,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
       pins: pinManifest.objects, linked, sourceDir, outRoot
     }),
     cocotteSizeEvidence: cocotteSizeMark.selectSizeMarkEvidence(sourceDir, themes, comparisons, pinManifest.objects, linked),
-    comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects),
+    comparisons, specimenComparisons: archiveContextual.loadLinks(sourceDir, themes, comparisons, pinManifest.objects, withPage),
     lightbox: fs.readFileSync(path.join(__dirname, 'templates', 'lightbox.html'), 'utf8')
   };
 

@@ -13,6 +13,7 @@ function stageSpecimens(root, files) {
   const media=new Map(), pages=new Set(), bodies=new Map(), remaining=new Set(assigned.keys());
   const xmlPath=files.get("/sitemap-archive.xml");
   const xml=xmlPath?fs.readFileSync(path.join(root,xmlPath),"utf8"):"";
+  require("./gallery-image-sitemap.cjs").verifyForStage(root,xml,policy.objects);
   const xmlLocs=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]));
   for(const [slug, spec] of Object.entries(policy.objects)){
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>80||!spec||!Array.isArray(spec.assets)||!spec.assets.length||spec.assets.length>10)
@@ -33,8 +34,7 @@ function stageSpecimens(root, files) {
     for(const locale of ["en","fr"]){
       const stem=`/${locale}/archive/`, route=stem+slug+".html";
       if(assigned.has(slug)){
-        if(files.has(route)||xmlLocs.has(SITE+route)||spec.assets.length!==2||
-          spec.assets.some(a=>xml.includes(`<image:loc>${SITE+a.path}</image:loc>`)))
+        if(files.has(route)||xmlLocs.has(SITE+route)||spec.assets.length!==2)
           throw Error("Gallery-only specimen must not have a standalone route or sitemap entry");
         continue;
       }
