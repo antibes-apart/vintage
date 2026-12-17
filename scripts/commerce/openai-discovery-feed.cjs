@@ -63,7 +63,7 @@ function mapDiscovery(manifestBytes,{config={},facts={},admit=()=>false,onOmissi
    const f=object(facts)&&Object.hasOwn(facts,x.id)?facts[x.id]:null;
    const brand=f?.source==="reviewed-public-product-facts"?text(f.brand,120):null;
    if(!brand||/^(?:unknown|unbranded|n\/a|null|generic)$/i.test(brand)||
-      !["used","new","refurbished"].includes(f.condition)||f.condition!=="used"){deny(x.id,"unverified_brand_or_condition");continue;}
+      (f.condition!=="used"&&!(f.condition==="new"&&f.conditionBasis==="verified-bilingual-new"))){deny(x.id,"unverified_brand_or_condition");continue;}
    // Do not export prose, stock, price or photos from the evidence metadata.
    const copy=config.locale==="fr"?x.fr:(x.language==="fr"?null:x);
    const title=text(copy?.title,150),description=text(f.description,5000),price=eur(x.price);
@@ -76,7 +76,7 @@ function mapDiscovery(manifestBytes,{config={},facts={},admit=()=>false,onOmissi
    }
    const countries=[...new Set(f.targetCountries)].filter(c=>config.approvedTargets.includes(c)).sort();
    if(!countries.length){deny(x.id,"unconfirmed_delivery");continue;}
-   if(!admit(x,lane,{title,price})){deny(x.id,"page_source_or_media_parity");continue;}
+   if(!admit(x,lane,{title,price,condition:f.condition})){deny(x.id,"page_source_or_media_parity");continue;}
    rows.push({item_id:x.id,title,description,url:SITE+"/"+config.locale+"/collection/"+x.id+".html",
      brand,seller_name:"Cook & Collect",image_url:SITE+"/"+x.cover,availability,price,
      target_countries:countries,store_country:"FR",condition:f.condition,seller_url:SITE+"/",
