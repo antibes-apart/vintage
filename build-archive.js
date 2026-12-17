@@ -333,14 +333,6 @@ function shopCard(item, langCode) {
         </a>`;
 }
 
-// Up to four shop items for sale: same brand first, then the same kind of object, else the first ones.
-function availableFor(object, forSale) {
-  const sameBrand = forSale.filter(SHOP_BRAND[object.brand]);
-  const sameCategory = forSale.filter(item => item.category === object.category && !sameBrand.includes(item));
-  const picked = [...sameBrand, ...sameCategory];
-  return (picked.length || isPromoted(object) ? picked : forSale).slice(0, MAX_RELATED);
-}
-
 /* ─── Pages ─── */
 
 const localMedia = key => key.startsWith('img/archive-specimens/');
@@ -457,12 +449,7 @@ function objectPage(object, lang, ctx) {
       </div>
     </section>` : '';
   const promoted = isPromoted(object);
-  let available = [];
-  if (!catalogueLinkOnly) {
-    available = promoted
-      ? require('./scripts/pseo/archive-release/commerce.cjs').archiveAlternatives(object, {items:ctx.catalogItems}, SHOP_BRAND[object.brand], MAX_RELATED)
-      : availableFor(object, ctx.forSale);
-  }
+  const available = catalogueLinkOnly ? [] : archiveAlternatives(object,ctx.catalog,SHOP_BRAND[object.brand],MAX_RELATED);
   const availableHeading = promoted
     ? (lang.code === 'fr' ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop')
     : s.archiveAvailableTitle;
@@ -647,8 +634,7 @@ function landingPage(theme, lang, ctx) {
   };
   const profiles = ctx.galleryProfiles.get(theme.id) ?? [];
   const galleryRemainder = remainingGalleryRecords(theme, profiles);
-  const available = theme.landing.archiveOnly ? [] : require('./scripts/pseo/archive-release/commerce.cjs')
-    .archiveAlternatives({category:theme.category,brand:'other'}, {items:ctx.catalogItems});
+  const available = theme.landing.archiveOnly ? [] : archiveAlternatives({category:theme.category,brand:'other'},ctx.catalog);
   const alternatives = available.length ? `
     <section class="archive-available">
       <h2>${fr ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop'}</h2>
@@ -700,6 +686,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const {archiveAlternatives}=require('./scripts/pseo/archive-release/commerce.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
 const galleryDirectory = require('./scripts/pseo/archive-release/archive-gallery-directory.cjs');
@@ -979,8 +966,6 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     return {pages: 0, objects: 0, linked: 0};
   }
 
-  // Only pieces Cook & Collect sells directly ("directSale": false pieces are not for sale here).
-  const forSale = (manifest.items || []).filter(item => !item.sold && !item.reserved && !item.hidden && item.directSale !== false);
   const similarFor = object => {
     const others = withPage.filter(o => o.slug !== object.slug);
     const sameBrand = others.filter(o => o.brand === object.brand && (object.brand !== 'other' || !isPromoted(object)));
@@ -993,7 +978,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const ctx = {
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
     markRegister: markRegister.derive(sourceDir, withPage),
-    objects: all, linked, forSale, catalogItems: manifest.items || [], imageBase, similarFor, themes, shapes,
+    objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),

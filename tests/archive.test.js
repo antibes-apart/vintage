@@ -19,7 +19,7 @@ const MANIFEST = {
     { id: 'fixture-staub-cocotte-for-sale', title: 'Staub Cocotte', category: 'Cocottes', cover: 'items/fixture-staub-cocotte-for-sale/cover.jpg' },
     { id: 'fixture-copper-pan', title: 'Copper Saute Pan', category: 'Copper', cover: 'items/fixture-copper-pan/cover.jpg' },
     { id: 'fixture-fondue', title: 'Fondue Set', category: 'Fondues' }
-  ]
+  ].map(item=>({sold:false,directSale:true,...item}))
 };
 
 function site(sourceDir = FIXTURES, manifest = MANIFEST, imageBase) {
@@ -147,12 +147,11 @@ test('structured data is an article with its photos and a breadcrumb, never a pr
   assert.doesNotMatch(html, /"@type":"(Product|Offer)"/);
 });
 
-test('"Available now" shows up to four shop items for sale: same brand first, then the same kind of object', () => {
+test('"Available now" uses the documented category without falling back to another category by maker', () => {
   const { read } = site();
   const block = read(`en/archive/${COUSANCES}.html`).match(/<section class="archive-available"[\s\S]*?<\/section>/)[0];
   const links = [...block.matchAll(/<a href="([^"]+)" class="item-card">/g)].map(m => m[1]);
   assert.deepEqual(links, [
-    '../collection/fixture-cousances-skillet.html',
     '../collection/fixture-le-creuset-cocotte.html',
     '../collection/fixture-cocotte-generic.html',
     '../collection/fixture-staub-cocotte-for-sale.html'
@@ -161,17 +160,15 @@ test('"Available now" shows up to four shop items for sale: same brand first, th
   assert.doesNotMatch(block, /card-price/, 'no prices on archive pages');
   assert.match(block, /href="\.\.\/index\.html"/, 'link to the whole collection');
   const fr = read(`fr/archive/${COUSANCES}.html`).match(/<section class="archive-available"[\s\S]*?<\/section>/)[0];
-  assert.match(fr, /href="\.\.\/collection\/fixture-cousances-skillet\.html"/);
+  assert.match(fr, /href="\.\.\/collection\/fixture-le-creuset-cocotte\.html"/);
+  assert.doesNotMatch(fr, /fixture-cousances-skillet/);
 });
 
-test('"Available now" falls back to the latest shop items when nothing matches', () => {
+test('the archive hides the shelf when there is no relevant regular stock', () => {
   const source = copyFixtures();
   editObject(source, COUSANCES, object => { object.brand = 'other'; object.category = 'Terrines'; });
   const { read } = site(source);
-  const block = read(`en/archive/${COUSANCES}.html`).match(/<section class="archive-available"[\s\S]*?<\/section>/)[0];
-  const links = [...block.matchAll(/<a href="([^"]+)" class="item-card">/g)].map(m => m[1]);
-  assert.deepEqual(links, ['../collection/fixture-le-creuset-cocotte.html', '../collection/fixture-cousances-skillet.html',
-    '../collection/fixture-cocotte-generic.html', '../collection/fixture-staub-cocotte-for-sale.html']);
+  for(const lang of ['en','fr']) assert.doesNotMatch(read(`${lang}/archive/${COUSANCES}.html`),/class="archive-available"/);
 });
 
 test('"Available now" is left out when the shop has nothing for sale', () => {
