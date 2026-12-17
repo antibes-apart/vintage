@@ -42,6 +42,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const {renderBusinessAgentNavItem} = require('./scripts/commerce/business-agent-nav.cjs');
 const inspectionCopy = require('./scripts/pseo/cocotte-inspection-i18n.json');
 for (const locale of ['en','fr']) Object.assign(i18n[locale], inspectionCopy[locale]);
 
@@ -366,6 +367,7 @@ function renderNav(rootPrefix, langSwitch, curatedHref, activePage) {
         <li><a href="${rootPrefix}index.html">{{navCollection}}</a></li>
         <li><a href="${curatedHref}" class="nav-highlight"><span class="nav-star" aria-hidden="true">★</span>{{navOurSelection}}</a></li>
         <li><a href="index.html"${guidesCls}>{{navGuides}}</a></li>
+        ${renderBusinessAgentNavItem()}
         <li><a href="${rootPrefix}about.html">{{navAbout}}</a></li>
         <li><a href="${rootPrefix}shipping.html">{{navShipping}}</a></li>
         <li><a href="${rootPrefix}sold.html">{{navSold}}</a></li>

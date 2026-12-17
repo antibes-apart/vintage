@@ -26,6 +26,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const {renderBusinessAgentNavItem} = require('./scripts/commerce/business-agent-nav.cjs');
 
 const SITE_URL = 'https://cookandcollect.eu';
 const DEFAULT_IMAGE_BASE = 'https://images.cookandcollect.eu/';
@@ -261,6 +262,7 @@ function chrome(lang, strings, enHref, frHref) {
         <li><a href="../index.html">{{navCollection}}</a></li>
         <li><a href="../${lang.curated}" class="nav-highlight"><span class="nav-star" aria-hidden="true">★</span>{{navOurSelection}}</a></li>
         <li><a href="../guides/index.html">{{navGuides}}</a></li>
+        ${renderBusinessAgentNavItem()}
         <li><a href="../about.html">{{navAbout}}</a></li>
         <li><a href="../shipping.html">{{navShipping}}</a></li>
         <li><a href="../sold.html">{{navSold}}</a></li>

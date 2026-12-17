@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const {renderBusinessAgentNavItem} = require('./scripts/commerce/business-agent-nav.cjs');
 const {cardThumbnailAttrs} = require('./scripts/images/card-thumbnails.cjs');
 
 const ITEMS_DIR = path.join(__dirname, 'items');
@@ -1516,6 +1517,7 @@ function renderNav(activePage, langSwitch, hrefPrefix, ourSelectionHref, guidesH
         <li><a href="${homeHref}"${cls('home')}>{{navCollection}}</a></li>
         <li><a href="${ourSelectionHref || `${prefix}index.html`}"${selectionCls}><span class="nav-star" aria-hidden="true">★</span>{{navOurSelection}}</a></li>
         <li><a href="${guidesHref || `${prefix}index.html`}"${cls('guides')}>{{navGuides}}</a></li>
+        ${renderBusinessAgentNavItem()}
         <li><a href="${prefix}about.html"${cls('about')}>{{navAbout}}</a></li>
         <li><a href="${prefix}shipping.html"${cls('shipping')}>{{navShipping}}</a></li>
         <li><a href="${prefix}sold.html"${cls('sold')}>{{navSold}}</a></li>
