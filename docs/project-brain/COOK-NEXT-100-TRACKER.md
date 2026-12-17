@@ -174,3 +174,7 @@ Local exact-base release candidate: 246 tests and 2,628 staged files. Only one n
 ## Continuation after CC-N100-091–100 dispositions: NL pan handle inspection
 
 One distinct NL canonical, using the existing evidence renderer and four exact local photo pins across three established non-sale skillet records. A buyer can separate the attachment to the pan from where a grip meets the stem, ask for a different angle, and request a per-item photo for a group listing. This is not a maker/marking, pan coating, or safety decision. The existing Dutch mark guide and FR/EN guide directories provide discovery; existing archive and compiled commercial destinations remain labeled, not language alternates. No new photos, inventory, archive specimen records or paid work. This is one coherent advance; no ten artificial completions. Browser CI, main deploy and separate origin/indexing checks remain pending.
+
+## CC-N100-068 — asking-price comparison without invented values
+
+The existing bilingual [cocotte buying photo checklist](https://cookandcollect.eu/en/guides/vintage-cocotte-photo-checklist.html) also owns the pre-purchase question of whether an asking price is comparable. The [December 17 execution log](execution-logs/2026-12-17-cocotte-asking-price.md) records the release gate and exact verified ground for the reuse. No standalone valuation page without independent demand and documented price evidence.
