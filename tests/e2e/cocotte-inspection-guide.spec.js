@@ -24,3 +24,26 @@ for (const lang of ['en','fr']) {
     await expect(page.locator('.archive-not-for-sale')).toBeVisible();
   });
 }
+
+for (const lang of ['en','fr']) {
+  test(lang + ' asking-price example shows two non-sale archive records', async ({page}) => {
+    await page.goto('/' + lang + '/guides/vintage-cocotte-photo-checklist.html#cc-cocotte-asking-price');
+    const section = page.locator('#cc-cocotte-asking-price');
+    await expect(section.getByRole('heading', {level: 2})).toBeVisible();
+    await expect(section.locator('ol > li')).toHaveCount(3);
+    const images = section.getByRole('img');
+    await expect(images).toHaveCount(2);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBeTruthy();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    for (const link of await section.getByRole('link').all()) {
+      const url = await link.evaluate(node => node.href);
+      expect(url).toContain('/' + lang + '/archive/');
+      const response = await page.request.get(url);
+      expect(response.ok()).toBeTruthy();
+      expect(await response.text()).toContain('class="archive-not-for-sale"');
+    }
+  });
+}

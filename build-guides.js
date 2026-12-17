@@ -824,6 +824,8 @@ GUIDES.forEach(guide => {
       html = html.replace('{{guideCocotteInspectBody}}', () => render(__dirname, locale.code));
       const knob = require('./scripts/pseo/cocotte-knob-evidence.cjs');
       html = html.replace('{{guideCocotteKnobEvidence}}', () => knob.render(__dirname, locale.code));
+      const askingPrice = require('./scripts/pseo/asking-price-evidence.cjs');
+      html = html.replace('{{guideCocotteAskingPrice}}', () => askingPrice.render(__dirname, locale.code));
     }
 
     if (guide.strKey === 'guideCastIron') {
