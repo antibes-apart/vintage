@@ -241,3 +241,44 @@ On the exact #221 source, gallery directory + anchor gate changes only ten exist
 ## December 17 continuation — archive recommendations use regular catalogue only
 
 The current generated EN archive showed 10 related shelves where at least one product belonged to Curated Selection. The shared selection path now admits only explicitly available direct-sale regular rows of the same documented category, blanks out if no eligible item exists, and rejects conflicting catalogue duplicates. It checks both the per-row Curated flag and selection membership; it does not change any recorded stock, feed, page canonical, archive object, archive enquiry or explicit Curated storefront. Old fixture assumptions about offering unrelated categories were replaced by the current owner policy. Preview only until full CI and custom-domain parity.
+
+## December 17 continuation — canonical archive return links
+
+Live before the change, each archive hub responds with HTTP 200 on both the slash URL and its `index.html` alias; the two responses were byte-identical within each locale. Preserve aliases and incoming links, but point the shared specimen breadcrumb/return link and archive-hub language switch to the declared directory canonical. This reduces internal signals toward the duplicate alias without redirect, new URL, altered canonical tags, sitemap edits or claims about how Google indexes it.
+
+Two focused checks inspect all 187 specimen canonicals per language. The actual archive generation and Pages stage performed in memory change only two archive hubs plus 374 existing specimen HTML outputs (2,636 staged files unchanged, 426 exact fragment links verified). Both feeds and both sitemaps are byte-identical. Desktop/mobile browser journeys are queued; CI, deploy, and verification of both accepted old aliases and canonical navigation are separate.
+
+## December 17 continuation — German pre-purchase pan-handle photo guide
+
+Existing German sources cover copper lining, Champagne lettering, and Dutch-oven replacement lids, not the attachment of a frying-pan handle. The new `/de/guides/alte-bratpfanne-griff-pruefen.html` serves the pan-purchase question with three archived examples and four exact previously public images. Read the pan-to-stem and stem-to-grip joins separately; only a new seller photo or answer can demonstrate play or a repair. An appearance is not proof of material, attachment, originality or safe use. The manufacturer's [current German model](https://www.lecreuset.de/de_DE/p/bratpfanne-tradition-mit-holzgriff-aus-gusseisen/CI0058.html) illustrates German vocabulary only; neither its figures nor its specifications were applied to archival objects. No search volume is asserted.
+
+Use the current localized evidence engine and verified image pins with German-language alt text; one self-canonical URL, no false hreflang, stock claims, new image files, paid work or changed shipping terms. The two guide directories add ordinary links and only the main sitemap gains one loc. Tested the actual locale generators in memory (2 focused tests): only the German guide, the FR/EN indexes and main XML changed. Exact CI, Pages deployment and origin approval remain gates. Keep distinct from the finder and archive-fact releases.
+
+## December 17 continuation — two exact archive-to-shopping-research journeys
+
+Connect the existing FR/EN archived cocotte photo evidence to the exact seller-message checklist section, and the archived Champagne-bucket shape evidence to the exact guide identification section. Guide readers can return directly to the relevant photographic examples. These are ordinary on-site navigational decisions, not offers, shipping advice, stock claims or messages to a seller. The shared renderer only links reviewed canonical owners with unique expected anchors in both languages; an unavailable or ambiguous endpoint suppresses that pair without disabling the other. Existing generic category navigation remains intact.
+
+Two implementation/negative tests and the real armed build ran in memory: only eight existing FR/EN guide and archive artifacts changed. No page, sitemap, media, available item, catalogue feed or new tracking. Desktop/mobile exact two-way navigation tests are included for review; deploy remains a separate gate.
+
+## December 17 continuation — distinguish two verified duplicate-title archive groups
+
+The current 187 standalone pages per locale include eight exact duplicate title and snippet groups. The first automatic release candidate resolves two groups (five records): brown/pink listed-reference-29 examples and matte-black/pale-yellow/orange photographed oval cocottes. The observed differences were checked against the exact pinned, already-public image and exact archived observation bytes, and described only as appearances in the pictured objects. No official enamel colour, size code, chronology, fit, model inference or stock claim. Six groups without sufficiently distinct supported details remain held.
+
+Use the same qualified localized title in metadata, visible H1 and Article; put the existing verified observation in the snippet, keeping the archive/not-for-sale disclosure. A changed pin, title collision, missing peer or lost approval drops the complete affected group and restores the previous display. Three focused tests passed, and the in-memory archive-generator comparison changes exactly ten existing FR/EN pages and zero sitemap entries, URLs, media or catalogue data. Exact CI/Pages/origin follow after higher-priority queued releases.
+
+## December 17 continuation — photographed bottom/interior comparison for listed references 25 and 29
+
+The underlying public oven-dish records had matching listed references but different camera viewpoints. Four exact already-published gallery images were visually reviewed: the two reference-25 examples show the underside (one centre clearly shows 25, the other is less distinct); the reference-29 images show pale interiors and contrasting handle colours, not the bottoms or readable numbers. These views teach buyers what is genuinely documented and when to request an underside photo or handle-inclusive outside dimensions. No statement of a common model, manufacturer, actual measurement or safe fit is inferred. Preserve the existing photographed mark-32 comparison and archive-only status.
+
+Both pairs use a scoped canonical owner, matching reviewed specimen/asset pins and reciprocal links to four exact existing reference records. A missing or changed item invalidates the full comparison. Three focused tests passed against the actual archive generator: only ten existing FR/EN HTML pages change and no sitemap, feed, stock, new URL, new lot or photograph. Browser round-trip fixtures are included; CI and deployed custom-domain evidence remain pending.
+
+### Grouped pending evidence/discovery release
+
+The five preceding preview scopes are combined into one release candidate. Only the German buying guide adds a canonical; existing public archive routes are preserved, including directory aliases. The underlying ten-step archive work retains the distinction between production proof (#221), subsequently validated gallery/stock-display batches (#222–223), and this final combined candidate. No new assets, archive objects, product-state edit, feed change, tracking or Search Console resubmission is in this grouped scope.
+
+
+### Exact public gallery directory and release guard checkpoint
+
+[#222](https://github.com/antibes-apart/vintage/pull/222) exact head `f047bab205eadb98a1c751f65d87a8f5cd136481` passed [CI 50135281157](https://github.com/antibes-apart/vintage/actions/runs/50135281157). Main `c746841814f457f640e0043b8b6399c9538b4b13` passed [Pages 50136894256](https://github.com/antibes-apart/vintage/actions/runs/50136894256). Fourteen direct public HTTPS outputs validated the two directories, all 140 FR/EN photo-only fragment destinations on their canonical owners, sitemap counts 254/392, and exact unchanged France and Europe feed payloads. No gallery-only standalone URL, indexing claim or new commercial record.
+
+The five remaining changes were compared through the complete in-memory build and Pages stage: 2,636 to 2,637 outputs, 387 existing artifacts changed largely because of canonical archive navigation, exactly one new German page, zero removals, main sitemap 254 to 255 and archive unchanged at 392. Manifest, both CSVs and the shipped finder bytes are identical. Exact retargeted checks and origin verification are still required.

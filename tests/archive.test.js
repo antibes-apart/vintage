@@ -125,7 +125,7 @@ test('breadcrumbs lead back to the collection and the archive hub', () => {
   const items = crumbs[1].match(/<li[\s>]/g);
   assert.equal(items.length, 3);
   assert.equal((crumbs[1].match(/aria-current="page"/g) || []).length, 1);
-  assert.deepEqual([...crumbs[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['../index.html', 'index.html']);
+  assert.deepEqual([...crumbs[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['../index.html', './']);
 });
 
 test('structured data is an article with its photos and a breadcrumb, never a product for sale', () => {
