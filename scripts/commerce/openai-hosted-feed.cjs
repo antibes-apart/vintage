@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {SITE,bytesHash,eur,mapDiscovery,serialize}=require('./openai-discovery-feed.cjs');
 const rollout=require('./openai-hosted-rollout.json');
+const {reviewedNewCondition,reviewedMixedUsedSet}=require('./reviewed-product-condition.cjs');
 const approvedFacts=require('./openai-reviewed-product-facts.json');
 const ROUTE='feeds/openai-products.csv';
 const EUROPE_ROUTE='feeds/openai-products-europe.csv';
@@ -58,19 +59,20 @@ function report(source,{preview=false,settings=rollout,facts=approvedFacts,stage
   rawItems.set(x.id,raw);
   const local=raw.openaiDiscovery;
   if(raw.recalled===true||raw.counterfeit===true){reviewFailures.set(x.id,'excluded_by_catalogue_policy');continue;}
-  if(blockedCondition.test([x.title,x.description,lane?.condition,x.fr?.title,lane?.fr?.condition,raw.condition].join('\n'))){reviewFailures.set(x.id,'contradictory_or_explicitly_not_used');continue;}
+  const reviewedUnused=!lane&&reviewedNewCondition(raw);
+  if(!reviewedUnused&&!reviewedMixedUsedSet(raw,lane)&&blockedCondition.test([x.title,x.description,lane?.condition,x.fr?.title,lane?.fr?.condition,raw.condition].join('\n'))){reviewFailures.set(x.id,'contradictory_or_explicitly_not_used');continue;}
   // New items can be reviewed during normal editing of the existing item JSON.
   // An explicit opt-out or incomplete review does not fall back to legacy facts.
   const source=local===undefined?(fact?.basis===factBasis(x,lane)?fact:null):
-    (local?.reviewed===true&&local.condition==='used'?local:null);
+    (local?.reviewed===true&&local.condition===(reviewedUnused?'new':'used')?local:null);
   if(!source)reviewFailures.set(x.id,local!==undefined?'explicit_review_missing_or_disabled':fact?'catalogue_evidence_changed':'unverified_brand_or_condition');
-  if(source)review[x.id]={brand:source.brand,description:source.description,source:'reviewed-public-product-facts',condition:'used',targetCountries:targets};
+  if(source)review[x.id]={brand:source.brand,description:source.description,source:'reviewed-public-product-facts',condition:reviewedUnused?'new':'used',...(reviewedUnused?{conditionBasis:'verified-bilingual-new'}:{}),targetCountries:targets};
  }
  const diagnostics={omissions:Object.create(null)};
  const parityFailures=new Map();
  const deny=(id,reason)=>{parityFailures.set(id,reason);diagnostics.omissions[reason]=(diagnostics.omissions[reason]??0)+1;return false;};
  const publicArtifact=rel=>!staged||staged.get('/'+rel)===rel;
- const admit=(x,lane,{title,price})=>{
+ const admit=(x,lane,{title,price,condition})=>{
   try{
    const raw=rawItems.get(x.id);
    if(!raw)return deny(x.id,'unsafe_or_missing_source_artifact');
@@ -84,12 +86,24 @@ function report(source,{preview=false,settings=rollout,facts=approvedFacts,stage
    const products=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).filter(p=>p['@type']==='Product');
    const p=products[0],o=p?.offers;
    if(products.length!==1||p.sku!==x.id||p.url!==url||p.name!==title||o?.url!==url||
-    o?.availability!=='https://schema.org/InStock'||o?.itemCondition!=='https://schema.org/UsedCondition'||
+    o?.availability!=='https://schema.org/InStock'||o?.itemCondition!==(condition==='new'?'https://schema.org/NewCondition':'https://schema.org/UsedCondition')||
     o?.seller?.name!=='Cook & Collect'||o?.priceCurrency!=='EUR'||!/^\d+(?:\.\d{1,2})?$/.test(o?.price)||
     eur(o.price+'€')!==price||!Array.isArray(p.image)||p.image[0]!==SITE+'/'+x.cover||
     p.image.join('\n')!==x.images.map(s=>SITE+'/'+s).join('\n')||
     !html.includes('id="enquire" data-enquiry="purchase"')||!html.includes('id="offer" data-enquiry="offer"'))
     return deny(x.id,'product_offer_mismatch');
+   if(condition==='new'){
+    const frRel='fr/collection/'+x.id+'.html';
+    const frUrl=SITE+'/'+frRel;
+    if(!publicArtifact(frRel))return deny(x.id,'not_in_deploy_artifact');
+    const frHtml=safeRead(root,frRel).toString('utf8');
+    const frProducts=[...frHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).filter(p=>p['@type']==='Product');
+    if(frProducts.length!==1||frProducts[0].sku!==x.id||frProducts[0].url!==frUrl||
+       frProducts[0].offers?.itemCondition!=='https://schema.org/NewCondition'||
+       frProducts[0].offers?.availability!==o.availability||frProducts[0].offers?.price!==o.price||
+       frProducts[0].offers?.priceCurrency!==o.priceCurrency||frProducts[0].offers?.url!==frUrl)
+      return deny(x.id,'product_offer_mismatch');
+   }
    for(const rel of x.images){const b=safeRead(root,rel);if(!validImage(rel,b))return deny(x.id,'image_format_mismatch');}
    return true;
   }catch{return deny(x.id,'unsafe_or_missing_source_artifact');}

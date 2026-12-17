@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const i18n = require('./i18n.js');
+const {reviewedNewCondition} = require('./scripts/commerce/reviewed-product-condition.cjs');
 const {renderBusinessAgentNavItem} = require('./scripts/commerce/business-agent-nav.cjs');
 const {cardThumbnailAttrs} = require('./scripts/images/card-thumbnails.cjs');
 
@@ -8,6 +9,8 @@ const ITEMS_DIR = path.join(__dirname, 'items');
 const SELECTION_DIR = path.join(__dirname, 'selection');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const OUTPUT = path.join(__dirname, 'manifest.json');
+// Keep editorial condition review out of the public inventory manifest.
+const reviewedNeverUsedIds = new Set();
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.bmp', '.svg']);
 const FEATURED_ITEM_ORDER = [
   'rare-vintage-le-creuset-white-enamel-cast-iron-coc',
@@ -145,6 +148,7 @@ function scanItems() {
 
     // `hidden: true` keeps the folder but unpublishes the item (e.g. moved to the curated selection).
     if (info.hidden === true) return null;
+    if (reviewedNewCondition(info)) reviewedNeverUsedIds.add(folder.name);
 
     const files = fs.readdirSync(folderPath);
     const images = files.filter(f => IMAGE_EXT.has(path.extname(f).toLowerCase()));
@@ -928,8 +932,8 @@ function priceAmount(price) {
 }
 
 // Product + Offer + BreadcrumbList JSON-LD for a permanent item page. Only real
-// data: the published price, real availability (SoldOut once sold), used
-// condition and the seller. No GTIN, brand, reviews, ratings or shipping terms
+// data: the published price, real availability (SoldOut once sold), the
+// reviewed new or default used condition, and the seller. No GTIN, brand, reviews, ratings or shipping terms
 // are added because none of that is recorded. EN and FR pages describe the same
 // offer (same price, availability, sku), only the text language differs.
 // A piece that is not for sale here ("directSale": false, e.g. listed on
@@ -956,7 +960,7 @@ function renderItemStructuredData(item, code, canonicalUrl, breadcrumbs) {
         priceCurrency: 'EUR',
         price: priceValue,
         availability: item.sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/UsedCondition',
+        itemCondition: reviewedNeverUsedIds.has(item.id) ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
         url: canonicalUrl,
         seller: SELLER
       }

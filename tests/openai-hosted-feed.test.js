@@ -179,3 +179,43 @@ test('Europe project disallows overlap, unsupported markets and malformed inputs
  assert.deepEqual(rows.map(row=>row.item_id),[f.two.id]);
  assert.deepEqual(engine.projectEurope([]),[]);
 }));
+
+
+test('reviewed never-used saucepan is new on both public offers and hosted discovery, not all vintage stock',()=>{
+ const id='vintage-le-creuset-cast-iron-saucepan-orange-new-n';
+ const raw=JSON.parse(fs.readFileSync(path.join(root,'items',id,'info.json')));
+ const {reviewedNewCondition}=require('../scripts/commerce/reviewed-product-condition.cjs');
+ assert.equal(reviewedNewCondition(raw),true);
+ assert.equal(reviewedNewCondition({...raw,fr:{description:'État non établi'}}),false);
+ assert.equal(reviewedNewCondition({...raw,description:'Condition not stated'}),false);
+ assert.equal(reviewedNewCondition({...raw,openaiDiscovery:{...raw.openaiDiscovery,reviewed:false}}),false);
+ for(const lang of ['en','fr']){
+  const html=fs.readFileSync(path.join(root,lang,'collection',id+'.html'),'utf8');
+  const p=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1])).find(x=>x['@type']==='Product');
+  assert.equal(p.offers.itemCondition,'https://schema.org/NewCondition');
+ }
+ const inventory=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'))).items.find(p=>p.id===id);
+ assert.equal(inventory.commercialCondition,undefined);
+ assert.equal(inventory.openaiDiscovery,undefined);
+ const {rows}=engine.report(root,{preview:true});
+ const row=rows.find(p=>p.item_id===id);
+ if(raw.sold===true||raw.directSale===false)assert.equal(row,undefined);
+ else {assert.equal(row.condition,'new');assert.equal(row.price,require('../scripts/commerce/openai-discovery-feed.cjs').eur(raw.price));assert.equal(row.availability,'in_stock');}
+ assert.ok(rows.some(p=>p.item_id!==id&&p.condition==='used'));
+});
+
+test('reviewed mixed Cuivralec set is one used bundle, explicitly disclosing which pieces are unused',()=>{
+ const id='l-lecellier-cuivralec-graduated-copper-saucepans';
+ const raw=JSON.parse(fs.readFileSync(path.join(root,'selection',id,'info.json')));
+ const m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
+ const lane=m.selection.find(x=>x.id===id);
+ const {reviewedMixedUsedSet}=require('../scripts/commerce/reviewed-product-condition.cjs');
+ assert.equal(reviewedMixedUsedSet(raw,lane),true);
+ assert.equal(reviewedMixedUsedSet(raw,null),false);
+ assert.equal(reviewedMixedUsedSet(raw,{...lane,condition:'Brand new'}),false);
+ assert.equal(reviewedMixedUsedSet(raw,{...lane,fr:{condition:'État non établi'}}),false);
+ const {rows}=engine.report(root,{preview:true});
+ const row=rows.find(p=>p.item_id===id);
+ if(raw.status!=='Available')assert.equal(row,undefined);
+ else {assert.equal(row.condition,'used');assert.match(row.description,/12 cm and 20 cm saucepans are unused/);assert.match(row.description,/other three show signs of use/);}
+});
