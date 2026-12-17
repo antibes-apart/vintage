@@ -700,6 +700,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 `;
 }
 
+const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
 const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
 const archiveContextual = require('./scripts/pseo/archive-release/specimen-comparison-links.cjs');
@@ -726,6 +727,13 @@ const archiveNavLabels = {
 const archiveNavPriority=['archive-cocottes','archive-baking-serving-dishes','archive-frying-pans','archive-saucepans'];
 const archiveNavRank=g=>archiveNavPriority.includes(g.id)?archiveNavPriority.indexOf(g.id):archiveNavPriority.length;
 const archiveIndexCss = `
+#cc-archive-finder input{max-width:100%;margin-bottom:.55rem}
+#cc-archive-facets{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.5rem;padding:.5rem;border:1px solid #d6c6b7;min-inline-size:0}
+#cc-archive-facets[hidden]{display:none}
+#cc-archive-facets label{display:grid;max-width:100%}
+#cc-archive-facets select{min-width:0;max-width:100%;min-height:44px}
+#cc-archive-finder button{min-height:44px}
+#cc-archive-finder li{margin:.5rem 0;overflow-wrap:anywhere}
 .archive-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem;align-items:start}
 .archive-category-card{min-width:0;padding:1rem 1.15rem;border:1px solid #d6c6b7;border-radius:12px;background:#fcfaf5;scroll-margin-top:6rem}
 .archive-category-card:has(details[open]){grid-column:1/-1}
@@ -793,15 +801,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     ${shapeNavigation(ctx.shapes, lang.code)}
-    <section class="archive-section" id="cc-archive-finder" hidden aria-labelledby="cc-archive-finder-title">
-      <h2 id="cc-archive-finder-title">${lang.code === 'fr' ? 'Rechercher dans les titres d’archive' : 'Search archive titles'}</h2>
-      <p>${lang.code === 'fr' ? 'Recherche dans les titres, sans identification automatique. Les exemples d’archive ne sont pas à vendre.' : 'Search titles, not an identification tool. Archive specimens are not for sale.'}</p>
-      <label for="cc-archive-query">${lang.code === 'fr' ? 'Mot, nom ou numéro dans un titre' : 'Word, name or number in a title'}</label><br>
-      <input id="cc-archive-query" type="search" maxlength="80" autocomplete="off" spellcheck="false" style="max-width:100%">
-      <button type="button">${lang.code === 'fr' ? 'Effacer' : 'Clear'}</button>
-      <p role="status"></p><ul></ul>
-    </section>
-    <script defer src="../../js/archive-title-finder.js"></script>
+    ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
