@@ -73,6 +73,7 @@ function stage(source,destination,settings=policy){
   const block=html.match(/<ul[^>]*id="cc-archive-index"[\s\S]*?<\/ul>/);
   if(block)for(const [,r] of block[0].matchAll(/href="([^"]+)"/g))if(!approved.has(r))throw Error("Unapproved archive discovery link: "+r);
  }
+ require("./archive-anchor-policy.cjs").validateArchiveAnchors(root,p);
  fs.mkdirSync(out,{recursive:true});
  for(const rel of p.values()){
   const dest=path.join(out,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);

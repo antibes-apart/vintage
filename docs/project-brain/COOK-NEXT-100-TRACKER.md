@@ -214,3 +214,22 @@ Four focused tests passed on generated output. The corresponding 14 existing ref
 On the existing FR/EN cocotte-reference owner, a separate comparison uses six exact public records to distinguish reported diameter (three records), two horizontal axes (two), and a single horizontal axis (one). Preserve cm values, locale precision and “about”; a measurement may not specify the point of reference, handles or fitted lid. No inferred missing axis, diameter for an oval, sizing conversion, capacity or lid compatibility. Storage and fitted replacement require different measurements. All references remain archive-only, and the original photo guide and shop pathways are unchanged. No new links to stock, pages, lots or photos.
 
 Four generated-page checks passed; this advances CC-N100-064 without claiming that all dimensions or any current stock are verified. No copied query data, externally supplied personal information, trade claims or search-demand estimate. Exact independent CI and origin proof remain pending before publication.
+
+## December 17 continuation — exact archive-fragment release gate
+
+The actual Pages stage refuses a same-site FR/EN archive fragment when its target canonical file is not staged, or its named ID is absent or ambiguous. It resolves relative and HTTPS archive links and does not treat scripts, comments or data attributes as targets. The guard does not insert a public page, crawl external URLs, inspect visitors, or alter either sitemap or catalogue feed. This is a technical CC-N100-009/098 advance, not a second release or an indexing report.
+
+The in-memory exact build/stage passed 218 existing archive-fragment checks and 286 checks with the queued marked and measured references, with two fixture tests proving negative cases. Full GitHub CI and release remain pending. Only deliver this additional stage safeguard after the stacked finder and facts candidates are reconciled with production.
+
+## December 17 continuation — discover exact gallery-only evidence without new pages
+
+The two archive directories offer one native, no-JavaScript index for all 70 already-published photo-only views across seven canonical gallery owners. Exact descriptive captions link to the corresponding existing gallery captions via an in-page fragment. These are photo evidence, not 70 new specimen pages or items for sale. Existing structured-data title finder, sitemap page locations, photo bytes, public stock and payment paths are unchanged. No unlocked private gallery records, new asset transfer or external requests.
+
+Three tests on exact archive output cover assigned groups and single existing destinations per photo. The full in-memory stage retained 2,636 files and both feed hashes; the exact anchor gate checked 426 staged archive fragments with all queued evidence work. Browser fixtures follow both inline closed and standalone public galleries with JavaScript disabled. Run exact GitHub checks and deploy independently when predecessors are live. This is a new bounded advance of CC-N100-009/050, not a second completion of old gallery releases.
+
+
+### First release checkpoint and isolated next change scope
+
+[#220](https://github.com/antibes-apart/vintage/pull/220) exact head `9c3841ab30e9a470037700a426640b7f7551458a` passed [CI 50129147464](https://github.com/antibes-apart/vintage/actions/runs/50129147464) and merged as `bd4e920f0aac8b4444bc6a146183fe3279a1c3ae`. [Pages 50131269158](https://github.com/antibes-apart/vintage/actions/runs/50131269158) passed tests, build and deploy. Nine origin checks confirmed the two archive hubs, same-language canonical reference paths, exact finder bytes, sitemaps at 254/392 URLs and both exact hosted CSV hashes. No claims of newly indexed URLs, visits, enquiries or sales.
+
+On the exact #221 source, gallery directory + anchor gate changes only ten existing FR/EN HTML artifacts: the two hubs and four existing category pairs (baking/serving, cocottes, frying pans, grills). The complete stage has 2,636 files and both CSV and sitemap payloads match byte for byte. The gate checks 286 existing targets immediately before this batch and 426 afterwards. No new gallery record, asset, canonical page or sales state. #221 deployment verification and the new batch’s own exact GitHub checks remain release gates.
