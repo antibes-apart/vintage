@@ -525,7 +525,7 @@ function supportingGallery(theme, lang, imageBase, records = theme.galleryOnly, 
           <div class="image-wrapper">
             <img src="${esc(photoUrl(imageBase,small.key))}" srcset="${esc(photoUrl(imageBase,small.key))} ${small.width}w, ${esc(photoUrl(imageBase,photo.key))} ${photo.width}w" sizes="(max-width: 600px) 50vw, 260px" alt="${esc(photo.alt[lang])}" width="${small.width}" height="${small.height}" loading="lazy">
           </div>
-          <figcaption class="card-body">
+          <figcaption class="card-body" id="${galleryDirectory.prefix+esc(o.slug)}" style="scroll-margin-top:6rem">
             <strong>${esc(o[lang].title)}</strong>
             <p>${esc(o.archive_findings[0][lang])}</p>
             <small class="archive-gallery-status">${i18n[lang].archiveNotForSale}</small>
@@ -702,6 +702,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
+const galleryDirectory = require('./scripts/pseo/archive-release/archive-gallery-directory.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
 const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
 const archiveComparison = require('./scripts/pseo/archive-release/comparison-blocks.cjs');
@@ -805,6 +806,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     ${shapeNavigation(ctx.shapes, lang.code)}
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc)}
     ${markRegister.render(ctx.markRegister,lang.code,esc)}
+    ${galleryDirectory.render(ctx.themes,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
     <div class="archive-category-grid" aria-labelledby="archive-categories-title">
