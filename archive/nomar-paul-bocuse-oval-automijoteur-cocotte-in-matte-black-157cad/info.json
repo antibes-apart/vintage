@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "brand": "staub",
+  "brand": "other",
   "category": "Cocottes",
   "markings": [
     {
@@ -33,10 +33,15 @@
       }
     }
   ],
-  "archive_findings": [],
+  "archive_findings": [
+    {
+      "en": "The former archive title used “Nomar Paul Bocuse”. On the photographed piece, only the number 31 under the lid is verified; the name is not a verified inscription. The maker and any association with Paul Bocuse are unconfirmed.",
+      "fr": "L’ancien titre de la fiche employait « Nomar Paul Bocuse ». Sur l’exemplaire photographié, seul le numéro 31 sous le couvercle est vérifié ; le nom n’est pas une inscription vérifiée. Le fabricant et tout lien avec Paul Bocuse restent non confirmés."
+    }
+  ],
   "en": {
-    "title": "Nomar Paul Bocuse Oval Automijoteur Cocotte in Matte Black, 31 cm",
-    "meta_description": "Nomar Paul Bocuse automijoteur oval cocotte in matte black with blue underside base. Measures 31 cm long and 13 cm high, marked 31 under the lid.",
+    "title": "Oval automijoteur marked 31, formerly listed as Nomar",
+    "meta_description": "An oval automijoteur with 31 under the lid. Nomar was the former archive label; the maker is unconfirmed. This photographed archive piece is not for sale.",
     "intro": [
       "Distinguished by its sculpted lid handle with an open circular cutout and stepped oval tiers, this cast iron automijoteur combines a matte black exterior with a glossy dark blue or teal underside.",
       "The underside of the fitted oval lid displays radiating wavy condensation spikes alongside an embossed 31. Excluding handles, the body measures approximately 31 cm in length and 13 cm in height."
@@ -44,8 +49,8 @@
     "condition": "A vertical crack extends downwards from the upper rim of the body. Surface wear and light marks appear along the rim and base."
   },
   "fr": {
-    "title": "Cocotte automijoteur ovale Nomar Paul Bocuse en noir mat, 31 cm",
-    "meta_description": "Cocotte automijoteur ovale Nomar Paul Bocuse noir mat à fond bleu. Longueur de 31 cm, hauteur de 13 cm, numéro 31 embossé sous le couvercle.",
+    "title": "Automijoteur ovale marqué 31, anciennement référencé comme Nomar",
+    "meta_description": "Automijoteur ovale marqué 31 sous le couvercle. Anciennement référencé comme Nomar, fabricant non confirmé. Fiche d’archive, pièce non disponible à la vente.",
     "intro": [
       "Remarquable par sa poignée de couvercle ajourée d'un anneau central et ses gradins ovales, cet automijoteur associe une finition extérieure noir mat à une base émaillée bleu foncé ou sarcelle.",
       "Le revers du couvercle présente des nervures ondulées rayonnantes ainsi que le numéro 31 en relief. Hors poignées, la cuve mesure environ 31 cm de long pour 13 cm de hauteur."
@@ -54,7 +59,7 @@
   },
   "slug": "nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad",
   "date_published": "2026-10-30",
-  "date_modified": "2026-10-30",
+  "date_modified": "2026-12-17",
   "photos": [
     {
       "key": "archive/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad/1-259157c9-1600.jpg",

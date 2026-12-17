@@ -14,7 +14,10 @@ test('the source ledger distinguishes the body inscription from the number on a 
   assert.ok(c.markings.some(m=>m.text==='COUSANCES FRANCE'&&m.where.en==='Body'));
   assert.ok(c.photos.some(p=>/base exterior embossed with COUSANCES FRANCE/.test(p.alt.en)));
   assert.deepEqual(n.markings.map(m=>[m.text,m.where.en]),[['31','Lid']]);
-  assert.match(n.en.title,/Nomar Paul Bocuse/);
+  assert.equal(n.brand,'other');
+  assert.match(n.en.title,/formerly listed as Nomar/);
+  assert.doesNotMatch(n.en.title,/Paul Bocuse|Staub/);
+  assert.match(n.archive_findings[0].en,/former archive title/);
   assert.ok(n.photos.some(p=>/31/.test(p.alt.en)));
 });
 for(const locale of ['en','fr']) {
@@ -38,6 +41,16 @@ for(const locale of ['en','fr']) {
       assert.ok(section.includes(`href="../archive/${id}.html"`));
       assert.ok(read(`${locale}/archive/${id}.html`).includes(`rel="canonical" href="https://cookandcollect.eu/${locale}/archive/${id}.html"`));
     }
+    const archive=read(`${locale}/archive/${nomar}.html`);
+    const hub=read(`${locale}/archive/index.html`);
+    assert.match(archive,locale==='en'?/maker and any association with Paul Bocuse are unconfirmed/:/fabricant et tout lien avec Paul Bocuse restent non confirmés/);
+    assert.doesNotMatch(archive,/class="archive-available"|"@type":"Offer"|<h1[^>]*>[^<]*(?:Paul Bocuse|Staub)/);
+    assert.match(archive,/class="archive-guide-link"><a href="\.\.\/index\.html"/);
+    const directory=hub.match(/<section class="archive-brand-directory"[\s\S]+?<\/section>/)[0];
+    const group=directory.split('<details id="other">')[1];
+    assert.ok(group.includes('href="'+nomar+'.html"'));
+    assert.ok(!directory.split('<details id="other">')[0].includes(nomar));
+    assert.match(group,locale==='en'?/Other makers/:/Autres fabricants/);
     assert.equal(read('sitemap.xml').split(`<loc>https://cookandcollect.eu/${route}</loc>`).length,2);
   });
 }
