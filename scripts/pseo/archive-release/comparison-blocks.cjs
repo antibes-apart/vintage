@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const locales=['en','fr'];
+const warmerFit=require('./warmer-supported-area.cjs');
 const key=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)&&s.length<=80;
 const plain=(s,max)=>typeof s==='string'&&s.trim()===s&&s.length>0&&s.length<=max&&!/[<>\x00-\x1f]/.test(s);
 const assert=(flag,msg)=>{if(!flag)throw Error('Archive comparison: '+msg);};
@@ -43,7 +44,7 @@ function loadComparisons(sourceDir,root,themes){
       array(card.captions,c.views.length,c.views.length)&&card.captions.every(p=>plain(p,130)),'invalid translated card');
    }
   }
-  out.set(b.owner,b);
+  out.set(b.owner,b.id==='cc-warmer-base-compare'?{...b,warmerFit:warmerFit.select(sourceDir,root)}:b);
  }
  return out;
 }
@@ -56,7 +57,7 @@ function renderComparison(b,l,escape,level=3){
  <div class="cc-cards">${b.cards.map((row,i)=>{
   const c=t.cards[i];
   return `<article><h${level+1}>${escape(c.title)}</h${level+1}><p>${escape(c.body)}</p>${row.specimen?`<p><a href="${escape(row.specimen)}.html">${l==='fr'?'Voir la fiche d’archive':'View the archive specimen'}</a></p>`:''}<div class="cc-views">${row.views.map((a,j)=>`<figure><img src="${escape(a.path)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${escape(c.title+' · '+c.captions[j])}"><figcaption>${escape(c.captions[j])}</figcaption></figure>`).join('')}</div></article>`;
- }).join('')}</div><p class="cc-note">${escape(t.note)}</p>
+ }).join('')}</div><p class="cc-note">${escape(t.note)}</p>${warmerFit.render(b.warmerFit||[],l,escape)}
  </div><!--/cc-archive-comparison-->`;
 }
 function stageComparisons(root, files){
@@ -80,6 +81,12 @@ function stageComparisons(root, files){
    assert(body.length===2,'comparison is absent or repeated in Pages');
    const fragment=body[1].split('<!--/cc-archive-comparison-->')[0];
    assert(b.cards.every(c=>c.views.every(a=>fragment.includes('src="'+a.path+'"'))),'comparison view absent in Pages');
+   for(const row of b.warmerFit||[]){
+    assert(fragment.includes('id="cc-warmer-supported-area"')&&fragment.includes('href="'+row.slug+'.html"'),
+      'supported area case absent in Pages');
+    assert(files.has('/'+l+'/archive/'+row.slug+'.html'),'supported area record absent in Pages');
+   }
+
   }
   for(const c of b.cards)for(const a of c.views){
    if(c.specimen){
