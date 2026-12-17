@@ -178,3 +178,7 @@ One distinct NL canonical, using the existing evidence renderer and four exact l
 ## CC-N100-068 — asking-price comparison without invented values
 
 The existing bilingual [cocotte buying photo checklist](https://cookandcollect.eu/en/guides/vintage-cocotte-photo-checklist.html) also owns the pre-purchase question of whether an asking price is comparable. The [December 17 execution log](execution-logs/2026-12-17-cocotte-asking-price.md) records the release gate and exact verified ground for the reuse. No standalone valuation page without independent demand and documented price evidence.
+
+## CC-N100-041/042 — photographed baking dish marks
+
+The existing bilingual baking and serving archive compares three released oval dishes marked 32 without interpreting that number as a dimension or manufacturer. See the [archival evidence and release gates](execution-logs/2026-12-17-baking-mark-32.md). All three evidence records already had canonicals; no new archive pages are created.

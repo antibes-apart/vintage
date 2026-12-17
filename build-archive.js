@@ -493,7 +493,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-eyebrow">${s.archiveEyebrow}</p>
         <h1 class="item-title">${esc(t.title)}</h1>
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
-        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}
+        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     <section class="archive-section">
@@ -677,7 +677,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
     ${profileGalleries(theme, code, ctx.imageBase, profiles)}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
-    ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}${terrineNavigation.render(theme.id, ctx.terrineNavigation, code, esc)}${grillViewEvidence.render(theme.id, ctx.grillViewEvidence, code, esc)}
+    ${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}${terrineNavigation.render(theme.id, ctx.terrineNavigation, code, esc)}${bakingMarks.render(theme.id, ctx.bakingMarks, code, esc)}${grillViewEvidence.render(theme.id, ctx.grillViewEvidence, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
       ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), code, esc)}
@@ -707,6 +707,7 @@ const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footp
 const decoratedWare = require('./scripts/pseo/archive-release/decorated-ware-evidence.cjs');
 const assembledSets = require('./scripts/pseo/archive-release/assembled-set-evidence.cjs');
 const terrineNavigation = require('./scripts/pseo/archive-release/terrine-navigation.cjs');
+const bakingMarks = require('./scripts/pseo/archive-release/baking-mark-cohorts.cjs');
 const grillViewEvidence = require('./scripts/pseo/archive-release/grill-view-evidence.cjs');
 
 const archiveNavLabels = {
@@ -989,6 +990,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     assembledSets: assembledSets.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     grillViewEvidence: grillViewEvidence.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     terrineNavigation: terrineNavigation.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, comparisons}),
+    bakingMarks: bakingMarks.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     photoLookup: photoEvidence.selectPhotoEvidence({
       specs: photoEvidence.rows, records: withPage, owners: themes.filter(t => t.id === photoEvidence.owner && t.landing),
