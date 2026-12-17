@@ -38,3 +38,15 @@ for(const lang of ['en','fr']){
   await expect(page.locator('.archive-not-for-sale')).toBeVisible();
  });
 }
+
+test('Dutch buyer navigates from the existing mark guide to pinned pan handle evidence',async({page})=>{
+ await page.goto('/nl/guides/vintage-le-creuset-braadpan-markeringen.html');
+ await page.locator('a[href="/nl/guides/vintage-koekenpan-handvat-controleren.html"]').click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('handvat');
+ const images=page.locator('main img');
+ await expect(images).toHaveCount(4);
+ const joint=images.nth(1);
+ await joint.scrollIntoViewIfNeeded();
+ await expect.poll(()=>joint.evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});

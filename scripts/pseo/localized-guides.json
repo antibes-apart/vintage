@@ -48,7 +48,11 @@
       {"href":"/en/guides/le-creuset-dating-guide.html","label":"Uitgebreide Le Creuset-dateringsgids (Engels)"},
       {"href":"/fr/guides/vintage-cocotte-photo-checklist.html","label":"Vier foto’s om vóór aankoop te vragen (Frans)"},
       {"href":"/en/shop/vintage-le-creuset.html","label":"De huidige Le Creuset-collectie bekijken (Engels)"},
-      {"href":"/en/shipping.html","label":"Verzendinformatie bekijken (Engels)"}
+      {"href":"/en/shipping.html","label":"Verzendinformatie bekijken (Engels)"},
+      {
+        "href": "/nl/guides/vintage-koekenpan-handvat-controleren.html",
+        "label": "Hoe controleer ik het handvat op foto’s vóór aankoop?"
+      }
     ],
     "last": "Wil je naar Nederland of België laten leveren? Vraag de verzendkosten voor de specifieke pan en bestemming op de productpagina."
   },
@@ -355,5 +359,76 @@
       }
     ],
     "last": "Per confrontare un’iscrizione, annota il testo esatto, la sua posizione e ciò che la foto non permette di leggere."
+  },
+  {
+    "locale": "nl",
+    "archiveCategory": "Skillets & Pans",
+    "workflow": "pan-handle-inspection",
+    "slug": "vintage-koekenpan-handvat-controleren",
+    "title": "Vintage koekenpan kopen: het handvat controleren op foto’s",
+    "description": "Bekijk drie voorbeelden uit het archief en ontdek welke foto’s u vóór aankoop kunt vragen van de steel en de bevestiging.",
+    "intro": "Op een advertentiefoto zie je misschien het uiteinde van de steel, maar niet waar het handvat vastzit. Wilt u een vintage koekenpan kopen, vraag dan naar twee verschillende overgangen: die van de pan naar de steel en die van de steel naar de greep.",
+    "caseHeading": "Wat drie voorbeelden wel en niet laten zien",
+    "caseDisclaimer": "Dit zijn voorbeelden uit het archief, geen aanbiedingen.",
+    "readCase": "Bekijk de archieffiche (Engels)",
+    "roleLabels": {
+      "side-overview": "De hele pan en steel",
+      "joint-detail": "De overgang tussen steel en greep",
+      "contrasting-grip": "Een contrasterende greep",
+      "two-pans": "Twee pannen in één foto"
+    },
+    "cases": [
+      {
+        "id": "rode-pan",
+        "kind": "connection",
+        "title": "Een overzicht én een detail: twee verschillende vragen",
+        "text": "Op de overzichtsfoto staat de hele rode pan. Het detail laat zien waar de rode steel overgaat in de houten greep. Die overgang is niet hetzelfde als de verbinding tussen de steel en de panwand; vraag van beide een scherpe foto.",
+        "views": [
+          "NLHG1",
+          "NLHG2"
+        ]
+      },
+      {
+        "id": "donkere-pan",
+        "kind": "grip",
+        "title": "Een houtkleur zegt niets over de bevestiging",
+        "text": "De donkere pan heeft een contrasterend deel aan de steel. Op deze foto is niet vast te stellen van welk materiaal dat deel is of hoe het vastzit. Vraag een zijaanzicht en een foto van de onderkant van de aansluiting.",
+        "views": [
+          "NLHG3"
+        ]
+      },
+      {
+        "id": "twee-pannen",
+        "kind": "set",
+        "title": "Twee pannen in de advertentie? Vraag per stuk een foto",
+        "text": "De pannen op deze foto verschillen zichtbaar in formaat. Laat de verkoper de handvatten afzonderlijk fotograferen; een detail van de grote pan zegt niets over de kleine.",
+        "views": [
+          "NLHG4"
+        ]
+      }
+    ],
+    "methodHeading": "Drie vragen voor de verkoper",
+    "steps": [
+      "Kunt u de hele pan met steel van opzij fotograferen?",
+      "Kunt u apart tonen waar de steel aan de pan vastzit en waar de greep op de steel aansluit, ook van onderaf?",
+      "Als er speling, een reparatie of een vervangen greep is, kunt u die dan beschrijven en aanwijzen op een foto?"
+    ],
+    "methodNote": "Een foto kan een zichtbaar detail tonen, maar bewijst niet dat het handvat stevig of origineel is. Baseer uw aankoop niet op een bevestiging die buiten beeld valt.",
+    "moreHeading": "Vergelijken en verder zoeken",
+    "links": [
+      {
+        "href": "/en/archive/reference-archive-frying-pans.html",
+        "label": "Bekijk meer gedocumenteerde koekenpannen (Engels)"
+      },
+      {
+        "href": "/fr/archive/grey-lidded-saucepan-with-a-straight-handle-baf6c0564b.html",
+        "label": "Vergelijk de rechte steel van een steelpan (Frans)"
+      },
+      {
+        "href": "/en/shop/vintage-le-creuset.html",
+        "label": "Bekijk het actuele aanbod Le Creuset (Engels)"
+      }
+    ],
+    "last": "Controleer op de afzonderlijke productpagina of de aangeboden pan beschikbaar is. De voorbeelden hierboven blijven archiefstukken."
   }
 ]

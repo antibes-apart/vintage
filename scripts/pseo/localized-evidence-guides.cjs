@@ -43,6 +43,7 @@ const editorialGuide = /^\/en\/guides\/[a-z0-9-]+\.html$/;
 const workflows = {
  'copper-mark-reading':{},
  'lid-fit':fitRoles,
+ 'pan-handle-inspection':{connection:['side-overview','joint-detail'], grip:['contrasting-grip'], set:['two-pans']},
  'enamel-photo-inspection':{interior:['inside-floor'], distinction:['inside-with-lid','outside-base'], rim:['rim-overhead','rim-close-up']},
  'fondue-parts':{
   separated:['assembled','pot-underside','empty-support'],
@@ -139,7 +140,8 @@ function guideLinks(links) {
 function render(root, guide, template, pins=sourcePins) {
  const canonical=domain+guide.route, locale=guide.locale, view=evidence(root,guide,pins);
  const copper=guide.workflow==='copper-mark-reading';
- if(copper ? typeof guide.methodNote!=='string'||!guide.methodNote.trim() : !references[locale]?.test(guide.modern.url))
+ const noteOnly=copper||guide.workflow==='pan-handle-inspection';
+ if(noteOnly ? typeof guide.methodNote!=='string'||!guide.methodNote.trim() : !references[locale]?.test(guide.modern.url))
   throw Error('Invalid maker reference or observation note');
  const captions=guide.workflow?guide.roleLabels:guide.sideLabels;
  const cards=view.map(c=>`<section class="guide-subsection" aria-labelledby="${esc(c.id)}-title">
@@ -150,7 +152,7 @@ function render(root, guide, template, pins=sourcePins) {
  <figcaption>${esc(captions[v.side])}</figcaption></figure>`).join('')}</div>
  <p>${copper?`<a href="${esc(c.related)}">${esc(guide.readCase)}</a>`:`<a href="/en/archive/${esc(c.specimen)}.html">${esc(guide.readCase)}</a>`}</p>
  </section>`).join('\n');
- const modern=copper?esc(guide.methodNote):`${esc(guide.modern.before)} <a href="${esc(guide.modern.url)}">${esc(guide.modern.label)}</a> ${esc(guide.modern.after)}`;
+ const modern=noteOnly?esc(guide.methodNote):`${esc(guide.modern.before)} <a href="${esc(guide.modern.url)}">${esc(guide.modern.label)}</a> ${esc(guide.modern.after)}`;
  const fields={
   locale,route:esc(guide.route),title:esc(guide.title),description:esc(guide.description),canonical:esc(canonical),
   navLabel:esc(localeMeta[locale].navigation),intro:esc(guide.intro),caseHeading:esc(guide.caseHeading),

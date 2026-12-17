@@ -192,5 +192,41 @@
     "width": 981,
     "height": 448,
     "alt": "Scritta Mauviel Made in France a sinistra dell’attacco e traccia poco leggibile a destra"
+  },
+  "NLHG1": {
+    "specimen": "red-round-frying-pan-wooden-handle",
+    "recordSha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72",
+    "index": 1,
+    "photoSha256": "2129a099b2c91180bd0d8a57c9ea549dad471391be4a393be24c809c88da442a",
+    "role": "side-overview",
+    "assetPath": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-1.webp",
+    "alt": "Rode ronde koekenpan met houten handvat"
+  },
+  "NLHG2": {
+    "specimen": "red-round-frying-pan-wooden-handle",
+    "recordSha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72",
+    "index": 4,
+    "photoSha256": "13c6763d6ab74bb924a9daed5e868c2e9a892d96f11f0430812f31f693e78a00",
+    "role": "joint-detail",
+    "assetPath": "img/archive-specimens/red-round-frying-pan-wooden-handle/view-4.webp",
+    "alt": "Overgang van het rode metalen deel naar het houten handvat"
+  },
+  "NLHG3": {
+    "specimen": "dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec",
+    "recordSha256": "4f73bff200e1de88532df3b6beb1f09085b08ca8e4b1144ffccdc8466694236e",
+    "index": 1,
+    "photoSha256": "f2a9b2584e7c7d72083297461abcc153db5383ec5cdb5d631f4b35e3b1f7e233",
+    "role": "contrasting-grip",
+    "assetPath": "img/archive-specimens/dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec/view-1.webp",
+    "alt": "Donkere koekenpan met contrasterend deel van de steel"
+  },
+  "NLHG4": {
+    "specimen": "pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b",
+    "recordSha256": "0e01490445c044c743d77ae219e37f0ce33bdaf0b1f335d9aeb947a6cd2d5cac",
+    "index": 1,
+    "photoSha256": "0c8ba13d9cfd108578c6b529460db6638ea721a7bd44da7d532bbc9d80e9fe41",
+    "role": "two-pans",
+    "assetPath": "img/archive-specimens/pair-of-black-frying-pans-with-long-wood-toned-grips-d35407a19b/view-1.webp",
+    "alt": "Twee donkere koekenpannen met lange stelen"
   }
 }
