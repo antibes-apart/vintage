@@ -186,3 +186,7 @@ The existing bilingual baking and serving archive compares three released oval d
 ## CC-N100-049/059 — tell a serving tray from a separate tabletop support
 
 The existing bilingual archive hubs compare three exact photographed examples: a lidded vessel on a matching platter, a tray with a recessed centre inside a wide rim, and an oval object catalogued as a warmer. This helps the reader distinguish photographed parts from the seller’s offer; it does not infer a material, original pairing, fit or safe heating. The [December 17 execution log](execution-logs/2026-12-17-serving-tray-or-warmer.md) records the source evidence, expected production scope and release gates.
+
+## CC-N100-086 — distinguish a reference enquiry from purchase
+
+The first four reviewed Le Creuset cocottes in this experiment remain archive-only while an optional localized WhatsApp draft carries the exact public reference for a comparable-piece enquiry. See the [execution log and acceptance tests](execution-logs/2026-12-17-archive-alternative-enquiries.md). Keep a narrow rollout until commercial usefulness can be measured; no wishlist, stock inference or new URLs.

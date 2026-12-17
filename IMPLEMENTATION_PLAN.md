@@ -157,3 +157,5 @@ CC-N100-048/050 groups six released fondue support photos within the existing ar
 CC-N100-055–057 adds a documented outside-and-inside handle comparison within the existing FR and EN copper guides. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 CC-N100-041/042 adds two groups for recess and basin photographs within the existing bilingual baking and serving archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
+
+- **2026-12-17, CC-N100-086:** [Archive alternative-enquiry pilot](docs/project-brain/execution-logs/2026-12-17-archive-alternative-enquiries.md): four strictly pinned references in FR and EN, no purchase or stock claims. Exact CI and post-deploy verification required; no account, stock, archive assets or feed changes.

@@ -18,17 +18,21 @@ const escape = s => s.replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[c]);
 
-// An archive reference is not a purchase request or a subscription.
+function similarPieceDraftUrl(request, title, canonical) {
+  return CONTACT + '?text=' + encodeURIComponent(`${request} ${title}\n${canonical}`);
+}
+
+// A request for an alternative is not a purchase or a subscription.
 // Only actual sold regular catalogue items can enter this branch.
 function renderSimilarPiece(item, locale, title, canonical) {
   if (item?.sold !== true || item.curated || !/^[a-z0-9][a-z0-9-]*$/.test(item.id || '')) return '';
   const c = Object.hasOwn(COPY, locale) ? COPY[locale] : null;
   if (!c || canonical !== `https://cookandcollect.eu/${locale}/collection/${item.id}.html` ||
       typeof title !== 'string' || !title.trim()) return '';
-  const href = CONTACT + '?text=' + encodeURIComponent(`${c.request} ${title}\n${canonical}`);
+  const href = similarPieceDraftUrl(c.request, title, canonical);
   return `<div class="similar-piece-enquiry" data-similar-piece-enquiry>
           <a class="purchase-btn purchase-btn-secondary" href="${escape(href)}" aria-describedby="similar-piece-note" target="_blank" rel="noopener noreferrer">${escape(c.label)}</a>
           <p id="similar-piece-note" class="purchase-note">${escape(c.description)}</p>
         </div>`;
 }
-module.exports = {renderSimilarPiece};
+module.exports = {renderSimilarPiece, similarPieceDraftUrl};
