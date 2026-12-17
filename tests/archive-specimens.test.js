@@ -104,7 +104,11 @@ test("gallery-only use is bilingual, pinned, owner-scoped and does not create an
   assert.ok(html.includes(record.archive_findings[0][locale]));
   assert.doesNotMatch(html,new RegExp('href="'+slug+'\\.html"'));
   assert.equal(fs.existsSync(path.join(tmp,locale,"archive",slug+".html")),false);
-  assert.ok(!fs.readFileSync(path.join(tmp,locale,"archive/index.html"),"utf8").includes(slug));
+  const hub=fs.readFileSync(path.join(tmp,locale,"archive/index.html"),"utf8");
+  const directoryLink='href="reference-'+owner+'.html#cc-archive-gallery-'+slug+'"';
+  assert.equal(hub.split(directoryLink).length,2,'one exact photo-owner pointer in the directory');
+  assert.doesNotMatch(hub,new RegExp('href="'+slug+'\\.html"'));
+  assert.ok(!hub.includes('data-archive-gallery-only="'+slug+'"'),'the photo remains on its assigned owner');
  }
  assert.ok(!fs.readFileSync(path.join(tmp,"sitemap-archive.xml"),"utf8").includes(slug));
  const fr=fs.readFileSync(htmlFile("fr"),"utf8");
