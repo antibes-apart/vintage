@@ -15,14 +15,22 @@ for (const route of routes) {
     const link=nav.getByRole('link',{name:'ChatGPT',exact:true});
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href',publicUrl);
+    const guides=nav.locator('li:has(+ li[data-cc-business-agent]) > a');
+    await expect(guides).toHaveText('Guides');
+    await expect(guides).toHaveAttribute('href',/(?:^|\/)index\.html$/);
     const navFits=await nav.evaluate(el=>[...el.querySelectorAll('li')].every(item=>{
       const r=item.getBoundingClientRect();
       return r.left>=0 && r.right<=document.documentElement.clientWidth;
     }));
     expect(navFits).toBe(true);
-    await link.focus();
-    await expect(link).toBeFocused();
-    await link.press('Enter');
+    if (testInfo.project.name==='mobile-chromium') {
+      await link.tap();
+    } else {
+      await guides.focus();
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await page.keyboard.press('Enter');
+    }
     await expect(page).toHaveURL(publicUrl);
   });
 }
