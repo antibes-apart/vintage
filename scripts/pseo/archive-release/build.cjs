@@ -163,6 +163,12 @@ function build(root,opts={}){
    esc
   });
   for(const [route,html] of links)artifacts.set(route,html);
+  const journeys=require("./archive-buying-journeys.cjs").connect({
+   read:q=>artifacts.get(q)??readLocal(root,q),
+   isOwner:(html,route)=>{const u=knownCanon(html);return u.length===1&&u[0]===BASE+route&&!robots(html);},
+   esc
+  });
+  for(const [route,html] of journeys)artifacts.set(route,html);
   const paired=require("./localized-paired-photo-panels.cjs").apply(root,{
    active:newRows,read:q=>artifacts.get(q)??readLocal(root,q),verified:x.registry.verified
   });
