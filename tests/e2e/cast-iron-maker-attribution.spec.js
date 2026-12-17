@@ -14,5 +14,9 @@ for (const locale of ['en','fr']) {
     await number.getByRole('link').click();
     await expect(page).toHaveURL(/\/archive\/nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad\.html$/);
     await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+    await expect(page.locator('h1')).toContainText('31');
+    await expect(page.locator('h1')).not.toContainText('Paul Bocuse');
+    await expect(page.locator('.archive-findings')).toContainText(locale==='en'?'unconfirmed':'non confirmés');
+    await expect(page.locator('.archive-available')).toHaveCount(0);
   });
 }

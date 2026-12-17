@@ -190,3 +190,7 @@ The existing bilingual archive hubs compare three exact photographed examples: a
 ## CC-N100-086 — distinguish a reference enquiry from purchase
 
 The first four reviewed Le Creuset cocottes in this experiment remain archive-only while an optional localized WhatsApp draft carries the exact public reference for a comparable-piece enquiry. See the [execution log and acceptance tests](execution-logs/2026-12-17-archive-alternative-enquiries.md). Keep a narrow rollout until commercial usefulness can be measured; no wishlist, stock inference or new URLs.
+
+## CC-N100-033/034 — maker attribution on the oval Automijoteur marked 31
+
+The existing archive fact and navigation now distinguish the photographed lid marking from a former archive label. Both legacy canonical URLs and all original photographs remain. See the [attribution correction and release gates](execution-logs/2026-12-17-automijoteur-attribution.md). A separate collection of newly reviewed photos is not part of this release.

@@ -12,6 +12,8 @@
 
 ## Archive reference profiles
 
+- Automijoteur marked 31: separate the former Nomar/Paul Bocuse label from maker attribution, retain both canonical references, and avoid implied stock matches; see the [release log](docs/project-brain/execution-logs/2026-12-17-automijoteur-attribution.md).
+
 - ✅ Serving tray vs table support: three photographed archive-only examples on both existing language hubs; see the [December 17 release log](docs/project-brain/execution-logs/2026-12-17-serving-tray-or-warmer.md) for gates.
 
 ## Archive next release: specimen-to-comparison links

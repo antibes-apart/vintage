@@ -60,10 +60,11 @@ const BRAND_GUIDE = {
   copper: {file: 'vintage-french-copper-cookware.html', label: 'guideLinkCopper'}
 };
 const MAX_RELATED = 4;
-// Reviewed specimens where the documented copper tone is a visual observation.
+// Reviewed archive specimens without enough evidence for matching stock by maker or material.
 const CATALOGUE_LINK_ONLY_SPECIMENS = new Set([
   'nesting-group-of-copper-coloured-saucepans-09f6fad57f',
-  'pair-of-copper-toned-round-pots-with-lids-a10839223d'
+  'pair-of-copper-toned-round-pots-with-lids-a10839223d',
+  'nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad'
 ]);
 
 /* ─── Validation ─── */
@@ -439,8 +440,9 @@ function objectPage(object, lang, ctx) {
         </table>
       </section>` : '';
   const guide = BRAND_GUIDE[object.brand];
+  const catalogueLinkOnly = CATALOGUE_LINK_ONLY_SPECIMENS.has(object.slug);
   const champagne = isPromoted(object) && object.category === 'Ice Buckets';
-  const fallback = isPromoted(object) ? `
+  const fallback = (isPromoted(object) || catalogueLinkOnly) ? `
         <p class="archive-guide-link"><a href="../index.html">${s.archiveAvailableAll}</a></p>` : '';
   const themeLinks = (ctx.themes || []).filter(g => g.memberSlugs.includes(object.slug)).map(g =>
     `<p class="archive-guide-link"><a href="${themeHref(g)}">${esc(g.titles[lang.code])}</a></p>`).join('');
@@ -455,7 +457,6 @@ function objectPage(object, lang, ctx) {
       </div>
     </section>` : '';
   const promoted = isPromoted(object);
-  const catalogueLinkOnly = promoted && CATALOGUE_LINK_ONLY_SPECIMENS.has(object.slug);
   let available = [];
   if (!catalogueLinkOnly) {
     available = promoted
