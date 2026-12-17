@@ -485,11 +485,11 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="../index.html">${s.navCollection}</a></li>
-        <li><a href="index.html">${s.archiveBreadcrumb}</a></li>
+        <li><a href="./">${s.archiveBreadcrumb}</a></li>
         <li aria-current="page">${esc(t.title)}</li>
       </ol>
     </nav>
-    <a href="index.html" class="back-link">← ${s.archiveBackHub}</a>
+    <a href="./" class="back-link">← ${s.archiveBackHub}</a>
     <div class="item-layout">
       ${gallery(object, lang.code, ctx.imageBase)}
       <div class="item-info">
@@ -762,7 +762,7 @@ function hubPage(lang, ctx) {
   const enUrl = `${SITE_URL}/en/archive/`;
   const frUrl = `${SITE_URL}/fr/archive/`;
   const canonical = lang.code === 'en' ? enUrl : frUrl;
-  const parts = chrome(lang, s, '../../en/archive/index.html', '../../fr/archive/index.html');
+  const parts = chrome(lang, s, '../../en/archive/', '../../fr/archive/');
   const hrefFor = object => (ctx.linked.has(object.slug)
     ? shopHref(ctx.linked.get(object.slug))
     : `${object.slug}.html`);
