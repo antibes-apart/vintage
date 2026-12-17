@@ -1,7 +1,7 @@
 'use strict';
 const prefix='cc-archive-gallery-';
 const root='cc-archive-gallery-directory';
-const slug=/^gallery-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const route=/^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
 
 function directory(themes,code){
