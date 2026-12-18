@@ -112,6 +112,7 @@ function prepare(root,{mode="armed",settings=policy}={}){
   if(r.mode==="new"&&(tracked.has(r.route)||tracked.has(clean)||tracked.has(clean+"/")||
      fs.existsSync(siteFile(root,clean))||(old!==null&&!(managed(old,r.intentId)&&knownCanon(old)[0]===BASE+r.route))))reasons.push("ROUTE_OCCUPIED_OR_ALIAS");
   if(r.links.some(x=>!registry.verified(x.path))||r.evidence.some(x=>x.kind==="first-party"&&(!x.source.startsWith(BASE+"/")||!registry.verified(x.source.slice(BASE.length)))))reasons.push("REFERENCE_NOT_VERIFIED");
+  if(r.mode==="new"&&r.sections?.some(s=>Object.hasOwn(s,"figures"))&&!require("./standalone-figures.cjs").readFigures(root,r,registry.verified,q=>readLocal(root,q)))reasons.push("STANDALONE_PHOTO_EVIDENCE_CHANGED");
   if(r.mode==="new"&&(!Array.isArray(r.sections)||r.sections.length<2||new Set(r.sections.map(s=>s.title)).size!==r.sections.length))reasons.push("MISSING_DISTINCT_BUYER_GUIDANCE");
   const deferred=r.mode==="new"&&settings.deferredLocales.includes(r.locale)&&r.editorialReviewed!==true;
   const state=reasons.length?"blocked":deferred?"review-only":"eligible";
