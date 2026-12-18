@@ -5,11 +5,11 @@
     "copy": {
       "en": {
         "title": "A listed 33 does not give the outside dimensions",
-        "body": "Three distinct archive dishes share the listed reference 33, but their photographed corners and grips differ. Ask for the full length, grip to grip, and the maximum width before comparing with the oven opening."
+        "body": "Two archive examples share the listed reference 33, but their photographed corners and grips differ. Ask for the full length, grip to grip, and the maximum width before comparing with the oven opening."
       },
       "fr": {
         "title": "Une référence 33 ne donne pas les dimensions hors tout",
-        "body": "Trois plats distincts portent la référence d’annonce 33, mais leurs angles et leurs prises diffèrent sur les photos. Demandez la longueur hors tout, d’une prise à l’autre, et la largeur maximale avant de comparer avec l’ouverture du four."
+        "body": "Deux exemplaires d’archive portent la référence d’annonce 33, mais leurs angles et leurs prises diffèrent sur les photos. Demandez la longueur hors tout, d’une prise à l’autre, et la largeur maximale avant de comparer avec l’ouverture du four."
       }
     },
     "specimens": [
@@ -29,15 +29,6 @@
         "asset": {
           "path": "/img/archive-specimens/le-creuset-baking-dish-listed-ref-33-rectangular-orange-61b0f11b0b/view-1-small.webp",
           "sha256": "08f2eaca22b3ec787b76b2f3577ebc9b76b1396a2df1044242b436f7d9f3cff5"
-        }
-      },
-      {
-        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c",
-        "category": "Baking & Serving Dishes",
-        "recordSha256": "14f53a31196abc2be3cc87c19f774c5f70331b84c414b0682e0032d27e6f5018",
-        "asset": {
-          "path": "/img/archive-specimens/le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c/view-1-small.webp",
-          "sha256": "b18e1601557199eaa7c320cba7cd9de1f6c517320edc76441f1d39664734d3f8"
         }
       }
     ]
@@ -129,8 +120,8 @@
         "category": "Baking & Serving Dishes",
         "recordSha256": "f9de7a85d0ba7a72278e317ee8ff35d3acf185e6b3b1d5f56ff9963099e88c33",
         "asset": {
-          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef/view-1-small.webp",
-          "sha256": "a9286cb145922d2f9c537e52efe9177e7b23aad3755b4750680424c13a24db08"
+          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef/view-2-small.webp",
+          "sha256": "d1bfc9e9ed00e07be5a86619acc67f1319af10a9188e593185b1ec0c9314cb8b"
         }
       },
       {
