@@ -54,6 +54,8 @@ function render(objects,linked,code,esc,themes=[],hasMarks=false){
   '<label for="cc-archive-type">'+(fr?'Type de pièce':'Object type')+'<select id="cc-archive-type"><option value="">'+(fr?'Tous les types':'All types')+'</option>'+typeOptions+'</select></label>',
   '<label for="cc-archive-group">'+(fr?'Groupe d’archive':'Archive group')+'<select id="cc-archive-group"><option value="">'+(fr?'Tous les groupes':'All groups')+'</option>'+groupOptions+'</select></label>',
   '<label id="cc-archive-photos-option" hidden for="cc-archive-photos"><input type="checkbox" id="cc-archive-photos"> '+(fr?'Inclure les exemples uniquement en galerie':'Include photo-only gallery examples')+'</label>',
+  hasMarks?'<div id="cc-archive-part-option" hidden><label for="cc-archive-mark-part">'+(fr?'Emplacement du marquage relevé':'Where the mark was recorded')+'</label> <select id="cc-archive-mark-part" disabled>'+
+   '<option value="">'+(fr?'Toutes les parties':'All parts')+'</option><option value="lid">'+(fr?'Couvercle':'Lid')+'</option><option value="body">'+(fr?'Corps':'Body')+'</option><option value="underside">'+(fr?'Dessous':'Underside')+'</option></select></div>':'',
   '</fieldset><p role="status"></p><ul></ul>',
   '<button type="button" id="cc-archive-more" hidden>'+(fr?'Afficher plus de fiches':'Show more records')+'</button>',
   '</section>',

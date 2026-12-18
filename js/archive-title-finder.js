@@ -1,6 +1,10 @@
 (function(){
  'use strict';
  const PAGE=8;
+ const partLabels={
+  en:{lid:'Lid',body:'Body',underside:'Underside'},
+  fr:{lid:'Couvercle',body:'Corps',underside:'Dessous'}
+ };
  const normalize=s=>s.toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  function catalogue(locale, items, known, facets=new Map()){
@@ -90,16 +94,23 @@
       typeof location!=='string'||!location.trim()||location.length>30||a.textContent.trim()!==item.title)continue;
    if(!marks.has(href))marks.set(href,{...item,href,marks:[]});
    const list=marks.get(href).marks;
-   if(!list.some(m=>m.mark===mark&&m.location===location))list.push({mark,location,normalized:normalize(mark)});
+   if(!list.some(m=>m.mark===mark&&m.location===location)){
+    const labels=location.split(' · ');
+    const parts=Object.entries(partLabels[locale]).filter(([,label])=>labels.includes(label)).map(([part])=>part);
+    list.push({mark,location,parts,normalized:normalize(mark)});
+   }
   }
   return [...marks.values()];
  }
- function matchMarks(items,query,{type='',group=''}={}){
+ function matchMarks(items,query,{type='',group='',part='',locale=''}={}){
   if(typeof query!=='string'||query.length>80)return [];
   const q=normalize(query);
-  if(!q)return [];
+  if(part&&(!Object.hasOwn(partLabels,locale)||!Object.hasOwn(partLabels[locale],part)))return [];
+  if(!q&&(!part||query.trim()))return [];
   return items.filter(r=>(!type||r.type===type)&&(!group||r.group===group)).map((r,index)=>{
-   const marks=r.marks.filter(m=>m.normalized===q||((!/^[a-z]$/.test(q))&&(' '+m.normalized+' ').includes(' '+q+' ')));
+   const marks=r.marks.filter(m=>(!part||m.parts.includes(part))&&
+    (!q||m.normalized===q||((!/^[a-z]$/.test(q))&&(' '+m.normalized+' ').includes(' '+q+' '))))
+    .map(m=>part?{...m,location:partLabels[locale][part]}:m);
    return {item:{...r,marks},exact:marks.some(m=>m.normalized===q),index};
   }).filter(x=>x.item.marks.length).sort((a,b)=>Number(b.exact)-Number(a.exact)||a.index-b.index).map(x=>x.item);
  }
@@ -131,9 +142,11 @@
    doc.location.href,new Set([...type.options].map(x=>x.value)),new Set([...group.options].map(x=>x.value)));
   if(photos&&photoOption&&gallery.length)photoOption.hidden=false;
   const marksOption=area.querySelector('#cc-archive-marks-option'), markMode=area.querySelector('#cc-archive-marks'),
-   queryLabel=area.querySelector('#cc-archive-query-label'), initialLabel=queryLabel?.textContent;
+   queryLabel=area.querySelector('#cc-archive-query-label'), initialLabel=queryLabel?.textContent,
+   part=area.querySelector('#cc-archive-mark-part'), partOption=area.querySelector('#cc-archive-part-option');
   const marks=markCatalogue(locale,doc.querySelectorAll('#cc-archive-mark-register a[data-cc-mark-reading]'),items);
   if(markMode&&marksOption&&marks.length)marksOption.hidden=false;
+  const hasParts=marks.some(item=>item.marks.some(mark=>mark.parts.length));
   let hits=[],shown=0;
   const append=focusNew=>{
    let first;
@@ -156,8 +169,9 @@
    results.replaceChildren();more.hidden=true;shown=0;
    const filters={type:type.value,group:group.value};
    if(markMode?.checked&&marks.length){
-    if(!normalize(input.value)){status.textContent=fr?'Saisissez un marquage : par exemple 31 ou FRANCE.':'Enter a recorded mark, for example 31 or FRANCE.';return;}
-    hits=matchMarks(marks,input.value,filters);
+    const selectedPart=hasParts?part?.value||'':'';
+    if(!input.value.trim()&&!selectedPart){status.textContent=fr?'Saisissez un marquage (31 ou FRANCE), ou choisissez où il est relevé.':'Enter a recorded mark (31 or FRANCE), or choose where it was recorded.';return;}
+    hits=matchMarks(marks,input.value,{...filters,part:selectedPart,locale});
     if(!hits.length){status.textContent=fr?'Aucun marquage relevé ne correspond. Ce relevé est partiel.':'No recorded marking matches. This register is not exhaustive.';return;}
     append(false);return;
    }
@@ -171,10 +185,16 @@
   input.addEventListener('input',refresh);
   type.addEventListener('change',refresh);group.addEventListener('change',refresh);
   photos?.addEventListener('change',refresh);
+  part?.addEventListener('change',refresh);
   const setScope=()=>{
    const marked=Boolean(markMode?.checked&&marks.length);
    if(queryLabel)queryLabel.textContent=marked?(fr?'Inscription relevée sur la pièce':'Recorded marking on the piece'):initialLabel;
    if(photos){photos.disabled=marked;if(marked)photos.checked=false;}
+   if(partOption&&part){
+    partOption.hidden=!(marked&&hasParts);
+    part.disabled=!(marked&&hasParts);
+    if(!marked)part.value='';
+   }
    refresh();
   };
   markMode?.addEventListener('change',setScope);
