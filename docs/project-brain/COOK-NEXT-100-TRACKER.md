@@ -408,6 +408,8 @@ Acceptance: Italian canonical appears once in the main sitemap and in both guide
 Local preview: 374 unit/build tests passed and the five existing CDN photos matched their exact SHA-256 pins. Exact Pages staging 2,640 → 2,641: only the new Italian guide, two guide indexes and main sitemap change (258 → 259). Archive sitemap remains 392 and both hosted feeds are byte-identical.
 
 
+Production verified 18 December 2026: [#239](https://github.com/antibes-apart/vintage/pull/239), [exact PR CI 50377673896](https://github.com/antibes-apart/vintage/actions/runs/50377673896) with transient checkout resolved by preview retry job 155430636025, squash `b0217c9d021c09b2147f8bc3359e13595ae91f9d`, [Pages 50380393174](https://github.com/antibes-apart/vintage/actions/runs/50380393174) tests, build and deploy green. Fifteen production HTTPS checks verified [the Italian canonical](https://cookandcollect.eu/it/guides/cocotte-ghisa-usata-controllare-smalto.html), both guide indexes, three canonical archive-only references, five CDN SHA-256 matches, sitemaps 259/392 and exact unchanged hosted feeds. No indexing, traffic or SEO uplift claim.
+
 ## December 18 continuation — ten practical archive purchase decisions
 
 Use a reusable renderer on four existing FR/EN canonical archive owners, backed by up to 21 distinct, previously published reference records and one exact pinned original derivative per record. These decisions are separate from literally reading marks, enamel inspection, saucepan lid seating and related stock. No new standalone guides, season claims, catalogue assumptions, files, copied private records, offers or ingredient/usage advice.
