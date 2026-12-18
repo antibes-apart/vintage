@@ -29,6 +29,7 @@ const references = {
  nl:/^https:\/\/www\.lecreuset\.nl\/nl_NL\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\.html$/,
  de:/^https:\/\/www\.lecreuset\.de\/de_DE\/p\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.html$/,
  es:/^https:\/\/www\.lecreuset\.es\/es_ES\/p\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.html$/,
+ it:/^https:\/\/www\.lecreuset\.it\/it_IT\/faq\/cop001\.html$/,
  pt:/^https:\/\/www\.lecreuset\.pt\/pt_PT\/p\/cacarola-com-interior-negro-de-ferro-fundido\/CI1109a\.html$/
 };
 const fitRoles = {

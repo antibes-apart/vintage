@@ -72,3 +72,25 @@ for(const [lang,width] of [['fr',320],['en',1440]]){
   await expect(page.locator('.archive-not-for-sale')).toBeVisible();
  });
 }
+
+for(const [lang,width] of [['fr',320],['en',1440]]){
+ test(`${lang} ${width}px buyer reaches Italian enamel photo evidence`,async({page})=>{
+  const it='/it/guides/cocotte-ghisa-usata-controllare-smalto.html';
+  await page.setViewportSize({width,height:900});
+  await page.goto(`/${lang}/guides/`);
+  await page.locator(`[data-localized-guide-link] a[href="${it}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','it');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+it);
+  await expect(page.getByRole('heading',{name:'Un messaggio da mandare al venditore'})).toBeVisible();
+  const images=page.locator('main img');
+  await expect(images).toHaveCount(5);
+  for(const image of await images.all()){
+   await expect(image).toHaveAttribute('alt',/\S/);
+   await image.scrollIntoViewIfNeeded();
+   await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole('link',{name:'Apri la scheda d’archivio (in inglese)'}).first().click();
+  await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+ });
+}

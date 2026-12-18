@@ -304,5 +304,45 @@
     "photoSha256": "139b44ce58bd668dbbf87b529b90d50f44af1c2c9e04f1c4ca143b34de81ae0c",
     "role": "rim-close-up",
     "alt": "Detalle de una línea fina que desciende desde el borde"
+  },
+  "IT-ENAMEL-LC5": {
+    "specimen": "le-creuset-round-casserole-with-integrated-bridge-handle-e67c3e",
+    "recordSha256": "e260ecc7112bee87f84895bff4a4407038bfa9e12d22b9bbde0fa5351555c753",
+    "index": 5,
+    "photoSha256": "584e387825c7e81d74e85b34b4c181e50de125ad68b894a5223b3ce6d5fd8983",
+    "role": "inside-floor",
+    "alt": "Cocotte arancione aperta con punti scuri sul fondo interno"
+  },
+  "IT-ENAMEL-B2": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 2,
+    "photoSha256": "6dddbe3ab6cc746f54a1b5f6029fd797619a27b5de274799ca3cad39d90dd2d7",
+    "role": "inside-with-lid",
+    "alt": "Interno chiaro della cocotte ovale accanto al rovescio del coperchio"
+  },
+  "IT-ENAMEL-B3": {
+    "specimen": "le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6",
+    "recordSha256": "8c13bed0bf386a5bd5e3fcc704a36efaf370ef52423f85a2f3ed52e41878227c",
+    "index": 3,
+    "photoSha256": "ef686966f73590226a413fcb86fe704e2d131a60ea1cb22130fe4fcd311b451d",
+    "role": "outside-base",
+    "alt": "Base esterna blu della cocotte ovale capovolta"
+  },
+  "IT-ENAMEL-N3": {
+    "specimen": "nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad",
+    "recordSha256": "8ed612e0ff509bc8693c93cf6a7f25fc3e0d0d3ca98997ce43f57b2b40878bbe",
+    "index": 3,
+    "photoSha256": "f7c9521e5e7b24d35a7f35a7215b774e16135f902f5b26046af75b20e9913496",
+    "role": "rim-overhead",
+    "alt": "Vista dall’alto del bordo di una cocotte ovale scura"
+  },
+  "IT-ENAMEL-N6": {
+    "specimen": "nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad",
+    "recordSha256": "8ed612e0ff509bc8693c93cf6a7f25fc3e0d0d3ca98997ce43f57b2b40878bbe",
+    "index": 6,
+    "photoSha256": "139b44ce58bd668dbbf87b529b90d50f44af1c2c9e04f1c4ca143b34de81ae0c",
+    "role": "rim-close-up",
+    "alt": "Dettaglio della linea sottile vicino al bordo"
   }
 }
