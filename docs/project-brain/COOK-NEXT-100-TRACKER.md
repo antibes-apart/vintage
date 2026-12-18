@@ -406,3 +406,23 @@ Publish one Italian-language route through the localized guide engine. Reuse fiv
 Acceptance: Italian canonical appears once in the main sitemap and in both guide indexes; five pinned original photographs with local alt text, three archive-only destinations, no synthetic alternates or offers. No change to archive sitemap, inventory, feeds or analytics. Next: verify exact preview/CI and live custom-domain evidence before marking published.
 
 Local preview: 374 unit/build tests passed and the five existing CDN photos matched their exact SHA-256 pins. Exact Pages staging 2,640 → 2,641: only the new Italian guide, two guide indexes and main sitemap change (258 → 259). Archive sitemap remains 392 and both hosted feeds are byte-identical.
+
+
+## December 18 continuation — ten practical archive purchase decisions
+
+Use a reusable renderer on four existing FR/EN canonical archive owners, backed by up to 21 distinct, previously published reference records and one exact pinned original derivative per record. These decisions are separate from literally reading marks, enamel inspection, saucepan lid seating and related stock. No new standalone guides, season claims, catalogue assumptions, files, copied private records, offers or ingredient/usage advice.
+
+| Scope | Existing owner | Unique buyer decision |
+| --- | --- | --- |
+| 1 | Baking archive | Reference 33 versus actual outside oven clearance on three distinct dishes |
+| 2 | Baking archive | Finger clearance inside a loop grip versus outside compact grip width |
+| 3 | Baking archive | Usable floor for a rectangular insert versus the advertised outer size |
+| 4 | Baking archive | Locate a line on the lower wall versus the rim without diagnosing a defect |
+| 5 | Grill archive | Ask for both wire-handle positions and the stored length, not only the top view |
+| 6 | Main archive | Measure clear space beside a centre loop or partition in a bottle cooler |
+| 7 | Main archive | Separate visible lid holes and tabs from claims about what they do |
+| 8 | Main archive | Ask which exact pictured pieces are included with a loose skillet lid |
+| 9 | Cocotte archive | Measure standing height with the lid on rather than body or footprint alone |
+| 10 | Main archive | Ask for underside table-warmer clearance; a top view does not show it |
+
+Publication gate: all evidence in each decision must match exact approved public bytes, current category, standalone canonical owner and both languages. Missing or changed evidence drops that decision and its backlinks without blocking the others. Static details and direct return links preserve use without JS. Acceptance: 20 localized decisions using 21 source records, 50 existing HTML updates if all qualify, negative evidence gates, one exact canonical per destination, zero new URLs, unchanged media, stock, sitemaps and feeds. Draft only. If any row cannot qualify, do not count or quietly replace it with a shallow variant.
