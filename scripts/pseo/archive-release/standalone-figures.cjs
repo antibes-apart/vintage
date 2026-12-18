@@ -38,4 +38,25 @@ function readFigures(root, row, verified, read) {
   return true;
 }
 
-module.exports = { readFigures };
+// Localization can cite one directly reviewed evidence pair without making
+// another copy of its photo, dimensions, and provenance pins.
+function resolveSharedFigures(row, registry) {
+  return {...row, sections: row.sections.map(section => {
+    if (!Object.hasOwn(section, 'reuseFigures')) return section;
+    const {reuseFigures: ref, ...copy} = section;
+    const source = ref && registry.find(r => r.intentId === ref.intentId);
+    const original = source && Number.isSafeInteger(ref.section) && ref.section >= 0
+      ? source.sections?.[ref.section] : null;
+    if (Object.hasOwn(section, 'figures') || source?.locale === row.locale ||
+        source?.admissionFamily !== row.admissionFamily ||
+        source?.editorialReviewed !== true || !Array.isArray(original?.figures) ||
+        Object.hasOwn(original, 'reuseFigures') ||
+        !Array.isArray(ref.captions) || ref.captions.length !== original.figures.length ||
+        ref.captions.some(c => typeof c !== 'string' || !c.trim())) {
+      return {...copy, figures: null}; // normal production evidence validation fails closed
+    }
+    return {...copy, figures: original.figures.map((figure, i) => ({...figure, caption: ref.captions[i]}))};
+  })};
+}
+
+module.exports = { readFigures, resolveSharedFigures };

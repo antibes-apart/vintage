@@ -368,5 +368,99 @@
     ],
     "admissionFamily": "champagne-house-module",
     "editorialReviewed": true
+  },
+  {
+    "mode": "new",
+    "intentId": "ch-vessel-marking-nl",
+    "route": "/nl/guides/vintage-champagnekoeler-bodemstempel.html",
+    "locale": "nl",
+    "distinctIntent": true,
+    "hasUtility": true,
+    "title": "Vintage champagnekoeler: wie maakte hem?",
+    "description": "Vergelijk het huislogo met het bodemstempel op twee vintage champagnekoelers. Vraag de juiste foto’s en maten vóór je tweedehands koopt.",
+    "sections": [
+      {
+        "title": "Taittinger op de voorkant, Guy Degrenne op de bodem",
+        "body": "Op het plaatje staat Champagne Taittinger. Op de bodem van hetzelfde exemplaar staat « GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE ». De voorkant noemt hier het champagnehuis; de bodem noemt de maker. « MADE IN FRANCE » alleen zou die maker niet identificeren.",
+        "reuseFigures": {
+          "intentId": "ch-vessel-marking-pt",
+          "section": 0,
+          "captions": [
+            "Voorkant met het plaatje Champagne Taittinger.",
+            "Onderkant van dezelfde koeler met het merk Guy Degrenne."
+          ]
+        }
+      },
+      {
+        "title": "Veuve Clicquot: een logo is geen makersstempel",
+        "body": "Het anker en de letters V.C.P. op de oranje koeler verwijzen naar het champagnehuis. Op de foto van de onderkant is voor dit exemplaar geen makersnaam gedocumenteerd. Noteer dan « maker niet vastgesteld »; gebruik het logo niet als bewijs voor de maker, de leeftijd of de echtheid. Ook de blauwe Pommery-schaal in ons archief toont hoe duidelijk tekst op de buitenwand kan zijn zonder dat die de maker vastlegt.",
+        "reuseFigures": {
+          "intentId": "ch-vessel-marking-pt",
+          "section": 1,
+          "captions": [
+            "Veuve Clicquot en het embleem op de oranje koeler.",
+            "Onderkant van dezelfde oranje koeler."
+          ]
+        }
+      },
+      {
+        "title": "Past je fles? Meet verder dan de rand",
+        "body": "De foto’s met het meetlint tonen de opening aan de rand. Naar beneden kan de koeler smaller worden. Vraag de kleinste vrije binnenmaat op de plek waar jouw fles komt te staan en de bruikbare diepte. Meet je fles op haar breedste punt en reken ruimte voor ijs; leid uit alleen de randmaat niet af dat een magnum past.",
+        "reuseFigures": {
+          "intentId": "ch-vessel-marking-pt",
+          "section": 2,
+          "captions": [
+            "Meetlint over de rand van de metalen Taittinger-koeler.",
+            "Meetlint over de opening van de oranje Veuve Clicquot-koeler."
+          ]
+        }
+      },
+      {
+        "title": "Dit kun je aan de verkoper vragen",
+        "body": "Kun je van precies deze koeler een foto sturen van de voorkant, van de volledige onderkant en een scherpe close-up van eventuele letters? Graag ook een foto van de handvatbevestigingen, de kleinste binnenmaat en de bruikbare diepte. Wat is de totaalprijs inclusief verzending naar mijn postcode in Nederland of België?"
+      }
+    ],
+    "links": [
+      {
+        "label": "Taittinger / Guy Degrenne: voorbeelden van voor- en onderkant (Engels)",
+        "path": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html"
+      },
+      {
+        "label": "Oranje Veuve Clicquot: embleem en onderkant (Engels)",
+        "path": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html"
+      },
+      {
+        "label": "Blauwe Pommery-schaal in het referentiearchief (Engels)",
+        "path": "/en/archive/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd.html"
+      },
+      {
+        "label": "Verzendinformatie (Engels)",
+        "path": "/en/shipping.html"
+      }
+    ],
+    "admissionFamily": "champagne-house-module",
+    "editorialReviewed": true,
+    "evidence": [
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/archive/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/en/shipping.html",
+        "reviewed": true
+      }
+    ]
   }
 ]
