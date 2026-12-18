@@ -26,7 +26,29 @@
     "meta_description": "Plat à four ovale Le Creuset marqué 32 au fond. Exemplaire d’archive, non disponible à la vente.",
     "title": "Plat à four ovale Le Creuset marqué 32 au fond"
   },
-  "markings": [],
+  "markings": [
+    {
+      "text": "32",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "MADE IN FRANCE",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "LE CREUSET",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    }
+  ],
   "photos": [
     {
       "alt": {

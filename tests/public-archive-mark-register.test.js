@@ -5,10 +5,18 @@ const sourceDir=path.resolve('archive');
 const records=Object.keys(register.evidence).map(slug=>JSON.parse(fs.readFileSync(path.join(sourceDir,slug,'info.json'),'utf8')));
 test('mark register emits literal readings and sides only from exact public records',()=>{
  const model=register.derive(sourceDir,records);
- assert.equal(model.slugs.size,7);
+ assert.equal(model.slugs.size,11);
  const flattened=Object.values(model.groups).flat();
- assert.equal(flattened.length,15);
- assert.equal(flattened.flatMap(m=>m.sources.flatMap(s=>s.locations)).length,19);
+ assert.equal(flattened.length,18);
+ assert.equal(flattened.flatMap(m=>m.sources.flatMap(s=>s.locations)).length,27);
+ const underside=[{en:'Underside',fr:'Dessous'}];
+ const baking=flattened.find(m=>m.text==='32').sources;
+ assert.equal(baking.length,3);
+ assert.ok(baking.every(x=>JSON.stringify(x.locations)===JSON.stringify(underside)));
+ const unknown=baking.find(x=>x.slug==='baking-dish-listed-ref-32-91956b9a2f');
+ assert.ok(unknown);
+ assert.ok(!flattened.find(m=>m.text==='LE CREUSET').sources.some(x=>x.slug===unknown.slug));
+ assert.deepEqual(flattened.find(m=>m.text==='25').sources.map(x=>x.slug),['baking-dish-listed-ref-25-64df806c39']);
  const mark=flattened.find(m=>m.text==='31');
  assert.equal(mark.sources.length,1);
  assert.deepEqual(mark.sources[0].locations,[{en:'Lid',fr:'Couvercle'}]);
@@ -33,7 +41,7 @@ for(const code of ['en','fr'])test(code+' mark snippets point only to correspond
  const block=hub.match(/<section id="cc-archive-mark-register"[\s\S]+?<\/section>/)[0];
  assert.match(block,/<strong>MADE IN FRANCE COUSANCES 20<\/strong>/);
  const links=[...block.matchAll(/href="([a-z0-9-]+)\.html#cc-archive-recorded-markings"/g)];
- assert.equal(new Set(links.map(x=>x[1])).size,7);
+ assert.equal(new Set(links.map(x=>x[1])).size,11);
  for(const [,slug] of links){
   const html=fs.readFileSync(code+'/archive/'+slug+'.html','utf8');
   assert.ok(html.includes('id="cc-archive-recorded-markings"'));

@@ -4,6 +4,10 @@ const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node
 // Exact versions of canonical records already present on the public archive.
 // Any changed source must be reviewed before its entries return to this register.
 const evidence=Object.freeze({
+ 'baking-dish-listed-ref-25-64df806c39':'fe6803821fd1a44c826f73e8c88fb5ca9ee73b49d567c1f773791b6f342d81cd',
+ 'baking-dish-listed-ref-32-91956b9a2f':'f1e0a4869ec3517ab42e47347812c381e3b7b1a576489e912db96d1d13bd1bb6',
+ 'le-creuset-baking-dish-listed-ref-32-oval-red-12212e1bcb':'485f91c970d48909d5f08a35ddd159415f8f7d91bedd14fc1994ba0a15454dd3',
+ 'oval-le-creuset-oven-dish-with-a-32-base-mark-a80a62ad5e':'2870a669c7984e89089345d9386d4a77e544eb965eebbafdd6adbb63811440aa',
  'cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28':'355c66fef0aac24b8534eedac885222d757f8cd864a10bb9a4c8c0f536d4d3b7',
  'cousances-set-of-five-shaded-red-enamelled-saucepans-2d330f':'3a715cd1e28466a1a9d54c5ba783cb011f08081be9ac86f27770beb164749f47',
  'cousances-vintage-oval-matte-black-cast-iron-cocotte-b6cc32':'7a64ad6609049553ae315b92651af7a4a16ae98050e68ef0c8211e49a2689f4a',
@@ -13,7 +17,7 @@ const evidence=Object.freeze({
  'nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad':'8ed612e0ff509bc8693c93cf6a7f25fc3e0d0d3ca98997ce43f57b2b40878bbe'
 });
 const hub='cc-archive-mark-register', fragment='cc-archive-recorded-markings';
-const places=new Map([['Lid','Couvercle'],['Body','Corps']]);
+const places=new Map([['Lid','Couvercle'],['Body','Corps'],['Underside','Dessous']]);
 function derive(sourceDir,records,{pins=evidence,read=fs.readFileSync}={}){
  const byMark=new Map(), slugs=new Set();
  for(const record of records){
@@ -54,7 +58,7 @@ function render(model,code,esc){
  if(!model.slugs.size)return '';
  const fr=code==='fr';
  const title=fr?'Relevés de marquages sur les pièces d’archive':'Markings recorded on archive pieces';
- const intro=fr?'Les inscriptions ci-dessous sont reprises telles qu’elles figurent sur nos fiches. Le même caractère peut être relevé sur le corps, le couvercle, ou les deux. Ni le numéro ni le nom relevé sur un couvercle ne suffisent à dater la pièce, attribuer le corps ou garantir la compatibilité.':'These readings come from the reference records. The same mark may be recorded on the body, the lid, or both. A number or name on a lid alone cannot date the piece, identify the body, or establish fit.';
+ const intro=fr?'Les inscriptions ci-dessous sont reprises telles qu’elles figurent sur nos fiches. Le même caractère peut être relevé sur le corps, le couvercle ou le dessous. Ni le numéro ni le nom relevé sur un couvercle ne suffisent à dater la pièce, attribuer le corps ou garantir la compatibilité.':'These readings come from the reference records. The same mark may be recorded on the body, the lid, or the underside. A number or name on a lid alone cannot date the piece, identify the body, or establish fit.';
  return '<section id="'+hub+'" class="archive-section" aria-labelledby="'+hub+'-title"><h2 id="'+hub+'-title">'+title+'</h2><p>'+intro+'</p>'+
  Object.entries(model.groups).map(([group,items])=>items.length?
   '<details data-cc-mark-group="'+group+'"><summary>'+(group==='symbols'?(fr?'Nombres et lettres isolées':'Individual numbers and letters'):(fr?'Inscriptions plus longues':'Longer inscriptions'))+

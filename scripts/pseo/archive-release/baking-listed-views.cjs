@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node
 const owner='archive-baking-serving-dishes',section='cc-baking-listed-reference-views';
 const pairs=[
  {ref:'25',views:[
-  ['baking-dish-listed-ref-25-64df806c39','ccbf597c9557d337c55e03a762d27b01d4b509c182b9c7307f5d34830b516df0','c1c3258153da00d783ed949970d638686ede708e124500349d2ffc42e28fb989','Underside with an ochre-coloured centre; 25 is visible','Dessous à centre ocre : le 25 est lisible'],
+  ['baking-dish-listed-ref-25-64df806c39','fe6803821fd1a44c826f73e8c88fb5ca9ee73b49d567c1f773791b6f342d81cd','c1c3258153da00d783ed949970d638686ede708e124500349d2ffc42e28fb989','Underside with an ochre-coloured centre; 25 is visible','Dessous à centre ocre : le 25 est lisible'],
   ['baking-dish-listed-ref-25-8e89543302','86a5cda1d81ed8fc94c212c405e41c0672a641328c12c186958952f4866cb22c','fb5249de40f2055635d93ba9b767c6a81d3488f4ade1d5d0538f130503ed910a','Underside with a dark central area; the reading is less clear in this view','Dessous à zone centrale sombre : la lecture est moins nette sur cette vue']
  ]},
  {ref:'29',views:[

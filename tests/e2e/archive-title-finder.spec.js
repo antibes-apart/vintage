@@ -92,6 +92,12 @@ for(const l of ['en','fr'])test(l+' literal mark finder reaches the recorded lid
  await input.fill('29');
  await expect(results).toHaveCount(0);
  await expect(area.getByRole('status')).toContainText(l==='fr'?'Ce relevé est partiel':'not exhaustive');
+ await input.fill('32');
+ await expect(results).toHaveCount(3);
+ await expect(results.filter({hasText:l==='fr'?'32 · Dessous':'32 · Underside'})).toHaveCount(3);
+ await input.fill('25');
+ await expect(results).toHaveCount(1);
+ await expect(results).toContainText(l==='fr'?'25 · Dessous':'25 · Underside');
  await input.fill('31');
  await expect(results).toHaveCount(1);
  await expect(results).toContainText(l==='fr'?'31 · Couvercle':'31 · Lid');
