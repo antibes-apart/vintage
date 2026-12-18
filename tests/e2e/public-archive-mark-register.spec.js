@@ -15,3 +15,21 @@ for(const code of ['en','fr'])test(code+' archive literal mark and location stay
  await expect(owner).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+for(const code of ['en','fr'])test(code+' exact shared mark opens all three same-reading references without JavaScript',async({page})=>{
+ const base='/'+code+'/archive/';
+ await page.goto(base+'baking-dish-listed-ref-32-91956b9a2f.html');
+ const compare=page.locator('a[href="index.html#cc-archive-mark-3332"]');
+ await expect(compare).toHaveText('32');
+ await compare.click();
+ await expect(page).toHaveURL(/#cc-archive-mark-3332$/);
+ const mark=page.locator('#cc-archive-mark-3332');
+ await expect(mark).toBeVisible();
+ const entries=mark.locator('xpath=following-sibling::dd[1]').locator('li');
+ await expect(entries).toHaveCount(3);
+ await expect(entries.filter({hasText:code==='fr'?'Dessous':'Underside'})).toHaveCount(3);
+ for(const link of await entries.locator('a').evaluateAll(as=>as.map(a=>a.pathname)))expect(link.startsWith(base)).toBeTruthy();
+ await entries.locator('a').filter({hasText:/le creuset/i}).first().click();
+ await expect(page.locator('#cc-archive-recorded-markings')).toContainText('32');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});

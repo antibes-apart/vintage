@@ -417,7 +417,7 @@ function objectPage(object, lang, ctx) {
         </ul>` : '';
   const identification = markings || findings ? `
       <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code)}
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
       <section class="archive-section"${ctx.cocotteFacts.bySlug.has(object.slug) ? ` id="${cocotteFacts.fragment}"` : ""}>

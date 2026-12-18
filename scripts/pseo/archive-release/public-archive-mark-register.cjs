@@ -17,6 +17,8 @@ const evidence=Object.freeze({
  'nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad':'8ed612e0ff509bc8693c93cf6a7f25fc3e0d0d3ca98997ce43f57b2b40878bbe'
 });
 const hub='cc-archive-mark-register', fragment='cc-archive-recorded-markings';
+// Locale-independent, stable anchors derived from exact literal readings, not slugs.
+const markAnchor=text=>'cc-archive-mark-'+Buffer.from(text,'utf8').toString('hex');
 const places=new Map([['Lid','Couvercle'],['Body','Corps'],['Underside','Dessous']]);
 function derive(sourceDir,records,{pins=evidence,read=fs.readFileSync}={}){
  const byMark=new Map(), slugs=new Set();
@@ -62,12 +64,16 @@ function render(model,code,esc){
  return '<section id="'+hub+'" class="archive-section" aria-labelledby="'+hub+'-title"><h2 id="'+hub+'-title">'+title+'</h2><p>'+intro+'</p>'+
  Object.entries(model.groups).map(([group,items])=>items.length?
   '<details data-cc-mark-group="'+group+'"><summary>'+(group==='symbols'?(fr?'Nombres et lettres isolées':'Individual numbers and letters'):(fr?'Inscriptions plus longues':'Longer inscriptions'))+
-  '</summary><dl>'+items.map(x=>'<dt><strong>'+esc(x.text)+'</strong></dt><dd><ul>'+
+  '</summary><dl>'+items.map(x=>'<dt id="'+markAnchor(x.text)+'"><strong>'+esc(x.text)+'</strong></dt><dd><ul>'+
   x.sources.map(r=>'<li><a href="'+esc(r.slug)+'.html#'+fragment+'" data-cc-mark-reading="'+esc(x.text)+'" data-cc-mark-locations="'+esc(r.locations.map(l=>l[code]).join(' · '))+'">'+esc(r[code])+'</a> ('+r.locations.map(l=>esc(l[code])).join(' · ')+')</li>').join('')+
   '</ul></dd>').join('')+'</dl></details>':'').join('')+'</section>';
 }
-function link(model,slug,code){
+function link(model,slug,code,esc){
  if(!model.slugs.has(slug))return '';
- return '<p class="archive-guide-link"><a href="index.html#'+hub+'">'+(code==='fr'?'Consulter les autres relevés de marquages':'Browse other recorded markings')+'</a></p>';
+ const fr=code==='fr';
+ const shared=Object.values(model.groups).flat().filter(group=>group.sources.length>1&&group.sources.some(r=>r.slug===slug));
+ const comparison=shared.length?'<p class="archive-guide-link">'+(fr?'Comparer la même inscription sur d’autres pièces : ':'Compare the same inscription on other pieces: ')+
+  shared.map(group=>'<a href="index.html#'+markAnchor(group.text)+'">'+esc(group.text)+'</a>').join(' · ')+'</p>':'';
+ return comparison+'<p class="archive-guide-link"><a href="index.html#'+hub+'">'+(fr?'Consulter les autres relevés de marquages':'Browse other recorded markings')+'</a></p>';
 }
 module.exports={evidence,derive,render,link,hub,fragment};
