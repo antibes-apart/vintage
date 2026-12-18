@@ -50,3 +50,25 @@ test('Dutch buyer navigates from the existing mark guide to pinned pan handle ev
  await expect.poll(()=>joint.evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+for(const [lang,width] of [['fr',320],['en',1440]]){
+ test(`${lang} ${width}px buyer reaches Spanish enamel photo evidence`,async({page})=>{
+  const es='/es/guides/cazuela-hierro-fundido-usada-revisar-esmalte.html';
+  await page.setViewportSize({width,height:900});
+  await page.goto(`/${lang}/guides/`);
+  await page.locator(`[data-localized-guide-link] a[href="${es}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+es);
+  await expect(page.getByRole('heading',{name:'Mensaje para el vendedor antes de pagar'})).toBeVisible();
+  const images=page.locator('main img');
+  await expect(images).toHaveCount(5);
+  for(const image of await images.all()){
+   await expect(image).toHaveAttribute('alt',/\S/);
+   await image.scrollIntoViewIfNeeded();
+   await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.getByRole('link',{name:'Ver la ficha de archivo (en inglés)'}).first().click();
+  await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+ });
+}

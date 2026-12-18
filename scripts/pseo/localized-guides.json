@@ -501,5 +501,83 @@
       }
     ],
     "last": "Verfügbarkeit und Zustand stehen auf der jeweiligen Angebotsseite. Die gezeigten Archivstücke bleiben Referenzstücke."
+  },
+  {
+    "locale": "es",
+    "archiveCategory": "Cocottes",
+    "workflow": "enamel-photo-inspection",
+    "slug": "cazuela-hierro-fundido-usada-revisar-esmalte",
+    "title": "Cazuela de hierro fundido de segunda mano: cómo revisar el esmalte",
+    "description": "Qué fotos pedir antes de comprar una cocotte de segunda mano: tres piezas de archivo muestran el fondo interior, la base exterior y el borde.",
+    "intro": "Si vas a comprar una cocotte de segunda mano, no te quedes con la foto de la tapa. Pide una vista general de la cazuela abierta y otra de cada zona que te genere dudas. Las fotos sirven para decidir qué preguntar antes de pagar, no para certificar el estado ni la seguridad de uso de la pieza.",
+    "caseHeading": "Tres ejemplos de lo que una foto muestra y lo que deja sin aclarar",
+    "caseDisclaimer": "Estas tres piezas son referencias del archivo; no están a la venta.",
+    "readCase": "Ver la ficha de archivo (en inglés)",
+    "roleLabels": {
+      "inside-floor": "Fondo interior con la cazuela abierta",
+      "inside-with-lid": "Interior claro y tapa invertida",
+      "outside-base": "Base exterior de la misma cazuela",
+      "rim-overhead": "Borde visto desde arriba",
+      "rim-close-up": "Detalle junto al borde"
+    },
+    "cases": [
+      {
+        "id": "puntos-en-el-fondo",
+        "kind": "interior",
+        "title": "Puntos en el fondo: pide otra foto con luz lateral",
+        "text": "En el fondo interior de la cazuela naranja se ven puntos oscuros. La imagen no permite distinguir una mancha, un residuo o una pérdida de esmalte. Pide un primer plano sin flash y una segunda toma desde otro ángulo: si cambia solo el brillo, no tomes eso como prueba de que hay o no un desperfecto.",
+        "views": [
+          "ES-ENAMEL-LC5"
+        ]
+      },
+      {
+        "id": "interior-o-base",
+        "kind": "distinction",
+        "title": "Si te mandan una foto de «la base», confirma de qué lado",
+        "text": "En la cazuela ovalada, la foto azul muestra la base exterior. En la otra imagen sí se ve el fondo interior claro y el reverso de la tapa. Si el anuncio solo muestra la base exterior, el estado del fondo interior sigue sin comprobarse.",
+        "views": [
+          "ES-ENAMEL-B2",
+          "ES-ENAMEL-B3"
+        ]
+      },
+      {
+        "id": "linea-en-el-borde",
+        "kind": "rim",
+        "title": "Una línea en el borde: pide que te señalen la zona exacta",
+        "text": "En el primer plano de la cazuela oscura se distingue una línea fina junto al borde. La vista superior ayuda a situarla, pero ninguna de las dos permite confirmar una grieta ni su profundidad. Pide una imagen por dentro y otra por fuera del mismo punto.",
+        "views": [
+          "ES-ENAMEL-N3",
+          "ES-ENAMEL-N6"
+        ]
+      }
+    ],
+    "methodHeading": "Mensaje para el vendedor antes de pagar",
+    "steps": [
+      "¿Puedes enviarme una foto desde arriba de la cazuela abierta, con el fondo interior entero, y otra de la base exterior?",
+      "En las zonas señaladas, ¿puedes hacer un primer plano con luz lateral y, si están cerca del borde, fotografiarlas por ambos lados?",
+      "¿Puedes confirmar por escrito qué has observado y si hay algún defecto más? Si queda una duda importante sin responder, no des el estado por confirmado."
+    ],
+    "modern": {
+      "before": "Como referencia de un producto actual, Le Creuset muestra",
+      "label": "una cocotte ovalada con interior de esmalte negro",
+      "url": "https://www.lecreuset.es/es_ES/p/cocotte-oval-de-hierro-fundido-con-esmalte-interior-negro/CI1178d.html",
+      "after": "en su catálogo. Un interior oscuro no demuestra por sí solo pérdida de esmalte ni identifica la pieza que te ofrecen."
+    },
+    "moreHeading": "Más guías y piezas a la venta",
+    "links": [
+      {
+        "href": "/es/guides/fondue-vintage-soporte-quemador.html",
+        "label": "Cómo comprobar las piezas de una fondue vintage (en español)"
+      },
+      {
+        "href": "/en/guides/vintage-cocotte-photo-checklist.html",
+        "label": "Lista de fotos para revisar una cocotte vintage (en inglés)"
+      },
+      {
+        "href": "/en/shop/vintage-le-creuset.html",
+        "label": "Consultar la colección Le Creuset (en inglés)"
+      }
+    ],
+    "last": "Antes de comprar, confirma con el vendedor el estado de la pieza concreta y el coste de envío a tu dirección."
   }
 ]
