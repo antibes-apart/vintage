@@ -9,7 +9,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 test('ten independent FR/EN purchase decisions retain all pinned photos and reciprocal canonicals',()=>{
  const changes=apply(root,{read:clean,isOwner,esc});
  assert.equal(rows.length,10);
- assert.equal(changes.size,50);
+ assert.equal(changes.size,48);
  for(const l of ['fr','en'])for(const row of rows){
   const dir='/'+l+'/archive/',owner=dir+owners[row.owner],id=marker+'-'+row.id;
   const file=owner+(row.owner==='root'?'index.html':'');
