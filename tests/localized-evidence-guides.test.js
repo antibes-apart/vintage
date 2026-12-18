@@ -140,3 +140,25 @@ test('Dutch handle guide pins four views and is reachable from current Dutch mar
  assert.ok(read(guide.route).includes(handle.route));
  assert.equal(read('sitemap.xml').split('<loc>'+domain+handle.route+'</loc>').length,2);
 });
+
+test('Spanish enamel inspection reuses five exact photographs with Spanish alternatives, no offers and one canonical',()=>{
+ const es=engine.registered().find(g=>g.locale==='es'&&g.workflow==='enamel-photo-inspection');
+ const pt=engine.registered().find(g=>g.locale==='pt'&&g.workflow==='enamel-photo-inspection');
+ const projection=g=>engine.evidence(root,g).flatMap(c=>c.views.map(v=>[v.specimen,v.src,v.side]));
+ assert.deepEqual(projection(es),projection(pt));
+ assert.notDeepEqual(engine.evidence(root,es).flatMap(c=>c.views.map(v=>v.alt)),engine.evidence(root,pt).flatMap(c=>c.views.map(v=>v.alt)));
+ const html=read(es.route);
+ assert.match(html,/<html lang="es">/);
+ assert.ok(html.includes(`<link rel="canonical" href="${domain+es.route}">`));
+ assert.match(html,/no están a la venta/);
+ assert.match(html,/Mensaje para el vendedor antes de pagar/);
+ assert.doesNotMatch(html,/rel="alternate"|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+ assert.equal([...html.matchAll(/<img /g)].length,5);
+ assert.equal(read('sitemap.xml').split(`<loc>${domain+es.route}</loc>`).length,2);
+ assert.ok(!read('sitemap-archive.xml').includes(es.route));
+ for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${es.route}" lang="es"`));
+ for(const {specimen} of engine.evidence(root,es)) assert.match(read(`/en/archive/${specimen}.html`),/archive-not-for-sale/);
+ const broken=structuredClone(input);
+ broken['ES-ENAMEL-LC5'].recordSha256='0'.repeat(64);
+ assert.throws(()=>engine.evidence(root,es,broken),/evidence record changed/);
+});
