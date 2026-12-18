@@ -65,6 +65,18 @@ test('hreflang annotations are reciprocal and point at self-canonical pages', ()
       }
       continue;
     }
+    const localized = require('../scripts/pseo/localized-evidence-guides.cjs').alternatesFor(new URL(url).pathname);
+    if(Object.keys(localized).length){
+      const expected=Object.fromEntries(Object.entries(localized).map(([lang,route])=>[lang,SITE+route]));
+      assert.deepEqual(alternates,expected);
+      for(const [lang,peer] of Object.entries(expected)){
+        const other=read(fileFor(peer));
+        assert.equal(canonicalOf(other),peer);
+        assert.deepEqual(hreflangsOf(other),expected);
+        assert.match(other,new RegExp(`<html lang="${lang}"`));
+      }
+      continue;
+    }
     if (!Object.keys(alternates).length) continue;
     assert.ok(alternates.en && alternates.fr && alternates['x-default'], `${url} has en/fr/x-default`);
     assert.ok(Object.values(alternates).includes(url), `${url} lists itself`);

@@ -579,5 +579,73 @@
       }
     ],
     "last": "Antes de comprar, confirma con el vendedor el estado de la pieza concreta y el coste de envío a tu dirección."
+  },
+  {
+    "locale": "es",
+    "archiveCategory": "Copper",
+    "workflow": "copper-mark-reading",
+    "slug": "sellos-utensilios-cobre-frances-antiguo",
+    "title": "Sellos en utensilios de cobre francés antiguo: cómo leerlos",
+    "description": "Tres fotos de Cook & Collect para distinguir el nombre, la ciudad y la indicación de origen en el cobre francés de segunda mano.",
+    "intro": "Si estás comparando dos cazos o sartenes de cobre de segunda mano, apunta primero lo que se lee y dónde aparece. Un nombre, una ciudad y «Made in France» son indicios distintos. El sello por sí solo no confirma la fecha, el taller ni el revestimiento interior.",
+    "caseHeading": "Tres sellos fotografiados de cerca",
+    "caseDisclaimer": "Las fotos proceden de la documentación de Cook & Collect. Sirven para comparar inscripciones, no para indicar precios ni disponibilidad.",
+    "readCase": "Leer la ficha de referencia (en inglés)",
+    "roleLabels": {
+      "name-place": "Nombre y ciudad junto a la unión del mango",
+      "name-origin": "Nombre e indicación de origen",
+      "one-clear-second-faint": "Dos marcas en una foto, una menos legible"
+    },
+    "cases": [
+      {
+        "id": "dehillerin-paris",
+        "kind": "name-place",
+        "title": "«E. Dehillerin / Paris»: nombre y ciudad",
+        "text": "El sello ovalado junto a la unión del mango dice «E. Dehillerin» y «Paris». Anota ambas líneas. La palabra «Paris» en el sello no demuestra por sí sola que la pieza se fabricara allí.",
+        "views": [
+          "ITCM1"
+        ],
+        "related": "/en/guides/e-dehillerin-copper-cookware.html"
+      },
+      {
+        "id": "mauviel-france",
+        "kind": "name-origin",
+        "title": "«Mauviel / Made in France»: distingue las dos líneas",
+        "text": "En esta pieza, encima de «Made in France» también se lee «Mauviel». Si el anuncio solo muestra un recorte con el país, pide una foto más amplia. La indicación de origen por sí sola no identifica al fabricante.",
+        "views": [
+          "ITCM2"
+        ],
+        "related": "/en/guides/mauviel-vintage-copper-cookware.html"
+      },
+      {
+        "id": "segno-poco-leggibile",
+        "kind": "one-clear-second-faint",
+        "title": "Dos marcas: no completes la que no se lee",
+        "text": "A la izquierda de la unión del mango se leen «Mauviel» y «Made in France». A la derecha se distingue el contorno de otra marca, pero no se puede transcribir con seguridad en esta foto. Pide un acercamiento con luz lateral antes de atribuirle otro nombre.",
+        "views": [
+          "ITCM3"
+        ],
+        "related": "/en/guides/mauviel-vintage-copper-cookware.html"
+      }
+    ],
+    "methodHeading": "Qué fotos pedir antes de comprar",
+    "steps": [
+      "Pide una vista general que muestre dónde está el sello. Si hay dos marcas, que se vean juntas en una foto y luego por separado, de cerca.",
+      "Si hay letras que no se distinguen, pide otra foto con luz lateral. Anota solo lo que puedas leer, sin completar las letras dudosas.",
+      "Para comparar el revestimiento, pide fotos separadas del interior y del borde. El sello exterior no permite identificarlo."
+    ],
+    "methodNote": "Si un vendedor atribuye la pieza a un taller o a un año concreto, pídele la fuente. La inscripción es una pista, no una confirmación.",
+    "moreHeading": "Más ejemplos de cobre francés",
+    "links": [
+      {
+        "href": "/fr/guides/vintage-french-copper-cookware.html",
+        "label": "Guía del cobre de cocina francés (en francés)"
+      },
+      {
+        "href": "/en/guides/vintage-french-copper-cookware.html",
+        "label": "Guía del cobre de cocina francés (en inglés)"
+      }
+    ],
+    "last": "Al guardar una referencia, anota el texto exacto, su posición y qué parte no se puede leer."
   }
 ]

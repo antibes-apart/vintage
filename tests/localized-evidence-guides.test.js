@@ -114,12 +114,12 @@ test('Italian copper mark proof binds all three distinct reviewed photographs an
  assert.throws(()=>engine.evidence(root,{...it,cases:it.cases.map(c=>({...c,related:'/en/shop/unreviewed.html'}))}),/evidence link/);
 });
 
-test('Italian mark reading is a distinct sole canonical with real exploration links, not a commerce listing',()=>{
+test('Italian mark reading is self-canonical with the exact Spanish counterpart, not a commerce listing',()=>{
  const it=engine.registered().find(g=>g.workflow==='copper-mark-reading');
  const html=read(it.route);
  assert.match(html,/<html lang="it">/);
  assert.ok(html.includes(`<link rel="canonical" href="${domain+it.route}">`));
- assert.doesNotMatch(html,/rel="alternate"|hreflang|noindex|\{\{\w+\}\}|data-item-id=|€|\/selection\//);
+ assert.doesNotMatch(html,/noindex|\{\{\w+\}\}|data-item-id=|€|\/selection\//);
  assert.equal((html.match(/data-copper-mark=/g)||[]).length,3);
  assert.match(html,/non basta a trascrivere la scritta con sicurezza/);
  for(const l of [...it.links.map(x=>x.href),...it.cases.map(x=>x.related)]) {
@@ -161,4 +161,23 @@ test('Spanish enamel inspection reuses five exact photographs with Spanish alter
  const broken=structuredClone(input);
  broken['ES-ENAMEL-LC5'].recordSha256='0'.repeat(64);
  assert.throws(()=>engine.evidence(root,es,broken),/evidence record changed/);
+});
+
+test('Spanish and Italian copper mark counterparts use exactly the same evidence and reciprocal hreflang',()=>{
+ const pair=engine.registered().filter(row=>row.workflow==='copper-mark-reading');
+ assert.deepEqual(pair.map(row=>row.locale).sort(),['es','it']);
+ const es=pair.find(row=>row.locale==='es'), it=pair.find(row=>row.locale==='it');
+ assert.deepEqual(engine.evidence(root,es).map(x=>x.views[0].src),engine.evidence(root,it).map(x=>x.views[0].src));
+ assert.ok(engine.evidence(root,es).every(x=>!x.views[0].alt.includes('Punzone')));
+ assert.throws(()=>engine.registered([it,{...es,cases:es.cases.slice(0,2)}]),/evidence coverage/);
+ for(const row of pair){
+  const html=read(row.route);
+  assert.ok(html.includes(`<link rel="canonical" href="${domain+row.route}">`));
+  assert.deepEqual([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m=>m.slice(1)),[['it',domain+it.route],['es',domain+es.route]]);
+  assert.doesNotMatch(html,/noindex|data-item-id=|€|\/selection\//);
+  assert.equal((html.match(/data-copper-mark=/g)||[]).length,3);
+  assert.equal(read('sitemap.xml').split(`<loc>${domain+row.route}</loc>`).length,2);
+ }
+ for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${es.route}" lang="es"`));
+ assert.match(read(es.route),/no se puede transcribir con seguridad/);
 });
