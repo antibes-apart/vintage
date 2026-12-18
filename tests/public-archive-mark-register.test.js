@@ -49,3 +49,26 @@ for(const code of ['en','fr'])test(code+' mark snippets point only to correspond
   assert.ok(html.includes('rel="canonical" href="https://cookandcollect.eu/'+code+'/archive/'+slug+'.html"'));
  }
 });
+
+for(const code of ['en','fr'])test(code+' shared literals link only to their exact register evidence',()=>{
+ const dir=code+'/archive/';
+ const hub=fs.readFileSync(dir+'index.html','utf8');
+ const block=hub.match(/<section id="cc-archive-mark-register"[\s\S]+?<\/section>/)[0];
+ const anchors=[...block.matchAll(/<dt id="(cc-archive-mark-[a-f0-9]+)"><strong>/g)].map(x=>x[1]);
+ assert.equal(anchors.length,18);
+ assert.equal(new Set(anchors).size,18);
+ const reference=name=>fs.readFileSync(dir+name+'.html','utf8');
+ const three=reference('baking-dish-listed-ref-32-91956b9a2f');
+ assert.match(three,/href="index.html#cc-archive-mark-3332">32<\/a>/);
+ assert.doesNotMatch(three,/href="index.html#cc-archive-mark-4c452043524555534554"/);
+ const solo=reference('nomar-paul-bocuse-oval-automijoteur-cocotte-in-matte-black-157cad');
+ assert.doesNotMatch(solo,/href="index.html#cc-archive-mark-[a-f0-9]+"/);
+ for(const slug of Object.keys(register.evidence)) {
+  const page=reference(slug);
+  for(const [,id] of page.matchAll(/href="index.html#(cc-archive-mark-[a-f0-9]+)"/g)) {
+   const group=block.split('<dt id="'+id+'">')[1].split('</dd>')[0];
+   assert.ok(group.includes('href="'+slug+'.html#cc-archive-recorded-markings"'));
+   assert.ok((group.match(/data-cc-mark-reading/g)||[]).length>1);
+  }
+ }
+});
