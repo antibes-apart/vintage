@@ -20,8 +20,8 @@ test('Portuguese comparison is discoverable and six original buyer evidence view
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width+1);
 });
 
-test('Dutch cooler guide works from the English guide index without JavaScript', async ({browser},info)=>{
-  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:info.project.name==='mobile-chromium'?320:1440,height:900}});
+test('Dutch cooler guide works from the English guide index without JavaScript', async ({browser,baseURL},info)=>{
+  const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:info.project.name==='mobile-chromium'?320:1440,height:900}});
   try{
     const page=await context.newPage();
     await page.goto('/en/guides/');
