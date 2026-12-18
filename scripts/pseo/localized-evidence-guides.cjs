@@ -37,6 +37,16 @@ const fitRoles = {
  seat:['inside-rim-view','detached-lid-view','side-profile-view']
 };
 
+// This reviewed pair uses the same three photo readings, scope and buyer task.
+const copperPair=Object.freeze({
+ it:'punzoni-pentole-rame-francese',
+ es:'sellos-utensilios-cobre-frances-antiguo'
+});
+const copperAltEs=Object.freeze({
+ 'name-place':'Sello ovalado E. Dehillerin Paris en la pared exterior junto al mango',
+ 'name-origin':'Inscripción Mauviel Made in France en la pared exterior junto al mango',
+ 'one-clear-second-faint':'Inscripción Mauviel Made in France a la izquierda de la unión y marca poco legible a la derecha'
+});
 const copperMarkRoles = ['name-place','name-origin','one-clear-second-faint'];
 const copperMarkAsset = /^img\/guides\/copper-cookware\/[a-z0-9-]+\/2-mark\.jpeg$/;
 const editorialGuide = /^\/en\/guides\/[a-z0-9-]+\.html$/;
@@ -58,13 +68,21 @@ function registered(settings=registry) {
   return {...row,route:`/${row.locale}/guides/${row.slug}.html`};
  });
  if(new Set(entries.map(r=>r.route)).size!==entries.length)throw Error('Duplicate localized guide canonical');
+ const copper=entries.filter(row=>row.workflow==='copper-mark-reading');
+ if(copper.length){
+  const pair=Object.entries(copperPair).map(([locale,slug])=>copper.find(row=>row.locale===locale&&row.slug===slug));
+  if(copper.length!==pair.length||pair.some(row=>!row)||
+     JSON.stringify(pair[0].cases.map(c=>[c.id,c.kind,c.views,c.related]))!==
+     JSON.stringify(pair[1].cases.map(c=>[c.id,c.kind,c.views,c.related])))
+   throw Error('Copper guide alternates need the same reviewed evidence coverage');
+ }
  return entries;
 }
 const routes = (settings=registry) => registered(settings).map(({route})=>route);
 
 function copperMarks(root,guide,pins) {
  const cases=guide.cases;
- if(guide.locale!=='it'||guide.archiveCategory!=='Copper'||cases.length!==copperMarkRoles.length||
+ if(copperPair[guide.locale]!==guide.slug||guide.archiveCategory!=='Copper'||cases.length!==copperMarkRoles.length||
    new Set(cases.map(c=>c.id)).size!==cases.length) throw Error('Invalid copper mark guide scope');
  const seen=new Set();
  return cases.map((c,i)=>{
@@ -76,7 +94,7 @@ function copperMarks(root,guide,pins) {
   if(sha(fs.readFileSync(path.join(root,pin.assetPath)))!==pin.photoSha256) throw Error('Copper mark photograph changed');
   if(!fs.existsSync(path.join(root,c.related.slice(1)))) throw Error('Missing published copper evidence guide');
   seen.add(pin.assetPath);
-  return {...c,views:[{src:'/'+pin.assetPath,width:pin.width,height:pin.height,alt:pin.alt,side:role}]};
+  return {...c,views:[{src:'/'+pin.assetPath,width:pin.width,height:pin.height,alt:guide.locale==='es'?copperAltEs[role]:pin.alt,side:role}]};
  });
 }
 
@@ -137,6 +155,11 @@ function guideLinks(links) {
  }).join('')+'</ul>';
 }
 
+const copperAlternates=Object.freeze(Object.fromEntries(Object.entries(copperPair).map(([code,slug])=>
+ [code,`/${code}/guides/${slug}.html`])));
+const alternatesFor=route=>Object.values(copperAlternates).includes(route)?copperAlternates:{};
+const alternateTags=route=>Object.entries(alternatesFor(route)).map(([code,href])=>
+ `<link rel="alternate" hreflang="${code}" href="${domain+href}">\n`).join('');
 function render(root, guide, template, pins=sourcePins) {
  const canonical=domain+guide.route, locale=guide.locale, view=evidence(root,guide,pins);
  const copper=guide.workflow==='copper-mark-reading';
@@ -153,12 +176,16 @@ function render(root, guide, template, pins=sourcePins) {
  <p>${copper?`<a href="${esc(c.related)}">${esc(guide.readCase)}</a>`:`<a href="/en/archive/${esc(c.specimen)}.html">${esc(guide.readCase)}</a>`}</p>
  </section>`).join('\n');
  const modern=noteOnly?esc(guide.methodNote):`${esc(guide.modern.before)} <a href="${esc(guide.modern.url)}">${esc(guide.modern.label)}</a> ${esc(guide.modern.after)}`;
+ const alternates=alternateTags(guide.route);
  const fields={
-  locale,route:esc(guide.route),title:esc(guide.title),description:esc(guide.description),canonical:esc(canonical),
+  alternates,locale,route:esc(guide.route),title:esc(guide.title),description:esc(guide.description),canonical:esc(canonical),
   navLabel:esc(localeMeta[locale].navigation),intro:esc(guide.intro),caseHeading:esc(guide.caseHeading),
   caseDisclaimer:esc(guide.caseDisclaimer),methodHeading:esc(guide.methodHeading),
   cards,steps:'<ol>'+guide.steps.map(step=>`<li>${esc(step)}</li>`).join('')+'</ol>',
-  modern,moreHeading:esc(guide.moreHeading),links:guideLinks(guide.links),last:esc(guide.last),
+  modern,moreHeading:esc(guide.moreHeading),links:guideLinks(copper?[...guide.links,
+   locale==='es'?{href:copperAlternates.it,label:'Leer esta guía en italiano'}:
+     {href:copperAlternates.es,label:'Leggi questa guida in spagnolo'}
+  ]:guide.links),last:esc(guide.last),
   structuredArticle:JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.description,
    inLanguage:locale,mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Cook & Collect'}}).replace(/</g,'\\u003c')
  };
@@ -184,4 +211,4 @@ function write(root) {
  }
  return output.map(x=>x[0]);
 }
-module.exports={registered,routes,evidence,render,discovery,write};
+module.exports={registered,routes,evidence,render,discovery,write,alternatesFor};
