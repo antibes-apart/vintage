@@ -254,23 +254,76 @@
     "intentId": "ch-vessel-marking-pt",
     "route": "/pt/guides/baldes-champanhe-vintage-marcas.html",
     "locale": "pt",
-    "cluster": "champagne-vessel",
     "distinctIntent": true,
     "hasUtility": true,
-    "title": "Baldes de champanhe vintage: distinguir logótipo e marca do fabricante",
-    "description": "Use a base, as medidas interiores e o estado das pegas para comparar baldes de champanhe vintage antes de comprar.",
+    "title": "Baldes de champanhe vintage: como ler a marca da base",
+    "description": "Compare a placa da casa com a marca da base e veja que fotos e medidas pedir antes de comprar um balde de champanhe em segunda mão.",
     "sections": [
       {
-        "title": "Distinguir a casa de champanhe de quem fez a peça",
-        "body": "O balde Taittinger documentado tem a identificação da casa na placa e uma marca diferente na base: «GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE». No balde laranja Veuve Clicquot, as iniciais V.C.P. e a âncora remetem para a casa; não foi identificado um fabricante para este exemplar. A indicação do país de fabrico não substitui uma marca do fabricante."
+        "title": "Taittinger: a placa e a base dizem coisas diferentes",
+        "body": "Na frente do primeiro balde, a placa diz «Champagne Taittinger». Na base, a ficha do mesmo exemplar regista «GUY DEGRENNE · INOX 18-8 · MADE IN FRANCE». Peça ao vendedor uma fotografia de cada zona: a placa identifica a casa de champanhe; neste caso, é a marca na base que identifica quem fez o balde.",
+        "figures": [
+          {
+            "source": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+            "path": "/selection/taittinger-champagne-bucket-guy-degrenne-stainless/02.jpg",
+            "sha256": "9991ce0b35009d4954aecf36d769e20db9aedd5305f8909f1775328ff6064f63",
+            "width": 1600,
+            "height": 1600,
+            "caption": "Na frente: placa Champagne Taittinger."
+          },
+          {
+            "source": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+            "path": "/selection/taittinger-champagne-bucket-guy-degrenne-stainless/06.jpg",
+            "sha256": "748afd77bf4fa33540dcc8fbcbd3d0737f81479cd5f1b9c9094630e13adb7f0a",
+            "width": 1600,
+            "height": 1600,
+            "caption": "No reverso: marca na base metálica."
+          }
+        ]
       },
       {
-        "title": "Confirmar se é balde de gelo ou balde para garrafas",
-        "body": "Em anúncios em Portugal, «balde de gelo» pode designar também uma peça para servir cubos de gelo. Para arrefecer uma garrafa, peça a altura interior e a largura interior mínima, compare com o ponto mais largo da garrafa e conte com espaço para o gelo. Uma fotografia da base ajuda a ler a marca; uma do interior mostra a forma útil."
+        "title": "Veuve Clicquot: as iniciais não identificam o fabricante",
+        "body": "No balde laranja, a âncora e as iniciais V.C.P. pertencem à identificação da casa. A ficha não regista uma marca de fabricante para este exemplar. A ausência de uma marca legível numa foto não confirma quem fez o balde nem a sua idade.",
+        "figures": [
+          {
+            "source": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+            "path": "/selection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr/02.jpg",
+            "sha256": "01acad423d102d19e17b9d205025761cc745a41ed7c860b553b51de13b719db5",
+            "width": 1549,
+            "height": 1600,
+            "caption": "Inscrição Veuve Clicquot e emblema na parte superior."
+          },
+          {
+            "source": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+            "path": "/selection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr/06.jpg",
+            "sha256": "943fb89a6fc34b7fe9ae0d0c689c34dc4eace77855a8fafff20fee6b35605a6c",
+            "width": 1600,
+            "height": 1600,
+            "caption": "Vista da base do mesmo balde laranja."
+          }
+        ]
       },
       {
-        "title": "Verificar pegas, bordo e entrega",
-        "body": "Numa peça em segunda mão, peça fotografias próximas das pegas e do bordo, sobretudo se o corpo for de material sintético. Se comprar para Portugal, indique o código postal e pergunte pelo custo total da peça com envio. O guia de envio em inglês dá contexto, mas não confirma um preço nem a disponibilidade."
+        "title": "A garrafa cabe, ou é só um balde para cubos de gelo?",
+        "body": "Uma fita métrica sobre o bordo mostra apenas a abertura nesse ponto. Se o balde estreitar para baixo, peça também a menor largura interior e a altura útil. Compare-as com as medidas da sua garrafa e deixe margem para o gelo. Antes de pagar, peça um plano aproximado do bordo e da fixação das pegas. Para receber em Portugal, indique o código postal e peça o total com portes.",
+        "figures": [
+          {
+            "source": "/en/collection/taittinger-champagne-bucket-guy-degrenne-stainless.html",
+            "path": "/selection/taittinger-champagne-bucket-guy-degrenne-stainless/08.jpg",
+            "sha256": "57e6e6a61221ff9c56a2bb7068b532ca5971a923b6d89d907b0a6f359df5c2b7",
+            "width": 1600,
+            "height": 1502,
+            "caption": "Fita métrica atravessada sobre a abertura do balde Taittinger."
+          },
+          {
+            "source": "/en/collection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr.html",
+            "path": "/selection/veuve-clicquot-ponsardin-champagne-bucket-orange-fr/07.jpg",
+            "sha256": "5c0f72d777a3a6a39f45d6e255c9fd706b1471767472e58c17966427c9533607",
+            "width": 1600,
+            "height": 1259,
+            "caption": "Fita métrica sobre a abertura do balde Veuve Clicquot."
+          }
+        ]
       }
     ],
     "links": [
@@ -313,6 +366,7 @@
         "reviewed": true
       }
     ],
-    "admissionFamily": "champagne-house-module"
+    "admissionFamily": "champagne-house-module",
+    "editorialReviewed": true
   }
 ]
