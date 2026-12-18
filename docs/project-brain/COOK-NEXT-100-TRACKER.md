@@ -412,11 +412,11 @@ Production verified 18 December 2026: [#239](https://github.com/antibes-apart/vi
 
 ## December 18 continuation — ten practical archive purchase decisions
 
-Use a reusable renderer on four existing FR/EN canonical archive owners, backed by up to 21 distinct, previously published reference records and one exact pinned original derivative per record. These decisions are separate from literally reading marks, enamel inspection, saucepan lid seating and related stock. No new standalone guides, season claims, catalogue assumptions, files, copied private records, offers or ingredient/usage advice.
+Use a reusable renderer on four existing FR/EN canonical archive owners, backed by 20 distinct, previously published reference records and one exact pinned original derivative per record. These decisions are separate from literally reading marks, enamel inspection, saucepan lid seating and related stock. No new standalone guides, season claims, catalogue assumptions, files, copied private records, offers or ingredient/usage advice.
 
 | Scope | Existing owner | Unique buyer decision |
 | --- | --- | --- |
-| 1 | Baking archive | Reference 33 versus actual outside oven clearance on three distinct dishes |
+| 1 | Baking archive | Reference 33 versus actual outside oven clearance on two archive examples |
 | 2 | Baking archive | Finger clearance inside a loop grip versus outside compact grip width |
 | 3 | Baking archive | Usable floor for a rectangular insert versus the advertised outer size |
 | 4 | Baking archive | Locate a line on the lower wall versus the rim without diagnosing a defect |
@@ -427,4 +427,6 @@ Use a reusable renderer on four existing FR/EN canonical archive owners, backed 
 | 9 | Cocotte archive | Measure standing height with the lid on rather than body or footprint alone |
 | 10 | Main archive | Ask for underside table-warmer clearance; a top view does not show it |
 
-Publication gate: all evidence in each decision must match exact approved public bytes, current category, standalone canonical owner and both languages. Missing or changed evidence drops that decision and its backlinks without blocking the others. Static details and direct return links preserve use without JS. Acceptance: 20 localized decisions using 21 source records, 50 existing HTML updates if all qualify, negative evidence gates, one exact canonical per destination, zero new URLs, unchanged media, stock, sitemaps and feeds. Draft only. If any row cannot qualify, do not count or quietly replace it with a shallow variant.
+Publication gate: all evidence in each decision must match exact approved public bytes, current category, standalone canonical owner and both languages. Missing or changed evidence drops that decision and its backlinks without blocking the others. Static details and direct return links preserve use without JS. Acceptance: 20 localized decisions using 20 source records, 48 existing HTML updates if all qualify, negative evidence gates, one exact canonical per destination, zero new URLs, unchanged media, stock, sitemaps and feeds. Draft only. If any row cannot qualify, do not count or quietly replace it with a shallow variant.
+
+Visual evidence review: an underside in the pale Ref. 33 record is very similar to that in another Ref. 33 listing. Do not treat those two records as proof of separate objects; hold the extra example. The groove observation now uses the second image, which shows the lower wall rather than only the interior. All twenty chosen views were reviewed against their paragraph before staging.
