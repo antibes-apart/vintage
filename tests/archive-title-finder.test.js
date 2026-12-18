@@ -131,6 +131,11 @@ test('mark finder matches literal tokens, rejects unknown owners and combines mu
  for(const q of ['29','3','made france','Un titre','?',''])assert.deepEqual(matchMarks(rows,q),[]);
  assert.deepEqual(matchMarks(rows,'31',{type:'terrines'}),[]);
  assert.deepEqual(markCatalogue('fr',links,[]),[]);
+ const both=markCatalogue('fr',[element('ref.html'+f,'31','Couvercle · Corps')],[item]);
+ assert.equal(matchMarks(both,'31',{part:'body',locale:'fr'})[0].marks[0].location,'Corps');
+ assert.equal(matchMarks(both,'31',{part:'lid',locale:'fr'})[0].marks[0].location,'Couvercle');
+ assert.deepEqual(matchMarks(both,'31',{part:'lid',type:'terrines',locale:'fr'}),[]);
+ assert.deepEqual(matchMarks(both,'31',{part:'lid',group:'le-creuset',locale:'fr'}),[]);
 });
 
 for(const l of ['en','fr'])test(l+' real mark finder is projected only by the public register',()=>{
@@ -148,6 +153,18 @@ for(const l of ['en','fr'])test(l+' real mark finder is projected only by the pu
  assert.equal(matchMarks(rows,'32').length,3);
  assert.ok(matchMarks(rows,'32').every(row=>row.marks[0].location===(l==='fr'?'Dessous':'Underside')));
  assert.equal(matchMarks(rows,'31').length,1);
+ assert.equal(matchMarks(rows,'31',{part:'lid',locale:l}).length,1);
+ assert.deepEqual(matchMarks(rows,'31',{part:'body',locale:l}),[]);
+ assert.equal(matchMarks(rows,'32',{part:'underside',locale:l}).length,3);
+ assert.deepEqual(matchMarks(rows,'32',{part:'lid',locale:l}),[]);
+ for(const part of ['body','lid','underside']){
+  const matches=matchMarks(rows,'',{part,locale:l});
+  assert.ok(matches.length>0);
+  assert.ok(matches.every(row=>row.marks.every(mark=>mark.parts.includes(part))));
+ }
+ assert.deepEqual(matchMarks(rows,'?',{part:'lid',locale:l}),[]);
+ assert.deepEqual(matchMarks(rows,'31',{part:'unverified',locale:l}),[]);
+ assert.match(html,/id="cc-archive-part-option" hidden/);
  assert.equal(matchMarks(rows,'31')[0].marks[0].location,l==='fr'?'Couvercle':'Lid');
  assert.equal(matchMarks(rows,'29').length,0);
  assert.match(html,/id="cc-archive-marks-option" hidden/);
