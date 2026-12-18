@@ -34,7 +34,15 @@
     "meta_description": "Plat à four · réf. indiquée 32. Exemplaire d’archive, non disponible à la vente.",
     "title": "Plat à four · réf. indiquée 32"
   },
-  "markings": [],
+  "markings": [
+    {
+      "text": "32",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    }
+  ],
   "photos": [
     {
       "alt": {

@@ -30,7 +30,15 @@
     "meta_description": "Plat à four · réf. indiquée 25. Exemplaire d’archive, non disponible à la vente.",
     "title": "Plat à four · réf. indiquée 25"
   },
-  "markings": [],
+  "markings": [
+    {
+      "text": "25",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    }
+  ],
   "photos": [
     {
       "alt": {

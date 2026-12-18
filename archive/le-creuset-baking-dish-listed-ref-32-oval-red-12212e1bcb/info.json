@@ -38,7 +38,29 @@
     "meta_description": "Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge : exemplaire d’archive photographié, non disponible à la vente.",
     "title": "Plat à four Le Creuset · réf. indiquée 32 · ovale · rouge"
   },
-  "markings": [],
+  "markings": [
+    {
+      "text": "32",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "MADE IN FRANCE",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "LE CREUSET",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    }
+  ],
   "photos": [
     {
       "alt": {
