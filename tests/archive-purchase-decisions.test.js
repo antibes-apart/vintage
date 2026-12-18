@@ -4,6 +4,7 @@ const {apply,rows,owners,marker}=require('../scripts/pseo/archive-release/archiv
 const root=path.join(__dirname,'..');
 const read=q=>{try{return fs.readFileSync(path.join(root,q),'utf8');}catch(e){if(e.code==='ENOENT')return null;throw e;}};
 const isOwner=(h,q)=>h.includes('rel="canonical" href="https://cookandcollect.eu'+q+'"')&&!/name="robots" content="[^"]*noindex/.test(h);
+const evidence=h=>h?.match(/<section class="archive-section cc-compare" aria-labelledby="cc-purchase-decision-title">[\s\S]*?<\/section>/)?.[0];
 const clean=q=>{const h=read(q);return h?.replace(/<section class="archive-section cc-compare" aria-labelledby="cc-purchase-decision-title">[\s\S]*?<\/section>\n/,'').replace(/<p class="archive-guide-link"><a href="[^"]+#cc-purchase-decision-[^"]+">[^<]*<\/a><\/p>/g,'');};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 test('ten independent FR/EN purchase decisions retain all pinned photos and reciprocal canonicals',()=>{
@@ -14,7 +15,9 @@ test('ten independent FR/EN purchase decisions retain all pinned photos and reci
   const dir='/'+l+'/archive/',owner=dir+owners[row.owner],id=marker+'-'+row.id;
   const file=owner+(row.owner==='root'?'index.html':'');
   const h=changes.get(file);
-  assert.equal(h,read(file));
+  // A later commerce pass may append its own HTML between this block and </main>.
+  assert.ok(evidence(h));
+  assert.equal(evidence(h),evidence(read(file)));
   assert.equal(h.split('id="'+id+'"').length,2);
   const section=h.split('id="'+id+'"')[1].split('</details>')[0];
   assert.ok(section.includes(esc(row.copy[l].title)));
