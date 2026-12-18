@@ -486,7 +486,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${bakingListed.link(ctx.bakingListed,object.slug,lang.code)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}${saucepanLidSeat.link(ctx.saucepanLidSeat, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
-    <section class="archive-section">
+    ${setPurchaseCheck.render(ctx.setPurchaseCheck, object.slug, lang.code, esc)}<section class="archive-section">
       <h2>${s.archiveConditionTitle}</h2>
       <p>${esc(t.condition)}</p>
     </section>${availableBlock}${similarBlock}
@@ -690,6 +690,7 @@ const {archiveAlternatives}=require('./scripts/pseo/archive-release/commerce.cjs
 const duplicateSnippet = require('./scripts/pseo/archive-release/archive-duplicate-snippets.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
+const setPurchaseCheck = require('./scripts/pseo/archive-release/set-purchase-check.cjs');
 const galleryDirectory = require('./scripts/pseo/archive-release/archive-gallery-directory.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
 const archiveShapes = require('./scripts/pseo/archive-release/shape-collections.cjs');
@@ -984,6 +985,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     duplicateSnippets: new Map([...duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}), ...bakingListed.snippetLabels(listedViews, withPage)]),
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
     markRegister: markRegister.derive(sourceDir, withPage),
+    setPurchaseCheck: setPurchaseCheck.select(sourceDir, withPage, linked),
     objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
