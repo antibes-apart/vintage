@@ -647,5 +647,83 @@
       }
     ],
     "last": "Al guardar una referencia, anota el texto exacto, su posición y qué parte no se puede leer."
+  },
+  {
+    "locale": "it",
+    "archiveCategory": "Cocottes",
+    "workflow": "enamel-photo-inspection",
+    "slug": "cocotte-ghisa-usata-controllare-smalto",
+    "title": "Cocotte in ghisa usata: come controllare lo smalto prima di comprare",
+    "description": "Cinque foto di tre cocotte d’archivio per capire che cosa chiedere al venditore: fondo interno, base esterna e bordo.",
+    "intro": "Stai valutando una cocotte in ghisa smaltata di seconda mano? La foto del coperchio chiuso non dice com’è il fondo interno. Chiedi immagini dello stesso pezzo, senza filtri, e fatti indicare il punto preciso che ti lascia in dubbio. Le foto servono a chiarire che cosa stai comprando: non certificano la sicurezza d’uso.",
+    "caseHeading": "Tre esempi per orientarsi tra fondo, base e bordo",
+    "caseDisclaimer": "I tre pezzi fotografati sono riferimenti d’archivio, non articoli in vendita.",
+    "readCase": "Apri la scheda d’archivio (in inglese)",
+    "roleLabels": {
+      "inside-floor": "Fondo interno della cocotte aperta",
+      "inside-with-lid": "Interno chiaro e rovescio del coperchio",
+      "outside-base": "Base esterna della stessa cocotte",
+      "rim-overhead": "Bordo visto dall’alto",
+      "rim-close-up": "Dettaglio vicino al bordo"
+    },
+    "cases": [
+      {
+        "id": "punti-sul-fondo-interno",
+        "kind": "interior",
+        "title": "Punti scuri sul fondo: chiedi una foto con luce radente",
+        "text": "Nella cocotte arancione si vedono puntini scuri. Da questa foto non si distingue se siano macchie, residui o una perdita di smalto. Chiedi un dettaglio senza flash, poi una seconda inquadratura della stessa zona: un riflesso diverso non basta a confermare o escludere un difetto.",
+        "views": [
+          "IT-ENAMEL-LC5"
+        ]
+      },
+      {
+        "id": "fondo-interno-o-base-esterna",
+        "kind": "distinction",
+        "title": "«Il fondo» può indicare due superfici diverse",
+        "text": "La foto blu mostra la base esterna della cocotte ovale. Solo l’altra immagine mostra l’interno chiaro e, accanto, il rovescio del coperchio. Una foto della pentola capovolta non sostituisce una foto dell’interno.",
+        "views": [
+          "IT-ENAMEL-B2",
+          "IT-ENAMEL-B3"
+        ]
+      },
+      {
+        "id": "linea-vicino-al-bordo",
+        "kind": "rim",
+        "title": "Una linea presso il bordo: fatti mostrare entrambi i lati",
+        "text": "Nel dettaglio della cocotte scura si vede una sottile linea vicino al bordo. La vista dall’alto aiuta a localizzarla, ma le immagini non dicono se sia una crepa né quanto sia profonda. Chiedi un primo piano dello stesso punto dall’interno e dall’esterno.",
+        "views": [
+          "IT-ENAMEL-N3",
+          "IT-ENAMEL-N6"
+        ]
+      }
+    ],
+    "methodHeading": "Un messaggio da mandare al venditore",
+    "steps": [
+      "Può mandarmi una foto dall’alto della cocotte aperta, in cui si veda tutto il fondo interno, e una foto separata della base esterna?",
+      "Può riprendere la zona che ho indicato da vicino, con luce di lato? Se il segno è vicino al bordo, può mostrarlo anche dall’altro lato?",
+      "Può indicarmi per iscritto che cosa vede e se nota altri difetti? Vorrei chiarire quei punti prima di decidere."
+    ],
+    "modern": {
+      "before": "Per la terminologia e la cura dei prodotti attuali, consulta",
+      "label": "le domande frequenti di Le Creuset Italia",
+      "url": "https://www.lecreuset.it/it_IT/faq/cop001.html",
+      "after": "La guida del produttore non identifica né certifica il pezzo vintage che stai valutando."
+    },
+    "moreHeading": "Altre guide e collezione",
+    "links": [
+      {
+        "href": "/it/guides/punzoni-pentole-rame-francese.html",
+        "label": "Come leggere i punzoni sulle pentole francesi in rame (in italiano)"
+      },
+      {
+        "href": "/es/guides/cazuela-hierro-fundido-usada-revisar-esmalte.html",
+        "label": "Come controllare lo smalto prima dell’acquisto (in spagnolo)"
+      },
+      {
+        "href": "/en/shop/vintage-le-creuset.html",
+        "label": "Esplora la collezione Le Creuset (in inglese)"
+      }
+    ],
+    "last": "Prima di acquistare, chiedi conferma dello stato del pezzo e il costo di spedizione per il tuo indirizzo."
   }
 ]

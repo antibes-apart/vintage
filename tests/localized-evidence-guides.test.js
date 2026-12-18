@@ -181,3 +181,30 @@ test('Spanish and Italian copper mark counterparts use exactly the same evidence
  for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${es.route}" lang="es"`));
  assert.match(read(es.route),/no se puede transcribir con seguridad/);
 });
+
+test('Italian enamel guide preserves exact archive evidence with localized image labels',()=>{
+ const guides=engine.registered();
+ const it=guides.find(g=>g.locale==='it'&&g.workflow==='enamel-photo-inspection');
+ const es=guides.find(g=>g.locale==='es'&&g.workflow===it.workflow);
+ const project=g=>engine.evidence(root,g).flatMap(c=>c.views.map(v=>[v.specimen,v.src,v.side]));
+ assert.deepEqual(project(it),project(es));
+ const broken=structuredClone(input);
+ broken['IT-ENAMEL-LC5'].photoSha256='0'.repeat(64);
+ assert.throws(()=>engine.evidence(root,it,broken),/photo|pin/i);
+ const html=read(it.route);
+ assert.match(html,/<html lang="it">/);
+ assert.ok(html.includes(`<link rel="canonical" href="${domain+it.route}">`));
+ assert.match(html,/non articoli in vendita/);
+ assert.match(html,/Un messaggio da mandare al venditore/);
+ assert.match(html,/Base esterna blu della cocotte ovale capovolta/);
+ assert.doesNotMatch(html,/rel="alternate"|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+ assert.equal([...html.matchAll(/<img /g)].length,5);
+ assert.equal(read('sitemap.xml').split(`<loc>${domain+it.route}</loc>`).length,2);
+ assert.ok(!read('sitemap-archive.xml').includes(it.route));
+ for(const lang of ['en','fr']) assert.ok(read(`${lang}/guides/index.html`).includes(`href="${it.route}" lang="it"`));
+ for(const {specimen} of engine.evidence(root,it)){
+  assert.ok(html.includes(`href="/en/archive/${specimen}.html"`));
+  assert.match(read(`/en/archive/${specimen}.html`),/archive-not-for-sale/);
+ }
+ assert.throws(()=>engine.render(root,{...it,modern:{...it.modern,url:'https://example.com/'}},read('templates/guides/localized-evidence-guide.html')),/maker reference/);
+});
