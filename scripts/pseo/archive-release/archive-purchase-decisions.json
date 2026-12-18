@@ -1,0 +1,351 @@
+[
+  {
+    "id": "outside-33",
+    "owner": "baking",
+    "copy": {
+      "en": {
+        "title": "A listed 33 does not give the outside dimensions",
+        "body": "Three distinct archive dishes share the listed reference 33, but their photographed corners and grips differ. Ask for the full length, grip to grip, and the maximum width before comparing with the oven opening."
+      },
+      "fr": {
+        "title": "Une référence 33 ne donne pas les dimensions hors tout",
+        "body": "Trois plats distincts portent la référence d’annonce 33, mais leurs angles et leurs prises diffèrent sur les photos. Demandez la longueur hors tout, d’une prise à l’autre, et la largeur maximale avant de comparer avec l’ouverture du four."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-dark-945946658b",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "6edeb707c3a16e376019edc6476a0e6f4ccbfd1b33f7a982a3ecf28cc5201b53",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-listed-ref-33-rectangular-dark-945946658b/view-1-small.webp",
+          "sha256": "14bb5ca3d694417dca153bdef7a6ae152e802d47e251f2048612cf33c7af5ebd"
+        }
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-orange-61b0f11b0b",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "7b45e7c4f7ff5c0b293d973ea1db3cce7d1417c28d07b71c17ece21c407d4b27",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-listed-ref-33-rectangular-orange-61b0f11b0b/view-1-small.webp",
+          "sha256": "08f2eaca22b3ec787b76b2f3577ebc9b76b1396a2df1044242b436f7d9f3cff5"
+        }
+      },
+      {
+        "slug": "le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "14f53a31196abc2be3cc87c19f774c5f70331b84c414b0682e0032d27e6f5018",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-listed-ref-33-rectangular-pale-3895dd2a2c/view-1-small.webp",
+          "sha256": "b18e1601557199eaa7c320cba7cd9de1f6c517320edc76441f1d39664734d3f8"
+        }
+      }
+    ]
+  },
+  {
+    "id": "oval-grip-clearance",
+    "owner": "baking",
+    "copy": {
+      "en": {
+        "title": "Room for your fingers around oval-dish grips",
+        "body": "These two orange oval dishes show compact grips and loop-like grips. Ask for a profile next to a ruler, and for the opening width where there is one. An outside handle measurement is not a measurement of the space inside it."
+      },
+      "fr": {
+        "title": "Assez de place pour les doigts autour des prises d’un plat ovale",
+        "body": "Ces deux plats ovales orange montrent des prises compactes et des prises en boucle. Demandez une photo de profil avec une règle et, s’il y a une ouverture, sa largeur intérieure. La dimension extérieure de la prise ne donne pas celle du passage pour les doigts."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "le-creuset-baking-dish-oval-orange-compact-side-grips-dc0484e1f7",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "8ea09c09e51bb135db721113732f4dcf8adf7e0759fd1d3f5e9cea340714e3ea",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-orange-compact-side-grips-dc0484e1f7/view-1-small.webp",
+          "sha256": "dd0848a16edff25aafe44fc51b9d8065227d75ad3ec5f364a695b0965607be1a"
+        }
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-orange-loop-side-grips-07757b8f4f",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "94a7e14a41a6fb340d83f87dad58527acfda97f8f33d631bb314dce565ccaaa6",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-orange-loop-side-grips-07757b8f4f/view-1-small.webp",
+          "sha256": "a7e798d0130403fd41e1bf057315fb907394b1ec7a5fea1f5b4a759bf0573d55"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rectangular-floor",
+    "owner": "baking",
+    "copy": {
+      "en": {
+        "title": "Will a rectangular insert fit inside the dish?",
+        "body": "The brown dish has a long interior with rounded corners; the yellow example has broad grips outside its four-sided body. To check a rectangular insert, request the flat floor’s usable length and width plus a top-down corner photo. Do not compare at the rim or across the handles."
+      },
+      "fr": {
+        "title": "Un insert rectangulaire rentrera-t-il dans le plat ?",
+        "body": "Le plat brun a un intérieur allongé aux angles arrondis ; l’exemplaire jaune a de larges prises en dehors du corps à quatre côtés. Pour vérifier un insert rectangulaire, demandez la longueur et la largeur utiles du fond plat ainsi qu’une vue de dessus d’un angle. Ne mesurez ni au rebord ni entre les prises."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "le-creuset-baking-dish-rectangular-brown-elongated-basin-6a3cd4e483",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "823c06e8a885cc0e1cc3876dcb6413acf316b35180242778cbd53245246414e9",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-rectangular-brown-elongated-basin-6a3cd4e483/view-1-small.webp",
+          "sha256": "6019f1f98d98476f882fb3532d3ee85354cacff53419b205385b06f6d23c1ac0"
+        }
+      },
+      {
+        "slug": "le-creuset-baking-dish-rectangular-yellow-159090b88b",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "ff45a546a445563feeeb04a2a42d15f5e3a4c2322f61d4aaa4f98fcfec82b0ce",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-rectangular-yellow-159090b88b/view-1-small.webp",
+          "sha256": "811503970d7af56a3415f8f9874b241b37ee89693e9ea30351b818df9a9ebb50"
+        }
+      }
+    ]
+  },
+  {
+    "id": "blue-wall-profile",
+    "owner": "baking",
+    "copy": {
+      "en": {
+        "title": "A line on the lower wall is not a rim close-up",
+        "body": "One blue oval dish has a photographed groove on its lower wall; the other record describes a narrow rim. If a listing mentions a line, ask the seller to mark it on a side photo and send a separate close-up in low-angle light. The two photos here do not diagnose a defect."
+      },
+      "fr": {
+        "title": "Une ligne sur le bas de la paroi ne décrit pas le rebord",
+        "body": "Un plat ovale bleu présente une rainure visible en bas de la paroi ; l’autre fiche décrit un rebord étroit. Si une annonce mentionne une ligne, demandez au vendeur de la situer sur une photo de profil puis de l’envoyer en gros plan sous une lumière rasante. Ces exemples ne permettent pas de diagnostiquer un défaut."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "f9de7a85d0ba7a72278e317ee8ff35d3acf185e6b3b1d5f56ff9963099e88c33",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-blue-grooved-lower-wall-0e9e6749ef/view-1-small.webp",
+          "sha256": "a9286cb145922d2f9c537e52efe9177e7b23aad3755b4750680424c13a24db08"
+        }
+      },
+      {
+        "slug": "le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba",
+        "category": "Baking & Serving Dishes",
+        "recordSha256": "4929358b253ca1beb96a14c3836f8e88228ec423bc31ca39f08527a9ac49834b",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba/view-1-small.webp",
+          "sha256": "db74b52f33e780d01c2c7f5941376d11c28d83743238480434ecb9b409fa1fea"
+        }
+      }
+    ]
+  },
+  {
+    "id": "grill-handle-storage",
+    "owner": "grill",
+    "copy": {
+      "en": {
+        "title": "Check how much space a grill’s wire handle takes up",
+        "body": "The two grills show wire handles on different plate shapes. If the seller says the handle folds, ask for a photo in each position and the full storage length in the position you will use. A single overview cannot confirm the range of movement or condition of an attachment."
+      },
+      "fr": {
+        "title": "Vérifier l’encombrement de la poignée en fil d’un gril",
+        "body": "Les deux grils montrent des poignées en fil sur des plaques de formes différentes. Si le vendeur dit que la poignée se replie, demandez une photo dans les deux positions et la longueur totale dans la position de rangement. Une seule vue ne confirme ni la course de la poignée ni l’état de sa fixation."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "rectangular-ribbed-grill-with-a-wire-handle-41c214dd28",
+        "category": "Grill Pans",
+        "recordSha256": "48e5578fb4b04a9a4e958d1df7c4f5867690240a1ebf61aa04e44587f56697a4",
+        "asset": {
+          "path": "/img/archive-specimens/rectangular-ribbed-grill-with-a-wire-handle-41c214dd28/view-1-small.webp",
+          "sha256": "2829b791218b8e50419712206102c980f259ddf87f4af906660bb06f5580ffac"
+        }
+      },
+      {
+        "slug": "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9",
+        "category": "Grill Pans",
+        "recordSha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e",
+        "asset": {
+          "path": "/img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1-small.webp",
+          "sha256": "2a0328d1e518e995c3b02cc55099dfd41d957809df64503fe6f22eed84c4e60d"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cooler-obstructed-opening",
+    "owner": "root",
+    "copy": {
+      "en": {
+        "title": "Check the usable opening around a bucket’s centre",
+        "body": "One bucket shows a raised interior partition; the other has a tall central loop above the opening. Ask for the clear span beside the centre and the usable width nearer the bottom, not just rim diameter. Neither photograph confirms that a particular bottle fits."
+      },
+      "fr": {
+        "title": "Vérifier le passage utile autour du centre d’un seau",
+        "body": "Un seau montre une séparation intérieure surélevée ; l’autre a une grande boucle centrale au-dessus de l’ouverture. Demandez le passage libre à côté du centre et la largeur utile près du fond, pas seulement le diamètre au bord. Ces photos ne prouvent pas qu’une bouteille donnée rentre."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "reflective-bucket-with-a-raised-interior-partition-0e61442058",
+        "category": "Ice Buckets",
+        "recordSha256": "8329732b0345391c5a627a0fc6fb96a1adbc0a576139bcc31a7ad93a2134691c",
+        "asset": {
+          "path": "/img/archive-specimens/reflective-bucket-with-a-raised-interior-partition-0e61442058/view-1-small.webp",
+          "sha256": "3c7d83ab9a4ff65adbc908cfa360764540214e0b598fc824b99f810ecd5250f9"
+        }
+      },
+      {
+        "slug": "black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57",
+        "category": "Ice Buckets",
+        "recordSha256": "64aeaa4510c5d4760c98240bea05eb49e9983c9f9e5b72832cd7050fa72d79c3",
+        "asset": {
+          "path": "/img/archive-specimens/black-flared-cooler-with-gold-tone-interior-and-raised-loop-d467b8ba57/view-1-small.webp",
+          "sha256": "d893e766a53210a965140433602333915d8fdd60305fcd5c229eed3efce8a30f"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lid-holes-or-grip",
+    "owner": "root",
+    "copy": {
+      "en": {
+        "title": "Tell a lid detail from a claim about how the vessel works",
+        "body": "The rectangular vessel shows two small holes and an integrated grip on its lid; the orange pot shows a raised tab. Ask for both faces of the lid and the rim underneath it before repeating any claim about what the holes do. The shapes alone do not identify a cooking system."
+      },
+      "fr": {
+        "title": "Distinguer un détail du couvercle d’une affirmation sur son fonctionnement",
+        "body": "Sur le récipient rectangulaire, le couvercle montre deux petits trous et une prise intégrée ; sur la marmite orange, on voit une languette en relief. Demandez les deux faces du couvercle ainsi que le rebord qu’il recouvre avant de reprendre une affirmation sur le rôle des trous. Ces formes ne suffisent pas à identifier un système de cuisson."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "narrow-rectangular-orange-brown-lidded-vessel-5372b42af1",
+        "category": "Other",
+        "recordSha256": "c364a9031f1aead55b63b5edf725d48deeebc273ff2bbf82d06ed86d5862ad86",
+        "asset": {
+          "path": "/img/archive-specimens/narrow-rectangular-orange-brown-lidded-vessel-5372b42af1/view-1-small.webp",
+          "sha256": "ddd4718a6d0ba0a28f59abb28a75cdbae5acbf29198aa028a7105b9d357c2e2d"
+        }
+      },
+      {
+        "slug": "tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87",
+        "category": "Other",
+        "recordSha256": "34fe015fd7f65b7bfd112114a5822bbdf14ad947497fa97c865dc545f20f0198",
+        "asset": {
+          "path": "/img/archive-specimens/tall-orange-pot-with-two-loop-handles-and-fitted-lid-8bbaf28f87/view-1-small.webp",
+          "sha256": "7ad5e126f237ca7ae4d79c0eface0d60df908ff329ce6b4b975bea001773e0da"
+        }
+      }
+    ]
+  },
+  {
+    "id": "skillet-loose-lid",
+    "owner": "root",
+    "copy": {
+      "en": {
+        "title": "Ask whether the loose skillet lid is included",
+        "body": "One record shows a pan and the underside of a separate domed lid; the other documents a single pan. Ask for a picture of everything included in the asking price and a side photo with the lid on that exact pan. An accessory visible beside it is not proof of fit or inclusion."
+      },
+      "fr": {
+        "title": "Demander si le couvercle séparé est compris avec la poêle",
+        "body": "Une fiche montre une poêle et le dessous d’un couvercle bombé séparé ; l’autre documente une seule poêle. Demandez une photo de tout ce qui est compris dans le prix et une vue de profil, couvercle posé sur cette poêle précise. Un accessoire visible à côté ne prouve ni qu’il est inclus, ni qu’il s’adapte."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e",
+        "category": "Skillets & Pans",
+        "recordSha256": "1191518d0c331fa303890773ff6783329b64159b1a13b53496c588f46e5d0c58",
+        "asset": {
+          "path": "/img/archive-specimens/shallow-dark-pan-with-a-separate-domed-lid-37869cdf0e/view-1-small.webp",
+          "sha256": "700171ebca194f93d3210f48de067bb3b85a9711fc97cb4a6349f9a754643d00"
+        }
+      },
+      {
+        "slug": "orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778",
+        "category": "Skillets & Pans",
+        "recordSha256": "182663c30d924e1270433d1b47dbc5952f2f520346d920f14711bd191ed274de",
+        "asset": {
+          "path": "/img/archive-specimens/orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778/view-1-small.webp",
+          "sha256": "e72b055f8fcd5014608bfdc6b59d47dc521de24fcf006d369b4335a3394472d5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cocotte-height",
+    "owner": "cocottes",
+    "copy": {
+      "en": {
+        "title": "Measure a cocotte’s height with its lid on",
+        "body": "One lid has a small raised central knob and the other has angular ridges and a metal-coloured knob. Ask for a side photo with the lid seated and the height from the counter to its highest point. Compare with the shelf opening, not the height of the empty body."
+      },
+      "fr": {
+        "title": "Mesurer la hauteur d’une cocotte avec son couvercle",
+        "body": "Un couvercle a un petit bouton central en relief ; l’autre montre des reliefs anguleux et un bouton de teinte métallique. Demandez une photo de profil avec le couvercle posé et la cote du plan de travail au point le plus haut. Comparez avec l’ouverture de l’étagère, pas avec la hauteur de la cuve seule."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "round-chartreuse-cocotte-flat-ended-handles",
+        "category": "Cocottes",
+        "recordSha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85",
+        "asset": {
+          "path": "/img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-1-small.webp",
+          "sha256": "8810fefd26fbeb79a119bf529c24defc297c722c26ead2dd8e2789cd7a010a60"
+        }
+      },
+      {
+        "slug": "red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34",
+        "category": "Cocottes",
+        "recordSha256": "1ac5f4771b0a5b6e3d9c0d74dbe1f0f643c91a6c223c57d435136ba450a7227e",
+        "asset": {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34/view-1-small.webp",
+          "sha256": "1b448f99f4c37982a81287040e77117583dde3f2b99450eb27ef1b2c924ecdc8"
+        }
+      }
+    ]
+  },
+  {
+    "id": "warmer-under-clearance",
+    "owner": "root",
+    "copy": {
+      "en": {
+        "title": "Ask for the clearance under a table warmer",
+        "body": "A top photo shows scrollwork or open ribs, not the height available underneath. One archive example shows a footed base, the other a low blue base with lights visible through gaps. Ask for a side view at table level and a ruler below the top; these photos do not establish which accessories it takes or how it should be used."
+      },
+      "fr": {
+        "title": "Demander la hauteur libre sous un chauffe-plat",
+        "body": "Une vue du dessus montre les volutes ou les ajours, pas la hauteur libre en dessous. Un exemplaire d’archive a un socle sur pieds ; l’autre, un socle bleu bas avec des lumières visibles entre les ajours. Demandez une vue de profil au niveau de la table et une règle sous le plateau. Ces photos ne déterminent ni les accessoires adaptés ni les conditions d’usage."
+      }
+    },
+    "specimens": [
+      {
+        "slug": "dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032",
+        "category": "Tea Light Holders",
+        "recordSha256": "c7501f386ff497fc4a1038424b90b312ef06ab26393adf23243e6b5787a96bcf",
+        "asset": {
+          "path": "/img/archive-specimens/dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032/view-1-small.webp",
+          "sha256": "db9d9cd64a741d90d2e9448581ee4517b122793cb1caf55500239113560ebdf7"
+        }
+      },
+      {
+        "slug": "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c",
+        "category": "Tea Light Holders",
+        "recordSha256": "9b0d64c3715a5ee3d83a37744fe9733bc447d1d096fa89ed4b12937d70752f71",
+        "asset": {
+          "path": "/img/archive-specimens/rectangular-blue-warmer-with-parallel-open-ribs-08e630087c/view-1-small.webp",
+          "sha256": "4e882f2c0b68a0d24423cb5bdda44664d7cdc822e7578245be132cfa5b70ab76"
+        }
+      }
+    ]
+  }
+]
