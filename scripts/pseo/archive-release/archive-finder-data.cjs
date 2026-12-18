@@ -30,7 +30,7 @@ function project(objects,linked){
  }
  return rows;
 }
-function render(objects,linked,code,esc,themes=[]){
+function render(objects,linked,code,esc,themes=[],hasMarks=false){
  const rows=project(objects,linked),fr=code==='fr',i=fr?1:0;
  if(!rows.length)return '';
  const types=new Set(rows.map(r=>r[1])), groups=new Set(rows.map(r=>r[2]));
@@ -46,7 +46,8 @@ function render(objects,linked,code,esc,themes=[]){
   '<section class="archive-section" id="cc-archive-finder" hidden aria-labelledby="cc-archive-finder-title">',
   '<h2 id="cc-archive-finder-title">'+(fr?'Rechercher dans les fiches d’archive':'Find archive records')+'</h2>',
   '<p>'+(fr?'Filtrez par type ou par groupe, ou recherchez un mot ou un numéro dans le titre. La recherche ne lit pas les marquages sur les photos. Ces pièces ne sont pas à vendre.':'Filter by type or archive group, or search for a word or number in the title. Search does not read markings in photos. These examples are not for sale.')+'</p>',
-  '<label for="cc-archive-query">'+(fr?'Mot, nom ou numéro dans un titre':'Word, name or number in a title')+'</label><br>',
+  hasMarks?'<label id="cc-archive-marks-option" hidden for="cc-archive-marks"><input type="checkbox" id="cc-archive-marks"> '+(fr?'Chercher dans les inscriptions relevées':'Search recorded markings instead')+'</label><br>':'',
+  '<label id="cc-archive-query-label" for="cc-archive-query">'+(fr?'Mot, nom ou numéro dans un titre':'Word, name or number in a title')+'</label><br>',
   '<input id="cc-archive-query" type="search" maxlength="80" autocomplete="off" spellcheck="false">',
   '<button type="button" id="cc-archive-clear">'+(fr?'Effacer':'Clear')+'</button>',
   '<fieldset id="cc-archive-facets" hidden><legend>'+(fr?'Filtres facultatifs':'Optional filters')+'</legend>',

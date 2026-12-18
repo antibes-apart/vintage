@@ -78,6 +78,31 @@
   }
   return [...all.values()];
  }
+ function markCatalogue(locale,links,items){
+  if(!['en','fr'].includes(locale)||links.length>3000)return [];
+  const byHref=new Map(items.map(item=>[item.href,item])), marks=new Map();
+  for(const a of links){
+   const relative=a.getAttribute('href');
+   if(typeof relative!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*[.]html#cc-archive-recorded-markings$/.test(relative))continue;
+   const href='/'+locale+'/archive/'+relative, item=byHref.get(href.split('#')[0]);
+   const mark=a.dataset.ccMarkReading, location=a.dataset.ccMarkLocations;
+   if(!item||typeof mark!=='string'||mark.length>120||!normalize(mark)||
+      typeof location!=='string'||!location.trim()||location.length>30||a.textContent.trim()!==item.title)continue;
+   if(!marks.has(href))marks.set(href,{...item,href,marks:[]});
+   const list=marks.get(href).marks;
+   if(!list.some(m=>m.mark===mark&&m.location===location))list.push({mark,location,normalized:normalize(mark)});
+  }
+  return [...marks.values()];
+ }
+ function matchMarks(items,query,{type='',group=''}={}){
+  if(typeof query!=='string'||query.length>80)return [];
+  const q=normalize(query);
+  if(!q)return [];
+  return items.filter(r=>(!type||r.type===type)&&(!group||r.group===group)).map((r,index)=>{
+   const marks=r.marks.filter(m=>m.normalized===q||((!/^[a-z]$/.test(q))&&(' '+m.normalized+' ').includes(' '+q+' ')));
+   return {item:{...r,marks},exact:marks.some(m=>m.normalized===q),index};
+  }).filter(x=>x.item.marks.length).sort((a,b)=>Number(b.exact)-Number(a.exact)||a.index-b.index).map(x=>x.item);
+ }
  function mount(doc){
   const area=doc.querySelector('#cc-archive-finder');if(!area)return;
   const input=area.querySelector('#cc-archive-query'), clear=area.querySelector('#cc-archive-clear'), status=area.querySelector('[role=status]'),
@@ -105,13 +130,23 @@
   const gallery=galleryCatalogue(locale,doc.querySelectorAll('#cc-archive-gallery-directory [data-cc-gallery-index] a[href]'),
    doc.location.href,new Set([...type.options].map(x=>x.value)),new Set([...group.options].map(x=>x.value)));
   if(photos&&photoOption&&gallery.length)photoOption.hidden=false;
+  const marksOption=area.querySelector('#cc-archive-marks-option'), markMode=area.querySelector('#cc-archive-marks'),
+   queryLabel=area.querySelector('#cc-archive-query-label'), initialLabel=queryLabel?.textContent;
+  const marks=markCatalogue(locale,doc.querySelectorAll('#cc-archive-mark-register a[data-cc-mark-reading]'),items);
+  if(markMode&&marksOption&&marks.length)marksOption.hidden=false;
   let hits=[],shown=0;
   const append=focusNew=>{
    let first;
    const end=Math.min(shown+PAGE,hits.length);
    for(const hit of hits.slice(shown,end)){
     const li=doc.createElement('li'), a=doc.createElement('a');
-    a.href=hit.href;a.textContent=hit.title+(hit.gallery?(fr?' (en galerie)':' (gallery example)'):'');li.append(a);results.append(li);first??=a;
+    a.href=hit.href;a.textContent=hit.title+(hit.gallery?(fr?' (en galerie)':' (gallery example)'):'');li.append(a);
+    if(hit.marks?.length){
+     const annotation=doc.createElement('span');
+     annotation.textContent=' ('+hit.marks.map(m=>m.mark+' · '+m.location).join('; ')+')';
+     li.append(annotation);
+    }
+    results.append(li);first??=a;
    }
    shown=end;more.hidden=shown>=hits.length;
    if(shown)status.textContent=fr?shown+' sur '+hits.length+' résultats affichés.':shown+' of '+hits.length+' results shown.';
@@ -120,6 +155,12 @@
   const refresh=()=>{
    results.replaceChildren();more.hidden=true;shown=0;
    const filters={type:type.value,group:group.value};
+   if(markMode?.checked&&marks.length){
+    if(!normalize(input.value)){status.textContent=fr?'Saisissez un marquage : par exemple 31 ou FRANCE.':'Enter a recorded mark, for example 31 or FRANCE.';return;}
+    hits=matchMarks(marks,input.value,filters);
+    if(!hits.length){status.textContent=fr?'Aucun marquage relevé ne correspond. Ce relevé est partiel.':'No recorded marking matches. This register is not exhaustive.';return;}
+    append(false);return;
+   }
    if(normalize(input.value).length<2&&!filters.type&&!filters.group){
     status.textContent=fr?'Saisissez au moins deux caractères ou choisissez un filtre.':'Enter at least two characters or choose a filter.';return;
    }
@@ -130,10 +171,17 @@
   input.addEventListener('input',refresh);
   type.addEventListener('change',refresh);group.addEventListener('change',refresh);
   photos?.addEventListener('change',refresh);
-  clear.addEventListener('click',()=>{input.value='';type.value='';group.value='';if(photos)photos.checked=false;refresh();input.focus();});
+  const setScope=()=>{
+   const marked=Boolean(markMode?.checked&&marks.length);
+   if(queryLabel)queryLabel.textContent=marked?(fr?'Inscription relevée sur la pièce':'Recorded marking on the piece'):initialLabel;
+   if(photos){photos.disabled=marked;if(marked)photos.checked=false;}
+   refresh();
+  };
+  markMode?.addEventListener('change',setScope);
+  clear.addEventListener('click',()=>{input.value='';type.value='';group.value='';if(photos)photos.checked=false;if(markMode)markMode.checked=false;setScope();input.focus();});
   more.addEventListener('click',()=>append(true));
   area.hidden=false;
  }
- if(typeof module==='object')module.exports={normalize,catalogue,find,matches,readFacets,galleryCatalogue};
+ if(typeof module==='object')module.exports={normalize,catalogue,find,matches,readFacets,galleryCatalogue,markCatalogue,matchMarks};
  else mount(document);
 }());

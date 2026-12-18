@@ -795,7 +795,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
     ${shapeNavigation(ctx.shapes, lang.code)}
-    ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc, ctx.themes)}
+    ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc, ctx.themes, ctx.markRegister.slugs.size > 0)}
     ${markRegister.render(ctx.markRegister,lang.code,esc)}
     ${galleryDirectory.render(ctx.themes,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
