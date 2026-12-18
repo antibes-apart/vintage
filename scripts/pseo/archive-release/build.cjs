@@ -1,6 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),engine=require("../engine.cjs"),{projection}=require("../archive-preview/archive-extension.cjs");
 const {decide}=require("./eligibility.cjs");
+const {readFigures,resolveSharedFigures}=require("./standalone-figures.cjs");
 const {BASE,insert,standalone,indexLinks,esc}=require("./view.cjs");
 const policy=require("./release-policy.json"), specs=require("./batch-modules.json"), standaloneInputs=require("./standalone.json"), vetted=require("./reviewed-projection.json");
 const {catalog}=require("./release-input.cjs");
@@ -91,7 +92,7 @@ function makeRows(root,registry,jobs){
  }
  for(const s of standaloneInputs){
   const admissions=jobs.filter(j=>!j.errors.length&&j.page.familyId===s.admissionFamily&&(!s.admissionKey||j.page.familyKey===s.admissionKey));
-  rows.push({...s,admission:admissions[0]?.archiveAdmission,hasUtility:s.hasUtility&&admissions.length>0});
+  rows.push({...resolveSharedFigures(s,standaloneInputs),admission:admissions[0]?.archiveAdmission,hasUtility:s.hasUtility&&admissions.length>0});
  }
  return freezeRows(combine(rows,catalog().authored));
 }
@@ -112,7 +113,7 @@ function prepare(root,{mode="armed",settings=policy}={}){
   if(r.mode==="new"&&(tracked.has(r.route)||tracked.has(clean)||tracked.has(clean+"/")||
      fs.existsSync(siteFile(root,clean))||(old!==null&&!(managed(old,r.intentId)&&knownCanon(old)[0]===BASE+r.route))))reasons.push("ROUTE_OCCUPIED_OR_ALIAS");
   if(r.links.some(x=>!registry.verified(x.path))||r.evidence.some(x=>x.kind==="first-party"&&(!x.source.startsWith(BASE+"/")||!registry.verified(x.source.slice(BASE.length)))))reasons.push("REFERENCE_NOT_VERIFIED");
-  if(r.mode==="new"&&r.sections?.some(s=>Object.hasOwn(s,"figures"))&&!require("./standalone-figures.cjs").readFigures(root,r,registry.verified,q=>readLocal(root,q)))reasons.push("STANDALONE_PHOTO_EVIDENCE_CHANGED");
+  if(r.mode==="new"&&r.sections?.some(s=>Object.hasOwn(s,"figures"))&&!readFigures(root,r,registry.verified,q=>readLocal(root,q)))reasons.push("STANDALONE_PHOTO_EVIDENCE_CHANGED");
   if(r.mode==="new"&&(!Array.isArray(r.sections)||r.sections.length<2||new Set(r.sections.map(s=>s.title)).size!==r.sections.length))reasons.push("MISSING_DISTINCT_BUYER_GUIDANCE");
   const deferred=r.mode==="new"&&settings.deferredLocales.includes(r.locale)&&r.editorialReviewed!==true;
   const state=reasons.length?"blocked":deferred?"review-only":"eligible";

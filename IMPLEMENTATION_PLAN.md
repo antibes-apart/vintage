@@ -32,7 +32,7 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 **Live acceptance:** owner confirmed on 2026-11-16 that both "Enquire to Purchase"
 and "Make an Offer" work and their emails arrive. Website commit `5b345f1`,
