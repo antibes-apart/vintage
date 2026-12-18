@@ -77,3 +77,33 @@ for(const l of ['en','fr'])for(const width of [320,1440])test(l+' gallery result
   await expect(target.locator('.archive-gallery-status')).toBeVisible();
  }
 });
+
+for(const l of ['en','fr'])test(l+' literal mark finder reaches the recorded lid, without guessing other stock',async({page},info)=>{
+ await page.setViewportSize({width:info.project.name==='mobile-chromium'?320:1440,height:840});
+ const base='/'+l+'/archive/';
+ await page.goto(base);
+ const area=page.locator('#cc-archive-finder'),input=area.locator('#cc-archive-query'),results=area.locator('ul li');
+ const mark=area.locator('#cc-archive-marks'),photos=area.locator('#cc-archive-photos');
+ await expect(mark).toBeVisible();
+ await photos.check();
+ await mark.check();
+ await expect(photos).toBeDisabled();
+ await expect(photos).not.toBeChecked();
+ await input.fill('29');
+ await expect(results).toHaveCount(0);
+ await expect(area.getByRole('status')).toContainText(l==='fr'?'Ce relevé est partiel':'not exhaustive');
+ await input.fill('31');
+ await expect(results).toHaveCount(1);
+ await expect(results).toContainText(l==='fr'?'31 · Couvercle':'31 · Lid');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width+1);
+ await results.locator('a').click();
+ await expect(page).toHaveURL(/#cc-archive-recorded-markings$/);
+ await expect(page.locator('#cc-archive-recorded-markings')).toContainText('31');
+ await page.goBack();
+ await area.locator('#cc-archive-clear').click();
+ await expect(input).toBeFocused();
+ await expect(mark).not.toBeChecked();
+ await expect(photos).toBeEnabled();
+ await input.fill(l==='fr'?'bouilloire blanche':'white kettle');
+ await expect(results.first().locator('a')).toBeVisible();
+});

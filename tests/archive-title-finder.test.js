@@ -107,3 +107,46 @@ for(const l of ['en','fr'])test(l+' finder admits each existing gallery-only tar
  assert.match(html,/id="cc-archive-photos-option" hidden/);
  assert.ok(!fs.readFileSync('sitemap-archive.xml','utf8').includes('#cc-archive-gallery-'));
 });
+
+test('mark finder matches literal tokens, rejects unknown owners and combines multiple observed readings',()=>{
+ const {markCatalogue,matchMarks}=require('../js/archive-title-finder.js');
+ const root='/fr/archive/', f='#cc-archive-recorded-markings';
+ const element=(href,mark,location='Corps',title='Un titre')=>({
+  getAttribute:()=>href,textContent:title,dataset:{ccMarkReading:mark,ccMarkLocations:location}
+ });
+ const item={href:root+'ref.html',title:'Un titre',type:'cocottes',group:'other'};
+ const links=[
+  element('ref.html'+f,'31','Couvercle'),element('ref.html'+f,'31','Couvercle'),
+  element('ref.html'+f,'MADE IN FRANCE 31'),element('ref.html'+f,'D'),
+  element('ref.html'+f,'FRANCE 129'),element('elsewhere.html'+f,'31'),
+  element('../archive/ref.html'+f,'31'),element('ref.html?x=1'+f,'31'),
+  element('ref.html#other','31'),element('ref.html'+f,'31','Corps','Faux titre')
+ ];
+ const rows=markCatalogue('fr',links,[item]);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].marks.length,4);
+ assert.deepEqual(matchMarks(rows,'31').map(r=>r.marks.map(m=>m.location)),[['Couvercle','Corps']]);
+ assert.equal(matchMarks(rows,'d')[0].marks.length,1);
+ assert.equal(matchMarks(rows,'made in france')[0].marks.length,1);
+ for(const q of ['29','3','made france','Un titre','?',''])assert.deepEqual(matchMarks(rows,q),[]);
+ assert.deepEqual(matchMarks(rows,'31',{type:'terrines'}),[]);
+ assert.deepEqual(markCatalogue('fr',links,[]),[]);
+});
+
+for(const l of ['en','fr'])test(l+' real mark finder is projected only by the public register',()=>{
+ const {markCatalogue,matchMarks}=require('../js/archive-title-finder.js');
+ const html=fs.readFileSync(l+'/archive/index.html','utf8');
+ const block=html.match(/<section id="cc-archive-mark-register"[\s\S]+?<\/section>/)[0];
+ const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+ const entries=[...block.matchAll(/<a href="([^"]*)" data-cc-mark-reading="([^"]*)" data-cc-mark-locations="([^"]*)">([^<]+)<\/a>/g)]
+  .map(([,href,mark,location,title])=>({getAttribute:()=>href,textContent:decode(title),dataset:{ccMarkReading:decode(mark),ccMarkLocations:decode(location)}}));
+ const owner=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+  .map(m=>JSON.parse(m[1])).find(x=>x['@type']==='CollectionPage').mainEntity.itemListElement;
+ const known=new Set(owner.map(x=>new URL(x.url).pathname));
+ const rows=markCatalogue(l,entries,catalogue(l,owner,known));
+ assert.equal(rows.length,7);
+ assert.equal(matchMarks(rows,'31').length,1);
+ assert.equal(matchMarks(rows,'31')[0].marks[0].location,l==='fr'?'Couvercle':'Lid');
+ assert.equal(matchMarks(rows,'29').length,0);
+ assert.match(html,/id="cc-archive-marks-option" hidden/);
+});

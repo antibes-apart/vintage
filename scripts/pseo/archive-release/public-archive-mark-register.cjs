@@ -59,7 +59,7 @@ function render(model,code,esc){
  Object.entries(model.groups).map(([group,items])=>items.length?
   '<details data-cc-mark-group="'+group+'"><summary>'+(group==='symbols'?(fr?'Nombres et lettres isolées':'Individual numbers and letters'):(fr?'Inscriptions plus longues':'Longer inscriptions'))+
   '</summary><dl>'+items.map(x=>'<dt><strong>'+esc(x.text)+'</strong></dt><dd><ul>'+
-  x.sources.map(r=>'<li><a href="'+esc(r.slug)+'.html#'+fragment+'">'+esc(r[code])+'</a> ('+r.locations.map(l=>esc(l[code])).join(' · ')+')</li>').join('')+
+  x.sources.map(r=>'<li><a href="'+esc(r.slug)+'.html#'+fragment+'" data-cc-mark-reading="'+esc(x.text)+'" data-cc-mark-locations="'+esc(r.locations.map(l=>l[code]).join(' · '))+'">'+esc(r[code])+'</a> ('+r.locations.map(l=>esc(l[code])).join(' · ')+')</li>').join('')+
   '</ul></dd>').join('')+'</dl></details>':'').join('')+'</section>';
 }
 function link(model,slug,code){
