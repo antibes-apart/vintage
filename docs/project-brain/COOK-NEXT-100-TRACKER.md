@@ -314,3 +314,13 @@ The shared photo selection engine requires current exact approved record and ass
 ## December 17 continuation — identify duplicate baking reference titles by the photographed detail
 
 The already-reviewed 25 and 29 baking-dish comparisons support four distinguishable archive search titles across both locales. A buyer can tell the specimens apart in search results without interpreting a listed reference as a measured diameter, an official colour or a maker attribution. The title, visible heading and Article use the same restrained description. The shared admission reuses the already pinned comparison evidence and falls back if the bilingual duplicate set no longer matches, the resulting title collides or the evidence is no longer admitted. Existing URLs, condition caveats, archive-only status, comparison and commercial feeds remain unchanged. Production approval depends on exact checks and deployed validation; this is not an indexation result.
+
+### Baking reference titles production checkpoint
+
+[#229](https://github.com/antibes-apart/vintage/pull/229): exact head `7066c5f0d6badd54b243cc8c4b033607fe299a02`, [CI 50168871770](https://github.com/antibes-apart/vintage/actions/runs/50168871770) green. Main `a10c6be231c23f60dd048453bda83aa895528bb2` and [Pages 50170861468](https://github.com/antibes-apart/vintage/actions/runs/50170861468) green. Twelve public HTTPS checks confirmed eight FR/EN evidence-scoped title and heading differences, correct canonicals and archive-only phrasing, sitemap 255/392, and both feed hashes unchanged. No new URLs, offers or media.
+
+## December 18 continuation — include gallery-only evidence in the archive finder
+
+The 70 already public gallery-only examples were browsable by section but excluded from archive title search. Add a clearly labelled, optional search scope in FR/EN. Use the existing crawlable gallery directory, its exact local owner fragments and the source records' category or group where validated. Results are labelled gallery examples and link directly to the photograph, not a fictional specimen URL or an offer. Search still does not read photo markings; existing no-JavaScript discovery remains available. No changes to stock, feed, sitemap, consent or tracking.
+
+Acceptance: all 361 unit cases passed, including same-locale exact anchor validation and complete 70-example search projection in both languages. Exact baseline/candidate Pages stage each has 2,637 files and differs only in the two archive hubs and finder script; both CSVs and both sitemaps are byte-identical. CI must still verify the existing search and exact clicked gallery destinations at 320 and 1440 px, for both standalone and inline gallery owners. Verify the origin after deployment before reporting this live.
