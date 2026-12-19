@@ -1957,6 +1957,35 @@
       ],
       "record_sha256": "5d7a148bbd2206f8b62d9c7547b813991a90f9d4844c6c5d2dcf6f96cc608e80"
     },
+    "grey-fondue-pot-with-red-open-support-and-separate-forks": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1-small.webp",
+          "sha256": "83c6b29003e4715eb37373bbf48cab32cb2ebf4e8290a0942c7ec85c341ff104"
+        },
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1.webp",
+          "sha256": "bbef471260885d1477cd2e9ecb5b3e6e03abe0b6d584da3b76adfba74ebba0b5"
+        },
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2-small.webp",
+          "sha256": "12010784de64440111458cf123ac4a64f4b3c926363c8f5455fb9d3e46f7eef2"
+        },
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2.webp",
+          "sha256": "0cf93a3c33d84d7e47db3289be7c1ef50d135b392eb526f2e73ac4b8a45fb569"
+        },
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3-small.webp",
+          "sha256": "453baf98a6711c43ea23edac534806d9312462ae56509380d18219da575c5dc0"
+        },
+        {
+          "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3.webp",
+          "sha256": "13b042827de581181947b41843197d7784a10a5f014a622a80080f4f2f8ea640"
+        }
+      ],
+      "record_sha256": "f285b8cb8450f4fba142517bc29af94974bd832219322dd4f7fd1eaef45350db"
+    },
     "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b": {
       "assets": [
         {
@@ -3811,6 +3840,35 @@
       ],
       "record_sha256": "48e5578fb4b04a9a4e958d1df7c4f5867690240a1ebf61aa04e44587f56697a4"
     },
+    "rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1-small.webp",
+          "sha256": "689b733926b935913bf00975bfd06a551163e5c859c4d8ae7872076902688f01"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1.webp",
+          "sha256": "c8aa9fcfa1b5d243b830fb7dfe70a2dfd8ae70023c8406398e1e315055c00534"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2-small.webp",
+          "sha256": "950e5ff528677a5d8939637e48dccf52cf4ba206493ba08e0ecabf235302686f"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2.webp",
+          "sha256": "c366c2887abb695d7cbf58a361435b88f236da2cb2cd861b0fa146b8d19898da"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-3-small.webp",
+          "sha256": "3d4da4dc5e290ffc40a797c32ffac7fb26ab23cc0d5312d8bec09b9b9a0d6567"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-3.webp",
+          "sha256": "0c2034c409fb2a0a0c3b7a2ce1621fedec12aaf4b91c04f352c428e7051aefab"
+        }
+      ],
+      "record_sha256": "5bdbf4362f5c6fb5d62d73503e3741242c710bf8050c5c7414157ffd46a8d4f0"
+    },
     "red-floral-round-plates-with-pointed-serving-dish": {
       "assets": [
         {
@@ -4773,6 +4831,35 @@
         }
       ],
       "record_sha256": "9829f41cccfb01041b61e5e7feb76791c68ed66bc513d272e236b4a91abc5e1f"
+    },
+    "white-floral-fondue-pot-with-separate-ring-and-fork-tray": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-1-small.webp",
+          "sha256": "bacaa102cce56132540315b5661c166a41532e18055b9d5ff62be930980dcd58"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-1.webp",
+          "sha256": "cf54ca1e4c7cc8919d593d32e3422201821adebbf16778810613c7da98d4fcfa"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-2-small.webp",
+          "sha256": "5137037c4e7207334b0c4b6599870a9c3cfc5497469241cf3a78db2dd27ab2f9"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-2.webp",
+          "sha256": "f3bb19a052a2cf7ce37e31d019ee81f8760b5f4e68663e7fb63182ceb45643b2"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-3-small.webp",
+          "sha256": "b55c143af17a8d269a477e88e78211b309b0e43439b372bf4a60f26a64f4789d"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-3.webp",
+          "sha256": "186768f825474d16ee4fb2e36848f963a0b3eb0e96e9eeddc2209e48eae7718a"
+        }
+      ],
+      "record_sha256": "6a47c322b1b3a4cb8346b39fa156c609441c7b39480b7481d044ef352176a4ca"
     },
     "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061": {
       "assets": [

@@ -1,0 +1,212 @@
+{
+  "shelves": [
+    {
+      "cards": [
+        {
+          "observations": [
+            {
+              "feature": "pouring-and-cups",
+              "full": {
+                "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1.webp",
+                "sha256": "7e471a091889a6384c9180925860ff241a897a3dfe2fe5ce66199d94a4c659a2"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1-small.webp",
+                "sha256": "b2786592c9c0036ff3537b4bdb394895e37e80b32ac83d336ec73a0ba84e67b0"
+              }
+            }
+          ],
+          "recordSha256": "02861030a69f294ae1345fd20ad4991657f755170056abf778607bc376579abc",
+          "specimen": "coffee-service-with-yellow-floral-bands"
+        },
+        {
+          "observations": [
+            {
+              "feature": "covered-and-pouring",
+              "full": {
+                "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1.webp",
+                "sha256": "ca2a0322f38f2c35ce511840ffe8bafb28ae9533e3222422f86343a1f0aa6680"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1-small.webp",
+                "sha256": "9e79ed80790c0184a2e8e82ed3d2e81f364de2ad93785746ba26ab51718839ea"
+              }
+            }
+          ],
+          "recordSha256": "3f0290e5763359a3f3e8e53d2bf6a81aa286a529757c4402c2dd4d1fecfac49a",
+          "specimen": "pale-floral-tea-and-coffee-service-group-46731a13a1"
+        }
+      ],
+      "id": "coffee-tea"
+    },
+    {
+      "cards": [
+        {
+          "observations": [
+            {
+              "feature": "open-support",
+              "full": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1.webp",
+                "sha256": "bbef471260885d1477cd2e9ecb5b3e6e03abe0b6d584da3b76adfba74ebba0b5"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1-small.webp",
+                "sha256": "83c6b29003e4715eb37373bbf48cab32cb2ebf4e8290a0942c7ec85c341ff104"
+              }
+            },
+            {
+              "feature": "separate-forks",
+              "full": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2.webp",
+                "sha256": "0cf93a3c33d84d7e47db3289be7c1ef50d135b392eb526f2e73ac4b8a45fb569"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2-small.webp",
+                "sha256": "12010784de64440111458cf123ac4a64f4b3c926363c8f5455fb9d3e46f7eef2"
+              }
+            }
+          ],
+          "recordSha256": "f285b8cb8450f4fba142517bc29af94974bd832219322dd4f7fd1eaef45350db",
+          "specimen": "grey-fondue-pot-with-red-open-support-and-separate-forks"
+        },
+        {
+          "observations": [
+            {
+              "feature": "open-support",
+              "full": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-1.webp",
+                "sha256": "cf54ca1e4c7cc8919d593d32e3422201821adebbf16778810613c7da98d4fcfa"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-1-small.webp",
+                "sha256": "bacaa102cce56132540315b5661c166a41532e18055b9d5ff62be930980dcd58"
+              }
+            },
+            {
+              "feature": "ring-and-support-apart",
+              "full": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-2.webp",
+                "sha256": "f3bb19a052a2cf7ce37e31d019ee81f8760b5f4e68663e7fb63182ceb45643b2"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-2-small.webp",
+                "sha256": "5137037c4e7207334b0c4b6599870a9c3cfc5497469241cf3a78db2dd27ab2f9"
+              }
+            },
+            {
+              "feature": "separate-forks",
+              "full": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-3.webp",
+                "sha256": "186768f825474d16ee4fb2e36848f963a0b3eb0e96e9eeddc2209e48eae7718a"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/white-floral-fondue-pot-with-separate-ring-and-fork-tray/view-3-small.webp",
+                "sha256": "b55c143af17a8d269a477e88e78211b309b0e43439b372bf4a60f26a64f4789d"
+              }
+            }
+          ],
+          "recordSha256": "6a47c322b1b3a4cb8346b39fa156c609441c7b39480b7481d044ef352176a4ca",
+          "specimen": "white-floral-fondue-pot-with-separate-ring-and-fork-tray"
+        },
+        {
+          "observations": [
+            {
+              "feature": "cover-beside-vessel",
+              "full": {
+                "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2.webp",
+                "sha256": "ee853ab330652491b54f318123d3c0608af50fc91b61d9c4d456fd32b22db4aa"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2-small.webp",
+                "sha256": "ce4f85eee03ab442381edb9406e3b47e0848122ebb659e3c81b76e0638bfdbf6"
+              }
+            }
+          ],
+          "recordSha256": "cba5e2e6376151c7d8961009efbe115505824258ca57fd9acb3e073ec5cec1b7",
+          "specimen": "orange-fondue-pot-with-scalloped-ring-and-domed-cover"
+        }
+      ],
+      "id": "fondue"
+    },
+    {
+      "cards": [
+        {
+          "observations": [
+            {
+              "feature": "grid-over-tray",
+              "full": {
+                "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1.webp",
+                "sha256": "c8aa9fcfa1b5d243b830fb7dfe70a2dfd8ae70023c8406398e1e315055c00534"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1-small.webp",
+                "sha256": "689b733926b935913bf00975bfd06a551163e5c859c4d8ae7872076902688f01"
+              }
+            },
+            {
+              "feature": "open-tray",
+              "full": {
+                "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2.webp",
+                "sha256": "c366c2887abb695d7cbf58a361435b88f236da2cb2cd861b0fa146b8d19898da"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2-small.webp",
+                "sha256": "950e5ff528677a5d8939637e48dccf52cf4ba206493ba08e0ecabf235302686f"
+              }
+            }
+          ],
+          "recordSha256": "5bdbf4362f5c6fb5d62d73503e3741242c710bf8050c5c7414157ffd46a8d4f0",
+          "specimen": "rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray"
+        },
+        {
+          "observations": [
+            {
+              "feature": "wire-grid-over-tray",
+              "full": {
+                "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1.webp",
+                "sha256": "7a195bfa4e27a3919e7f64b1b2bfddd52caaa95ff27c6f426064f3f0100486dd"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1-small.webp",
+                "sha256": "c107933435cc092582d33971603dfb27c5d82f9970a290ca70d2c34367e11413"
+              }
+            }
+          ],
+          "recordSha256": "d9d31d814921907371180682c195aef79a73c958dcea01cc23fae0f4ea2601d6",
+          "specimen": "boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29"
+        },
+        {
+          "observations": [
+            {
+              "feature": "separate-panel",
+              "full": {
+                "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2.webp",
+                "sha256": "60ec2a4e8a21ec93628e00c01ebbcba6be907ea654cd8441a93d9b688bb2e846"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2-small.webp",
+                "sha256": "737b822b5fa88e45c24632f84d52abb272ffada5d5f7fa5dcffea415568144be"
+              }
+            }
+          ],
+          "recordSha256": "8f9425c32769786177ec1b2c3d26ebd122ae53463d6c436fad989868678d76b1",
+          "specimen": "red-oval-table-warmer-with-removable-scrollwork-top"
+        }
+      ],
+      "id": "table-accessories"
+    }
+  ],
+  "version": 1
+}
