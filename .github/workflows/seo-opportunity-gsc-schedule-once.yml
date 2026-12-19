@@ -1,0 +1,42 @@
+name: Cook Search Console single automatic smoke
+on:
+  schedule:
+    - cron: "43 19 19 12 *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cook-gsc-one-shot-2026-12-19
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm fixed date, UTC window and first run (no credentials)
+        env:
+          COOK_GSC_CRON: ${{ github.event.schedule }}
+        run: python3 scripts/seo-opportunity/scheduled_gsc_once.py guard
+  gsc-only:
+    needs: guard
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
+    environment: seo-opportunity-gsc
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: One read-only final aggregate (no queries or page values stored)
+        env:
+          COOK_GSC_CRON: ${{ github.event.schedule }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
+        run: python3 scripts/seo-opportunity/scheduled_gsc_once.py gsc
