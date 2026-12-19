@@ -73,6 +73,36 @@
   },
   "owners": [
     {
+      "id": "kettle-spout-profiles",
+      "match": {
+        "category": "Other",
+        "edges": [
+          {
+            "kind": "shape",
+            "any": [
+              "kettle-spout-profile"
+            ]
+          }
+        ]
+      },
+      "min": 3,
+      "titles": {
+        "en": "Vintage kettle spouts: compare three archived examples",
+        "fr": "Becs de bouilloires vintage : trois pièces à comparer"
+      },
+      "landing": {
+        "archiveOnly": true,
+        "scope": {
+          "en": "Compare three photographed pouring vessels: an orange example with a dark tip on its spout, a low green one with an open short spout, and a pale kettle with a dark fitting over the spout.",
+          "fr": "Comparez trois pièces photographiées : un exemplaire orange au bec muni d’un embout sombre, un modèle vert bas au bec court ouvert et une bouilloire claire avec une pièce sombre au-dessus du bec."
+        },
+        "compare": {
+          "en": "Ask for a side view and a photo straight into the spout. If a tip or cover is present, ask whether it comes with the exact piece and request a close-up of its attachment. The orange photo does not show how its tip opens. The green photo shows an opening, not a missing part. The pale example has a visible projecting tab, but the photo does not establish a working whistle or whether the kettle can be used.",
+          "fr": "Demandez une vue de profil et une photo dans l’axe du bec. Si un embout ou un clapet est visible, vérifiez qu’il est fourni avec cette pièce et demandez un gros plan de sa fixation. La photo orange ne montre pas comment son embout s’ouvre. L’ouverture du bec vert ne prouve pas qu’il manque une pièce. L’exemplaire clair présente une languette, sans preuve que la bouilloire siffle ou peut être utilisée."
+        }
+      }
+    },
+    {
       "id": "le-creuset-baking-dishes",
       "match": {
         "category": "Baking & Serving Dishes",
@@ -242,6 +272,48 @@
   ],
   "schema": "CC-ARCHIVE-GRAPH/1",
   "typedEdges": [
+    {
+      "basis": "public-photo-shape-scoped",
+      "kind": "shape",
+      "specimen": "le-creuset-kettle-or-teapot-orange-cd7bd1d439",
+      "value": "kettle-spout-profile",
+      "evidence": {
+        "subject": "visible-vessel-profile",
+        "recordSha256": "3461d0f255485135d1c5bbfd0ecb440790852d2b928f33b6122e418e2625edbf",
+        "asset": {
+          "path": "/img/archive-specimens/le-creuset-kettle-or-teapot-orange-cd7bd1d439/view-1.webp",
+          "sha256": "f6526948e2882fc4388dde92feb2719c49ca9a2d2d5ec6075fe66d69675fb9e3"
+        }
+      }
+    },
+    {
+      "basis": "public-photo-shape-scoped",
+      "kind": "shape",
+      "specimen": "round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3",
+      "value": "kettle-spout-profile",
+      "evidence": {
+        "subject": "visible-vessel-profile",
+        "recordSha256": "575cae1364927d397f9b7fe32000f2e050797864f2888511a27f788cbcd276a2",
+        "asset": {
+          "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2.webp",
+          "sha256": "2ba82b6ebc83009853ca9310b9e749763349f86520f5e171beece1df4789c52e"
+        }
+      }
+    },
+    {
+      "basis": "public-photo-shape-scoped",
+      "kind": "shape",
+      "specimen": "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061",
+      "value": "kettle-spout-profile",
+      "evidence": {
+        "subject": "visible-vessel-profile",
+        "recordSha256": "166d9fb04fac6e3e3aac4bb7cc2952a2445a18c31a7ae030a4d7d092fea58b92",
+        "asset": {
+          "path": "/img/archive-specimens/white-kettle-with-black-upright-handle-and-separate-lid-86ded97061/view-1.webp",
+          "sha256": "f5ff4566421750b89be59bb4484f9d66a48f1b8853b4b738f29c32d97825d305"
+        }
+      }
+    },
     {
       "basis": "public-specimen-description-scoped",
       "kind": "model-reference",
