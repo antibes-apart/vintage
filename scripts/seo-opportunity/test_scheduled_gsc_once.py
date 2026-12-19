@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import unittest
 
 import scheduled_gsc_once as one
@@ -19,10 +20,31 @@ class OneShotTest(unittest.TestCase):
         self.assertEqual(self.calls,[])
         result=one.execute("gsc",self.env,one.AFTER,self.fake_probe)
         self.assertEqual(self.calls,[dt.date(2026,12,19)])
+        self.assertEqual(result["scope"],"read_only")
+        self.assertEqual(set(result),{"provider","status","scope","rows_returned"})
+
+    def test_isolated_sandbox_and_secret_free_archive_report(self):
+        def fake_sandbox(env):
+            self.assertEqual(env,self.env)
+            return {"provider":"dataforseo_sandbox","status":"PASS","tasks":1,
+                    "result_sets":1,"cost_usd":0,"data":"dummy"}
+        data=one.execute("dataforseo",self.env,one.AFTER,self.fake_probe,fake_sandbox)
+        self.assertEqual(self.calls,[])
+        report_env=dict(self.env,GITHUB_RUN_ID="42",
+            SAFE_DATAFORSEO_SUMMARY=json.dumps(data),
+            SAFE_GSC_SUMMARY=json.dumps({"provider":"search_console","status":"PASS",
+                 "scope":"read_only","rows_returned":1,"window_date":"2026-12-12"}))
+        result=one.execute("report",report_env,one.AFTER,self.fake_probe,fake_sandbox)
+        self.assertEqual(set(result["archive_probe"]["fixture_reviewed"]),
+                         {"FR:fr:plat-marque-32","FR:fr:bord-compare-reviewed"})
+        self.assertEqual(result["archive_probe"]["provider_keyword_matched_ids"],[])
         self.assertEqual(result["paid_requests"],0)
-        self.assertFalse(result["dataforseo_called"])
         self.assertFalse(result["dispatch_enabled"])
         self.assertFalse(result["publish_enabled"])
+        self.assertEqual(self.calls,[])
+        report_env["SAFE_DATAFORSEO_SUMMARY"]=json.dumps(dict(data,raw_query="DO NOT STORE"))
+        with self.assertRaises(ValueError):
+            one.execute("report",report_env,one.AFTER,self.fake_probe,fake_sandbox)
 
     def test_late_early_wrong_event_branch_expression_duplicate_and_rerun_fail_closed(self):
         delta=dt.timedelta(seconds=1)

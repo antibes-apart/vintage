@@ -1,4 +1,4 @@
-name: Cook Search Console single automatic smoke
+name: Cook automatic single SEO integration smoke
 on:
   schedule:
     - cron: "43 19 19 12 *"
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cook-gsc-one-shot-2026-12-19
+  group: cook-seo-one-shot-2026-12-19
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +27,8 @@ jobs:
     needs: guard
     if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
     environment: seo-opportunity-gsc
+    outputs:
+      summary: ${{ steps.safe_gsc.outputs.summary }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -34,9 +36,60 @@ jobs:
         with:
           persist-credentials: false
       - name: One read-only final aggregate (no queries or page values stored)
+        id: safe_gsc
         env:
           COOK_GSC_CRON: ${{ github.event.schedule }}
           GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
           GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
           GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
-        run: python3 scripts/seo-opportunity/scheduled_gsc_once.py gsc
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=$(python3 scripts/seo-opportunity/scheduled_gsc_once.py gsc)
+          printf '%s\n' "$result"
+          printf 'summary=%s\n' "$result" >> "$GITHUB_OUTPUT"
+  dataforseo-only:
+    needs: guard
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
+    environment: seo-opportunity-sandbox
+    outputs:
+      summary: ${{ steps.safe_dataforseo.outputs.summary }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: One no-charge sandbox request (dummy data)
+        id: safe_dataforseo
+        env:
+          COOK_GSC_CRON: ${{ github.event.schedule }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=$(python3 scripts/seo-opportunity/scheduled_gsc_once.py dataforseo)
+          printf '%s\n' "$result"
+          printf 'summary=%s\n' "$result" >> "$GITHUB_OUTPUT"
+  report:
+    needs: [gsc-only, dataforseo-only]
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate provider summaries and verify a separately labeled fixture archive sample
+        env:
+          COOK_GSC_CRON: ${{ github.event.schedule }}
+          SAFE_GSC_SUMMARY: ${{ needs.gsc-only.outputs.summary }}
+          SAFE_DATAFORSEO_SUMMARY: ${{ needs.dataforseo-only.outputs.summary }}
+        run: python3 scripts/seo-opportunity/scheduled_gsc_once.py report --out "$RUNNER_TEMP/cook-one-shot-public-safe.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cook-one-shot-public-safe
+          path: ${{ runner.temp }}/cook-one-shot-public-safe.json
+          retention-days: 7
+          if-no-files-found: error
