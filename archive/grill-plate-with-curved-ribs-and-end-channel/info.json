@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The ribs arc around a central elongated shape. Raised V-shaped lines meet the widened end feature rather than continuing as parallel ribs across the full plate.",
+      "fr": "Les nervures s’incurvent autour d’une forme centrale allongée. Des lignes en V en relief rejoignent la partie élargie à l’extrémité au lieu de former des stries parallèles sur toute la plaque."
+    },
+    {
+      "en": "The low view records the profile of the raised end and the plate edge. If the end detail matters, ask for this angle and a direct view into the channel; the photographs do not show where liquid goes during use or establish hob compatibility.",
+      "fr": "La vue basse montre le profil de l’extrémité relevée et du bord de la plaque. Si ce détail compte, demandez ce profil et une vue dans le canal ; les photos ne montrent pas où s’écoule un liquide à l’usage et ne prouvent pas la compatibilité avec un feu."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archived dark grill plate with nested curved ribs, two side loops and a close frontal view of the widened end.",
+    "title": "Grill plate with curved ribs and an end channel"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Plaque à griller sombre en archives, à nervures courbes emboîtées, deux prises latérales et gros plan de l’extrémité élargie.",
+    "title": "Plaque à griller à nervures courbes et canal d’extrémité"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Dark grill plate with curved ribs and two side loops",
+        "fr": "Plaque sombre à nervures courbes et deux prises latérales"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Close-up of the widened end and raised V-shaped lines",
+        "fr": "Gros plan du bout élargi et de ses lignes en V en relief"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Low side view of the ribbed plate and raised end",
+        "fr": "Vue de profil basse de la plaque nervurée et de son extrémité relevée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "grill-plate-with-curved-ribs-and-end-channel"
+}
