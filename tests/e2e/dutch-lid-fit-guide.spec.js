@@ -1,0 +1,21 @@
+'use strict';
+const {test,expect}=require('@playwright/test');
+const nl='/nl/guides/vervangend-deksel-gietijzeren-braadpan-opmeten.html';
+const de='/de/guides/gusseisenbraeter-ersatzdeckel-richtig-messen.html';
+test.use({javaScriptEnabled:false});
+for(const lang of ['fr','en'])test(lang+' discovery to Dutch lid measurements then German evidence partner without JS',async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+ await page.goto('/'+lang+'/guides/');
+ await page.locator('[data-localized-guide-link] a[href="'+nl+'"]').click();
+ await expect(page.locator('html')).toHaveAttribute('lang','nl');
+ await expect(page.locator('link[hreflang="de"]')).toHaveAttribute('href','https://cookandcollect.eu'+de);
+ await expect(page.locator('[data-measurement-view] img')).toHaveCount(6);
+ await expect(page.locator('section[aria-labelledby=measurement]')).toContainText('geen garantie');
+ await expect(page.getByText('bericht aan de verkoper:',{exact:false})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('link',{name:'Lees deze gids in het Duits'}).click();
+ await expect(page.locator('html')).toHaveAttribute('lang','de');
+ await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute('href','https://cookandcollect.eu'+nl);
+ await page.locator('a[href="/en/archive/le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6.html"]').click();
+ await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+});

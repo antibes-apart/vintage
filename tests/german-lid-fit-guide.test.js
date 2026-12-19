@@ -32,11 +32,11 @@ test('lid fit registry pairs distinct typed views of the exact same oval and sea
   assert.throws(()=>engine.evidence(root,reorder),/Invalid localized evidence pin/);
 });
 
-test('one distinct German canonical publishes the photo workflow with no size, fit promise or alternate',()=>{
+test('one distinct German canonical publishes the photo workflow with no offered size or fit promise',()=>{
   const html=read(g.route);
   assert.match(html,/<html lang="de">/);
   assert.ok(html.includes('rel="canonical" href="'+site+g.route+'"'));
-  assert.doesNotMatch(html,/rel="alternate"|hreflang|noindex|\{\{\w+\}\}|data-item-id=|\b[0-9]+\s*cm|€|\/collection\/[^"<]+\.html/);
+  assert.doesNotMatch(html,/noindex|\{\{\w+\}\}|data-item-id=|\b[0-9]+\s*cm|€|\/collection\/[^"<]+\.html/);
   assert.match(html,/keine verlässlichen Messwerte/);
   assert.match(html,/Ähnliche Maße allein zeigen nicht/);
   assert.equal([...html.matchAll(/data-measurement-view=/g)].length,6);

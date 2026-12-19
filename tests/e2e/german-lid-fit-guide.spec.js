@@ -8,7 +8,7 @@ for(const lang of ['en','fr']){
   await expect(page).toHaveURL(new RegExp(route.replace('.','\\.')+'$'));
   await expect(page.locator('html')).toHaveAttribute('lang','de');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+route);
-  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(2);
   await expect(page.locator('#archive-examples')).toBeVisible();
   await expect(page.locator('[data-measurement-view="oval-short-axis-view"] img')).toHaveCount(1);
   await expect(page.locator('[data-measurement-view="oval-long-axis-view"] img')).toHaveCount(1);
