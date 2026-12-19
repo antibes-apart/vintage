@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The floral motif appears on a shaped dish, a framed flat piece and a round vessel. The back of the frame shows a plain backing and four corner discs, distinct from the dish profile.",
+      "fr": "Le décor floral apparaît sur un plat façonné, une pièce plate encadrée et un récipient rond. Le cadre présente au dos un panneau uni et quatre pastilles aux angles, distincts du profil du plat."
+    },
+    {
+      "en": "The top assembly and the open vessel are shown separately. Ask for these views before assuming both are included. The repeated decoration does not establish a single maker, an original complete set or a working mechanism.",
+      "fr": "L’élément supérieur et le récipient ouvert sont montrés séparément. Demandez les deux vues avant de supposer qu’ils sont tous deux compris. Le décor répété ne prouve ni un fabricant unique, ni un ensemble complet d’origine, ni le fonctionnement du mécanisme."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Three differently shaped floral pieces in the archive, with separate photographs of a framed panel and a decorative vessel opened.",
+    "title": "Floral accessory group with a framed panel and separate top"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Trois formes à décor floral en archives, avec des photos séparées du panneau encadré et d’un récipient décoratif ouvert.",
+    "title": "Ensemble floral avec panneau encadré et partie supérieure amovible"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Floral dish, framed flat piece and round vessel",
+        "fr": "Plat floral, pièce plate encadrée et récipient rond"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Back of the frame with four visible corner discs",
+        "fr": "Dos du cadre avec quatre pastilles visibles aux angles"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Rim of the round vessel with its top assembly taken off",
+        "fr": "Ouverture du récipient rond, sans son élément supérieur"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Detached metal-tone top with rings and stem",
+        "fr": "Élément supérieur séparé de teinte métallique, avec anneaux et tige"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/floral-accessory-group-with-framed-panel-and-removable-top/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "floral-accessory-group-with-framed-panel-and-removable-top"
+}

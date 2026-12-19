@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two low circular pieces are shown apart from the ring-handled cooler. The overhead view shows the open interior; it is a separate view from the two rests.",
+      "fr": "Deux pièces circulaires basses sont photographiées à part du seau à anneaux. La vue de dessus montre séparément l’intérieur ouvert du seau."
+    },
+    {
+      "en": "A bottle is pictured on one of the circular pieces beside the cooler. To check a similar listing, ask for the two inside diameters separately and confirm which pieces are included. The photo does not establish a fit for another bottle or an original set.",
+      "fr": "Une bouteille est photographiée sur l’une des pièces rondes, à côté du seau. Pour comparer une annonce, demandez séparément les deux diamètres intérieurs et vérifiez quelles pièces sont comprises. La photo ne prouve ni la compatibilité avec une autre bouteille, ni la composition d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archived reflective cooler with two separate circular rests, an overhead view and one photographed bottle placement.",
+    "title": "Reflective ring-handled cooler with two round rests"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Seau brillant en archives avec deux supports circulaires séparés, une vue de dessus et une bouteille photographiée en place.",
+    "title": "Seau brillant à anneaux avec deux supports ronds"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Reflective cooler with two ring grips and two low round pieces",
+        "fr": "Seau brillant à deux anneaux et deux pièces rondes basses"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Open cooler as seen from above",
+        "fr": "Intérieur du seau vu de dessus"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Bottle placed on one circular rest next to the cooler",
+        "fr": "Bouteille posée sur un support circulaire à côté du seau"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-ring-handled-cooler-with-two-round-rests/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "reflective-ring-handled-cooler-with-two-round-rests"
+}
