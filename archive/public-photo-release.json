@@ -1796,6 +1796,35 @@
       ],
       "record_sha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38"
     },
+    "green-rounded-cocotte-with-recessed-knobless-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-1-small.webp",
+          "sha256": "7507a6dc34f8ac22941c185368cfc2e0169b1f229b22e525f87f7369679e1d48"
+        },
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-1.webp",
+          "sha256": "bd0c755c054b05bfb5cef4aacda85399dea11d56c4c5a24c8db468e531b8f32a"
+        },
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-2-small.webp",
+          "sha256": "3f9f23f85448fe6bf1b20309d7b2253552f2a9cc3983b18fe497f36a4a90099a"
+        },
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-2.webp",
+          "sha256": "44781d6a027def9af09da32120c091568a0cbc633d8553f28e98eb262d63950f"
+        },
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-3-small.webp",
+          "sha256": "ed6aefd61e570313219703aa711f684563fc2efac485a592dbaf75fafc6fd4c1"
+        },
+        {
+          "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-3.webp",
+          "sha256": "b226526c6d3345f393f050d7dc72f1b465e98603754d66550ded7a629bf3ba02"
+        }
+      ],
+      "record_sha256": "5d7a148bbd2206f8b62d9c7547b813991a90f9d4844c6c5d2dcf6f96cc608e80"
+    },
     "grey-lidded-saucepan-with-a-straight-handle-baf6c0564b": {
       "assets": [
         {
@@ -3127,6 +3156,35 @@
       ],
       "record_sha256": "102d9a0503a9736f74c17d08d2809c07f147b02a9390fdf01973ceeacb6b0e5d"
     },
+    "pair-of-dark-table-mills-with-different-undersides": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-1-small.webp",
+          "sha256": "796eb752eb20aace72444e9f367c93f72ad7186d60dc2839a391fc259d294d3b"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-1.webp",
+          "sha256": "ce9f68cbab9d51e51b076ed036ad1cc0a10de91b709d2c124673d43c4d046e37"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-2-small.webp",
+          "sha256": "dcec6e607a2c285eeb26189d88e751630529bccff31c0c1aa6aa0cb57225bafe"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-2.webp",
+          "sha256": "bfe5d978168eae7ed83230e62e8590c1c930015a5562d68553c80dcaef2d4fea"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-3-small.webp",
+          "sha256": "932c532c5dc6fc8c3d5b393d346928252997146ed30f27d3bc23bc6f93cf2384"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-3.webp",
+          "sha256": "a9bde18f916c17a64a47ee1b789172574ad5a3cf1ff82a1a073c95fb60649997"
+        }
+      ],
+      "record_sha256": "4da214e4389231e38daf2b988fc6087ea92b5153d6a51746a8d686fd17de1914"
+    },
     "pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e": {
       "assets": [
         {
@@ -3191,6 +3249,35 @@
         }
       ],
       "record_sha256": "62d331fbde73d9d5af4dfa4bdd7afb11f994676d53da25f2c272d320188bc8bd"
+    },
+    "pale-saucepan-with-dark-handle-and-opposed-rim-lips": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-1-small.webp",
+          "sha256": "00001207fc4d107f92f087f4ed0e1d66c31718b5c265b6bea68af30d03ce7dab"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-1.webp",
+          "sha256": "fbb791c2512dd3e2ba155862477d8d3db9dee26ca076c1dccb78f9ce7066728c"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-2-small.webp",
+          "sha256": "bdf78cc1f12150ce862bd960986fddff73bf413f75b4cf3a6a578e274654eb80"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-2.webp",
+          "sha256": "970d9d43dd61a2bc68e66632128bbc71820fca92d1d0bf8e90493fdcaa1c398a"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-3-small.webp",
+          "sha256": "6ba27e741fc751ab3188a83b0a3f4e9875f5c0a04d0255f748dcc4cd61effcaf"
+        },
+        {
+          "path": "/img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-3.webp",
+          "sha256": "1722e7581804b8a11d2e534e8e91bc3071ddde8bcabf24081e672d8880ff8ec1"
+        }
+      ],
+      "record_sha256": "c0b6d3af8ffd57fef1418289af76f6857dee27b396545e0196c1151d4d190f9d"
     },
     "pale-saucepan-with-red-loop-ended-handle-e9d6a8088f": {
       "assets": [
@@ -3322,6 +3409,35 @@
         }
       ],
       "record_sha256": "48e5578fb4b04a9a4e958d1df7c4f5867690240a1ebf61aa04e44587f56697a4"
+    },
+    "red-floral-round-plates-with-pointed-serving-dish": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-1-small.webp",
+          "sha256": "25af2db0f30ef02598bdf6e4d2efcd787b277c345c2134fa53666ea8a56cc99d"
+        },
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-1.webp",
+          "sha256": "46bb364f73159c0827bec2930f5628c66af4d2ec7016f1084ff0a5c7dcecb6ba"
+        },
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-2-small.webp",
+          "sha256": "4e7ec4313fe1b2423997a9e902811c4821987b6e9fdf132fb2a62541b5d4127f"
+        },
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-2.webp",
+          "sha256": "1e5a4db7fd838a8722d7ac7521cc08f5fceabfbde7f499b9ffe180a63e9156ea"
+        },
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-3-small.webp",
+          "sha256": "dd79b0b4355733592b7eeaceb0b323c66138d1c80fff2d578506d3b50d8268c7"
+        },
+        {
+          "path": "/img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-3.webp",
+          "sha256": "76def94c8e6822580ec46f59f70e61fe07797da6c439ea92f9fdf84527b68484"
+        }
+      ],
+      "record_sha256": "5282e48ade27044f4517fd4b716eb5c6544fba9538395e030798c23a8d73c444"
     },
     "red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34": {
       "assets": [
@@ -3918,6 +4034,35 @@
         }
       ],
       "record_sha256": "15524dce7c6816d9981b6d78456f2ab25fcc7ff9876f0bc5ad206b2fe0d707d3"
+    },
+    "yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-1-small.webp",
+          "sha256": "970a587ae24f4c50523a727c0d50a72f3980a7a205f111c4bd6b6cb2f2db4be3"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-1.webp",
+          "sha256": "cfd8da6493af346e0eb0e7b28757addc674c17d5a28427f29f5bb018b47d8b51"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-2-small.webp",
+          "sha256": "701f7c1a194d46fffe33758f2ea4e1a8b8a3051fa959dc693dca15d8d61bebe4"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-2.webp",
+          "sha256": "7726fdde989f0760ebf73b35795b9c2395ccb6fab3f81ef166d98de28493baad"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-3-small.webp",
+          "sha256": "f08ac75207b3b802a5b05412c539911ed16790fdd4ca38a1e34f27c1c2a62351"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-3.webp",
+          "sha256": "bc5470aac18fa9189610e871d5844ae6f102a5b5d83526146609030f47cc935d"
+        }
+      ],
+      "record_sha256": "fe2f1ff9da89c6d365051d95786eba6b7f8586fd422d11bc9abe97af9c1eff3a"
     }
   },
   "schema": "cc.archive-public-release/1"

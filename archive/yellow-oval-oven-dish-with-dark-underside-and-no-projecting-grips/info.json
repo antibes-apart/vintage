@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The outline continues without the flared end grips visible on other archive dishes. Ask for the outside length and the inner floor dimensions separately.",
+      "fr": "Le contour est continu, sans les prises évasées visibles sur d’autres plats d’archive. Demandez séparément la longueur hors tout et les dimensions du fond intérieur."
+    },
+    {
+      "en": "The dark underside has several visible surface details. Request a straight-on close-up before transcribing a mark; this view is not used to assign a maker or date.",
+      "fr": "Le dessous sombre présente plusieurs détails de surface. Demandez un gros plan bien de face avant de transcrire un marquage ; cette vue ne sert à attribuer ni fabricant ni date."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A shallow oval vessel with a pale interior, upright yellow side and dark underside. Archive reference only.",
+    "title": "Yellow oval dish with a dark underside and no projecting grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Plat ovale peu profond, intérieur clair, paroi jaune et dessous sombre. Référence d’archive uniquement.",
+    "title": "Plat ovale jaune à dessous sombre, sans prises saillantes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow oval dish from above with pale interior and continuous rim",
+        "fr": "Plat ovale jaune vu de dessus, intérieur clair et rebord continu"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-1.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Side view with a low yellow wall and no projecting end handles",
+        "fr": "Vue de profil avec une paroi jaune basse et sans anses saillantes"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-2.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Dark oval underside outlined by a yellow edge",
+        "fr": "Dessous ovale sombre entouré d’un bord jaune"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips"
+}

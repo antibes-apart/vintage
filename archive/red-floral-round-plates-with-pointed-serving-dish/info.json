@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photograph shows several round plates and a separate pointed dish. The decoration repeats across the group, but the outlines differ.",
+      "fr": "La photo montre plusieurs assiettes rondes et un plat pointu distinct. Le décor se répète, mais les contours diffèrent."
+    },
+    {
+      "en": "The pointed dish has an oval foot on the underside. Ask for the count by shape and the length of the pointed dish separately; a group photo does not establish an original complete service.",
+      "fr": "Le dessous du plat pointu présente un pied ovale. Demandez le nombre de pièces par forme et la longueur du plat séparément ; une photo de groupe ne prouve pas qu’un service d’origine est complet."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographic reference for a set of round red floral plates and a separate pointed dish. Archive only.",
+    "title": "Red floral round plates with a pointed serving dish"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Référence photographique : assiettes rondes à fleurs rouges et plat pointu séparé. Archives uniquement.",
+    "title": "Assiettes rondes à fleurs rouges avec un plat de service pointu"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round plates and one pointed dish with red floral decoration",
+        "fr": "Assiettes rondes et plat pointu ornés de fleurs rouges"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-1-small.webp",
+        "width": 189
+      },
+      "width": 377
+    },
+    {
+      "alt": {
+        "en": "Pointed dish seen from above with red flowers across the basin",
+        "fr": "Plat pointu vu de dessus avec des fleurs rouges dans la cuve"
+      },
+      "height": 377,
+      "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-2.webp",
+      "small": {
+        "height": 189,
+        "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Underside of the pointed dish with an oval foot",
+        "fr": "Dessous du plat pointu et son pied ovale"
+      },
+      "height": 377,
+      "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-3.webp",
+      "small": {
+        "height": 189,
+        "key": "img/archive-specimens/red-floral-round-plates-with-pointed-serving-dish/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-floral-round-plates-with-pointed-serving-dish"
+}
