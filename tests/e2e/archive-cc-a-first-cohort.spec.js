@@ -16,7 +16,7 @@ for(const l of ['fr','en'])test(l+' the five new archive references open and ret
    const target=new URL(owner,new URL(root,baseURL)).href;
    await page.goto(target);
    const area=page.locator(details||'main');
-   if(details&&await area.getAttribute('open')===null)await area.locator('summary').click();
+   if(details&&await area.getAttribute('open')===null)await area.locator(':scope > summary').click();
    await area.locator('a[href="'+slug+'.html"]').first().click();
    await expect(page).toHaveURL(new URL(root+slug+'.html',baseURL).href);
    await expect(page.locator('.archive-not-for-sale')).toBeVisible();
