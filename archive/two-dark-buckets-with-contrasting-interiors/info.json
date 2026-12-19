@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The two dark buckets have different interior finishes: reflective and dark.",
+      "fr": "Les deux seaux sombres ont des finitions intérieures différentes : brillante et foncée."
+    },
+    {
+      "en": "A close-up shows the ring attachment on the ribbed bucket.",
+      "fr": "Un gros plan montre l’attache annulaire du seau à paroi striée."
+    },
+    {
+      "en": "The darker interior has a distinct circular floor.",
+      "fr": "Le fond circulaire se distingue à l’intérieur du seau foncé."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The two dark buckets have different interior finishes: reflective and dark.",
+    "title": "Two dark buckets with contrasting interiors"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les deux seaux sombres ont des finitions intérieures différentes : brillante et foncée.",
+    "title": "Deux seaux sombres aux intérieurs contrastés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The two dark buckets have different interior finishes: reflective and dark.",
+        "fr": "Les deux seaux sombres ont des finitions intérieures différentes : brillante et foncée."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "A close-up shows the ring attachment on the ribbed bucket.",
+        "fr": "Un gros plan montre l’attache annulaire du seau à paroi striée."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The darker interior has a distinct circular floor.",
+        "fr": "Le fond circulaire se distingue à l’intérieur du seau foncé."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-dark-buckets-with-contrasting-interiors/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-dark-buckets-with-contrasting-interiors"
+}

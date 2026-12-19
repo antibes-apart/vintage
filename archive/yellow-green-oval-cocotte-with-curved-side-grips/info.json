@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The rounded yellow-green lid has a dark central knob, and curved side grips project from the body.",
+      "fr": "Le couvercle bombé jaune-vert porte un bouton central sombre, et les prises incurvées dépassent du corps."
+    },
+    {
+      "en": "The removed lid and body both show pale inner surfaces.",
+      "fr": "Le couvercle retiré et le corps présentent tous deux des surfaces intérieures claires."
+    },
+    {
+      "en": "The underside shows a dark oval bounded by a wide yellow-green surround.",
+      "fr": "Le dessous présente un ovale foncé entouré d’une large bordure jaune-vert."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The rounded yellow-green lid has a dark central knob, and curved side grips project from the body.",
+    "title": "Yellow-green oval cocotte with curved side grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le couvercle bombé jaune-vert porte un bouton central sombre, et les prises incurvées dépassent du corps.",
+    "title": "Cocotte ovale jaune-vert à prises latérales incurvées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The rounded yellow-green lid has a dark central knob, and curved side grips project from the body.",
+        "fr": "Le couvercle bombé jaune-vert porte un bouton central sombre, et les prises incurvées dépassent du corps."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The removed lid and body both show pale inner surfaces.",
+        "fr": "Le couvercle retiré et le corps présentent tous deux des surfaces intérieures claires."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The underside shows a dark oval bounded by a wide yellow-green surround.",
+        "fr": "Le dessous présente un ovale foncé entouré d’une large bordure jaune-vert."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-green-oval-cocotte-with-curved-side-grips"
+}
