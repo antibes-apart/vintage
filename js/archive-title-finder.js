@@ -103,7 +103,8 @@
   return [...marks.values()];
  }
  function matchMarks(items,query,{type='',group='',part='',locale=''}={}){
-  if(typeof query!=='string'||query.length>80)return [];
+  // Preserve uncertainty: « 3? » and replacement characters are not observations of « 3 ».
+  if(typeof query!=='string'||query.length>80||/[?\[\]\uFFFD]/.test(query))return [];
   const q=normalize(query);
   if(part&&(!Object.hasOwn(partLabels,locale)||!Object.hasOwn(partLabels[locale],part)))return [];
   if(!q&&(!part||query.trim()))return [];

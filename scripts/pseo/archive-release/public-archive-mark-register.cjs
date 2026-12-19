@@ -20,8 +20,18 @@ const hub='cc-archive-mark-register', fragment='cc-archive-recorded-markings';
 // Locale-independent, stable anchors derived from exact literal readings, not slugs.
 const markAnchor=text=>'cc-archive-mark-'+Buffer.from(text,'utf8').toString('hex');
 const places=new Map([['Lid','Couvercle'],['Body','Corps'],['Underside','Dessous']]);
-function derive(sourceDir,records,{pins=evidence,read=fs.readFileSync}={}){
+function derive(sourceDir,records,{pins=evidence,read=fs.readFileSync,photoEvidence=[]}={}){
  const byMark=new Map(), slugs=new Set();
+ function add(record,text,en,fr){
+  if(typeof text!=='string'||!text.trim()||text.length>120||!places.has(en)||places.get(en)!==fr)return;
+  if(!byMark.has(text))byMark.set(text,new Map());
+  const byObject=byMark.get(text);
+  if(!byObject.has(record.slug))byObject.set(record.slug,{slug:record.slug,en:record.en.title,fr:record.fr.title,locations:[]});
+  const locations=byObject.get(record.slug).locations;
+  if(!locations.some(l=>l.en===en))locations.push({en,fr});
+  slugs.add(record.slug);
+ }
+
  for(const record of records){
   if(!record||typeof record.slug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug)||
    !Object.hasOwn(pins,record.slug)||record.shop_item||slugs.has(record.slug))continue;
@@ -38,15 +48,12 @@ function derive(sourceDir,records,{pins=evidence,read=fs.readFileSync}={}){
    original.en?.title!==record.en?.title||original.fr?.title!==record.fr?.title)continue;
   for(const entry of original.markings){
    const text=entry?.text,en=entry?.where?.en,fr=entry?.where?.fr;
-   if(typeof text!=='string'||!text.trim()||text.length>120||!places.has(en)||places.get(en)!==fr)continue;
-   if(!byMark.has(text))byMark.set(text,new Map());
-   const byObject=byMark.get(text);
-   if(!byObject.has(record.slug))byObject.set(record.slug,{slug:record.slug,en:record.en.title,fr:record.fr.title,locations:[]});
-   const locations=byObject.get(record.slug).locations;
-   if(!locations.some(l=>l.en===en))locations.push({en,fr});
-   slugs.add(record.slug);
+   add(record,text,en,fr);
   }
  }
+ const current=new Map(records.filter(o=>o&&!o.shop_item&&o.en?.title&&o.fr?.title).map(o=>[o.slug,o]));
+ // The caller supplies only observations projected through exact archive and image pins.
+ for(const row of photoEvidence)if(current.has(row.specimen))add(current.get(row.specimen),row.text,row.part.en,row.part.fr);
  const groups={symbols:[],inscriptions:[]};
  const sort=(a,b)=>a.localeCompare(b,'en',{numeric:true});
  for(const [text,byObject] of byMark){

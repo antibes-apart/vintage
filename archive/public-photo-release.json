@@ -3239,6 +3239,35 @@
       ],
       "record_sha256": "e4ef7270a89dce9623fd0f669fb57871bb93017ec6a9e2b7ff88e5be6f098cfc"
     },
+    "orange-long-handled-saucepan-with-circular-22-base-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-1-small.webp",
+          "sha256": "c2684eec1470318336896a1b9a7f922dbc419d2ec2fec9d4b72a6eda834ffc8f"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-1.webp",
+          "sha256": "0291b8fecd773684bc543e1c53142302b732a515fb7fe54563d62a7cfe80ec2f"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2-small.webp",
+          "sha256": "1168eafd9f867807e88a11560575195d25daa0ebe1271c3068b7b716768a1c89"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2.webp",
+          "sha256": "e9d86933c40b6db601420cbc7ecf77780944fdcbdf59b70de511f375bbea9847"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-3-small.webp",
+          "sha256": "ba121872588c143c6882ada2751865e199d1b49a19d008c20349cc21579afe7f"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-3.webp",
+          "sha256": "8d06897992a84e1b78adf1572b162ba5347984d6899a37fea0d89a5952763ec3"
+        }
+      ],
+      "record_sha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
+    },
     "orange-oval-vessel-with-a-recessed-orange-lid-4d35443823": {
       "assets": [
         {
@@ -3744,6 +3773,35 @@
         }
       ],
       "record_sha256": "b1f074e294bbc30ab40d9242853e962c25b60cbc37884938a890a6116fc5fcdb"
+    },
+    "red-orange-cocotte-with-ribbed-le-creuset-base": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-1-small.webp",
+          "sha256": "a083a14ec5f701a35d7bd3440107e5f86d4ec27a60c6c120c0cb5ea0e0105056"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-1.webp",
+          "sha256": "7bfc6e2ae6b09072e4c28a67a152afd37ba851459b836d25f5d5dcab117de1bf"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2-small.webp",
+          "sha256": "01011a813d68bba175af2b022f7881e6488b370dde6b8af4a5a981457d932c7c"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2.webp",
+          "sha256": "90d383dfb09277e1e4b3efe4f394ba1f1388642ae8d8b21db54245e64800d7d2"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-3-small.webp",
+          "sha256": "9c6a014927693c31bbb68aeccf07d2225189438ec1ccaabbd3a316137698efc5"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-3.webp",
+          "sha256": "d3a5c237f8ea90227b73078fd464b34f5b29296f9d372fd0a685c1628f3c715c"
+        }
+      ],
+      "record_sha256": "aec05681d56c404dbe52d037993fb9ac01b804a5c7e8071da70ca55597fc1800"
     },
     "red-orange-cocotte-with-stepped-polygon-lid-e6657f3e34": {
       "assets": [

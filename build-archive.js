@@ -417,7 +417,7 @@ function objectPage(object, lang, ctx) {
         </ul>` : '';
   const identification = markings || findings ? `
       <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}${photoMarkProvenance.link(ctx.photoMarkProvenance,object.slug,lang.code,esc)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
       <section class="archive-section"${ctx.cocotteFacts.bySlug.has(object.slug) ? ` id="${cocotteFacts.fragment}"` : ""}>
@@ -694,6 +694,7 @@ const archiveShopIntents=require('./scripts/pseo/archive-release/archive-shop-in
 const duplicateSnippet = require('./scripts/pseo/archive-release/archive-duplicate-snippets.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
+const photoMarkProvenance = require('./scripts/pseo/archive-release/mark-photo-provenance.cjs');
 const setPurchaseCheck = require('./scripts/pseo/archive-release/set-purchase-check.cjs');
 const galleryDirectory = require('./scripts/pseo/archive-release/archive-gallery-directory.cjs');
 const archiveFinder = require('./scripts/pseo/archive-release/archive-finder-data.cjs');
@@ -787,7 +788,7 @@ function hubPage(lang, ctx) {
 <html lang="${lang.code}">
 ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, canonical, enUrl, frUrl,
     image: firstImage, data: [collection, breadcrumb]})
-      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size || ctx.assembledSets.length || ctx.collectorPhoto.length ? archiveComparison.css : '')+'</style>\n</head>')}
+      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size || ctx.assembledSets.length || ctx.collectorPhoto.length || ctx.photoMarkProvenance.length ? archiveComparison.css : '')+'</style>\n</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -803,6 +804,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     ${shapeNavigation(ctx.shapes, lang.code)}${collectorPhoto.shortcuts(ctx.collectorPhoto, lang.code, esc)}
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc, ctx.themes, ctx.markRegister.slugs.size > 0)}
     ${markRegister.render(ctx.markRegister,lang.code,esc)}
+    ${photoMarkProvenance.render(ctx.photoMarkProvenance,ctx.markRegister,lang.code,esc)}
     ${galleryDirectory.render(ctx.themes,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
@@ -1001,10 +1003,12 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const occupied = new Set(['index.html', ...withPage.map(o=>o.slug+'.html'), ...themes.filter(g=>g.landing).map(g=>g.landing.route)]);
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const listedViews = bakingListed.select({records:withPage,pins:pinManifest.objects,themes,sourceDir,outRoot});
+  const reviewedMarks = photoMarkProvenance.select({records:withPage, pins:pinManifest.objects, linked, sourceDir, outRoot});
   const ctx = {
     duplicateSnippets: new Map([...duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}), ...bakingListed.snippetLabels(listedViews, withPage)]),
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
-    markRegister: markRegister.derive(sourceDir, withPage),
+    markRegister: markRegister.derive(sourceDir,withPage,{photoEvidence:reviewedMarks}),
+    photoMarkProvenance:reviewedMarks,
     setPurchaseCheck: setPurchaseCheck.select(sourceDir, withPage, linked),
     objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
     archiveShopIntents:archiveShopIntents.prepare({root:outRoot,catalog:manifest}),

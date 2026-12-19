@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "observations": [
+    {
+      "id": "gien-name",
+      "specimen": "gien-marked-floral-vase-curved-rim",
+      "text": "Gien",
+      "part": "underside",
+      "role": "unknown-role",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2-small.webp",
+          "sha256": "1bb8730b931f1a12e9489618aa85ac2cf47216c1800e85d845c89439d47561e3"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2.webp",
+          "sha256": "fb4549d6aa227dd2c25de256ff9ff519d7ed7a7c793a2d7006b604f0058e4391"
+        }
+      ],
+      "recordSha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38"
+    },
+    {
+      "id": "gien-pattern",
+      "specimen": "gien-marked-floral-vase-curved-rim",
+      "text": "OISEAUX DE PARADIS",
+      "part": "underside",
+      "role": "printed-decoration",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2-small.webp",
+          "sha256": "1bb8730b931f1a12e9489618aa85ac2cf47216c1800e85d845c89439d47561e3"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-floral-vase-curved-rim/view-2.webp",
+          "sha256": "fb4549d6aa227dd2c25de256ff9ff519d7ed7a7c793a2d7006b604f0058e4391"
+        }
+      ],
+      "recordSha256": "bcced8a205c92412686f57be987133694cd497a7964668b5c760d564a09a7f38"
+    },
+    {
+      "id": "fontignac-name",
+      "specimen": "rectangular-red-dish-with-dark-interior-and-flat-base",
+      "text": "FONTIGNAC",
+      "part": "underside",
+      "role": "unknown-role",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-3-small.webp",
+          "sha256": "205cc0466c3064ed9b92a5424c0847b046ccd1201f0d39b3adcd37db0d0887ab"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-3.webp",
+          "sha256": "e99255cab969a44ec4f33fee4c1fd14c3fdbb7d99388d1548ac83c7199ffaa6f"
+        }
+      ],
+      "recordSha256": "d32e6041cbb7cb9de7824e9b10ea0de5adc521d4833b7ee14d130e3370b5e3ad"
+    },
+    {
+      "id": "fontignac-country",
+      "specimen": "rectangular-red-dish-with-dark-interior-and-flat-base",
+      "text": "FRANCE",
+      "part": "underside",
+      "role": "country-word",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-3-small.webp",
+          "sha256": "205cc0466c3064ed9b92a5424c0847b046ccd1201f0d39b3adcd37db0d0887ab"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-3.webp",
+          "sha256": "e99255cab969a44ec4f33fee4c1fd14c3fdbb7d99388d1548ac83c7199ffaa6f"
+        }
+      ],
+      "recordSha256": "d32e6041cbb7cb9de7824e9b10ea0de5adc521d4833b7ee14d130e3370b5e3ad"
+    },
+    {
+      "id": "blue-lid-name",
+      "specimen": "small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876",
+      "text": "LE CREUSET",
+      "part": "lid",
+      "role": "part-name",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1-small.webp",
+          "sha256": "461c56bc64d89032e4835205f16840361d9ab53da051bb1efbb7c0ef5efe1ec9"
+        },
+        {
+          "path": "/img/archive-specimens/small-blue-vessel-with-le-creuset-lid-lettering-d4eb48b876/view-1.webp",
+          "sha256": "3430ee032669d40305e7ac5bf0ce2ff98b3d88baa4b7e1a0bc98242fbc4a21ff"
+        }
+      ],
+      "recordSha256": "415d6dab02afb11650afb25b79642e5ae1a52cd4784cc7e828fff0a4cefcac99"
+    },
+    {
+      "id": "pommery-house",
+      "specimen": "wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd",
+      "text": "CHAMPAGNE POMMERY",
+      "part": "body",
+      "role": "champagne-house",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd/view-1-small.webp",
+          "sha256": "e2393067711e88b4903351cdb0169b6d5cc24e71d5cdd0f3dd093dd4a6d2d4bf"
+        },
+        {
+          "path": "/img/archive-specimens/wide-blue-champagne-basin-with-pommery-lettering-d3c087c5bd/view-1.webp",
+          "sha256": "464b8e0032ce2406654304c854e090e5e39d91ed811166b63e03d82a87cf3c06"
+        }
+      ],
+      "recordSha256": "dbbe159822402409d9a500c5b44c312cb8b367562f15f84f85b8e0a953279e46"
+    },
+    {
+      "id": "ribbed-base-name",
+      "specimen": "red-orange-cocotte-with-ribbed-le-creuset-base",
+      "text": "LE CREUSET",
+      "part": "underside",
+      "role": "part-name",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2-small.webp",
+          "sha256": "01011a813d68bba175af2b022f7881e6488b370dde6b8af4a5a981457d932c7c"
+        },
+        {
+          "path": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2.webp",
+          "sha256": "90d383dfb09277e1e4b3efe4f394ba1f1388642ae8d8b21db54245e64800d7d2"
+        }
+      ],
+      "recordSha256": "aec05681d56c404dbe52d037993fb9ac01b804a5c7e8071da70ca55597fc1800"
+    },
+    {
+      "id": "circular-base-name",
+      "specimen": "orange-long-handled-saucepan-with-circular-22-base-mark",
+      "text": "LE CREUSET",
+      "part": "underside",
+      "role": "part-name",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2-small.webp",
+          "sha256": "1168eafd9f867807e88a11560575195d25daa0ebe1271c3068b7b716768a1c89"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2.webp",
+          "sha256": "e9d86933c40b6db601420cbc7ecf77780944fdcbdf59b70de511f375bbea9847"
+        }
+      ],
+      "recordSha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
+    },
+    {
+      "id": "circular-base-country",
+      "specimen": "orange-long-handled-saucepan-with-circular-22-base-mark",
+      "text": "MADE IN FRANCE",
+      "part": "underside",
+      "role": "country-word",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2-small.webp",
+          "sha256": "1168eafd9f867807e88a11560575195d25daa0ebe1271c3068b7b716768a1c89"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2.webp",
+          "sha256": "e9d86933c40b6db601420cbc7ecf77780944fdcbdf59b70de511f375bbea9847"
+        }
+      ],
+      "recordSha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
+    },
+    {
+      "id": "circular-base-number",
+      "specimen": "orange-long-handled-saucepan-with-circular-22-base-mark",
+      "text": "22",
+      "part": "underside",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2-small.webp",
+          "sha256": "1168eafd9f867807e88a11560575195d25daa0ebe1271c3068b7b716768a1c89"
+        },
+        {
+          "path": "/img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2.webp",
+          "sha256": "e9d86933c40b6db601420cbc7ecf77780944fdcbdf59b70de511f375bbea9847"
+        }
+      ],
+      "recordSha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
+    }
+  ]
+}
