@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photos show a domed cover and a separate ring around the opening. The ring has a scalloped inner edge; it is not the lid.",
+      "fr": "Les photos montrent un couvercle bombé et un anneau distinct autour de l’ouverture. L’anneau a un bord intérieur festonné : ce n’est pas le couvercle."
+    },
+    {
+      "en": "In the disassembled view the pale interior is visible, and the two orange pieces can be counted separately. Ask for the same view to check which parts are included.",
+      "fr": "Dans la vue démontée, on voit l’intérieur clair et on distingue les deux pièces orange. Demandez la même vue pour vérifier quels éléments sont fournis."
+    },
+    {
+      "en": "The photo of the fitted cover does not establish a model, compatibility with another pot or whether the support is ready for use.",
+      "fr": "La photo du couvercle en place ne permet pas de confirmer le modèle, la compatibilité avec un autre caquelon ni l’état de fonctionnement du support."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the object as photographed; they do not establish its current condition.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photographs show the orange pot assembled and with its scalloped ring and domed cover removed. Not for sale.",
+    "title": "Orange fondue pot with scalloped ring and domed cover"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’exemplaire au moment de la prise de vue ; elles ne certifient pas son état actuel.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos d’archive montrent le caquelon orange assemblé, puis son anneau festonné et son couvercle bombé séparés. Non disponible à la vente.",
+    "title": "Caquelon orange à anneau festonné et couvercle bombé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Orange pot with domed cover above a dark open support",
+        "fr": "Caquelon orange à couvercle bombé sur un support sombre ajouré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Orange ring and domed cover beside the open pot",
+        "fr": "Anneau orange et couvercle bombé à côté du caquelon ouvert"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Separate orange ring with a scalloped central opening",
+        "fr": "Anneau orange séparé, avec ouverture centrale festonnée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-fondue-pot-with-scalloped-ring-and-domed-cover"
+}
