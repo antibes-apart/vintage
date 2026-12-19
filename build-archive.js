@@ -417,7 +417,7 @@ function objectPage(object, lang, ctx) {
         </ul>` : '';
   const identification = markings || findings ? `
       <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}${photoMarkProvenance.link(ctx.photoMarkProvenance,object.slug,lang.code,esc)}${measuredViews.backLinks(ctx.measuredViews,object.slug,lang.code,esc)}
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}${photoMarkProvenance.link(ctx.photoMarkProvenance,object.slug,lang.code,esc)}${measuredViews.backLinks(ctx.measuredViews,object.slug,lang.code,esc)}${surfaceViews.link(ctx.surfaceViews,lang.code,esc,object.slug)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
       <section class="archive-section"${ctx.cocotteFacts.bySlug.has(object.slug) ? ` id="${cocotteFacts.fragment}"` : ""}>
@@ -668,7 +668,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
         `<li><a href="${o.slug}.html">${esc(o[code].title)}</a> : ${esc(o.archive_findings[0][code])}</li>`).join('')}</ul>` : ''}
       ${children.length ? `<p>${children.map(g=>`<a href="#${g.id}">${esc(g.titles[code])}</a>`).join(' · ')}</p>` : ''}
     </section>
-    ${ctx.measuredViews.has(theme.id) ? measuredViews.render(ctx.measuredViews,theme.id,code,esc)+'\n    ' : ''}${ctx.anatomy.has(theme.id) ? archiveAnatomy.render(ctx.anatomy,theme.id,code,esc)+'\n    ' : ''}${profileGalleries(theme, code, ctx.imageBase, profiles)}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
+    ${surfaceViews.render(ctx.surfaceViews,theme.id,code,esc)}${ctx.measuredViews.has(theme.id) ? measuredViews.render(ctx.measuredViews,theme.id,code,esc)+'\n    ' : ''}${ctx.anatomy.has(theme.id) ? archiveAnatomy.render(ctx.anatomy,theme.id,code,esc)+'\n    ' : ''}${profileGalleries(theme, code, ctx.imageBase, profiles)}${archiveComparison.renderComparison(ctx.comparisons.get(theme.id), code, esc, 2)}${cocotteSizeMark.renderSizeMarkEvidence(theme.id, ctx.cocotteSizeEvidence, code, esc)}
     ${cocotteFacts.render(theme.id,ctx.cocotteFacts,code,esc)}${photoEvidence.renderPhotoEvidence(theme.id, ctx.photoLookup, code, esc)}${terrineNavigation.render(theme.id, ctx.terrineNavigation, code, esc)}${bakingMarks.render(theme.id, ctx.bakingMarks, code, esc)}${bakingListed.render(theme.id,ctx.bakingListed,code,esc)}${grillViewEvidence.render(theme.id, ctx.grillViewEvidence, code, esc)}
     ${children.map(g=>`<section class="archive-group" id="${g.id}" aria-labelledby="archive-group-${g.id}">
       <h2 id="archive-group-${g.id}">${esc(g.titles[code])}</h2>
@@ -694,6 +694,7 @@ const archiveShopIntents=require('./scripts/pseo/archive-release/archive-shop-in
 const duplicateSnippet = require('./scripts/pseo/archive-release/archive-duplicate-snippets.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const measuredViews = require('./scripts/pseo/archive-release/archive-measurement-views.cjs');
+const surfaceViews = require('./scripts/pseo/archive-release/archive-surface-views.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
 const photoMarkProvenance = require('./scripts/pseo/archive-release/mark-photo-provenance.cjs');
 const setPurchaseCheck = require('./scripts/pseo/archive-release/set-purchase-check.cjs');
@@ -806,6 +807,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc, ctx.themes, ctx.markRegister.slugs.size > 0)}
 ${ctx.measuredViews.size ? '    '+measuredViews.shortcuts(ctx.measuredViews,lang.code,esc)+'\n' : ''}    ${markRegister.render(ctx.markRegister,lang.code,esc)}
     ${photoMarkProvenance.render(ctx.photoMarkProvenance,ctx.markRegister,lang.code,esc)}
+    ${surfaceViews.link(ctx.surfaceViews,lang.code,esc)}
     ${galleryDirectory.render(ctx.themes,lang.code,esc)}
     <h2 id="archive-categories-title">${lang.code === 'fr' ? 'Explorer par type de pièce' : 'Browse by type of cookware'}</h2>
     <a class="archive-category-shortcut" href="#archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant ↓' : 'Browse by maker ↓'}</a>
@@ -1011,6 +1013,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     measuredViews:measuredViews.select({records:withPage, pins:pinManifest.objects, linked, sourceDir, outRoot,themes}),
     markRegister: markRegister.derive(sourceDir,withPage,{photoEvidence:reviewedMarks}),
     photoMarkProvenance:reviewedMarks,
+    surfaceViews:surfaceViews.pick({records:withPage,pins:pinManifest.objects,linked,sourceDir,outRoot,themes}),
     setPurchaseCheck: setPurchaseCheck.select(sourceDir, withPage, linked),
     objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
     archiveShopIntents:archiveShopIntents.prepare({root:outRoot,catalog:manifest}),

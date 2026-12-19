@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "inside": {
+        "colour": "off-white",
+        "full": {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2.webp",
+          "sha256": "79c98199ec80d6e17e5c313e67df1ead9a43f07feca76e7a8a3446c7973eac1e"
+        },
+        "pattern": "even-looking",
+        "small": {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2-small.webp",
+          "sha256": "e6553f5893b0a79b5da7df9304a83ac4cb707fe883b9c67faf9b6981186ee15c"
+        }
+      },
+      "outside": {
+        "colour": "amber-brown",
+        "full": {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1.webp",
+          "sha256": "d4bce5a0abc3f34c736e32981532c152b5548628ca706918998eccfb0bcc94f6"
+        },
+        "pattern": "visible-transition",
+        "small": {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1-small.webp",
+          "sha256": "658fb78eedcaabef360fe39637adad494bba7b3e96431a88eb7bfe6544d8008b"
+        }
+      },
+      "recordSha256": "c4b80a6ae78741557e0a3957f94d21408097b457ed1ded577ebcd4ac5be5a374",
+      "specimen": "rounded-amber-cocotte-with-brown-transition-and-pale-interior"
+    },
+    {
+      "inside": {
+        "colour": "black",
+        "full": {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2.webp",
+          "sha256": "39c7d044420402e1bcdccdd74e65a1a938f85ab83117ba6d375de33bb0546d21"
+        },
+        "pattern": "even-looking",
+        "small": {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2-small.webp",
+          "sha256": "0e932db8c3b8acd05dc531d649943ade714a57a657deb77d4ae548a012c57545"
+        }
+      },
+      "outside": {
+        "colour": "pale-grey",
+        "full": {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1.webp",
+          "sha256": "74d89a49a22aea60ec4da7fd01f6976b3793a48a0afd3421df59a415602a9879"
+        },
+        "pattern": "even-looking",
+        "small": {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1-small.webp",
+          "sha256": "5e97984a890505cb5118630ea7427ed70e906088b9de61f1c805396e1230603e"
+        }
+      },
+      "recordSha256": "abfa908ca68e7faa73d4d446568d0252b1d7a314031bfd3dc1b6293b178f769d",
+      "specimen": "pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid"
+    },
+    {
+      "inside": {
+        "colour": "pale-grey",
+        "full": {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2.webp",
+          "sha256": "eea3927410cdf2b1b94017ccf232ae55447f7d3a43948e836aac1b37f3e6ca7f"
+        },
+        "pattern": "even-looking",
+        "small": {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2-small.webp",
+          "sha256": "f9620ce4f3d719ad53906f360907aa1dc862ebea946f2f324f4bd13b3c0e3794"
+        }
+      },
+      "outside": {
+        "colour": "pale-green",
+        "full": {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1.webp",
+          "sha256": "ef5d3ca0317b95a095d0cc045c19f03e1e77abb678b0edfd32a9cc34c33a3044"
+        },
+        "pattern": "even-looking",
+        "small": {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1-small.webp",
+          "sha256": "c71dab61e0e645c8ab767dd4fac94aacb468f2086f2ddf5b72cdffcdb7031eec"
+        }
+      },
+      "recordSha256": "6afb2b7b538bfb9737f72a0d69646226618b533093ddf8c2f8005fee834037f4",
+      "specimen": "pale-green-round-cocotte-with-dark-arched-lid-grip"
+    }
+  ],
+  "version": 1
+}

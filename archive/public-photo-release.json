@@ -3522,6 +3522,64 @@
       ],
       "record_sha256": "3f0290e5763359a3f3e8e53d2bf6a81aa286a529757c4402c2dd4d1fecfac49a"
     },
+    "pale-green-round-cocotte-with-dark-arched-lid-grip": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1-small.webp",
+          "sha256": "c71dab61e0e645c8ab767dd4fac94aacb468f2086f2ddf5b72cdffcdb7031eec"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1.webp",
+          "sha256": "ef5d3ca0317b95a095d0cc045c19f03e1e77abb678b0edfd32a9cc34c33a3044"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2-small.webp",
+          "sha256": "f9620ce4f3d719ad53906f360907aa1dc862ebea946f2f324f4bd13b3c0e3794"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2.webp",
+          "sha256": "eea3927410cdf2b1b94017ccf232ae55447f7d3a43948e836aac1b37f3e6ca7f"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3-small.webp",
+          "sha256": "2f34dd59b594cb12afbad97e372458e1724ca625d7d975673fe4aafcb2c83445"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3.webp",
+          "sha256": "cbf3d38450e4c230dc98f9da743b9225646888eb2f634f893edd4c63c0df4c43"
+        }
+      ],
+      "record_sha256": "6afb2b7b538bfb9737f72a0d69646226618b533093ddf8c2f8005fee834037f4"
+    },
+    "pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1-small.webp",
+          "sha256": "5e97984a890505cb5118630ea7427ed70e906088b9de61f1c805396e1230603e"
+        },
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1.webp",
+          "sha256": "74d89a49a22aea60ec4da7fd01f6976b3793a48a0afd3421df59a415602a9879"
+        },
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2-small.webp",
+          "sha256": "0e932db8c3b8acd05dc531d649943ade714a57a657deb77d4ae548a012c57545"
+        },
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2.webp",
+          "sha256": "39c7d044420402e1bcdccdd74e65a1a938f85ab83117ba6d375de33bb0546d21"
+        },
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-3-small.webp",
+          "sha256": "2c9a5879ee31d07b4306e3c7885ca729bcc90ebec5ab3fce1bb0690a8ca562b9"
+        },
+        {
+          "path": "/img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-3.webp",
+          "sha256": "9c1c28408a7f1d588e508bb82e06778cdfe04e8e83864271aecf84991f419695"
+        }
+      ],
+      "record_sha256": "abfa908ca68e7faa73d4d446568d0252b1d7a314031bfd3dc1b6293b178f769d"
+    },
     "pale-lidded-saucepan-with-floral-decoration-91320012c3": {
       "assets": [
         {
@@ -4217,6 +4275,35 @@
         }
       ],
       "record_sha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e"
+    },
+    "rounded-amber-cocotte-with-brown-transition-and-pale-interior": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1-small.webp",
+          "sha256": "658fb78eedcaabef360fe39637adad494bba7b3e96431a88eb7bfe6544d8008b"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1.webp",
+          "sha256": "d4bce5a0abc3f34c736e32981532c152b5548628ca706918998eccfb0bcc94f6"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2-small.webp",
+          "sha256": "e6553f5893b0a79b5da7df9304a83ac4cb707fe883b9c67faf9b6981186ee15c"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2.webp",
+          "sha256": "79c98199ec80d6e17e5c313e67df1ead9a43f07feca76e7a8a3446c7973eac1e"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3-small.webp",
+          "sha256": "eb3ca3baef929865e56a0e2ef1995169f776e23cd8f3781ce5f5780cd92e7a2a"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3.webp",
+          "sha256": "980ce979b9d570f79dd47fc9ecc21c2ea04684c91e2320462b3b05d24d0b92b4"
+        }
+      ],
+      "record_sha256": "c4b80a6ae78741557e0a3957f94d21408097b457ed1ded577ebcd4ac5be5a374"
     },
     "rounded-pale-vessel-with-red-brown-decoration-and-base-mark": {
       "assets": [

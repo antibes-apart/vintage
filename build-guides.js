@@ -822,6 +822,7 @@ GUIDES.forEach(guide => {
     if (guide.strKey === 'guideCocotteInspect') {
       const {render} = require('./scripts/pseo/cocotte-inspection-guide.cjs');
       html = html.replace('{{guideCocotteInspectBody}}', () => render(__dirname, locale.code));
+      html = html.replace('{{guideCocotteSurfaceRequest}}', () => require('./scripts/pseo/cocotte-surface-guide.cjs').render(locale.code));
       const knob = require('./scripts/pseo/cocotte-knob-evidence.cjs');
       html = html.replace('{{guideCocotteKnobEvidence}}', () => knob.render(__dirname, locale.code));
       const askingPrice = require('./scripts/pseo/asking-price-evidence.cjs');
@@ -838,6 +839,7 @@ GUIDES.forEach(guide => {
     }
 
     if (guide.strKey === 'guideLeCreusetDating') {
+      html = html.replace('{{datingSurfaceNote}}', () => require('./scripts/pseo/cocotte-surface-guide.cjs').dating(locale.code));
       html = html.replace('{{datingModelLink}}', () => renderDatingModelLink(locale.code));
       const intro = '<p class="guide-intro">{{guideLeCreusetDatingIntro}}</p>';
       if (html.split(intro).length !== 2) throw Error('Dating guide intro placement changed');

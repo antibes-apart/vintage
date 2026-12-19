@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The outside of the body appears amber near the bottom and darker brown toward the rim.",
+      "fr": "L’extérieur de la cuve paraît ambré vers le bas et brun plus sombre vers le rebord."
+    },
+    {
+      "en": "An overhead photograph shows the pale interior separately from the amber exterior.",
+      "fr": "Une vue prise de dessus montre séparément l’intérieur clair de la cuve et l’extérieur ambré."
+    },
+    {
+      "en": "The open body and the domed lid are shown separately in the same frame.",
+      "fr": "La cuve ouverte et le couvercle bombé sont photographiés côte à côte."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs document surface appearance, not current condition, a manufacturer colour, or suitability for use.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The outside of the body appears amber near the bottom and darker brown toward the rim.",
+    "title": "Rounded amber cocotte with brown transition and pale interior"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent l’aspect des surfaces, pas leur état actuel, un coloris de fabricant ou l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "L’extérieur de la cuve paraît ambré vers le bas et brun plus sombre vers le rebord.",
+    "title": "Cocotte arrondie ambrée à dégradé brun et intérieur clair"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The outside of the body appears amber near the bottom and darker brown toward the rim.",
+        "fr": "L’extérieur de la cuve paraît ambré vers le bas et brun plus sombre vers le rebord."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-1-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "An overhead photograph shows the pale interior separately from the amber exterior.",
+        "fr": "Une vue prise de dessus montre séparément l’intérieur clair de la cuve et l’extérieur ambré."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-2-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "The open body and the domed lid are shown separately in the same frame.",
+        "fr": "La cuve ouverte et le couvercle bombé sont photographiés côte à côte."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3-small.webp",
+        "width": 315
+      },
+      "width": 675
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rounded-amber-cocotte-with-brown-transition-and-pale-interior"
+}
