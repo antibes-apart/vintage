@@ -474,5 +474,84 @@
         ]
       }
     ]
+  },
+  "archive-frying-pans": {
+    "schema": "cc.collector-photo-requests/1",
+    "profiles": [
+      {
+        "id": "pan-floor-and-wall",
+        "kind": "pan-interior-transition",
+        "copy": {
+          "en": {
+            "title": "Where does the flat floor end and the wall begin?",
+            "intro": "Two pans with the same opening width may have different usable flat areas. Locate the transition between the flatter centre and the side wall before comparing a seller’s measurement.",
+            "evidence": "What the photograph shows",
+            "request": "What to ask the seller to photograph",
+            "record": "See the archive specimen",
+            "back": "Return to the pan-floor comparison",
+            "note": "The photographs do not certify a flat base, a measured diameter, a material or that a pan was made for crêpes. These are archive examples, not current offers."
+          },
+          "fr": {
+            "title": "Où finit le fond plat et où commence la paroi ?",
+            "intro": "Deux poêles de même largeur à l’ouverture peuvent avoir des surfaces planes utiles différentes. Repérez la transition entre le centre plus plat et la paroi avant de comparer une mesure annoncée.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander au vendeur",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à la comparaison des fonds de poêles",
+            "note": "Ces photographies ne garantissent pas la planéité du dessous, un diamètre mesuré, une matière ou un usage de crêpière. Ce sont des références d’archive, pas des offres en cours."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "pale-yellow-frying-pan-with-curved-light-interior-and-long-grip",
+            "group": "pan-floor-and-wall",
+            "feature": "rounded-wall-transition",
+            "category": "Skillets & Pans",
+            "brand": "other",
+            "caption": {
+              "en": "Rounded transition into the sides",
+              "fr": "Transition arrondie vers les parois"
+            },
+            "observation": {
+              "en": "The light interior curves continuously from the central floor toward the sides; the rim encloses more than the visibly flatter centre.",
+              "fr": "L’intérieur clair forme une courbe continue du fond central vers les parois ; le bord délimite une zone plus large que le centre visiblement plus plat."
+            },
+            "request": {
+              "en": "Ask for a straightedge in a side-on view where it meets the flatter floor. A tape that merely reaches the outer rim shows a different dimension.",
+              "fr": "Demandez une vue de profil avec une règle droite à l’endroit où elle touche la zone plus plate. Un ruban qui rejoint seulement les bords donne une autre mesure."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-2-small.webp",
+              "sha256": "3ed29c679eb4fd861903788f521a55f8d1ead2638852f3fdeee070e76122dead"
+            },
+            "recordSha256": "d04492710aeef91cbc233c0a945b86cd8dd3eadaf7a3436053add93b9670819c"
+          },
+          {
+            "specimen": "red-flared-frying-pan-with-grey-interior-and-long-grip",
+            "group": "pan-floor-and-wall",
+            "feature": "visible-floor-break",
+            "category": "Skillets & Pans",
+            "brand": "other",
+            "caption": {
+              "en": "A visible break between the floor and the flared wall",
+              "fr": "Une séparation visible entre le fond et la paroi évasée"
+            },
+            "observation": {
+              "en": "From above, the grey centre and sloping wall trace separate circles. The outer width is not the width of the flatter central area.",
+              "fr": "De dessus, le centre gris et la paroi inclinée dessinent deux cercles distincts. La largeur extérieure n’est pas celle de la zone centrale plus plate."
+            },
+            "request": {
+              "en": "Ask for the width between the two inner points where the slope starts. Keep both endpoints visible in the same overhead photograph.",
+              "fr": "Demandez la largeur entre les deux points intérieurs où la pente commence. Les deux points doivent être visibles sur la même photo de dessus."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-1-small.webp",
+              "sha256": "8fc7dcd2c1b3fb596af1ca6744779dbba9a280df15b2652e778f5d239b5b58f6"
+            },
+            "recordSha256": "d8172ced0aee83edef7cdec68851f544d30fcbeb73555e1d4bef0c3444117b38"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "Top view of the pale interior with a long wood-tone grip and small loop at its end.",
+      "fr": "Vue de dessus de l’intérieur clair, du long manche couleur bois et de la petite boucle à son extrémité."
+    },
+    {
+      "en": "Oblique view showing the curved transition from the central pale floor to the lighter sides.",
+      "fr": "Vue oblique montrant la transition arrondie entre le fond central clair et les parois plus pâles."
+    },
+    {
+      "en": "Underside with a pale yellow surface and a long grip beyond the body.",
+      "fr": "Dessous jaune pâle et long manche qui dépasse de la cuve."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs record the shape. They do not establish maker, material, exact dimensions, condition or suitability for use.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Top view of the pale interior with a long wood-tone grip and small loop at its end.",
+    "title": "Pale yellow frying pan with curved light interior and long grip"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent la forme, sans établir le fabricant, la matière, les mesures exactes, l’état ou l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "Vue de dessus de l’intérieur clair, du long manche couleur bois et de la petite boucle à son extrémité.",
+    "title": "Poêle jaune pâle à intérieur clair et arrondi et long manche"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Top view of the pale interior with a long wood-tone grip and small loop at its end.",
+        "fr": "Vue de dessus de l’intérieur clair, du long manche couleur bois et de la petite boucle à son extrémité."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-1-small.webp",
+        "width": 236
+      },
+      "width": 506
+    },
+    {
+      "alt": {
+        "en": "Oblique view showing the curved transition from the central pale floor to the lighter sides.",
+        "fr": "Vue oblique montrant la transition arrondie entre le fond central clair et les parois plus pâles."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-2-small.webp",
+        "width": 236
+      },
+      "width": 506
+    },
+    {
+      "alt": {
+        "en": "Underside with a pale yellow surface and a long grip beyond the body.",
+        "fr": "Dessous jaune pâle et long manche qui dépasse de la cuve."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-3-small.webp",
+        "width": 420
+      },
+      "width": 900
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-yellow-frying-pan-with-curved-light-interior-and-long-grip"
+}

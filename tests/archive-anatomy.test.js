@@ -17,11 +17,13 @@ const make=()=>({
  themes:scopes.map(id=>({id,landing:{route:'reference-'+id+'.html'},objects:records.filter(r=>slugRows(profiles[id]).some(x=>x.specimen===r.slug))}))
 });
 
-test('photo anatomy projects 14 typed bilingual observations from twelve exact archive owners',()=>{
- const s=atlas.select(make());assert.equal(s.size,2);
+test('photo anatomy preserves 14 prior observations and adds two typed pan observations',()=>{
+ const s=atlas.select(make());assert.equal(s.size,3);
+ const prior=[...s].filter(([owner])=>owner!=='archive-frying-pans').flatMap(([,ps])=>ps.flatMap(p=>p.cards));
+ assert.equal(prior.length,14);assert.equal(new Set(prior.map(s=>s.specimen)).size,12);
  const cards=[...s.values()].flatMap(ps=>ps.flatMap(p=>p.cards));
- assert.equal(cards.length,14);assert.equal(new Set(cards.map(s=>s.specimen)).size,12);
- assert.equal(new Set(cards.map(s=>s.image)).size,14);
+ assert.equal(cards.length,16);assert.equal(new Set(cards.map(s=>s.specimen)).size,14);
+ assert.equal(new Set(cards.map(s=>s.image)).size,16);
  for(const l of ['fr','en'])for(const [id,m] of Object.entries(profiles)){
    const route='reference-'+id+'.html',base=l+'/archive/',hub=read(base+route);
    for(const g of m.profiles)for(const e of g.specimens){

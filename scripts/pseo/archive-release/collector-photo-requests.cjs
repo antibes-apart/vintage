@@ -13,7 +13,8 @@ const kinds={
  'dish-wall':['shallow-basin','raised-wall'],
  'grip-form':['open-loop','flat-tab','end-ear','recessed-top'],
  'lid-anatomy':['central-knob','recessed-lid','inner-rim'],
- 'serving-perimeter':['wire-side-grip','beaded-perimeter']
+ 'serving-perimeter':['wire-side-grip','beaded-perimeter'],
+ 'pan-interior-transition':['visible-floor-break','rounded-wall-transition']
 };
 
 function select(inputs,data=configured){
