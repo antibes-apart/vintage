@@ -1,0 +1,62 @@
+name: Observe Cook fixture handoff (manual read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Exact successful SEO fixture workflow run ID"
+        required: true
+        type: string
+      artifact_id:
+        description: "Exact cook-handoff-fixture artifact ID from that run"
+        required: true
+        type: string
+      head:
+        description: "Exact 40-character producer commit SHA"
+        required: true
+        type: string
+      receipt_sha256:
+        description: "Independent READY receipt SHA256 from the producer summary, not the archive checksum"
+        required: true
+        type: string
+      acknowledgment:
+        description: "Type FIXTURE_READ_ONLY"
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cook-fixture-observer
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && inputs.acknowledgment == 'FIXTURE_READ_ONLY'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate exact public synthetic producer and artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          PRODUCER_HEAD: ${{ inputs.head }}
+          SEO_HANDOFF_OBSERVE_ACK: FIXTURE_READ_ONLY
+        run: python3 scripts/seo-opportunity/observe_handoff.py --run-id "$RUN_ID" --artifact-id "$ARTIFACT_ID" --head "$PRODUCER_HEAD" --lookup --metadata "$RUNNER_TEMP/cook-selected-handoff.json"
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ inputs.artifact_id }}
+          path: ${{ runner.temp }}/cook-observed-handoff
+          github-token: ${{ github.token }}
+          repository: antibes-apart/vintage
+          run-id: ${{ inputs.run_id }}
+          digest-mismatch: error
+      - name: Inspect bounded READY bytes only (no state access or changes)
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          PRODUCER_HEAD: ${{ inputs.head }}
+          RECEIPT_SHA256: ${{ inputs.receipt_sha256 }}
+        run: python3 scripts/seo-opportunity/observe_handoff.py --run-id "$RUN_ID" --artifact-id "$ARTIFACT_ID" --head "$PRODUCER_HEAD" --receipt-sha256 "$RECEIPT_SHA256" --metadata "$RUNNER_TEMP/cook-selected-handoff.json" --ready-file "$RUNNER_TEMP/cook-observed-handoff/ready.json"
