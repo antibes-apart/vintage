@@ -295,6 +295,80 @@
             "recordSha256": "5eb81171eaccb96b561798b962a5f52a2df862f57d28dc3b651c7f262a49f578"
           }
         ]
+      },
+      {
+        "id": "unusual-serving-perimeters",
+        "kind": "serving-perimeter",
+        "copy": {
+          "en": {
+            "title": "Does that edge have a separate grip or a decorative rim?",
+            "intro": "Start with a low view across the end. A separate wire grip can project beyond the body; a continuous bead runs along the edge itself.",
+            "evidence": "What the photo shows",
+            "request": "Which photo to ask for",
+            "record": "View the archive specimen",
+            "back": "Return to the serving-edge comparison",
+            "note": "The metal or attachment strength is not inferred. Both pictured pieces are archive examples, not current offers."
+          },
+          "fr": {
+            "title": "Le bord porte-t-il une anse rapportée ou un décor ?",
+            "intro": "Commencez par une vue rasante sur une extrémité. Une anse en fil peut dépasser de la cuve ; un décor perlé suit le bord lui-même.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à la comparaison des bords",
+            "note": "Ces vues ne déterminent ni le métal ni la résistance des fixations. Les deux pièces restent des références d’archive, non proposées à la vente."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "red-rectangular-serving-dish-with-wire-side-loops",
+            "group": "unusual-serving-perimeters",
+            "feature": "wire-side-grip",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Separate wire grip on the short wall",
+              "fr": "Anse en fil sur le petit côté"
+            },
+            "observation": {
+              "en": "A U-shaped piece spans two attachment points outside the rectangular basin.",
+              "fr": "Une anse en U relie deux points de fixation à l’extérieur de la cuve rectangulaire."
+            },
+            "request": {
+              "en": "Ask for the end straight on so both attachment points and the opening are visible.",
+              "fr": "Demandez une vue de l’extrémité de face : les deux fixations et l’ouverture doivent être visibles."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-3-small.webp",
+              "sha256": "9506c074d44313bb81aaf2db043251dfa3c5c3ebaa825929a359572560706ddf"
+            },
+            "recordSha256": "62e02809ba78b7f21c069470d51a2e94945fbbe2024ff6d989e26e71db8727db"
+          },
+          {
+            "specimen": "reflective-oval-serving-tray-with-stepped-beaded-rim",
+            "group": "unusual-serving-perimeters",
+            "feature": "beaded-perimeter",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Continuous beaded perimeter",
+              "fr": "Bordure perlée continue"
+            },
+            "observation": {
+              "en": "Repeated small beads run around the rim, without a separate grip in this view.",
+              "fr": "De petits reliefs répétés se succèdent le long du bord, sans prise séparée visible sur cette photo."
+            },
+            "request": {
+              "en": "Ask for a low view across the edge and a separate overall view to distinguish trim from a grip.",
+              "fr": "Demandez une vue rasante du bord et une vue d’ensemble séparée pour distinguer l’ornement d’une prise."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-3-small.webp",
+              "sha256": "2e8d804d959a585cfe18d2b1b3274e5e864213010e7bf70aa96396a25a1dd73a"
+            },
+            "recordSha256": "a7d73bccf365426caa95edfc958d905fc28842f56ebf4ad0215f24e2dd8107e1"
+          }
+        ]
       }
     ]
   },

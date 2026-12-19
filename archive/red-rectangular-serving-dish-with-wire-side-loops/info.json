@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The shallow rectangular body has a pale basin, slightly rounded corners and a red exterior.",
+      "fr": "Le corps rectangulaire peu profond présente une cuve claire, des angles légèrement arrondis et un extérieur rouge."
+    },
+    {
+      "en": "A U-shaped wire grip spans two visible attachment points on the short wall.",
+      "fr": "Une anse en fil en U relie deux points de fixation visibles sur le petit côté."
+    },
+    {
+      "en": "The underside view shows the two separate wire loops at opposing ends, outside the body outline.",
+      "fr": "La vue du dessous montre deux anses distinctes en fil aux extrémités opposées, à l’extérieur du contour de la cuve."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The shallow rectangular body has a pale basin, slightly rounded corners and a red exterior.",
+    "title": "Red rectangular serving dish with wire side loops"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le corps rectangulaire peu profond présente une cuve claire, des angles légèrement arrondis et un extérieur rouge.",
+    "title": "Plat de service rectangulaire rouge à anses en fil"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The shallow rectangular body has a pale basin, slightly rounded corners and a red exterior.",
+        "fr": "Le corps rectangulaire peu profond présente une cuve claire, des angles légèrement arrondis et un extérieur rouge."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "A U-shaped wire grip spans two visible attachment points on the short wall.",
+        "fr": "Une anse en fil en U relie deux points de fixation visibles sur le petit côté."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The underside view shows the two separate wire loops at opposing ends, outside the body outline.",
+        "fr": "La vue du dessous montre deux anses distinctes en fil aux extrémités opposées, à l’extérieur du contour de la cuve."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-rectangular-serving-dish-with-wire-side-loops"
+}

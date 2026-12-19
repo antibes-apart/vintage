@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two concentric oval steps separate the reflective oval centre from the outer rim.",
+      "fr": "Deux ressauts ovales concentriques séparent le centre ovale brillant du bord extérieur."
+    },
+    {
+      "en": "Small repeating bead-like shapes run along the outside edge, visible from a low angle.",
+      "fr": "De petits reliefs répétés, semblables à des perles, longent le bord extérieur dans la vue en contre-plongée."
+    },
+    {
+      "en": "The reverse shows a raised inner oval and a broad visible margin.",
+      "fr": "Le verso présente un ovale intérieur en relief entouré d’une large bordure."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Two concentric oval steps separate the reflective oval centre from the outer rim.",
+    "title": "Reflective oval serving tray with a stepped beaded rim"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Deux ressauts ovales concentriques séparent le centre ovale brillant du bord extérieur.",
+    "title": "Plateau de service ovale brillant à bord étagé et perlé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two concentric oval steps separate the reflective oval centre from the outer rim.",
+        "fr": "Deux ressauts ovales concentriques séparent le centre ovale brillant du bord extérieur."
+      },
+      "height": 620,
+      "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-1.webp",
+      "small": {
+        "height": 310,
+        "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Small repeating bead-like shapes run along the outside edge, visible from a low angle.",
+        "fr": "De petits reliefs répétés, semblables à des perles, longent le bord extérieur dans la vue en contre-plongée."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The reverse shows a raised inner oval and a broad visible margin.",
+        "fr": "Le verso présente un ovale intérieur en relief entouré d’une large bordure."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-3-small.webp",
+        "width": 371
+      },
+      "width": 742
+    }
+  ],
+  "schema_version": "1",
+  "slug": "reflective-oval-serving-tray-with-stepped-beaded-rim"
+}

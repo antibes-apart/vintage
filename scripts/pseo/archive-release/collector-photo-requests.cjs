@@ -12,7 +12,8 @@ const kinds={
  'dish-outline':['round','oval-and-rectangular','tapered'],
  'dish-wall':['shallow-basin','raised-wall'],
  'grip-form':['open-loop','flat-tab','end-ear','recessed-top'],
- 'lid-anatomy':['central-knob','recessed-lid','inner-rim']
+ 'lid-anatomy':['central-knob','recessed-lid','inner-rim'],
+ 'serving-perimeter':['wire-side-grip','beaded-perimeter']
 };
 
 function select(inputs,data=configured){
