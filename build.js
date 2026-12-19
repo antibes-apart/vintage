@@ -1134,6 +1134,7 @@ function renderCollectionPage(item, code, guideHrefs) {
   const descLang = textLangAttr(item, code, 'description');
   const curatedHref = code === 'fr' ? '../curated-selection.html' : '../curatedselection';
   const curatedUrl = code === 'fr' ? `${SITE_URL}/fr/curated-selection.html` : `${SITE_URL}/en/curatedselection`;
+  const buyerChecks = require('./scripts/commerce/reviewed-buyer-checks.cjs').render(item, code, escapeHtml);
   // Not for sale here ("directSale": false) and not sold: the page stays as a
   // reference, without any "available" wording or purchase path.
   const notForSale = !item.sold && !isPurchasable(item);
@@ -1240,7 +1241,7 @@ function renderCollectionPage(item, code, guideHrefs) {
         ${soldNote}
         ${notForSaleNote}
         ${renderPurchaseActions(item, code, canonicalUrl)}
-        ${require('./scripts/commerce/similar-piece.cjs').renderSimilarPiece(item, code, title, canonicalUrl)}
+        ${require('./scripts/commerce/similar-piece.cjs').renderSimilarPiece(item, code, title, canonicalUrl)}${buyerChecks ? '\n        ' + buyerChecks : ''}
         ${description ? `<p class="item-description"${descLang}>${escapeHtml(description)}</p>` : ''}
         ${item.curated ? renderCuratedDetails(item, code) : ''}${productReferenceHTML ? '\n        ' + productReferenceHTML : ''}
         ${isPurchasable(item) ? `<div class="shipping-note"><span class="shipping-icon">&#9992;</span> ${strings.shippingNote} <a href="../shipping.html">${escapeHtml(strings.collectionViewShipping)}</a></div>` : ''}

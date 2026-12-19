@@ -37,6 +37,7 @@ test('withholds the comparison when fewer than two existing specimen pages can b
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'similar-piece.cjs'), path.join(temp, 'scripts', 'commerce', 'similar-piece.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'business-agent-nav.cjs'), path.join(temp, 'scripts', 'commerce', 'business-agent-nav.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-product-condition.cjs'), path.join(temp, 'scripts', 'commerce', 'reviewed-product-condition.cjs'));
+  fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'), path.join(temp, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'));
   const run=()=>execFileSync(process.execPath,[path.join(temp,'build.js')],{env:{},stdio:'pipe'});
   for(const id of ids.slice(0,2)) {
     const item=path.join(temp,'items',id);
