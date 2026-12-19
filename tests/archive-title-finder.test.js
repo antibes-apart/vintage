@@ -149,7 +149,7 @@ for(const l of ['en','fr'])test(l+' real mark finder is projected only by the pu
   .map(m=>JSON.parse(m[1])).find(x=>x['@type']==='CollectionPage').mainEntity.itemListElement;
  const known=new Set(owner.map(x=>new URL(x.url).pathname));
  const rows=markCatalogue(l,entries,catalogue(l,owner,known));
- assert.equal(rows.length,11);
+ assert.equal(rows.length,17);
  assert.equal(matchMarks(rows,'32').length,3);
  assert.ok(matchMarks(rows,'32').every(row=>row.marks[0].location===(l==='fr'?'Dessous':'Underside')));
  assert.equal(matchMarks(rows,'31').length,1);

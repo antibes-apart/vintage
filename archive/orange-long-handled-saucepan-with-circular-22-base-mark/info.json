@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The upturned vessel shows an orange wall and a projecting long handle.",
+      "fr": "Le récipient retourné montre une paroi orange et un long manche saillant."
+    },
+    {
+      "en": "The circular base mark reads LE CREUSET and MADE IN FRANCE, with the number 22 in the centre.",
+      "fr": "Le marquage circulaire du fond porte LE CREUSET et MADE IN FRANCE, avec le nombre 22 au centre."
+    },
+    {
+      "en": "The overhead view shows a round pale interior and the handle beyond the rim.",
+      "fr": "Vue de dessus, la cuve ronde est claire et le manche dépasse du bord."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The upturned vessel shows an orange wall and a projecting long handle.",
+    "title": "Orange long-handled saucepan with circular 22 base mark"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le récipient retourné montre une paroi orange et un long manche saillant.",
+    "title": "Casserole orange à manche long et marquage circulaire 22 sous le fond"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The upturned vessel shows an orange wall and a projecting long handle.",
+        "fr": "Le récipient retourné montre une paroi orange et un long manche saillant."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The circular base mark reads LE CREUSET and MADE IN FRANCE, with the number 22 in the centre.",
+        "fr": "Le marquage circulaire du fond porte LE CREUSET et MADE IN FRANCE, avec le nombre 22 au centre."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The overhead view shows a round pale interior and the handle beyond the rim.",
+        "fr": "Vue de dessus, la cuve ronde est claire et le manche dépasse du bord."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-long-handled-saucepan-with-circular-22-base-mark/view-3-small.webp",
+        "width": 333
+      },
+      "width": 666
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-long-handled-saucepan-with-circular-22-base-mark"
+}
