@@ -46,6 +46,34 @@
       "impressions": 100000,
       "difficulty": 1,
       "position": 1
+    },
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "SYNTHETIC UNKNOWN PHRASE NO EXPORT",
+      "volume": 9,
+      "impressions": 87,
+      "difficulty": 20,
+      "position": 13
+    }
+  ],
+  "candidate_reviews": [
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "SYNTHETIC UNKNOWN PHRASE NO EXPORT",
+      "intent_id": "bord-compare-reviewed",
+      "canonical_owner": null,
+      "canonical_reviewed": true,
+      "evidence": [
+        "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+      ],
+      "commercial_relevance": 4,
+      "effort": 2,
+      "scale": 3,
+      "family": "baking-serving",
+      "intent_match": "independent photographed serving perimeter cue",
+      "review_complete": true
     }
   ]
 }

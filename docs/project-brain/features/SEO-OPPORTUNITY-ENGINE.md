@@ -13,15 +13,15 @@
 ```sh
 python3 -m unittest discover -s scripts/seo-opportunity -p 'test_*.py' -v
 state=$(mktemp -d)/state.json
-clock=$(date -u +%FT%TZ)
+clock=2026-12-19T02:17:00+01:00 # intentionally synthetic review clock
 python3 scripts/seo-opportunity/engine.py --state "$state" collect-fixture --run-id DEMO --at "$clock"
-python3 scripts/seo-opportunity/engine.py --state "$state" claim-fixture --run-id DEMO --mission-id DEMO-MISSION
+python3 scripts/seo-opportunity/engine.py --state "$state" claim-fixture --run-id DEMO --mission-id DEMO-MISSION --canonical-review scripts/seo-opportunity/fixtures/canonical-review.json --at 2026-12-19T02:19:00+01:00
 python3 scripts/seo-opportunity/engine.py --state "$state" complete-fixture --mission-id DEMO-MISSION
 ```
 
 The new GitHub workflow executes these same entry points with public fixtures. The resulting synthetic state artifact is safe to inspect; it is **not** a production queue and expires after seven days. No secrets, HTTP calls, publishing permissions, or cron are present. The file-backed engine uses lock + atomic replacement for same-host concurrent writers; replays of a run or mission ID are idempotent and a real 72-hour UTC interval survives midnight/month boundaries. Claiming a fixture creates no Codex job and cannot mark an actual publication. An interrupted synthetic RUNNING/FAILED collection may replay its own ID, not charge or publish. PROCESSING is not automatically released on elapsed time: a future dispatcher must reconcile actual active jobs before granting another lease.
 
-Metrics are explicitly synthetic. Only normalized reviewed seeds persist, not returned arbitrary provider queries. Equivalent intents share a market/language/intent identity. Unverified evidence, canonical review or observed demand holds; high volume alone does not pass. Low-volume but observed commercial or collector opportunities stay eligible. Known canonical owners win over new routes; any “new” classification is a review candidate only. Evidence and pricing always outrank forecasts or placeholders.
+Metrics are explicitly synthetic. Pre-approved normalized seeds may persist. A synthetic non-seed signal is reviewed in memory against evidence and distinct intent and may persist only under an approved safe ID, never as the raw provider phrase. Live unknown-query review is not enabled. Equivalent intents share a market/language/intent identity. Unverified evidence, canonical review or observed demand holds; high volume alone does not pass. Low-volume but observed commercial or collector opportunities stay eligible. Known canonical owners win over new routes; any “new” classification is a review candidate only. Claim rereads an independent, explicitly time-bounded ownership review. Missing, stale or incomplete review holds, as does an exact owner with no remaining distinct question. The wire-handle comparison already belongs to the existing archival baking/serving hub. If a reviewed owner appears after collection and a gap is confirmed, claim can only improve that owner. The acceptance test changes the owner after collection and checks both hold and owner reuse. This rehearsal uses a fixed synthetic clock; it is not evidence that a production scan ran. Evidence and pricing always outrank forecasts or placeholders.
 
 ## Live design and gates (not enabled)
 

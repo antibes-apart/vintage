@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 import pathlib
+import re
 import tempfile
 import unicodedata
 
@@ -131,14 +132,31 @@ def opportunities(seeds, fixture, repo):
         if k in by_key:
             raise ValueError("Duplicate fixture key")
         by_key[k] = entry
+    # Synthetic review records stand in for the private human/evidence review.
+    # Do not let an unreviewed provider row create a durable keyword or mission.
+    original = list(seeds)
+    approved = {key(seed) for seed in original}
+    seed_candidates = list(original)
+    for review in fixture.get("candidate_reviews", []):
+        k = key(review)
+        if k in approved or k not in by_key or review.get("review_complete") is not True:
+            continue
+        if not re.fullmatch(r"[a-z0-9-]{1,60}", review.get("intent_id", "")):
+            raise ValueError("Invalid reviewed non-seed intent ID")
+        if not review.get("evidence") or not review.get("intent_match"):
+            continue
+        seed_candidates.append(dict(review, ephemeral_discovered=True))
+        approved.add(k)
     groups = {}
-    for seed in seeds:
+    for seed in seed_candidates:
         k = key(seed)
         identity = ":".join((*k[:2], seed["intent_id"]))
         g = groups.setdefault(identity, {"variants": set(), "score": 0, "observed": [], "owner": seed["canonical_owner"], "evidence": set(), "checked": True, "family": seed["family"], "seen_demand": False})
         if g["owner"] != seed["canonical_owner"] or g["family"] != seed["family"]:
             raise ValueError("Conflicting canonical ownership for equivalent intent")
-        g["variants"].add(k[2]) # approved seed text only; never export unapproved GSC queries.
+        discovered = seed.get("ephemeral_discovered") is True
+        if not discovered:
+            g["variants"].add(k[2]) # pre-approved seed text only
         g["checked"] &= seed.get("canonical_reviewed") is True
         g["evidence"].update(p for p in seed["evidence"] if public_evidence_exists(p, repo))
         metrics = by_key.get(k)
@@ -155,7 +173,7 @@ def opportunities(seeds, fixture, repo):
                 raise ValueError("Position must be positive")
             g["seen_demand"] |= v > 0 or imp > 0
             score += min(v / 10, 20) + min(imp / 10, 15) + (5 if 5 <= pos <= 25 else 0) - kd / 10
-            g["observed"].append({"query": k[2], "volume": v, "impressions": imp, "difficulty": kd, "position": pos})
+            g["observed"].append({"signal_id": identity if discovered else k[2], "volume": v, "impressions": imp, "difficulty": kd, "position": pos})
         g["score"] = max(g["score"], score)
     output = []
     for identity, g in groups.items():
@@ -171,7 +189,7 @@ def opportunities(seeds, fixture, repo):
         output.append(dict(id=identity, action=action, score=score,
                            seed_queries=sorted(g["variants"]), canonical_owner=g["owner"],
                            family=g["family"], evidence=sorted(g["evidence"]),
-                           metrics=sorted(g["observed"], key=lambda row: row["query"]),
+                           metrics=sorted(g["observed"], key=lambda row: row["signal_id"]),
                            provenance="synthetic_fixture", publish_eligible=False))
     return sorted(output, key=lambda x: (-x["score"], x["id"]))
 
@@ -207,7 +225,26 @@ def collect(path, now, run_id, repo, fixture_path, seed_path):
             save_atomic(path, state)
             raise
 
-def take(path, run_id, mission_id):
+def current_ownership(path, now, intent):
+    """Fixture owner evidence is separately read on each claim, never taken from collection."""
+    try:
+        index = read(path)
+        row = index["intents"][intent]
+        age = now - instant(row["reviewed_at"])
+        if index.get("provenance") != "synthetic_canonical_review" or row.get("review_complete") is not True:
+            return None
+        if age < dt.timedelta(0) or age > dt.timedelta(minutes=15) or not row.get("evidence"):
+            return None
+        if "owner" not in row or type(row.get("remaining_intent_gap")) is not bool:
+            return None
+        owner = row["owner"]
+        if owner is not None and (not isinstance(owner,str) or not re.fullmatch(r"/(?:fr|en|nl|de|it|es|pt)/(?:archive|guides|shop)/[a-z0-9-]+\.html", owner)):
+            return None
+        return row
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+def take(path, run_id, mission_id, review_path, now):
     """Claims are visible but never start an external task in the pilot."""
     with opened_state(path) as state:
         if mission_id in state["missions"]:
@@ -218,9 +255,29 @@ def take(path, run_id, mission_id):
         run = next((r for r in state["runs"] if r["id"] == run_id), None)
         if run is None or run["status"] != "READY":
             raise ValueError("Run must actually be READY")
-        ids = [ident for ident in run["queue_ids"] if state["queue"][ident]["status"] == "READY"]
+        ids = []
+        held = 0
+        for ident in run["queue_ids"]:
+            entry = state["queue"][ident]
+            if entry["status"] != "READY":
+                continue
+            review = current_ownership(review_path, now, ident)
+            if review is None or not review["remaining_intent_gap"]:
+                entry.update(action="HOLD", claim_hold="OWNER_CHECK_UNAVAILABLE" if review is None else "NO_REMAINING_INTENT_GAP")
+                if review is not None:
+                    entry["canonical_owner"] = review["owner"]
+                held += 1
+                continue
+            owner = review["owner"]
+            entry.pop("claim_hold", None)
+            entry.update(canonical_owner=owner,
+                         action="IMPROVE_EXISTING" if owner else
+                         ("EXPAND_FAMILY" if entry["family"] else "CANDIDATE_NEW_PAGE"))
+            ids.append(ident)
         if not ids:
-            raise ValueError("No READY opportunities")
+            save_atomic(path, state)
+            return dict(id=mission_id, run_id=run_id, status="HELD", opportunities=[], held=held,
+                        publication_verified=False)
         mission = dict(id=mission_id, run_id=run_id, status="PROCESSING", opportunities=ids,
                        fixture=True, codex_task=None, publication_verified=False, reviews_due=[])
         state["missions"][mission_id] = mission
@@ -254,13 +311,15 @@ def main():
     claim = cmd.add_parser("claim-fixture")
     claim.add_argument("--run-id", required=True)
     claim.add_argument("--mission-id", required=True)
+    claim.add_argument("--canonical-review", required=True, type=pathlib.Path)
+    claim.add_argument("--at", required=True, help="Explicit synthetic review clock, never a production timestamp")
     finish = cmd.add_parser("complete-fixture")
     finish.add_argument("--mission-id", required=True)
     args = parser.parse_args()
     if args.command == "collect-fixture":
         obj = collect(args.state, instant(args.at), args.run_id, ROOT, HERE/"fixtures/demand.json", HERE/"seeds.json")
     elif args.command == "claim-fixture":
-        obj = take(args.state, args.run_id, args.mission_id)
+        obj = take(args.state, args.run_id, args.mission_id, args.canonical_review, instant(args.at))
     else:
         obj = complete(args.state, args.mission_id)
     print(json.dumps(obj, ensure_ascii=False))

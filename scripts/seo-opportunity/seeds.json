@@ -34,7 +34,7 @@
     "language": "fr",
     "query": "plat vintage anses fil",
     "intent_id": "anses-fil",
-    "canonical_owner": null,
+    "canonical_owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
     "canonical_reviewed": true,
     "evidence": [
       "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"

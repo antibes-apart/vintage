@@ -1,0 +1,26 @@
+{
+  "provenance": "synthetic_canonical_review",
+  "intents": {
+    "FR:fr:plat-marque-32": {
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "remaining_intent_gap": true,
+      "reviewed_at": "2026-12-19T02:17:00+01:00",
+      "review_complete": true,
+      "evidence": "synthetic reviewed canonical fixture, not a production attestation"
+    },
+    "FR:fr:anses-fil": {
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "remaining_intent_gap": false,
+      "reviewed_at": "2026-12-19T02:17:00+01:00",
+      "review_complete": true,
+      "evidence": "synthetic reviewed canonical fixture, not a production attestation"
+    },
+    "FR:fr:bord-compare-reviewed": {
+      "owner": null,
+      "remaining_intent_gap": true,
+      "reviewed_at": "2026-12-19T02:17:00+01:00",
+      "review_complete": true,
+      "evidence": "synthetic reviewed canonical fixture, not a production attestation"
+    }
+  }
+}

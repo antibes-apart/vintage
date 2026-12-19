@@ -14,8 +14,12 @@ class Pilot(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         self.state = pathlib.Path(self.dir.name) / "state.json"
+        self.review = pathlib.Path(self.dir.name) / "review.json"
+        self.review.write_bytes((engine.HERE / "fixtures/canonical-review.json").read_bytes())
 
     def run_cli(self, *args, error=False):
+        if args[0] == "claim-fixture" and "--canonical-review" not in args:
+            args += ("--canonical-review",str(self.review),"--at","2026-12-19T02:19:00+01:00")
         proc = subprocess.run([sys.executable, str(engine.HERE/"engine.py"), "--state", str(self.state), *args],
                               capture_output=True, text=True)
         if error:
@@ -27,10 +31,13 @@ class Pilot(unittest.TestCase):
     def test_end_to_end_and_same_id_retry(self):
         self.run_cli("claim-fixture", "--run-id", "r1", "--mission-id", "m1", error=True)
         args = ("collect-fixture", "--run-id", "r1", "--at", "2026-12-19T02:17:00+01:00")
-        self.assertEqual(self.run_cli(*args)["admitted"], 2)
+        self.assertEqual(self.run_cli(*args)["admitted"], 3)
         self.assertEqual(self.run_cli(*args)["outcome"], "IDEMPOTENT")
         claim = ("claim-fixture", "--run-id", "r1", "--mission-id", "m1")
-        self.assertEqual(self.run_cli(*claim), self.run_cli(*claim))
+        result = self.run_cli(*claim)
+        self.assertEqual(result, self.run_cli(*claim))
+        self.assertNotIn("FR:fr:anses-fil", result["opportunities"])
+        self.assertIn("FR:fr:bord-compare-reviewed", result["opportunities"])
         self.run_cli("claim-fixture", "--run-id", "r1", "--mission-id", "m2", error=True)
         done = self.run_cli("complete-fixture", "--mission-id", "m1")
         self.assertEqual(done["status"], "COMPLETED")
@@ -41,9 +48,36 @@ class Pilot(unittest.TestCase):
         self.assertNotIn("UNAPPROVED RAW QUERY UNUSED", self.state.read_text())
         self.assertEqual(state["queue"]["FR:fr:plat-marque-32"]["action"], "IMPROVE_EXISTING")
         self.assertEqual(len(state["queue"]["FR:fr:plat-marque-32"]["seed_queries"]), 2)
-        self.assertEqual(state["queue"]["FR:fr:anses-fil"]["action"], "EXPAND_FAMILY")
+        self.assertEqual(state["queue"]["FR:fr:anses-fil"]["action"], "HOLD")
+        self.assertEqual(state["queue"]["FR:fr:anses-fil"]["claim_hold"], "NO_REMAINING_INTENT_GAP")
+        self.assertNotIn("synthetic unknown phrase no export", self.state.read_text().lower())
         self.assertEqual(state["queue"]["FR:fr:attribution-inconnue"]["action"], "HOLD")
         self.assertEqual(state["queue"]["FR:fr:rebord-sans-demande"]["action"], "HOLD")
+
+    def test_claim_rechecks_owner_added_after_collection_and_requires_gap(self):
+        self.run_cli("collect-fixture","--run-id","r1","--at","2026-12-19T02:17:00+01:00")
+        ident = "FR:fr:bord-compare-reviewed"
+        self.assertIsNone(engine.read(self.state)["queue"][ident]["canonical_owner"])
+        reviews = engine.read(self.review)
+        a = reviews["intents"][ident]
+        a.update(owner="/fr/archive/reference-archive-baking-serving-dishes.html",remaining_intent_gap=False)
+        # One stale signal and one incomplete record must not become claims.
+        reviews["intents"]["FR:fr:plat-marque-32"]["reviewed_at"]="2026-12-18T02:17:00+01:00"
+        reviews["intents"]["FR:fr:anses-fil"]["review_complete"]=False
+        engine.save_atomic(self.review,reviews)
+        self.assertEqual(self.run_cli("claim-fixture","--run-id","r1","--mission-id","m1")["status"],"HELD")
+        queue = engine.read(self.state)["queue"]
+        self.assertEqual(queue[ident]["canonical_owner"],a["owner"])
+        self.assertEqual(queue[ident]["claim_hold"],"NO_REMAINING_INTENT_GAP")
+        self.assertEqual(queue["FR:fr:plat-marque-32"]["claim_hold"],"OWNER_CHECK_UNAVAILABLE")
+        self.assertEqual(queue["FR:fr:anses-fil"]["claim_hold"],"OWNER_CHECK_UNAVAILABLE")
+        a["remaining_intent_gap"]=True
+        engine.save_atomic(self.review,reviews)
+        claimed=self.run_cli("claim-fixture","--run-id","r1","--mission-id","m1")
+        self.assertEqual(claimed["opportunities"],[ident])
+        updated=engine.read(self.state)["queue"][ident]
+        self.assertEqual(updated["action"],"IMPROVE_EXISTING")
+        self.assertEqual(updated["canonical_owner"],a["owner"])
 
     def test_cadence_and_concurrent_duplicate(self):
         with concurrent.futures.ThreadPoolExecutor(4) as executor:
