@@ -1,0 +1,51 @@
+{
+  "provenance": "synthetic_fixture",
+  "notice": "Made-up numbers for testing only; never use as demand, Search Console data or advice.",
+  "rows": [
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "plat ancien marqué 32",
+      "volume": 40,
+      "impressions": 87,
+      "difficulty": 20,
+      "position": 13
+    },
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "marquage 32 plat vintage",
+      "volume": 30,
+      "impressions": 12,
+      "difficulty": 24,
+      "position": 17
+    },
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "plat vintage anses fil",
+      "volume": 0,
+      "impressions": 8,
+      "difficulty": 18,
+      "position": 19
+    },
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "marque inconnue plat",
+      "volume": 500,
+      "impressions": 900,
+      "difficulty": 3,
+      "position": 4
+    },
+    {
+      "market": "FR",
+      "language": "fr",
+      "query": "UNAPPROVED RAW QUERY UNUSED",
+      "volume": 100000,
+      "impressions": 100000,
+      "difficulty": 1,
+      "position": 1
+    }
+  ]
+}

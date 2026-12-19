@@ -1,0 +1,50 @@
+name: SEO opportunity provider smoke (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Run just one controlled provider check"
+        type: choice
+        options:
+          - dataforseo-sandbox
+          - gsc-readonly
+        required: true
+      acknowledgment:
+        description: "Type ZERO_SPEND_SMOKE"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cook-opportunity-provider-smoke
+  cancel-in-progress: false
+jobs:
+  dataforseo:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && inputs.provider == 'dataforseo-sandbox' && inputs.acknowledgment == 'ZERO_SPEND_SMOKE'
+    environment: seo-opportunity-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/smoke.py dataforseo-sandbox
+        env:
+          SEO_OPPORTUNITY_TEST_ACK: ZERO_SPEND_SMOKE
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+  search-console:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && inputs.provider == 'gsc-readonly' && inputs.acknowledgment == 'ZERO_SPEND_SMOKE'
+    environment: seo-opportunity-gsc
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/smoke.py gsc-readonly
+        env:
+          SEO_OPPORTUNITY_TEST_ACK: ZERO_SPEND_SMOKE
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}

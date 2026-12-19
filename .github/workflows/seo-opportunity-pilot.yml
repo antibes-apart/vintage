@@ -1,0 +1,42 @@
+name: SEO opportunity engine (fixture only)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/seo-opportunity-pilot.yml"
+      - ".github/workflows/seo-opportunity-provider-smoke.yml"
+      - "scripts/seo-opportunity/**"
+      - "docs/project-brain/features/SEO-OPPORTUNITY-ENGINE.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cook-seo-opportunity-fixture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_*.py' -v
+      - name: Produce safe synthetic queue and exercise claim to completion
+        shell: bash
+        run: |
+          set -euo pipefail
+          engine=scripts/seo-opportunity/engine.py
+          state="$RUNNER_TEMP/cook-opportunity-fixture.json"
+          python3 "$engine" --state "$state" collect-fixture --run-id fixture-${GITHUB_RUN_ID} --at "$(date -u +%FT%TZ)"
+          python3 "$engine" --state "$state" claim-fixture --run-id fixture-${GITHUB_RUN_ID} --mission-id synthetic-check
+          python3 "$engine" --state "$state" complete-fixture --mission-id synthetic-check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cook-opportunity-fixture
+          path: ${{ runner.temp }}/cook-opportunity-fixture.json
+          retention-days: 7
+          if-no-files-found: error
