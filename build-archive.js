@@ -483,7 +483,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-eyebrow">${s.archiveEyebrow}</p>
         <h1 class="item-title">${esc(t.title)}</h1>
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
-        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${bakingListed.link(ctx.bakingListed,object.slug,lang.code)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}${saucepanLidSeat.link(ctx.saucepanLidSeat, object.slug, lang.code, esc)}
+        <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${collectorPhoto.backLinks(ctx.collectorPhoto,object.slug,lang.code,esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${bakingListed.link(ctx.bakingListed,object.slug,lang.code)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}${saucepanLidSeat.link(ctx.saucepanLidSeat, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     ${setPurchaseCheck.render(ctx.setPurchaseCheck, object.slug, lang.code, esc)}<section class="archive-section">
@@ -702,6 +702,7 @@ const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-loo
 const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footprint.cjs');
 const saucepanLidSeat = require('./scripts/pseo/archive-release/saucepan-lid-seat.cjs');
 const decoratedWare = require('./scripts/pseo/archive-release/decorated-ware-evidence.cjs');
+const collectorPhoto = require('./scripts/pseo/archive-release/collector-photo-requests.cjs');
 const assembledSets = require('./scripts/pseo/archive-release/assembled-set-evidence.cjs');
 const terrineNavigation = require('./scripts/pseo/archive-release/terrine-navigation.cjs');
 const bakingListed = require('./scripts/pseo/archive-release/baking-listed-views.cjs');
@@ -781,7 +782,7 @@ function hubPage(lang, ctx) {
 <html lang="${lang.code}">
 ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, canonical, enUrl, frUrl,
     image: firstImage, data: [collection, breadcrumb]})
-      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size || ctx.assembledSets.length ? archiveComparison.css : '')+'</style>\n</head>')}
+      .replace('</head>', '<style>'+archiveIndexCss+(ctx.comparisons.size || ctx.assembledSets.length || ctx.collectorPhoto.length ? archiveComparison.css : '')+'</style>\n</head>')}
 <body data-page="archive-hub">
   ${parts.nav}
   <main class="archive-page">
@@ -794,7 +795,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     <h1 class="page-title">${s.archiveHubTitle}</h1>
     <p class="archive-hub-intro">${s.archiveHubIntro}</p>
     <p class="archive-hub-banner">${s.archiveHubBanner} <a href="../index.html">${s.archiveHubBannerLink}</a></p>
-    ${shapeNavigation(ctx.shapes, lang.code)}
+    ${shapeNavigation(ctx.shapes, lang.code)}${collectorPhoto.shortcuts(ctx.collectorPhoto, lang.code, esc)}
     ${archiveFinder.render(ctx.objects, ctx.linked, lang.code, esc, ctx.themes, ctx.markRegister.slugs.size > 0)}
     ${markRegister.render(ctx.markRegister,lang.code,esc)}
     ${galleryDirectory.render(ctx.themes,lang.code,esc)}
@@ -822,6 +823,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
       </section>`).join('')}
     </div>
     ${assembledSets.render(ctx.assembledSets, lang.code, esc)}
+    ${collectorPhoto.render(ctx.collectorPhoto, lang.code, esc)}
     ${saucepanLidSeat.render(ctx.saucepanLidSeat, lang.code, esc)}
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
       <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
@@ -1003,6 +1005,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
+    collectorPhoto: collectorPhoto.select({records: withPage,pins:pinManifest.objects,linked,sourceDir,outRoot}),
     assembledSets: assembledSets.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     grillViewEvidence: grillViewEvidence.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     terrineNavigation: terrineNavigation.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, comparisons}),
