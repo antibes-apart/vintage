@@ -38,6 +38,10 @@ const fitRoles = {
  seat:['inside-rim-view','detached-lid-view','side-profile-view']
 };
 
+const lidFitPeers=Object.freeze({de:'gusseisenbraeter-ersatzdeckel-richtig-messen',nl:'vervangend-deksel-gietijzeren-braadpan-opmeten'});
+const clusterRoutes=slugs=>Object.freeze(Object.fromEntries(Object.entries(slugs).map(([code,slug])=>[code,`/${code}/guides/${slug}.html`])));
+const lidFitAlternates=clusterRoutes(lidFitPeers);
+
 // This reviewed pair uses the same three photo readings, scope and buyer task.
 const copperPair=Object.freeze({
  it:'punzoni-pentole-rame-francese',
@@ -76,6 +80,17 @@ function registered(settings=registry) {
      JSON.stringify(pair[0].cases.map(c=>[c.id,c.kind,c.views,c.related]))!==
      JSON.stringify(pair[1].cases.map(c=>[c.id,c.kind,c.views,c.related])))
    throw Error('Copper guide alternates need the same reviewed evidence coverage');
+ }
+ const lid=entries.filter(row=>row.workflow==='lid-fit');
+ if(lid.length){
+  const peers=Object.entries(lidFitPeers).map(([locale,slug])=>lid.find(row=>row.locale===locale&&row.slug===slug));
+  const coverage=row=>JSON.stringify(row.cases.map(c=>[c.kind,c.views]));
+  if(lid.length!==peers.length||peers.some(row=>!row||row.archiveCategory!=='Cocottes')||coverage(peers[0])!==coverage(peers[1]))
+   throw Error('Lid-fit alternate owners need the same reviewed evidence coverage');
+  const viewKeys=peers[0].cases.flatMap(c=>c.views);
+  const localized=peers[1].viewAlt;
+  if(!localized||Object.keys(localized).length!==viewKeys.length||viewKeys.some(key=>typeof localized[key]!=='string'||!localized[key].trim()))
+   throw Error('Missing Dutch lid-fit photo alt');
  }
  return entries;
 }
@@ -131,7 +146,7 @@ function evidence(root, guide, pins=sourcePins) {
      throw Error('Localized public-site photo pin changed: '+key);
    }
    photos.add(asset);
-   return {specimen,src:(local?'/':cdn)+asset,width:item.width,height:item.height,side:typed?role:side,alt};
+   return {specimen,src:(local?'/':cdn)+asset,width:item.width,height:item.height,side:typed?role:side,alt:guide.viewAlt?.[key]??alt};
   });
   const specimen = views[0].specimen;
   if(views.some(v=>v.specimen!==specimen)||new Set(views.map(v=>v.side)).size!==views.length)
@@ -163,13 +178,13 @@ const enamelAlternates=Object.freeze(Object.fromEntries(Object.entries(enamelSlu
 for(const [code,slug] of Object.entries(enamelSlugs))
  if(!registry.some(x=>x.locale===code&&x.slug===slug&&x.workflow==='enamel-photo-inspection'))
   throw Error('Missing enamel alternate owner: '+code);
-const alternatesFor=route=>[copperAlternates,enamelAlternates].find(group=>Object.values(group).includes(route))||{};
+const alternatesFor=route=>[copperAlternates,enamelAlternates,lidFitAlternates].find(group=>Object.values(group).includes(route))||{};
 const alternateTags=route=>Object.entries(alternatesFor(route)).map(([code,href])=>
  `<link rel="alternate" hreflang="${code}" href="${domain+href}">\n`).join('');
 function render(root, guide, template, pins=sourcePins) {
  const canonical=domain+guide.route, locale=guide.locale, view=evidence(root,guide,pins);
  const copper=guide.workflow==='copper-mark-reading';
- const noteOnly=copper||guide.workflow==='pan-handle-inspection'||(guide.workflow==='enamel-photo-inspection'&&['nl','de'].includes(locale));
+ const noteOnly=copper||(guide.workflow==='lid-fit'&&locale==='nl')||guide.workflow==='pan-handle-inspection'||(guide.workflow==='enamel-photo-inspection'&&['nl','de'].includes(locale));
  if(noteOnly ? typeof guide.methodNote!=='string'||!guide.methodNote.trim() : !references[locale]?.test(guide.modern.url))
   throw Error('Invalid maker reference or observation note');
  const captions=guide.workflow?guide.roleLabels:guide.sideLabels;
@@ -191,7 +206,9 @@ function render(root, guide, template, pins=sourcePins) {
   modern,moreHeading:esc(guide.moreHeading),links:guideLinks(copper?[...guide.links,
    locale==='es'?{href:copperAlternates.it,label:'Leer esta guía en italiano'}:
      {href:copperAlternates.es,label:'Leggi questa guida in spagnolo'}
-  ]:guide.links),last:esc(guide.last),
+  ]:guide.workflow==='lid-fit'?[...guide.links,locale==='nl'
+    ?{href:lidFitAlternates.de,label:'Lees deze gids in het Duits'}
+    :{href:lidFitAlternates.nl,label:'Diesen Ratgeber auf Niederländisch lesen'}]:guide.links),last:esc(guide.last),
   structuredArticle:JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.description,
    inLanguage:locale,mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Cook & Collect'}}).replace(/</g,'\\u003c')
  };

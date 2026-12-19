@@ -14,7 +14,7 @@ const domain='https://cookandcollect.eu';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('standalone localized registry and public archive evidence fail closed in a new family',()=>{
-  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,3);
+  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,4);
   assert.throws(()=>engine.registered([guide,guide]),/Duplicate/);
   assert.throws(()=>engine.registered([{...guide,slug:'../x'}]),/Invalid/);
   assert.throws(()=>engine.registered([{...guide,locale:'nl-BE'}]),/Invalid/);

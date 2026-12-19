@@ -219,6 +219,17 @@ const datingNavCopy = {
   en:{compare:'Compare vintage cocotte lids', stock:'See Le Creuset stock', archive:'Browse documented cocottes (archive)'},
   fr:{compare:'Comparer les couvercles de cocottes vintage', stock:'Voir le stock Le Creuset', archive:'Parcourir les cocottes documentées (archives)'}
 };
+const datingPeriodCitations = {
+  en:{heading:'Two dated advertisements in the Industriemuseum collection', notice:'Compare the listed forms or names to what you can actually read on the piece. An advertisement documents how a model was presented at the time, not when production began or when your particular piece was made.', earlier:'1959 advertisement (RE00001): includes “Dou Feu” and “Fond Régulateur”', later:'1985 advertisement (RE00032): an illustrated later comparison'},
+  fr:{heading:'Deux publicités datées dans les collections de l’Industriemuseum', notice:'Comparez les formes ou noms cités à ce que vous voyez ou lisez réellement sur votre pièce. Une publicité montre comment un modèle était présenté à cette époque, sans établir le début de sa fabrication ni dater votre exemplaire.', earlier:'Publicité de 1959 (RE00001) : mentionne « Dou Feu » et « Fond Régulateur »', later:'Publicité de 1985 (RE00032) : un point de comparaison illustré plus tardif'}
+};
+function renderDatingPeriodCitations(code) {
+  const x = datingPeriodCitations[code];
+  return `<dt id="dating-period-citations">${x.heading}</dt><dd>${x.notice}<ul>
+    <li><a href="https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset">${x.earlier}</a></li>
+    <li><a href="https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-en-braadpannen-van-het-merk-le-creuset">${x.later}</a></li>
+  </ul></dd>`;
+}
 const cocotteArchive = '../archive/reference-archive-cocottes.html';
 function datingQuickLinks(code) {
   const copy = datingNavCopy[code];
@@ -843,7 +854,13 @@ GUIDES.forEach(guide => {
       html = html.replace('{{datingModelLink}}', () => renderDatingModelLink(locale.code));
       const intro = '<p class="guide-intro">{{guideLeCreusetDatingIntro}}</p>';
       if (html.split(intro).length !== 2) throw Error('Dating guide intro placement changed');
-      html = html.replace(intro, () => intro + '\n      ' + datingQuickLinks(locale.code));
+      html = html.replace('{{datingPeriodCitations}}', () => renderDatingPeriodCitations(locale.code));
+      const sourceLink = locale.code === 'fr'
+        ? 'Vérifier les sources : ce qui date le modèle, et ce qui reste incertain pour l’objet'
+        : 'Check the sources: what dates the design, and what remains uncertain for the object';
+      if (html.split('id="guide-refs"').length !== 2) throw Error('Dating guide reference target changed');
+      html = html.replace(intro, () => intro + '\n      ' + datingQuickLinks(locale.code) +
+        '\n      <p class="guide-index-intro" data-dating-sources><a href="#guide-refs">' + sourceLink + '</a></p>');
     }
 
     if (locale.code === 'fr' && '/fr/guides/' + guide.file === frReferenceOwner) {

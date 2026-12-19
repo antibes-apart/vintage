@@ -863,5 +863,92 @@
       }
     ],
     "last": "Lassen Sie sich Zustand und Versandkosten an Ihre Adresse vor dem Kauf bestätigen."
+  },
+  {
+    "locale": "nl",
+    "archiveCategory": "Cocottes",
+    "workflow": "lid-fit",
+    "slug": "vervangend-deksel-gietijzeren-braadpan-opmeten",
+    "title": "Vervangend deksel voor een gietijzeren braadpan: zo meet je",
+    "description": "Meet een ronde of ovale braadpan vóór je een los deksel koopt. Drie voorbeelden met archieffoto’s laten zien waar deksel en pan elkaar raken.",
+    "intro": "Een los deksel kan op de bovenrand rusten of met een opstaande binnenrand in de pan vallen. Het cijfer onder de pan en de breedte inclusief handgrepen vertellen je niet of het past. Meet je eigen pan op de plek waar het deksel rust en laat de verkoper de bijbehorende rand van het deksel opmeten.",
+    "caseHeading": "Drie archiefstukken: welke foto heb je nodig?",
+    "caseDisclaimer": "De foto’s tonen archiefstukken, geen verkoopaanbiedingen. Ze helpen de meetrichting te kiezen; lees er geen maat voor je eigen vervangende deksel uit af.",
+    "readCase": "Bekijk de archieffiche (Engels)",
+    "roleLabels": {
+      "round-overhead": "Ronde pan van boven, met het meetlint over de opening",
+      "oval-short-axis-view": "Ovale pan gemeten over de korte as",
+      "oval-long-axis-view": "Dezelfde pan gemeten over de lange as",
+      "inside-rim-view": "De binnenzijde van de panrand",
+      "detached-lid-view": "De onderkant van het losse deksel",
+      "side-profile-view": "De panrand van opzij"
+    },
+    "viewAlt": {
+      "DE-G4": "Ronde groene braadpan van bovenaf met meetlint over de opening",
+      "DE-O4": "Ovale bruine braadpan met het meetlint dwars op de lange as",
+      "DE-O5": "Dezelfde bruine braadpan met het meetlint in de lengterichting",
+      "DE-C2": "Binnenkant van de zwarte ovale braadpan met zichtbare rand",
+      "DE-C3": "Zwarte ovale braadpan naast het omgekeerde deksel",
+      "DE-C7": "Dezelfde zwarte braadpan van opzij, met vrijliggende rand en meetlint"
+    },
+    "cases": [
+      {
+        "id": "rond-diameter",
+        "kind": "round",
+        "title": "Rond: meet door het midden, op de hoogte waar het deksel rust",
+        "text": "Van boven zie je de meetrichting. De foto laat niet precies zien hoe hoog de uiteinden van het meetlint liggen. Meet bij je eigen pan van binnenrand tot binnenrand of van buitenrand tot buitenrand, en schrijf erbij welke je hebt gemeten. Laat de handgrepen buiten de meting.",
+        "views": [
+          "DE-G4"
+        ]
+      },
+      {
+        "id": "ovaal-twee-assen",
+        "kind": "oval",
+        "title": "Ovaal: meet de lange en korte as apart",
+        "text": "De twee foto’s tonen dezelfde pan. Meet beide assen op dezelfde hoogte, langs hetzelfde deel van de rand. Vraag beide maten ook voor de passende rand van het losse deksel. De maximale buitenmaat van het deksel is niet noodzakelijk de maat van de rand die op of in de pan valt.",
+        "views": [
+          "DE-O4",
+          "DE-O5"
+        ]
+      },
+      {
+        "id": "rustvlak-dekselrand",
+        "kind": "seat",
+        "title": "Vergelijk waar de panrand en het deksel elkaar raken",
+        "text": "Bij de zwarte pan zie je de opening, de onderkant van het deksel en de rand van opzij. Vraag om een zijfoto van de panrand én van de rand aan de onderkant van het deksel. Bij vergelijkbare maten kan de vorm of hoogte van die rand nog verhinderen dat het deksel vlak ligt.",
+        "views": [
+          "DE-C2",
+          "DE-C3",
+          "DE-C7"
+        ]
+      }
+    ],
+    "methodHeading": "Wat vraag je vóór je een los deksel koopt?",
+    "steps": [
+      "Noteer of de pan rond of ovaal is. Meet de opening op de hoogte waar het deksel rust, zonder handgrepen. Meet een ovale opening in de lengte én breedte.",
+      "Vraag bij het deksel niet alleen om de buitenmaat, maar ook om de maten van de rand die op of in de pan rust. Vraag een foto van boven met het meetlint en een close-up van opzij.",
+      "Vraag bij twijfel of de verkoper precies deze pan met precies dit losse deksel kan passen. De foto’s en maten alleen geven geen garantie."
+    ],
+    "methodNote": "Bericht aan de verkoper: Kunt u de rand aan de onderkant van dit deksel meten op de plek waar hij op of in de pan rust? Bij een ovaal deksel graag lengte én breedte. Mag ik ook een foto van boven met het meetlint en een zijfoto van die rand?",
+    "moreHeading": "Meer archiefstukken en aankoophulp",
+    "links": [
+      {
+        "href": "/nl/guides/vintage-le-creuset-braadpan-markeringen.html",
+        "label": "Cijfers en letters op bodem en deksel lezen (Nederlands)"
+      },
+      {
+        "href": "/en/archive/reference-archive-cocottes.html",
+        "label": "Braadpannen en deksels vergelijken in het archief (Engels)"
+      },
+      {
+        "href": "/en/shop/vintage-le-creuset.html",
+        "label": "Hele stukken in de huidige Le Creuset-collectie bekijken (Engels)"
+      },
+      {
+        "href": "/en/shipping.html",
+        "label": "Verzendinformatie bekijken (Engels)"
+      }
+    ],
+    "last": "De collectie toont hele stukken, geen lijst met losse deksels. Wil je een aangeboden stuk naar Nederland of België laten versturen? Vraag vóór aankoop een verzendofferte via de productpagina en vermeld het stuk en je postcode."
   }
 ]
