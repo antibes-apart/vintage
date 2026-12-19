@@ -17,11 +17,11 @@ const make=()=>({
  themes:scopes.map(id=>({id,landing:{route:'reference-'+id+'.html'},objects:records.filter(r=>slugRows(profiles[id]).some(x=>x.specimen===r.slug))}))
 });
 
-test('photo anatomy projects 12 typed bilingual observations from ten exact archive owners',()=>{
+test('photo anatomy projects 14 typed bilingual observations from twelve exact archive owners',()=>{
  const s=atlas.select(make());assert.equal(s.size,2);
  const cards=[...s.values()].flatMap(ps=>ps.flatMap(p=>p.cards));
- assert.equal(cards.length,12);assert.equal(new Set(cards.map(s=>s.specimen)).size,10);
- assert.equal(new Set(cards.map(s=>s.image)).size,12);
+ assert.equal(cards.length,14);assert.equal(new Set(cards.map(s=>s.specimen)).size,12);
+ assert.equal(new Set(cards.map(s=>s.image)).size,14);
  for(const l of ['fr','en'])for(const [id,m] of Object.entries(profiles)){
    const route='reference-'+id+'.html',base=l+'/archive/',hub=read(base+route);
    for(const g of m.profiles)for(const e of g.specimens){
@@ -39,15 +39,15 @@ test('a stale observation, changed canonical owner, or missing membership silent
  const outline=profiles[code].profiles[0], row=outline.specimens[0];
  base.pins[row.specimen].record_sha256='0'.repeat(64);
  const partial=atlas.select(base), escape=s=>s;
- assert.deepEqual(partial.get(code).map(p=>p.id),['cc-photo-dish-wall-profile','cc-photo-dish-grip-form']);
+ assert.deepEqual(partial.get(code).map(p=>p.id),['cc-photo-dish-wall-profile','cc-photo-dish-grip-form','cc-photo-unusual-serving-perimeters']);
  assert.doesNotMatch(atlas.backLinks(partial,row.specimen,'en',escape),/cc-photo-dish-outline/);
  assert.equal(partial.get('archive-cocottes').length,1);
  const noMember=make(); noMember.themes[0].objects=noMember.themes[0].objects.filter(o=>o.slug!==row.specimen);
- assert.equal(atlas.select(noMember).get(code).length,2);
+ assert.equal(atlas.select(noMember).get(code).length,3);
  const moved=make(); moved.themes[0].landing.route='different-owner.html';
  assert.equal(atlas.select(moved).has(code),false);
  const linked=make(); linked.linked.add(row.specimen);
- assert.equal(atlas.select(linked).get(code).length,2);
+ assert.equal(atlas.select(linked).get(code).length,3);
 });
 
 test('anatomy rejects invalid features, repeated specimen/sections and incomplete translations',()=>{

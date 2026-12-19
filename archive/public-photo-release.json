@@ -3795,6 +3795,35 @@
       ],
       "record_sha256": "8f9425c32769786177ec1b2c3d26ebd122ae53463d6c436fad989868678d76b1"
     },
+    "red-rectangular-serving-dish-with-wire-side-loops": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-1-small.webp",
+          "sha256": "7f710909dfea01ce42d3d86698421249cea32d85505896f5427a3b824e8b128b"
+        },
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-1.webp",
+          "sha256": "0d7e2e7b8250a9647e467168667219940360a0ad160a4ffae59bb9f05ca89dfb"
+        },
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-2-small.webp",
+          "sha256": "f5026fb12de5c1f9cae39a7d471b737acc72b2d94f566101a184fefabcc1e67c"
+        },
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-2.webp",
+          "sha256": "0d739ef06d53dbe207782f00cbb6ff30edefa2b5c8cf25ed6d48fff6d5aaeb0f"
+        },
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-3-small.webp",
+          "sha256": "9506c074d44313bb81aaf2db043251dfa3c5c3ebaa825929a359572560706ddf"
+        },
+        {
+          "path": "/img/archive-specimens/red-rectangular-serving-dish-with-wire-side-loops/view-3.webp",
+          "sha256": "4fa4b528a7ade663a3aca7a6d7f3e53a43dd2676803d27467999f973feac1906"
+        }
+      ],
+      "record_sha256": "62e02809ba78b7f21c069470d51a2e94945fbbe2024ff6d989e26e71db8727db"
+    },
     "red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5": {
       "assets": [
         {
@@ -3925,6 +3954,35 @@
         }
       ],
       "record_sha256": "d87879cbe883bd7bf254b116ef4f6cbcffec0224a359059fee9238189ce3cb14"
+    },
+    "reflective-oval-serving-tray-with-stepped-beaded-rim": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-1-small.webp",
+          "sha256": "389000630f4f50686a8d80ed4557fd44cd7bef7904b191de6e98b6fe2bd7d529"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-1.webp",
+          "sha256": "274e1ea943f5c824e3f81f4a128cda9716605899d3465f6867974e9c245c4fa1"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-2-small.webp",
+          "sha256": "6f71320a5ad317fb4a37456ea4881d9f5ceea108055ef3011478bccfd408b3c3"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-2.webp",
+          "sha256": "2c55e42c8cbc2ca276e7b403e37d6050e29bce1583dbf2b51343b8932387a845"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-3-small.webp",
+          "sha256": "2e8d804d959a585cfe18d2b1b3274e5e864213010e7bf70aa96396a25a1dd73a"
+        },
+        {
+          "path": "/img/archive-specimens/reflective-oval-serving-tray-with-stepped-beaded-rim/view-3.webp",
+          "sha256": "9dc2a0d18aa637646381eecdd121004f99b6eba4334f6c9cce155a727dc0fb53"
+        }
+      ],
+      "record_sha256": "a7d73bccf365426caa95edfc958d905fc28842f56ebf4ad0215f24e2dd8107e1"
     },
     "reflective-ring-handled-cooler-with-two-round-rests": {
       "assets": [
