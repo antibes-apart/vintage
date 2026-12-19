@@ -34,6 +34,7 @@ test('same French guide works without stock but does not advertise availability'
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'similar-piece.cjs'), path.join(fixture, 'scripts', 'commerce', 'similar-piece.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'business-agent-nav.cjs'), path.join(fixture, 'scripts', 'commerce', 'business-agent-nav.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-product-condition.cjs'), path.join(fixture, 'scripts', 'commerce', 'reviewed-product-condition.cjs'));
+  fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'), path.join(fixture, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'));
   execFileSync(process.execPath,[path.join(fixture,'build.js')],{env:{},stdio:'pipe'});
   const page=read(route('fr'),fixture);
   assert.match(page,/Bien choisir une pièce Le Creuset d’occasion/);
