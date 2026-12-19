@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The yellow lid has a recessed dark top grip.",
+      "fr": "Le couvercle jaune présente une prise sombre en creux."
+    },
+    {
+      "en": "The open vessel has rounded corners and a pale interior.",
+      "fr": "Le récipient ouvert présente des angles arrondis et un intérieur clair."
+    },
+    {
+      "en": "Parallel ribs cross the pictured underside.",
+      "fr": "Des nervures parallèles traversent le dessous photographié."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The yellow lid has a recessed dark top grip.",
+    "title": "Yellow square covered dish with recessed grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le couvercle jaune présente une prise sombre en creux.",
+    "title": "Plat carré jaune à couvercle et prises en creux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The yellow lid has a recessed dark top grip.",
+        "fr": "Le couvercle jaune présente une prise sombre en creux."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The open vessel has rounded corners and a pale interior.",
+        "fr": "Le récipient ouvert présente des angles arrondis et un intérieur clair."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Parallel ribs cross the pictured underside.",
+        "fr": "Des nervures parallèles traversent le dessous photographié."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-square-covered-dish-with-recessed-grips"
+}

@@ -37,10 +37,12 @@ def catalog(repo):
         if p.canonicals!=['https://cookandcollect.eu'+q]:continue
         assets=set()
         for u in p.images:
-            pref='../../items/'+page.stem+'/'
-            if u.startswith(pref) and len(Path(u[len(pref):]).parts)==1:
-                f=repo/'items'/page.stem/u[len(pref):]
-                if f.is_file() and f.resolve().is_relative_to((repo/'items').resolve()):assets.add(f)
+            for lane in ('items','selection'):
+                pref='../../'+lane+'/'+page.stem+'/'
+                if u.startswith(pref) and len(Path(u[len(pref):]).parts)==1:
+                    owner=repo/lane/page.stem
+                    f=owner/u[len(pref):]
+                    if f.is_file() and f.resolve().is_relative_to(owner.resolve()):assets.add(f)
         if assets:gallery.append((q,sorted(assets)))
     return gallery
 

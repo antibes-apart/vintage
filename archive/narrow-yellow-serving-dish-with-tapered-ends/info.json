@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The narrow pale interior tapers toward both ends.",
+      "fr": "L’intérieur clair et étroit se resserre vers les deux extrémités."
+    },
+    {
+      "en": "A raised border on the yellow underside follows its long outline.",
+      "fr": "Le dessous jaune comporte un relief qui suit son contour allongé."
+    },
+    {
+      "en": "The side profile shows the shallow basin above a yellow outer wall.",
+      "fr": "La vue de côté montre une cuve peu profonde au-dessus d’une paroi extérieure jaune."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The narrow pale interior tapers toward both ends.",
+    "title": "Narrow yellow serving dish with tapered ends"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "L’intérieur clair et étroit se resserre vers les deux extrémités.",
+    "title": "Plat de service jaune et étroit aux extrémités effilées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The narrow pale interior tapers toward both ends.",
+        "fr": "L’intérieur clair et étroit se resserre vers les deux extrémités."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "A raised border on the yellow underside follows its long outline.",
+        "fr": "Le dessous jaune comporte un relief qui suit son contour allongé."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The side profile shows the shallow basin above a yellow outer wall.",
+        "fr": "La vue de côté montre une cuve peu profonde au-dessus d’une paroi extérieure jaune."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "narrow-yellow-serving-dish-with-tapered-ends"
+}

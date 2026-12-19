@@ -52,7 +52,9 @@ class SourceMatch(unittest.TestCase):
             p=Path(d); pages=p/'en/collection'; pages.mkdir(parents=True)
             a=p/'items/a';a.mkdir(parents=True);(a/'cover.jpg').write_bytes(b'a');(a/'scene.jpg').write_bytes(b'b')
             (pages/'a.html').write_text('<link rel="canonical" href="https://cookandcollect.eu/en/collection/a.html"><img src="../../items/a/cover.jpg" id="mainImage"><img src="../../items/a/scene.jpg"><img src="../../items/b/cover.jpg" onclick="switchImage(1)">')
-            self.assertEqual(commercial['catalog'](p),[('/en/collection/a.html',[a/'cover.jpg'])])
+            other=p/'selection/b';other.mkdir(parents=True);(other/'cover.jpg').write_bytes(b'c')
+            (pages/'b.html').write_text('<link rel="canonical" href="https://cookandcollect.eu/en/collection/b.html"><img src="../../selection/b/cover.jpg" id="mainImage"><img src="../../items/a/scene.jpg" onclick="switchImage(1)">')
+            self.assertEqual(commercial['catalog'](p),[('/en/collection/a.html',[a/'cover.jpg']),('/en/collection/b.html',[other/'cover.jpg'])])
             self.assertEqual(commercial['same_frame'](commercial['sig'](picture('green')),commercial['sig'](picture('green'))),'same-bytes')
             self.assertIsNone(commercial['same_frame'](commercial['sig'](picture('green')),commercial['sig'](picture('red'))))
 

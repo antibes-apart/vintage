@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The red pot has a long side handle and is pictured on a dark stand.",
+      "fr": "Le caquelon rouge a un long manche latéral et repose sur un support sombre sur la photo."
+    },
+    {
+      "en": "A separate ring and the support are shown beside the upturned vessel.",
+      "fr": "Un anneau séparé et le support sont visibles à côté du récipient retourné."
+    },
+    {
+      "en": "The interior is pale and rounded, without the ring in place.",
+      "fr": "L’intérieur est clair et arrondi, sans l’anneau en place."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The red pot has a long side handle and is pictured on a dark stand.",
+    "title": "Red long-handled fondue pot with a separate ring"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le caquelon rouge a un long manche latéral et repose sur un support sombre sur la photo.",
+    "title": "Caquelon rouge à manche long et anneau séparé"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The red pot has a long side handle and is pictured on a dark stand.",
+        "fr": "Le caquelon rouge a un long manche latéral et repose sur un support sombre sur la photo."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "A separate ring and the support are shown beside the upturned vessel.",
+        "fr": "Un anneau séparé et le support sont visibles à côté du récipient retourné."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The interior is pale and rounded, without the ring in place.",
+        "fr": "L’intérieur est clair et arrondi, sans l’anneau en place."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-long-handled-fondue-pot-with-separate-ring"
+}

@@ -36,6 +36,8 @@ def make(repo, db_path, package_path, review_path, reconcile_path, out):
             pos,slug=row['position'],row['slug']
             require(isinstance(pos,int) and pos>0 and pos not in positions,'Invalid or reused source position')
             require(str(pos) not in rec['exact_match'],'Source already maps to an existing public owner')
+            verified_seqs=rec.get('verified_present',{}).get(str(pos),[])
+            require(isinstance(verified_seqs,list) and verified_seqs,'Source position is outside exact reconciliation')
             positions.add(pos)
             require(isinstance(slug,str) and len(slug)<=96 and tools['SAFE'].fullmatch(slug) and slug not in slugs and slug not in pins['objects'] and not (repo/'archive'/slug).exists(),'Invalid or occupied public slug')
             slugs.add(slug)
@@ -50,6 +52,7 @@ def make(repo, db_path, package_path, review_path, reconcile_path, out):
             for i,photo in enumerate(row['photos']):
                 closed(photo,'seq sha256 role alt')
                 seq,role=photo['seq'],photo['role']
+                require(type(seq) is int and seq in verified_seqs,'Source view is outside exact reconciliation')
                 require(seq not in seqs and role not in roles and role in tools['ROLES'] and (i or role=='overview'),'Unexpected or duplicate view')
                 seqs.add(seq); roles.add(role)
                 member,key=refs.get(seq,(None,None))

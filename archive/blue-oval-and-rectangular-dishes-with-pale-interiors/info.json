@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "One dish is oval and the other rectangular, with pale interiors and blue exteriors.",
+      "fr": "Un plat est ovale et l’autre rectangulaire, avec des intérieurs clairs et des extérieurs bleus."
+    },
+    {
+      "en": "Both undersides have pale surfaces bordered in blue.",
+      "fr": "Les deux dessous présentent des surfaces claires bordées de bleu."
+    },
+    {
+      "en": "The side view shows the different profiles of the two vessels.",
+      "fr": "La vue latérale montre les profils différents des deux récipients."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "One dish is oval and the other rectangular, with pale interiors and blue exteriors.",
+    "title": "Blue oval and rectangular dishes with pale interiors"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Un plat est ovale et l’autre rectangulaire, avec des intérieurs clairs et des extérieurs bleus.",
+    "title": "Plats bleu ovale et rectangulaire à intérieurs clairs"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "One dish is oval and the other rectangular, with pale interiors and blue exteriors.",
+        "fr": "Un plat est ovale et l’autre rectangulaire, avec des intérieurs clairs et des extérieurs bleus."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Both undersides have pale surfaces bordered in blue.",
+        "fr": "Les deux dessous présentent des surfaces claires bordées de bleu."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The side view shows the different profiles of the two vessels.",
+        "fr": "La vue latérale montre les profils différents des deux récipients."
+      },
+      "height": 630,
+      "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-oval-and-rectangular-dishes-with-pale-interiors"
+}
