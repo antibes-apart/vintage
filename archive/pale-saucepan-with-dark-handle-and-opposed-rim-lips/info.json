@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The long dark handle and two opposite lips are visible. Ask for a straight overhead view to see whether either lip interrupts the circular seating area.",
+      "fr": "Le long manche sombre et les deux becs opposés sont visibles. Demandez une vue bien verticale pour voir si un bec interrompt la zone d’appui circulaire."
+    },
+    {
+      "en": "The underside shows closely spaced ribs and the lid appears separately. The photograph does not establish that the lid was originally supplied with this saucepan or fits another one.",
+      "fr": "Le dessous présente des nervures rapprochées et le couvercle apparaît séparément. La photo ne prouve pas qu’il accompagnait cette casserole à l’origine ni qu’il s’adapte à une autre."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare the pale rim, dark handle and separate lid in three archive photographs. Archive only.",
+    "title": "Pale saucepan with a dark handle and opposed rim lips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparer le rebord clair, le manche sombre et le couvercle séparé en trois photos. Archives uniquement.",
+    "title": "Casserole claire à manche sombre et deux becs opposés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Side view of the pale saucepan and dark long handle",
+        "fr": "Vue de profil de la casserole claire et de son long manche sombre"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-1.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Uncovered saucepan showing the two opposite rim lips",
+        "fr": "Casserole découverte avec les deux becs opposés visibles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-2-small.webp",
+        "width": 236
+      },
+      "width": 472
+    },
+    {
+      "alt": {
+        "en": "Ribbed underside of the pale saucepan with the lid beside it",
+        "fr": "Dessous strié de la casserole claire, couvercle à côté"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-saucepan-with-dark-handle-and-opposed-rim-lips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-saucepan-with-dark-handle-and-opposed-rim-lips"
+}

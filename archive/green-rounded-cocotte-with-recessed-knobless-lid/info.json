@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid has side grips and no raised central knob. The pale bowl and the shallow green lid are distinguishable when photographed apart.",
+      "fr": "Le couvercle a des prises latérales, sans bouton central saillant. La cuve claire et le couvercle vert peu profond se distinguent lorsqu’ils sont photographiés séparément."
+    },
+    {
+      "en": "The round lower portion and paired side handles are visible. For a fit question, ask for a rim-level profile of these exact two pieces and measurements where the lid rests.",
+      "fr": "La partie basse arrondie et les deux anses sont visibles. Pour vérifier l’ajustement, demandez une vue de profil de ces deux pièces à hauteur du rebord et les mesures de la zone d’appui."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A green rounded body, pale interior and a shallow green cover with side grips. Archive reference only.",
+    "title": "Green rounded cocotte with a recessed lid and no central knob"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Cuve verte arrondie à intérieur clair et couvercle vert peu profond à prises latérales. Référence d’archive uniquement.",
+    "title": "Cocotte verte arrondie à couvercle creux sans bouton central"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Green rounded vessel with loop grips and recessed central lid",
+        "fr": "Récipient vert arrondi à anses et couvercle central en creux"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Open green vessel with pale interior and green lid placed separately",
+        "fr": "Récipient vert ouvert à intérieur clair et couvercle vert posé séparément"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark underside of the green vessel with the lid beside it",
+        "fr": "Dessous sombre du récipient vert avec couvercle à côté"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "green-rounded-cocotte-with-recessed-knobless-lid"
+}

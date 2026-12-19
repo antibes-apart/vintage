@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "Dark cylindrical bodies and wood-toned ends make the pair look similar from the front. The top has a projecting knob on one and a different finish on the other.",
+      "fr": "Leurs corps cylindriques sombres et leurs extrémités couleur bois les rapprochent de face. L’un présente un bouton saillant en haut, l’autre une finition différente."
+    },
+    {
+      "en": "One underside shows a circular insert while the other appears closed in this view. Ask for both undersides and what pieces are included. The photos do not establish original pairing, function or intended contents.",
+      "fr": "Un dessous montre une pièce circulaire et l’autre paraît fermé sur cette vue. Demandez les deux dessous et la liste des pièces comprises. Les photos ne prouvent ni l’association d’origine, ni le fonctionnement, ni le contenu prévu."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archival comparison of two similarly styled table mills, their tops and separate undersides. Not for sale.",
+    "title": "Pair of dark table mills with different undersides"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparaison d’archive de deux moulins de table d’aspect proche, de leurs sommets et de leurs dessous. Non disponibles à la vente.",
+    "title": "Paire de moulins de table sombres aux dessous différents"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two dark cylindrical mills with wood-toned ends, one with a top knob",
+        "fr": "Deux moulins cylindriques sombres aux extrémités couleur bois, dont un avec bouton supérieur"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Overhead view of the two different upper fittings",
+        "fr": "Vue de dessus des deux montages supérieurs différents"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Two underside views side by side, one with a circular insert",
+        "fr": "Deux dessous côte à côte, dont un avec une pièce circulaire"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/pair-of-dark-table-mills-with-different-undersides/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pair-of-dark-table-mills-with-different-undersides"
+}
