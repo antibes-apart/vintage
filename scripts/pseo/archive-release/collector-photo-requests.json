@@ -1,0 +1,127 @@
+{
+  "schema": "cc.collector-photo-requests/1",
+  "profiles": [
+    {
+      "id": "handle-opening-or-attachment",
+      "kind": "handle",
+      "copy": {
+        "en": {
+          "title": "Vintage handles: where is the opening or attachment?",
+          "intro": "Start by locating the detail. A hole at the end of a handle, an open carrying grip and a fastener where the handle meets the body call for different seller photos.",
+          "evidence": "What this photo shows",
+          "request": "Next photo to ask for",
+          "record": "View the archive specimen",
+          "back": "Compare this detail with other vintage handles",
+          "note": "Archive examples only, not for sale. A photograph does not establish a missing part, a replacement fit, a sound attachment or safe use."
+        },
+        "fr": {
+          "title": "Anses et manches vintage : où se trouve l’ouverture ou la fixation ?",
+          "intro": "Commencez par situer le détail. Un trou au bout d’un manche, une prise ajourée et une fixation sur la paroi demandent des photos différentes au vendeur.",
+          "evidence": "Ce que montre la photo",
+          "request": "Prochaine photo à demander",
+          "record": "Voir la fiche d’archive",
+          "back": "Comparer ce détail à d’autres anses et manches vintage",
+          "note": "Exemples d’archive uniquement, non proposés à la vente. Une photo ne prouve ni qu’il manque une pièce, ni qu’un remplacement s’adapte, ni que la fixation est solide ou l’usage sûr."
+        }
+      },
+      "specimens": [
+        {
+          "specimen": "copper-kettle-blue-white-grip-riveted-brackets",
+          "group": "handle-opening-or-attachment",
+          "feature": "body-attachment",
+          "category": "Copper",
+          "brand": "copper",
+          "recordSha256": "4021d99fc7d6d4e20c5c354ef95b4ae2aef5acab6bc58581b4a6bd97c4a8b3e6",
+          "asset": {
+            "path": "/img/archive-specimens/copper-kettle-blue-white-grip-riveted-brackets/view-2-small.webp",
+            "sha256": "08064b494a5d0cd789428a6fb581219bfff834789cbc3edc9e7b7ceb32efa229"
+          },
+          "caption": {
+            "en": "Bracket at the body",
+            "fr": "Attache sur la paroi"
+          },
+          "observation": {
+            "en": "Two fastener heads and the handle pivot are visible at the wall. The colour of the grip tells you nothing about this junction.",
+            "fr": "Deux têtes de fixation et le pivot de l’anse sont visibles sur la paroi. La couleur de la prise ne renseigne pas sur cette jonction."
+          },
+          "request": {
+            "en": "Ask for a close-up of both brackets from the side, including the surrounding wall.",
+            "fr": "Demandez un gros plan de profil de chaque attache, avec la paroi autour."
+          }
+        },
+        {
+          "specimen": "round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9",
+          "group": "handle-opening-or-attachment",
+          "feature": "rim-attachment",
+          "category": "Grill Pans",
+          "brand": "other",
+          "recordSha256": "a5f172b989e5a323b7cb058c86d27c17617b40806352cad64649af20acf7be6e",
+          "asset": {
+            "path": "/img/archive-specimens/round-ribbed-grill-plate-with-a-folding-wire-handle-ce13b7d9a9/view-1-small.webp",
+            "sha256": "2a0328d1e518e995c3b02cc55099dfd41d957809df64503fe6f22eed84c4e60d"
+          },
+          "caption": {
+            "en": "Wire ends at the rim",
+            "fr": "Extrémités en fil au bord"
+          },
+          "observation": {
+            "en": "The handle is bent wire. Its two legs reach the edge of the plate; the opening between them is not a hole in the plate.",
+            "fr": "La poignée est en fil plié. Ses deux branches rejoignent le bord de la plaque ; l’espace entre elles n’est pas un trou dans la plaque."
+          },
+          "request": {
+            "en": "Ask for a tight side view of both points where the wire meets the rim. Ask the seller separately whether there is any play.",
+            "fr": "Demandez une vue rapprochée de profil des deux points de jonction du fil avec le bord. Demandez séparément au vendeur si la poignée a du jeu."
+          }
+        },
+        {
+          "specimen": "pale-dotted-bowl-with-an-open-ended-handle",
+          "group": "handle-opening-or-attachment",
+          "feature": "handle-end",
+          "category": "Other",
+          "brand": "other",
+          "recordSha256": "97819dedc085b1260a9a4fc4f2d6d76445021989d4dfe0fb902e0a0bf84fa61e",
+          "asset": {
+            "path": "/img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-2-small.webp",
+            "sha256": "f3a819c750751e5e678c5f55596b2779fa9b9e85a5cff710118e94b825e1ef07"
+          },
+          "caption": {
+            "en": "Opening at the free end",
+            "fr": "Ouverture au bout du manche"
+          },
+          "observation": {
+            "en": "The circular opening is at the free end of the handle, away from the bowl. The photo does not show what, if anything, belonged there.",
+            "fr": "L’ouverture circulaire est au bout libre du manche, loin du bol. La photo ne montre pas si un élément s’y plaçait."
+          },
+          "request": {
+            "en": "Ask for a straight-on view into the opening and a separate side view showing where the handle meets the bowl.",
+            "fr": "Demandez une vue de face dans l’ouverture et une vue de profil séparée de la jonction du manche avec le bol."
+          }
+        },
+        {
+          "specimen": "red-square-ribbed-grill-with-side-loop-grips",
+          "group": "handle-opening-or-attachment",
+          "feature": "grip-opening",
+          "category": "Grill Pans",
+          "brand": "other",
+          "recordSha256": "42e0894d2b548ce41df9a65a2707460174edec1699471481bbfb70fd8e99de40",
+          "asset": {
+            "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-2-small.webp",
+            "sha256": "746b2609d82ea4e108d78a9d5125314b7a158c38deb850a902e4372374ef92eb"
+          },
+          "caption": {
+            "en": "Space inside each carrying grip",
+            "fr": "Vide à l’intérieur de chaque prise"
+          },
+          "observation": {
+            "en": "Two long openings sit outside the square body, one inside each grip. This is a different location from a small opening at a handle tip.",
+            "fr": "Deux ouvertures allongées sont à l’extérieur du corps carré, une dans chaque prise. Elles ne sont pas situées comme une petite ouverture au bout d’un manche."
+          },
+          "request": {
+            "en": "Ask for a straight underside view that shows both grips and their joins in the same frame.",
+            "fr": "Demandez une vue du dessous, bien dans l’axe, qui montre les deux prises et leurs jonctions sur une seule photo."
+          }
+        }
+      ]
+    }
+  ]
+}
