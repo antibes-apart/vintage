@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The closed view shows a pale grey body, an oval lid and open side handles.",
+      "fr": "La vue fermée montre une cuve gris clair, un couvercle ovale et des anses ouvertes."
+    },
+    {
+      "en": "The uncovered interior appears dark, with a bright area of reflected light on the base.",
+      "fr": "L’intérieur découvert paraît foncé, avec une zone claire de reflet sur le fond."
+    },
+    {
+      "en": "The inverted lid has a separate dark surface with small raised points.",
+      "fr": "Le dessous du couvercle présente une autre surface foncée, à petits points en relief."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs document surface appearance, not current condition, a manufacturer colour, or suitability for use.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The closed view shows a pale grey body, an oval lid and open side handles.",
+    "title": "Pale grey oval cocotte with dark interior and ringed lid"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent l’aspect des surfaces, pas leur état actuel, un coloris de fabricant ou l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "La vue fermée montre une cuve gris clair, un couvercle ovale et des anses ouvertes.",
+    "title": "Cocotte ovale gris clair à intérieur foncé et couvercle à anneaux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The closed view shows a pale grey body, an oval lid and open side handles.",
+        "fr": "La vue fermée montre une cuve gris clair, un couvercle ovale et des anses ouvertes."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "The uncovered interior appears dark, with a bright area of reflected light on the base.",
+        "fr": "L’intérieur découvert paraît foncé, avec une zone claire de reflet sur le fond."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "The inverted lid has a separate dark surface with small raised points.",
+        "fr": "Le dessous du couvercle présente une autre surface foncée, à petits points en relief."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 675
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-grey-oval-cocotte-with-dark-interior-and-ringed-lid"
+}

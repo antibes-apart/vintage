@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The body appears pale green and the lid has a dark grip within a raised green arch.",
+      "fr": "La cuve paraît vert clair ; une arche verte en relief encadre la prise foncée du couvercle."
+    },
+    {
+      "en": "With the lid removed, the inner bowl appears pale grey in the overhead view.",
+      "fr": "Sans le couvercle, l’intérieur de la cuve paraît gris clair sur la vue de dessus."
+    },
+    {
+      "en": "The dark circular underside has a closely spaced ribbed pattern inside a pale rim.",
+      "fr": "Le dessous circulaire foncé présente des stries rapprochées à l’intérieur d’un bord clair."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs document surface appearance, not current condition, a manufacturer colour, or suitability for use.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The body appears pale green and the lid has a dark grip within a raised green arch.",
+    "title": "Pale green round cocotte with dark arched lid grip"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent l’aspect des surfaces, pas leur état actuel, un coloris de fabricant ou l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "La cuve paraît vert clair ; une arche verte en relief encadre la prise foncée du couvercle.",
+    "title": "Cocotte ronde vert clair à prise arquée foncée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The body appears pale green and the lid has a dark grip within a raised green arch.",
+        "fr": "La cuve paraît vert clair ; une arche verte en relief encadre la prise foncée du couvercle."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-1-small.webp",
+        "width": 420
+      },
+      "width": 900
+    },
+    {
+      "alt": {
+        "en": "With the lid removed, the inner bowl appears pale grey in the overhead view.",
+        "fr": "Sans le couvercle, l’intérieur de la cuve paraît gris clair sur la vue de dessus."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-2-small.webp",
+        "width": 420
+      },
+      "width": 900
+    },
+    {
+      "alt": {
+        "en": "The dark circular underside has a closely spaced ribbed pattern inside a pale rim.",
+        "fr": "Le dessous circulaire foncé présente des stries rapprochées à l’intérieur d’un bord clair."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3-small.webp",
+        "width": 420
+      },
+      "width": 900
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-green-round-cocotte-with-dark-arched-lid-grip"
+}
