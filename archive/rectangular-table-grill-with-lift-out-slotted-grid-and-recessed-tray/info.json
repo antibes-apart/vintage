@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "A rectangular slotted grid is shown over a recessed tray with a straight line of small side perforations.",
+      "fr": "Une grille rectangulaire ajourée est photographiée au-dessus d’un bac creux percé de petits trous alignés."
+    },
+    {
+      "en": "The recessed rectangular tray is shown without its grid; a separate wood-tone board is visible beneath it.",
+      "fr": "Le bac rectangulaire creux est photographié sans sa grille ; une planche couleur bois apparaît dessous."
+    },
+    {
+      "en": "A separate wood-tone board is shown on its own, with four small circular recessed areas.",
+      "fr": "Une planche couleur bois est photographiée à part, avec quatre petites zones circulaires en creux."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs record only what is shown. Neither originality, completeness, current condition nor compatibility is established.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A rectangular slotted grid is shown over a recessed tray with a straight line of small side perforations.",
+    "title": "Rectangular table grill with lift-out slotted grid and recessed tray"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent seulement les pièces visibles. Leur association d’origine, leur état actuel et leur compatibilité ne sont pas établis.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "Une grille rectangulaire ajourée est photographiée au-dessus d’un bac creux percé de petits trous alignés.",
+    "title": "Gril de table rectangulaire à grille ajourée amovible et bac creux"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "A rectangular slotted grid is shown over a recessed tray with a straight line of small side perforations.",
+        "fr": "Une grille rectangulaire ajourée est photographiée au-dessus d’un bac creux percé de petits trous alignés."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-1-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "The recessed rectangular tray is shown without its grid; a separate wood-tone board is visible beneath it.",
+        "fr": "Le bac rectangulaire creux est photographié sans sa grille ; une planche couleur bois apparaît dessous."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-2-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "A separate wood-tone board is shown on its own, with four small circular recessed areas.",
+        "fr": "Une planche couleur bois est photographiée à part, avec quatre petites zones circulaires en creux."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray/view-3-small.webp",
+        "width": 315
+      },
+      "width": 675
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rectangular-table-grill-with-lift-out-slotted-grid-and-recessed-tray"
+}

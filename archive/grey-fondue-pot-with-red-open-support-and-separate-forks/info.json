@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The grey long-handled vessel is photographed above a low red open-sided support.",
+      "fr": "Le récipient gris à long manche est photographié au-dessus d’un support rouge bas et ajouré."
+    },
+    {
+      "en": "A separate narrow tray holds the grouped forks with dark handles.",
+      "fr": "Un plateau étroit à part contient les fourchettes réunies, à manches foncés."
+    },
+    {
+      "en": "The red support is photographed separately, with three broad openings centred around a ring.",
+      "fr": "Le support rouge est photographié seul, avec trois grandes ouvertures autour d’un anneau central."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs record only what is shown. Neither originality, completeness, current condition nor compatibility is established.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The grey long-handled vessel is photographed above a low red open-sided support.",
+    "title": "Grey fondue pot with a red open support and separate forks"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent seulement les pièces visibles. Leur association d’origine, leur état actuel et leur compatibilité ne sont pas établis.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "Le récipient gris à long manche est photographié au-dessus d’un support rouge bas et ajouré.",
+    "title": "Poêlon à fondue gris avec support rouge ajouré et fourchettes à part"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The grey long-handled vessel is photographed above a low red open-sided support.",
+        "fr": "Le récipient gris à long manche est photographié au-dessus d’un support rouge bas et ajouré."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-1-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "A separate narrow tray holds the grouped forks with dark handles.",
+        "fr": "Un plateau étroit à part contient les fourchettes réunies, à manches foncés."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2-small.webp",
+        "width": 236
+      },
+      "width": 506
+    },
+    {
+      "alt": {
+        "en": "The red support is photographed separately, with three broad openings centred around a ring.",
+        "fr": "Le support rouge est photographié seul, avec trois grandes ouvertures autour d’un anneau central."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3-small.webp",
+        "width": 236
+      },
+      "width": 506
+    }
+  ],
+  "schema_version": "1",
+  "slug": "grey-fondue-pot-with-red-open-support-and-separate-forks"
+}
