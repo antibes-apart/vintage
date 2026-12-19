@@ -971,8 +971,21 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     return {pages: 0, objects: 0, linked: 0};
   }
 
+  // Catch-all items with a reviewed, narrow hub group should cross-link only
+  // inside it. A photographed service is not a similar kettle or trivet.
+  const scopedOther = new Map();
+  for (const group of themes.filter(g => g.category === 'Other' && !g.landing && !g.guides && !g.parent)) {
+    for (const member of group.objects) {
+      const explicit = scopedOther.get(member.slug) || new Map();
+      for (const candidate of group.objects) {
+        if (candidate.slug !== member.slug) explicit.set(candidate.slug, candidate);
+      }
+      scopedOther.set(member.slug, explicit);
+    }
+  }
   const similarFor = object => {
-    const others = withPage.filter(o => o.slug !== object.slug);
+    if (scopedOther.has(object.slug)) return [...scopedOther.get(object.slug).values()].slice(0, MAX_RELATED);
+    const others = withPage.filter(o => o.slug !== object.slug && (object.category !== 'Other' || !scopedOther.has(o.slug)));
     const sameBrand = others.filter(o => o.brand === object.brand && (object.brand !== 'other' || !isPromoted(object)));
     const sameCategory = others.filter(o => o.category === object.category && !sameBrand.includes(o));
     return [...sameBrand, ...sameCategory].slice(0, MAX_RELATED);

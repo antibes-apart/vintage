@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group photo shows a tall lidded pot, two cups with saucers, a small covered bowl and an open pouring jug. This records the photographed group, not original set completeness.",
+      "fr": "La photo d’ensemble montre une verseuse haute avec couvercle, deux tasses avec soucoupes, un petit récipient couvert et un pichet ouvert. Elle documente les pièces photographiées, pas la composition d’origine du service."
+    },
+    {
+      "en": "The saucer shows a yellow floral band with a darker multicoloured border. The same decorative arrangement is visible on the vessels.",
+      "fr": "La soucoupe présente un bandeau floral jaune bordé d’un motif plus foncé et multicolore. On retrouve cette disposition sur les récipients."
+    },
+    {
+      "en": "The two covers show loop-shaped grips. Compare this detail separately from the decoration; it is not evidence of a maker.",
+      "fr": "Les deux couvercles présentent une prise en anneau. Ce détail se compare indépendamment du décor et ne suffit pas à identifier le fabricant."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the object as photographed; they do not establish its current condition.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A photographed coffee service with yellow floral bands, ring-shaped lid grips and a decorated saucer. Archive reference, not for sale.",
+    "title": "Coffee service with yellow floral bands"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’exemplaire au moment de la prise de vue ; elles ne certifient pas son état actuel.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Service à café photographié avec bandeaux floraux jaunes, prises annulaires et soucoupe décorée. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Service à café à bandeau floral jaune"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Group with tall pot, two cups on saucers, covered bowl and pouring jug",
+        "fr": "Ensemble avec verseuse haute, deux tasses sur soucoupes, sucrier couvert et petit pichet"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1-small.webp",
+        "width": 405
+      },
+      "width": 810
+    },
+    {
+      "alt": {
+        "en": "Nearly overhead view of a saucer with a wide yellow floral band",
+        "fr": "Soucoupe vue presque de dessus avec un large bandeau floral jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-2-small.webp",
+        "width": 332
+      },
+      "width": 664
+    },
+    {
+      "alt": {
+        "en": "Ring-shaped grip on the small covered bowl, with the tall pot behind it",
+        "fr": "Prise en anneau sur le petit récipient couvert, grande verseuse à l’arrière"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/coffee-service-with-yellow-floral-bands/view-3-small.webp",
+        "width": 349
+      },
+      "width": 697
+    }
+  ],
+  "schema_version": "1",
+  "slug": "coffee-service-with-yellow-floral-bands"
+}

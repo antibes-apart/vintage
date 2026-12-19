@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The dark scrollwork panel is shown both seated and removed. Compare these two views to check whether a listing actually includes the separate top.",
+      "fr": "La grille sombre à volutes est photographiée en place et séparément. Comparez les deux vues pour vérifier si une annonce montre bien la grille avec le socle."
+    },
+    {
+      "en": "When the top is removed, three small circular positions can be seen in a line inside the red base. This does not establish a safe use or compatible accessory.",
+      "fr": "Une fois la grille retirée, trois petits emplacements circulaires apparaissent en ligne dans le socle rouge. Cela n’établit ni les conditions d’usage ni la compatibilité avec un accessoire."
+    },
+    {
+      "en": "The underside shows four feet and two large openings around a round central relief; the relief is not used to identify a maker.",
+      "fr": "Le dessous montre quatre pieds et deux grandes ouvertures autour d’un relief central circulaire. Ce relief ne permet pas ici d’attribuer un fabricant."
+    }
+  ],
+  "brand": "other",
+  "category": "Tea Light Holders",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the object as photographed; they do not establish its current condition.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A photographed red oval table warmer with scrollwork top, separate base and four feet. Archive reference, not for sale.",
+    "title": "Red oval table warmer with removable scrollwork top"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’exemplaire au moment de la prise de vue ; elles ne certifient pas son état actuel.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Chauffe-plat ovale rouge photographié avec grille à volutes, socle séparé et quatre pieds. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Chauffe-plat ovale rouge à grille ajourée amovible"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Red oval base with dark scrollwork top and contrasting end grips",
+        "fr": "Socle ovale rouge avec grille sombre à volutes et prises aux extrémités"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark scrollwork panel removed and placed next to the red base",
+        "fr": "Grille sombre à volutes retirée et posée devant le socle rouge"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Overhead view of the open red base with three small positions in a line",
+        "fr": "Socle rouge ouvert vu de dessus, avec trois petits emplacements alignés"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Underside with four feet, two openings and a central round relief",
+        "fr": "Dessous avec quatre pieds, deux ouvertures et un relief central circulaire"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-oval-table-warmer-with-removable-scrollwork-top"
+}

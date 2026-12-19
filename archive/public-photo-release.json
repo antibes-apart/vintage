@@ -536,6 +536,35 @@
       ],
       "record_sha256": "4266fc93b21e1ecd206c294aa66b0446961b3230c1735247b4b59a323cd6992c"
     },
+    "coffee-service-with-yellow-floral-bands": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1-small.webp",
+          "sha256": "b2786592c9c0036ff3537b4bdb394895e37e80b32ac83d336ec73a0ba84e67b0"
+        },
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1.webp",
+          "sha256": "7e471a091889a6384c9180925860ff241a897a3dfe2fe5ce66199d94a4c659a2"
+        },
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-2-small.webp",
+          "sha256": "8f853b6beb81cc4466749f55462916b3c1eba75063096c81a127cfd8cd6ff28e"
+        },
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-2.webp",
+          "sha256": "3c16c3dbf427f0f7090f8b14dd84c63385d78f678ec27c2548d5c85b83d0fca7"
+        },
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-3-small.webp",
+          "sha256": "1d184355768cfe0014574ef1f721292067fb52d17de8e444ae404017ae62354f"
+        },
+        {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-3.webp",
+          "sha256": "85211bf1fb0f3bfbc44c115551dc8b859606600a3c19ef2563269e616213348e"
+        }
+      ],
+      "record_sha256": "02861030a69f294ae1345fd20ad4991657f755170056abf778607bc376579abc"
+    },
     "copper-kettle-blue-white-grip-riveted-brackets": {
       "assets": [
         {
@@ -3248,6 +3277,43 @@
         }
       ],
       "record_sha256": "1ac5f4771b0a5b6e3d9c0d74dbe1f0f643c91a6c223c57d435136ba450a7227e"
+    },
+    "red-oval-table-warmer-with-removable-scrollwork-top": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-1-small.webp",
+          "sha256": "0de81be0ca2291512007f5fcbbf471fe0c4ceaa8a9a61cedd1a824836ee057d7"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-1.webp",
+          "sha256": "68a963971c84d3fb8db40d6a22f99b895d4e8d6a462b26d35cbdd151db86d344"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2-small.webp",
+          "sha256": "737b822b5fa88e45c24632f84d52abb272ffada5d5f7fa5dcffea415568144be"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-2.webp",
+          "sha256": "60ec2a4e8a21ec93628e00c01ebbcba6be907ea654cd8441a93d9b688bb2e846"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-3-small.webp",
+          "sha256": "77a8a5eb18792d232bc62719276820860131857c011699556391cf7f0cf9b2bf"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-3.webp",
+          "sha256": "6608a64bd48347abe145479e79101ccd87467eebb4ba8e68e977b8d474d4f37a"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-4-small.webp",
+          "sha256": "7c75cd6207157d68083ebb7a35b79230364681382512c272f84f105b4a313a4f"
+        },
+        {
+          "path": "/img/archive-specimens/red-oval-table-warmer-with-removable-scrollwork-top/view-4.webp",
+          "sha256": "c72a86d2ea5b9d48b5533dce45fb1e765f541c1018c241b096489f7a69749450"
+        }
+      ],
+      "record_sha256": "8f9425c32769786177ec1b2c3d26ebd122ae53463d6c436fad989868678d76b1"
     },
     "red-round-cocotte-with-lid-and-dark-side-grips-f03240a5e5": {
       "assets": [
