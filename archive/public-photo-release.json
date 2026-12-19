@@ -3378,6 +3378,35 @@
       ],
       "record_sha256": "21e1c88e176a12c299716f8207d6fa2a109305317954f7db528a14ea1be0dd64"
     },
+    "red-square-ribbed-grill-with-side-loop-grips": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-1-small.webp",
+          "sha256": "dd36886758acee4cbd8a00a8d7d42ef05a621ff3525a0f8526b32a7c06349aa7"
+        },
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-1.webp",
+          "sha256": "01246ab826aef4c591a7f892bcf298be53bb72c0804d2c708795ac56c6406107"
+        },
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-2-small.webp",
+          "sha256": "746b2609d82ea4e108d78a9d5125314b7a158c38deb850a902e4372374ef92eb"
+        },
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-2.webp",
+          "sha256": "0a4a49a17d5f70ce08ba19866e779e03f0645cb8ef7252aa5d1d2c81e4669f6a"
+        },
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-3-small.webp",
+          "sha256": "066d97267637a99801a6a5fb0192f7e1fa4f93d7b9021b54c83df3c154db4454"
+        },
+        {
+          "path": "/img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-3.webp",
+          "sha256": "17f1c69b5e2b34f3c9f047737f2c291588d76d4bb5c99f807d899332575abd63"
+        }
+      ],
+      "record_sha256": "42e0894d2b548ce41df9a65a2707460174edec1699471481bbfb70fd8e99de40"
+    },
     "reflective-bucket-with-a-raised-interior-partition-0e61442058": {
       "assets": [
         {

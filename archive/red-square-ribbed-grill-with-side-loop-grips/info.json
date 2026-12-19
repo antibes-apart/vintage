@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The ribs run diagonally across a square well with rounded corners. The open grips sit opposite one another, outside the well, rather than at its corners.",
+      "fr": "Les stries traversent en diagonale une cuve carrée aux angles arrondis. Les deux poignées ajourées se font face à l’extérieur de la cuve, et non dans ses angles."
+    },
+    {
+      "en": "The underside looks mostly smooth in the photo, unlike the diagonal ribbing above. A top view alone would miss this difference.",
+      "fr": "Le dessous paraît en grande partie lisse sur la photo, à la différence de la face striée. Une vue de dessus ne montre pas cette différence."
+    },
+    {
+      "en": "To compare a listing, ask for the width of the cooking surface and the full span across both grips separately. The photos do not establish hob compatibility.",
+      "fr": "Pour comparer une annonce, demandez séparément la largeur de la surface de cuisson et l’encombrement total, poignées comprises. Les photos ne permettent pas de conclure à une compatibilité avec une plaque de cuisson."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the object as photographed; they do not establish its current condition.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare a square ribbed cooking face, two red side loop grips and a largely smooth red underside. Archive reference, not for sale.",
+    "title": "Red square grill pan with diagonal ribs and side loop grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’exemplaire au moment de la prise de vue ; elles ne certifient pas son état actuel.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparez une face de cuisson carrée et striée, deux poignées latérales rouges ajourées et un dessous rouge presque lisse. Exemplaire d’archive, non disponible à la vente.",
+    "title": "Poêle-gril carrée rouge à stries diagonales et poignées ajourées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Square dark cooking face with diagonal ribs between two red side grips",
+        "fr": "Face de cuisson carrée et sombre à stries diagonales entre deux poignées rouges"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-1-small.webp",
+        "width": 383
+      },
+      "width": 765
+    },
+    {
+      "alt": {
+        "en": "Red underside and the openings of the two opposite side grips",
+        "fr": "Dessous rouge et ouvertures des deux poignées latérales opposées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-2-small.webp",
+        "width": 341
+      },
+      "width": 682
+    },
+    {
+      "alt": {
+        "en": "Oblique view showing the dark raised rim inside the red side grips",
+        "fr": "Vue de trois quarts montrant le rebord sombre surélevé entre les poignées rouges"
+      },
+      "height": 658,
+      "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-3.webp",
+      "small": {
+        "height": 329,
+        "key": "img/archive-specimens/red-square-ribbed-grill-with-side-loop-grips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-square-ribbed-grill-with-side-loop-grips"
+}
