@@ -13,9 +13,9 @@ import engine
 import smoke
 
 UTC = dt.timezone.utc
-AFTER = dt.datetime(2026,12,19,19,15,tzinfo=UTC)
-BEFORE = dt.datetime(2026,12,19,19,45,tzinfo=UTC)
-CRON = "15 19 19 12 *"
+AFTER = dt.datetime(2026,12,19,19,20,tzinfo=UTC)
+BEFORE = dt.datetime(2026,12,19,19,50,tzinfo=UTC)
+CRON = "20 19 19 12 *"
 DATAFORSEO_MODE = "one_authorized_live_request"  # Compile-time only; no runtime override.
 LIVE_ENDPOINT = "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
 PUBLIC_SEED = "cocotte cousances doufeu"
