@@ -449,11 +449,14 @@ function objectPage(object, lang, ctx) {
       </div>
     </section>` : '';
   const promoted = isPromoted(object);
-  const available = catalogueLinkOnly ? [] : archiveAlternatives(object,ctx.catalog,SHOP_BRAND[object.brand],MAX_RELATED);
+  const shopIntent=ctx.archiveShopIntents.scopeFor(object);
+  const available = catalogueLinkOnly || shopIntent ? [] : archiveAlternatives(object,ctx.catalog,SHOP_BRAND[object.brand],MAX_RELATED);
   const availableHeading = promoted
     ? (lang.code === 'fr' ? 'Pièces similaires dans la boutique' : 'Related pieces in the shop')
     : s.archiveAvailableTitle;
-  const availableBlock = available.length ? `
+  const availableBlock = shopIntent && !catalogueLinkOnly
+    ? archiveShopIntents.render(shopIntent,ctx.archiveShopIntents.select(shopIntent,object,SHOP_BRAND[object.brand]),lang.code,esc,shopCard,2)
+    : available.length ? `
     <section class="archive-available" aria-labelledby="archive-available-title">
       <h2 id="archive-available-title">${availableHeading}</h2>
       <div class="items-grid archive-grid">${available.map(item => shopCard(item, lang.code)).join('')}
@@ -687,6 +690,7 @@ ${head({lang, title: `${title} | Cook & Collect`, description, canonical, enUrl,
 }
 
 const {archiveAlternatives}=require('./scripts/pseo/archive-release/commerce.cjs');
+const archiveShopIntents=require('./scripts/pseo/archive-release/archive-shop-intents.cjs');
 const duplicateSnippet = require('./scripts/pseo/archive-release/archive-duplicate-snippets.cjs');
 const cocotteFacts = require('./scripts/pseo/archive-release/cocotte-recorded-measurements.cjs');
 const markRegister = require('./scripts/pseo/archive-release/public-archive-mark-register.cjs');
@@ -816,7 +820,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
           }).join('')}` : `
           <details id="browse-${g.id}" class="archive-category-details">
             <summary>${lang.code === 'fr' ? 'Ouvrir la galerie' : 'Open the gallery'}</summary>
-            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}${saucepanFootprint.render(g.id, ctx.saucepanFootprint, lang.code, esc)}${profileGalleries(g, lang.code, ctx.imageBase, ctx.galleryProfiles.get(g.id) ?? [])}
+            ${archiveComparison.renderComparison(ctx.comparisons.get(g.id), lang.code, esc)}${saucepanFootprint.render(g.id, ctx.saucepanFootprint, lang.code, esc)}${g.id==='archive-saucepans'&&ctx.saucepanFootprint.length ? archiveShopIntents.render('measure-saucepan-footprint',ctx.archiveShopIntents.select('measure-saucepan-footprint'),lang.code,esc,shopCard):''}${profileGalleries(g, lang.code, ctx.imageBase, ctx.galleryProfiles.get(g.id) ?? [])}
             <div class="items-grid archive-grid">${g.objects.map(o => archiveCard(o, lang.code, ctx.imageBase, hrefFor(o))).join('')}</div>
             ${supportingGallery(g,lang.code,ctx.imageBase,remainingGalleryRecords(g, ctx.galleryProfiles.get(g.id) ?? []))}
           </details>`}
@@ -824,7 +828,7 @@ ${head({lang, title: s.archiveHubDocTitle, description: s.archiveHubMetaDesc, ca
     </div>
     ${assembledSets.render(ctx.assembledSets, lang.code, esc)}
     ${collectorPhoto.render(ctx.collectorPhoto, lang.code, esc)}
-    ${saucepanLidSeat.render(ctx.saucepanLidSeat, lang.code, esc)}
+    ${saucepanLidSeat.render(ctx.saucepanLidSeat, lang.code, esc)}${ctx.saucepanLidSeat.length ? archiveShopIntents.render('check-included-saucepan-lid',ctx.archiveShopIntents.select('check-included-saucepan-lid'),lang.code,esc,shopCard):''}
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
       <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
       ${groups.map(g=>`<details id="${g.brand}">
@@ -1002,6 +1006,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     markRegister: markRegister.derive(sourceDir, withPage),
     setPurchaseCheck: setPurchaseCheck.select(sourceDir, withPage, linked),
     objects: all, linked, catalog: manifest, imageBase, similarFor, themes, shapes,
+    archiveShopIntents:archiveShopIntents.prepare({root:outRoot,catalog:manifest}),
     galleryProfiles: require('./scripts/pseo/archive-release/gallery-profile-groups.cjs').selectProfileGroups(sourceDir, outRoot, themes, pinManifest.objects),
     materialEvidence: archiveMaterialEvidence.selectMaterialEvidence(sourceDir, themes, pinManifest.objects, linked),
     decoratedWare: decoratedWare.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),

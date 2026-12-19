@@ -1,0 +1,50 @@
+{
+  "schema": "cc.archive-shop-intents/1",
+  "archiveScopes": {
+    "lidded-saucepan-group-on-a-slotted-rack": "complete-racked-set"
+  },
+  "products": [
+    {
+      "id": "vintage-le-creuset-enamel-saucepan-rare-floral-dai",
+      "category": "Saucepans & Casseroles",
+      "features": [
+        "individual-saucepan",
+        "long-handle-photographed"
+      ],
+      "copySha256": "112c2d9cf32f628e210f81a4b4aa67acb8c34cd011ea7c26c504cd8041e50c7e",
+      "photo": {
+        "path": "items/vintage-le-creuset-enamel-saucepan-rare-floral-dai/7.jpg",
+        "sha256": "4499ac9362fd6dbdc21f299338ffe7580393203dc168c8df8333a798b9aaba2c"
+      },
+      "title": {
+        "en": "Floral Le Creuset saucepan",
+        "fr": "Casserole Le Creuset à marguerites"
+      },
+      "evidence": {
+        "en": "The underside photograph shows the handle. The product page lists an approximate diameter of 20 cm, not the overall length with the handle.",
+        "fr": "La photo du dessous montre le manche. La fiche indique un diamètre d’environ 20 cm, pas la longueur hors tout avec le manche."
+      }
+    },
+    {
+      "id": "vintage-le-creuset-enzo-mari-saucepan-casserole-ra",
+      "category": "Saucepans & Casseroles",
+      "features": [
+        "individual-saucepan",
+        "lid-documented-included"
+      ],
+      "copySha256": "fba51dd32eb109119d3b80a65f0b05f2a8893e3231241a1b9aee60ae29928e88",
+      "photo": {
+        "path": "items/vintage-le-creuset-enzo-mari-saucepan-casserole-ra/cover.jpg",
+        "sha256": "5aa96571f7ca121c83f9f57f5311c834c98431703b2b30ecf462b70cdec8050f"
+      },
+      "title": {
+        "en": "Brown Le Creuset saucepan with lid",
+        "fr": "Casserole brune Le Creuset avec couvercle"
+      },
+      "evidence": {
+        "en": "The product page lists a lid with this saucepan, and the lid is shown on it. It is not a separate replacement lid.",
+        "fr": "La fiche indique qu’un couvercle accompagne cette casserole ; il est photographié en place. Ce n’est pas un couvercle de remplacement vendu seul."
+      }
+    }
+  ]
+}

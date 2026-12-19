@@ -17,7 +17,7 @@ function resolver(catalog={}){
  return p=>p.includes("/archive/")?"archive":ROUTE.test(p)?positions[p.match(ROUTE)[2]]??"unconfirmed":null;
 }
 // Match only the same documented category and explicitly available regular stock.
-function archiveAlternatives(object,catalog={},matchesTrustedBrand=()=>false,max=4){
+function archiveAlternatives(object,catalog={},matchesTrustedBrand=()=>false,max=4,matchesEvidence=()=>true){
  if(typeof object?.category!=="string"||object.category==="Other"||!Array.isArray(catalog.items)||
    (catalog.selection!==undefined&&!Array.isArray(catalog.selection)))return [];
  const curated=new Set((catalog.selection??[]).map(x=>x?.id).filter(x=>typeof x==="string"));
@@ -32,7 +32,7 @@ function archiveAlternatives(object,catalog={},matchesTrustedBrand=()=>false,max
    (x.reserved===undefined||x.reserved===false)&&
    (x.hidden===undefined||x.hidden===false)&&
    (x.forSale===undefined||x.forSale===true);
-  r.blocked=r.blocked||!eligible||r.x.category!==x.category;
+  r.blocked=r.blocked||!eligible||r.x.category!==x.category||!matchesEvidence(x);
   unique.set(x.id,r);
  }
  return [...unique.values()].filter(r=>!r.blocked&&r.x.id!==object.shop_item&&r.x.category===object.category)
