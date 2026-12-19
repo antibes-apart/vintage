@@ -1,0 +1,102 @@
+{
+  "archive_findings": [
+    {
+      "en": "The rounded blue vessel has angular side grips and a pale knob on its lid.",
+      "fr": "Le récipient bleu arrondi possède des prises latérales angulaires et un bouton clair sur le couvercle."
+    },
+    {
+      "en": "The tape crosses the opening rim diagonally in the photo, without including the side grips.",
+      "fr": "Le ruban traverse le bord de l’ouverture en diagonale sur la photo, sans inclure les prises latérales."
+    },
+    {
+      "en": "The lid is set aside; the tape and the front edge of the vessel can be seen in profile.",
+      "fr": "Le couvercle est à part ; le ruban et le bord avant du récipient sont visibles de profil."
+    },
+    {
+      "en": "A separate photograph places the tape in the direction of both grips.",
+      "fr": "Une autre photo place le ruban dans l’axe des deux prises."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The rounded blue vessel has angular side grips and a pale knob on its lid.",
+    "title": "Blue rounded cocotte with pale knob and angular side grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le récipient bleu arrondi possède des prises latérales angulaires et un bouton clair sur le couvercle.",
+    "title": "Cocotte bleue arrondie à bouton clair et prises latérales angulaires"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The rounded blue vessel has angular side grips and a pale knob on its lid.",
+        "fr": "Le récipient bleu arrondi possède des prises latérales angulaires et un bouton clair sur le couvercle."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The tape crosses the opening rim diagonally in the photo, without including the side grips.",
+        "fr": "Le ruban traverse le bord de l’ouverture en diagonale sur la photo, sans inclure les prises latérales."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The lid is set aside; the tape and the front edge of the vessel can be seen in profile.",
+        "fr": "Le couvercle est à part ; le ruban et le bord avant du récipient sont visibles de profil."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "A separate photograph places the tape in the direction of both grips.",
+        "fr": "Une autre photo place le ruban dans l’axe des deux prises."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-rounded-cocotte-with-pale-knob-and-angular-grips"
+}

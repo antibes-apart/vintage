@@ -1,0 +1,102 @@
+{
+  "archive_findings": [
+    {
+      "en": "The yellow oval vessel has open side loops and a small dark arched lid grip.",
+      "fr": "Le récipient ovale jaune possède des anses ajourées et une petite prise sombre en arc sur le couvercle."
+    },
+    {
+      "en": "A tape is placed across the short opening rim, not across the handles.",
+      "fr": "Le ruban traverse le petit axe au bord de l’ouverture, pas les anses."
+    },
+    {
+      "en": "The lid is off and the tape is held upright beside the body.",
+      "fr": "Le couvercle est retiré et le ruban est tenu verticalement à côté de la cuve."
+    },
+    {
+      "en": "Parallel ribs cross the dark oval underside.",
+      "fr": "Des nervures parallèles traversent le dessous ovale et sombre."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "The yellow oval vessel has open side loops and a small dark arched lid grip.",
+    "title": "Yellow oval cocotte with ribbed base and arched lid grip"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Le récipient ovale jaune possède des anses ajourées et une petite prise sombre en arc sur le couvercle.",
+    "title": "Cocotte ovale jaune à fond nervuré et prise de couvercle arquée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "The yellow oval vessel has open side loops and a small dark arched lid grip.",
+        "fr": "Le récipient ovale jaune possède des anses ajourées et une petite prise sombre en arc sur le couvercle."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "A tape is placed across the short opening rim, not across the handles.",
+        "fr": "Le ruban traverse le petit axe au bord de l’ouverture, pas les anses."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The lid is off and the tape is held upright beside the body.",
+        "fr": "Le couvercle est retiré et le ruban est tenu verticalement à côté de la cuve."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Parallel ribs cross the dark oval underside.",
+        "fr": "Des nervures parallèles traversent le dessous ovale et sombre."
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-oval-cocotte-with-ribbed-base-and-arched-grip"
+}
