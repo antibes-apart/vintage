@@ -1,10 +1,12 @@
 """Single native GitHub-scheduled Cook Search Console smoke for December 19, 2026."""
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import json
 import os
 import pathlib
+from decimal import Decimal
 
 import engine
 
@@ -14,7 +16,15 @@ UTC = dt.timezone.utc
 AFTER = dt.datetime(2026,12,19,19,43,tzinfo=UTC)
 BEFORE = dt.datetime(2026,12,19,20,13,tzinfo=UTC)
 CRON = "43 19 19 12 *"
-DATAFORSEO_MODE = "sandbox"  # Compile-time test scope. No runtime live switch.
+DATAFORSEO_MODE = "one_authorized_live_request"  # Compile-time only; no runtime override.
+LIVE_ENDPOINT = "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
+PUBLIC_SEED = "cocotte cousances doufeu"
+LIMIT = 20
+CAP_MICRO_USD = 20000
+TASK_PRICE_MICRO_USD = 12000
+ITEM_PRICE_MICRO_USD = 120
+PUBLIC_ARCHIVE_CONTEXT = "cousances-oval-black-cast-iron-cocotte-with-bridge-handle-9a2f28"
+
 
 REQUIRED = {"GITHUB_REPOSITORY":"antibes-apart/vintage", "GITHUB_REF":"refs/heads/main",
             "GITHUB_EVENT_NAME":"schedule", "COOK_GSC_CRON":CRON, "GITHUB_RUN_NUMBER":"1",
@@ -25,6 +35,68 @@ def check_schedule(env,now):
         raise ValueError("This is not the first authorized scheduled run")
     if now.utcoffset() is None or not AFTER<=now<BEFORE:
         raise ValueError("Fixed UTC window closed")
+def confirmed_micro(value):
+    if type(value) not in (int,float):
+        raise ValueError("Unexpected reported billing type")
+    amount=Decimal(str(value))*1_000_000
+    if not amount.is_finite() or amount!=amount.to_integral_value() or not 0<=amount<=CAP_MICRO_USD:
+        raise ValueError("Reported cost is unknown or beyond approved cap")
+    return int(amount)
+
+def live_keyword_ideas(env,transport=smoke.request):
+    if DATAFORSEO_MODE!="one_authorized_live_request" or not 1<=LIMIT<=20:
+        raise ValueError("Only the compiled single-request policy is allowed")
+    estimate=TASK_PRICE_MICRO_USD+LIMIT*ITEM_PRICE_MICRO_USD
+    if not 0<estimate<=CAP_MICRO_USD:
+        raise ValueError("Estimated maximum exceeds approved cap; no request")
+    login,password=env["DATAFORSEO_LOGIN"],env["DATAFORSEO_PASSWORD"]
+    if not login or not password or ":" in login or any(c in login+password for c in "\r\n"):
+        raise ValueError("No usable scoped API credential")
+    auth="Basic "+base64.b64encode(f"{login}:{password}".encode()).decode()
+    task={"keywords":[PUBLIC_SEED],"location_code":2250,"language_code":"fr","limit":LIMIT,
+          "include_serp_info":False,"include_clickstream_data":False}
+    # Single POST and zero retries. A timeout is uncertain spend, never grounds to retry.
+    response=transport(LIVE_ENDPOINT,json.dumps([task]).encode(),
+                       {"Authorization":auth,"Content-Type":"application/json"})
+    total=confirmed_micro(response.get("cost"))
+    tasks=response.get("tasks",[])
+    if response.get("status_code")!=20000 or not isinstance(tasks,list) or len(tasks)!=1:
+        raise ValueError("Provider did not return one successful task")
+    item=tasks[0]
+    if item.get("status_code")!=20000 or confirmed_micro(item.get("cost"))!=total:
+        raise ValueError("Provider task cost/status cannot be reconciled")
+    results=item.get("result")
+    if results is None:
+        results=[]
+    if not isinstance(results,list) or len(results)>1:
+        raise ValueError("Unexpected result count")
+    items=(results[0].get("items") or []) if results else []
+    if not isinstance(items,list) or len(items)>LIMIT:
+        raise ValueError("Provider exceeded approved result limit")
+    matched=False
+    for entry in items:
+        keyword=entry.get("keyword")
+        if not isinstance(keyword,str) or len(keyword)>255:
+            raise ValueError("Unexpected keyword schema")
+        # Only record an exact match to the explicitly approved public seed. All
+        # other terms and item metrics are discarded in memory and never exported.
+        matched |= engine.norm(keyword)==PUBLIC_SEED
+    return {"provider":"dataforseo_keyword_ideas","status":"PASS","tasks":1,
+            "result_count":len(items),"cost_micro_usd":total,
+            "max_estimate_micro_usd":estimate,"approved_public_seed":PUBLIC_SEED,
+            "public_seed_exact_match":matched}
+
+def public_archive_context(match):
+    path=f"archive/{PUBLIC_ARCHIVE_CONTEXT}/info.json"
+    if not engine.public_evidence_exists(path,engine.ROOT):
+        raise ValueError("Public archive evidence missing")
+    record=engine.read(engine.ROOT/path)
+    if record.get("brand")!="cousances" or record.get("slug")!=PUBLIC_ARCHIVE_CONTEXT:
+        raise ValueError("Public archive evidence no longer matches brand context")
+    return {"canonical":f"/fr/archive/{PUBLIC_ARCHIVE_CONTEXT}.html",
+            "scope":"cousances_maker_context_only_no_doufeu_model_claim",
+            "relationship":"exact_public_seed_signal" if match else "public_seed_context_no_exact_signal"}
+
 def archive_probe():
     source=engine.HERE/"fixtures/demand.json"
     seeds=engine.HERE/"seeds.json"
@@ -52,30 +124,33 @@ def report(env,now):
         {"provider":lambda x:x=="search_console","status":lambda x:x=="PASS",
          "scope":lambda x:x=="read_only","rows_returned":lambda x:type(x) is int and 0<=x<=1,
          "window_date":lambda x:x==(now.astimezone(UTC).date()-dt.timedelta(days=7)).isoformat()})
-    if DATAFORSEO_MODE!="sandbox":
-        raise ValueError("No live report authorization exists in this build")
+    if DATAFORSEO_MODE!="one_authorized_live_request":
+        raise ValueError("Live report not authorized in this build")
     dataforseo=strict_summary(json.loads(env["SAFE_DATAFORSEO_SUMMARY"]),
-        {"provider":lambda x:x=="dataforseo_sandbox","status":lambda x:x=="PASS","tasks":lambda x:type(x) is int and x==1,
-         "result_sets":lambda x:type(x) is int and 0<=x<=1,"cost_usd":lambda x:type(x) is int and x==0,
-         "data":lambda x:x=="dummy"})
+        {"provider":lambda x:x=="dataforseo_keyword_ideas","status":lambda x:x=="PASS","tasks":lambda x:type(x) is int and x==1,
+         "result_count":lambda x:type(x) is int and 0<=x<=LIMIT,
+         "cost_micro_usd":lambda x:type(x) is int and 0<=x<=CAP_MICRO_USD,
+         "max_estimate_micro_usd":lambda x:type(x) is int and x==TASK_PRICE_MICRO_USD+LIMIT*ITEM_PRICE_MICRO_USD<=CAP_MICRO_USD,
+         "approved_public_seed":lambda x:x==PUBLIC_SEED,"public_seed_exact_match":lambda x:type(x) is bool})
     if not env["GITHUB_RUN_ID"].isascii() or not env["GITHUB_RUN_ID"].isdecimal():
         raise ValueError("Unexpected run identity")
     return {"schema":"cook-native-one-shot/1","run_id":env["GITHUB_RUN_ID"],"run_attempt":1,
             "gsc":gsc,"dataforseo":dataforseo,
-            "archive_probe":{"source":"synthetic_review_with_current_public_evidence",
-                             "provider_keyword_matched_ids":[],"fixture_reviewed":archive_probe()},
-            "dispatch_enabled":False,"publish_enabled":False,"paid_requests":0}
+            "archive_probe":{"fixture_source":"synthetic_review_with_current_public_evidence",
+                             "public_seed_context":public_archive_context(dataforseo["public_seed_exact_match"]),
+                             "fixture_reviewed":archive_probe()},
+            "dispatch_enabled":False,"publish_enabled":False,"paid_requests":1}
 
-def execute(phase,env,now,probe=smoke.gsc,sandbox_probe=smoke.sandbox):
+def execute(phase,env,now,probe=smoke.gsc,dataforseo_probe=live_keyword_ideas):
     check_schedule(env,now)
     if phase=="guard":
-        return {"status":"PASS","phase":"secret_free_guard","paid_requests":0}
+        return {"status":"PASS","phase":"secret_free_guard","provider_called_by_guard":False}
     if phase=="gsc":
         return probe(env,now.astimezone(UTC).date())
     if phase=="dataforseo":
-        if DATAFORSEO_MODE!="sandbox":
-            raise ValueError("No live provider authorization exists in this build")
-        return sandbox_probe(env)
+        if DATAFORSEO_MODE!="one_authorized_live_request":
+            raise ValueError("Live provider not authorized in this build")
+        return dataforseo_probe(env)
     if phase=="report":
         return report(env,now)
     raise ValueError("No such one-shot phase")

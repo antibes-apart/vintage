@@ -49,7 +49,7 @@ jobs:
           printf '%s\n' "$result"
           printf 'summary=%s\n' "$result" >> "$GITHUB_OUTPUT"
   dataforseo-only:
-    needs: guard
+    needs: [guard, gsc-only]
     if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '43 19 19 12 *'
     environment: seo-opportunity-sandbox
     outputs:
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: One no-charge sandbox request (dummy data)
+      - name: One explicitly capped DataForSEO Keyword Ideas request, no retries
         id: safe_dataforseo
         env:
           COOK_GSC_CRON: ${{ github.event.schedule }}
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Validate provider summaries and verify a separately labeled fixture archive sample
+      - name: Validate provider summaries and verify public maker context and a separately labeled fixture sample
         env:
           COOK_GSC_CRON: ${{ github.event.schedule }}
           SAFE_GSC_SUMMARY: ${{ needs.gsc-only.outputs.summary }}
