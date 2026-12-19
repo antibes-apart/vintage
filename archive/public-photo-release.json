@@ -273,6 +273,35 @@
       ],
       "record_sha256": "5dd43cbe4ac6ce19595e7b8a06cdc82f5d680586508fdee0ea4603e79a3342b6"
     },
+    "blue-fondue-pot-and-ribbed-plate-on-shared-base": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-1-small.webp",
+          "sha256": "07bded5fde49fd7fee252e638a114a260262bcf6fbb781748dc5eb80de60f445"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-1.webp",
+          "sha256": "16e6b13a5f428a5f40e1a6bfbd5dba9e3aacfd62f3b7667d0f948cb9fda91863"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2-small.webp",
+          "sha256": "166c7d09dd3d5e7994a7bd55ac284bd8d0325483062265366e5986fdee38c052"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2.webp",
+          "sha256": "b453bc8fc4a5c0bfd3cb36f301cc44f2bea091c0e021883d2688fb7a9664cbb9"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3-small.webp",
+          "sha256": "77ab7c6226b3d9d2d36a8f64e9fea87b0b67ad2bb0191c2c2e43eb2a46e6f355"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3.webp",
+          "sha256": "4912ef8ae917be6f3d117660f1c014a1c3340fbda7ed6961c3a355e198729f47"
+        }
+      ],
+      "record_sha256": "f034f04f03039706ced41b5c05991045065406a98c3a27c7ed3ce4a094e11b0d"
+    },
     "blue-fondue-pot-with-a-stand-and-separate-forks-8d33cad355": {
       "assets": [
         {
@@ -2901,6 +2930,35 @@
         }
       ],
       "record_sha256": "1a17d2d1b381d0ef01cfe9be45f95d8f9a57fda3c42876ce224657e2eb33f26a"
+    },
+    "orange-fondue-pot-with-scalloped-ring-and-domed-cover": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-1-small.webp",
+          "sha256": "752888769701543c032a088eae1e86deac60a2f9f601931a6766cf968fec54d4"
+        },
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-1.webp",
+          "sha256": "2e0b0d93559a8470e48bae2612e45246409154462e799037189b039ca291bc4f"
+        },
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2-small.webp",
+          "sha256": "ce4f85eee03ab442381edb9406e3b47e0848122ebb659e3c81b76e0638bfdbf6"
+        },
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2.webp",
+          "sha256": "ee853ab330652491b54f318123d3c0608af50fc91b61d9c4d456fd32b22db4aa"
+        },
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3-small.webp",
+          "sha256": "bbe4ab0c89ec65caed70ca88aa3cce734d16b1798ddab6889944e2df816233d1"
+        },
+        {
+          "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3.webp",
+          "sha256": "4205c03fe06d13decff2eb78d94035a70b06cabf824db0b88853f8a1cff8f05b"
+        }
+      ],
+      "record_sha256": "cba5e2e6376151c7d8961009efbe115505824258ca57fd9acb3e073ec5cec1b7"
     },
     "orange-frying-pan-with-a-deep-dark-bowl-and-long-9d5eee4778": {
       "assets": [

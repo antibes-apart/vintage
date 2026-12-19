@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pot and a separate round ribbed plate sit next to each other on two raised supports above a shared base. The forks appear beside the group.",
+      "fr": "Le caquelon et une plaque ronde striée distincte se trouvent côte à côte, sur deux supports surélevés au-dessus d’un socle commun. Les fourchettes sont photographiées à côté."
+    },
+    {
+      "en": "The top view distinguishes the ribbed plate from the open pot. Ask a seller to show both supports and list the separate pieces actually included.",
+      "fr": "La vue de dessus permet de distinguer la plaque striée du caquelon ouvert. Demandez au vendeur de montrer les deux supports et de préciser les pièces fournies."
+    },
+    {
+      "en": "The photographs record a layout, not the original contents, a fuel type or whether the parts can be used together.",
+      "fr": "Les photos documentent la disposition, pas le contenu d’origine, le combustible ni la possibilité d’utiliser les pièces ensemble."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the object as photographed; they do not establish its current condition.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photos show a blue pot and a separate ribbed plate side by side, with a shared dark base and yellow-handled forks. Not for sale.",
+    "title": "Blue fondue pot and ribbed plate on a shared base"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’exemplaire au moment de la prise de vue ; elles ne certifient pas son état actuel.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos d’archive montrent un caquelon bleu et une plaque striée côte à côte sur un socle commun, avec des fourchettes à manches jaunes. Non disponible à la vente.",
+    "title": "Caquelon bleu et plaque striée sur un socle commun"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue pot and dark round plate on a shared base with yellow-handled forks",
+        "fr": "Caquelon bleu et plaque ronde sombre sur un socle commun, avec fourchettes à manches jaunes"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Top view of the ribbed plate and open pot side by side",
+        "fr": "Vue de dessus de la plaque striée et du caquelon ouvert côte à côte"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Two dark support positions below the plate and pot",
+        "fr": "Deux supports sombres sous la plaque et le caquelon"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-fondue-pot-and-ribbed-plate-on-shared-base"
+}
