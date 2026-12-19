@@ -29,7 +29,7 @@ for(const lang of ['en','fr']){
   await page.locator(`[data-localized-guide-link] a[href="${pt}"]`).click();
   await expect(page.locator('html')).toHaveAttribute('lang','pt');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+pt);
-  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(5);
   await expect(page.getByRole('img')).toHaveCount(5);
   for(const img of await page.getByRole('img').all()) await expect(img).toHaveAttribute('alt',/\S/);
   await expect(page.getByRole('heading',{name:'O que escrever ao vendedor'})).toBeVisible();

@@ -427,6 +427,10 @@
       {
         "href": "/en/shop/vintage-le-creuset.html",
         "label": "Bekijk het actuele aanbod Le Creuset (Engels)"
+      },
+      {
+        "href": "/nl/guides/gebruikte-gietijzeren-braadpan-emaille-controleren.html",
+        "label": "Gebruikte gietijzeren braadpan: hoe controleert u het emaille?"
       }
     ],
     "last": "Controleer op de afzonderlijke productpagina of de aangeboden pan beschikbaar is. De voorbeelden hierboven blijven archiefstukken."
@@ -498,6 +502,10 @@
       {
         "href": "/en/shipping.html",
         "label": "Hinweise zum internationalen Versand (Englisch)"
+      },
+      {
+        "href": "/de/guides/gebrauchten-gusseisenbraeter-emaille-pruefen.html",
+        "label": "Gebrauchter Gusseisenbräter: Emaille vor dem Kauf prüfen"
       }
     ],
     "last": "Verfügbarkeit und Zustand stehen auf der jeweiligen Angebotsseite. Die gezeigten Archivstücke bleiben Referenzstücke."
@@ -725,5 +733,135 @@
       }
     ],
     "last": "Prima di acquistare, chiedi conferma dello stato del pezzo e il costo di spedizione per il tuo indirizzo."
+  },
+  {
+    "locale": "nl",
+    "archiveCategory": "Cocottes",
+    "workflow": "enamel-photo-inspection",
+    "slug": "gebruikte-gietijzeren-braadpan-emaille-controleren",
+    "title": "Gebruikte gietijzeren braadpan: hoe controleert u het emaille?",
+    "description": "Vijf archieffoto’s laten zien welke opnamen u vóór aankoop vraagt: binnenbodem, buitenbodem en rand.",
+    "intro": "Vraag beelden van dezelfde geëmailleerde braadpan, zonder filters. Een foto met gesloten deksel toont de binnenbodem niet. Foto’s helpen u vragen te stellen, maar bewijzen niet dat de pan veilig is.",
+    "caseHeading": "Drie voorbeelden: binnenbodem, buitenbodem en rand",
+    "caseDisclaimer": "Dit zijn archiefstukken, geen koopaanbiedingen.",
+    "readCase": "Bekijk de archieffiche (Engels)",
+    "roleLabels": {
+      "inside-floor": "Binnenbodem van de open oranje pan",
+      "inside-with-lid": "Lichte binnenkant en onderkant van het omgekeerde deksel",
+      "outside-base": "Blauwe buitenbodem van dezelfde ovale pan",
+      "rim-overhead": "Donkere pan met rand van boven",
+      "rim-close-up": "Detail van de lijn bij de rand"
+    },
+    "cases": [
+      {
+        "id": "inside-floor",
+        "kind": "interior",
+        "title": "Donkere stippen op de binnenbodem",
+        "text": "Op de foto van de oranje pan ziet u donkere stippen. De foto maakt niet duidelijk of het om vlekken, resten of ontbrekend emaille gaat. Vraag een detail zonder flits en een tweede foto van dezelfde plek met licht van opzij.",
+        "views": [
+          "NL-ENAMEL-LC5"
+        ]
+      },
+      {
+        "id": "outside-base",
+        "kind": "distinction",
+        "title": "Binnenbodem en buitenbodem zijn niet hetzelfde",
+        "text": "Bij de blauwe ovale pan laat het ene beeld de buitenbodem zien. Op het andere ziet u de lichte binnenkant en de onderkant van het deksel. Vraag beide beelden; het ene vervangt het andere niet.",
+        "views": [
+          "NL-ENAMEL-B2",
+          "NL-ENAMEL-B3"
+        ]
+      },
+      {
+        "id": "rim-detail",
+        "kind": "rim",
+        "title": "Een lijn bij de rand",
+        "text": "Op de detailfoto van de donkere pan is bij de rand een fijne lijn te zien. Op de foto van boven ziet u waar die zit. Vraag een close-up van dezelfde plek aan de binnen- en buitenkant. De beelden tonen niet of het een barst is of hoe diep die zou zijn.",
+        "views": [
+          "NL-ENAMEL-N3",
+          "NL-ENAMEL-N6"
+        ]
+      }
+    ],
+    "methodHeading": "Dit kunt u aan de verkoper vragen",
+    "steps": [
+      "Wilt u de open pan van boven fotograferen, met de hele binnenbodem in beeld? Graag ook een aparte foto van de buitenbodem.",
+      "Wilt u van de aangeduide plek een detail met licht van opzij maken? Zit het spoor bij de rand, fotografeer dan beide kanten.",
+      "Wat ziet u zelf op die plek en zijn er andere beschadigingen?"
+    ],
+    "methodNote": "Een donker oppervlak alleen bewijst geen slijtage en zegt niets over het materiaal eronder.",
+    "moreHeading": "Verder lezen",
+    "links": [
+      {
+        "href": "/nl/guides/vintage-koekenpan-handvat-controleren.html",
+        "label": "Handvat van een gebruikte koekenpan controleren"
+      }
+    ],
+    "last": "Vraag vóór aankoop om een beschrijving van de staat en de verzendkosten naar uw adres."
+  },
+  {
+    "locale": "de",
+    "archiveCategory": "Cocottes",
+    "workflow": "enamel-photo-inspection",
+    "slug": "gebrauchten-gusseisenbraeter-emaille-pruefen",
+    "title": "Gebrauchter Gusseisenbräter: Emaille vor dem Kauf prüfen",
+    "description": "Fünf Archivfotos zeigen, welche Ansichten Sie vor dem Kauf brauchen: Innenboden, Unterseite und Rand.",
+    "intro": "Bitten Sie um ungefilterte Fotos desselben emaillierten Bräters. Mit geschlossenem Deckel bleibt der Innenboden unsichtbar. Bilder helfen bei Rückfragen, belegen aber keine sichere Nutzung.",
+    "caseHeading": "Drei Beispiele für Innenboden, Unterseite und Rand",
+    "caseDisclaimer": "Die abgebildeten Stücke sind Archivbeispiele und stehen hier nicht zum Verkauf.",
+    "readCase": "Archivseite ansehen (Englisch)",
+    "roleLabels": {
+      "inside-floor": "Innenboden des geöffneten orangefarbenen Bräters",
+      "inside-with-lid": "Heller Innenraum und Unterseite des umgedrehten Deckels",
+      "outside-base": "Blaue äußere Unterseite desselben ovalen Bräters",
+      "rim-overhead": "Rand des dunklen Bräters von oben",
+      "rim-close-up": "Detail der Linie nahe am Rand"
+    },
+    "cases": [
+      {
+        "id": "inside-floor",
+        "kind": "interior",
+        "title": "Dunkle Punkte am Innenboden",
+        "text": "Beim orangefarbenen Bräter sind dunkle Punkte zu sehen. Das Foto unterscheidet Flecken, Rückstände und fehlende Emaille nicht. Bitten Sie um ein Detail ohne Blitz und eine zweite Aufnahme derselben Stelle mit seitlichem Licht.",
+        "views": [
+          "DE-ENAMEL-LC5"
+        ]
+      },
+      {
+        "id": "outside-base",
+        "kind": "distinction",
+        "title": "Innenboden und äußere Unterseite unterscheiden",
+        "text": "Vom blauen ovalen Bräter zeigt ein Foto die äußere Unterseite. Auf dem anderen sieht man den hellen Innenraum und die Unterseite des Deckels. Bitten Sie um beide Ansichten; sie sind nicht austauschbar.",
+        "views": [
+          "DE-ENAMEL-B2",
+          "DE-ENAMEL-B3"
+        ]
+      },
+      {
+        "id": "rim-detail",
+        "kind": "rim",
+        "title": "Eine feine Linie am Rand",
+        "text": "Beim dunklen Bräter zeigt die Nahaufnahme eine feine Linie am Rand. Die Aufnahme von oben hilft beim Einordnen. Lassen Sie dieselbe Stelle von innen und außen fotografieren. Die Bilder zeigen nicht, ob es ein Riss ist oder wie tief er wäre.",
+        "views": [
+          "DE-ENAMEL-N3",
+          "DE-ENAMEL-N6"
+        ]
+      }
+    ],
+    "methodHeading": "Was Sie den Verkäufer fragen können",
+    "steps": [
+      "Können Sie den geöffneten Bräter von oben fotografieren, sodass der gesamte Innenboden zu sehen ist, und dann die äußere Unterseite separat aufnehmen?",
+      "Können Sie die markierte Stelle mit seitlichem Licht fotografieren? Liegt sie am Rand, bitte von beiden Seiten aufnehmen.",
+      "Was sehen Sie an dieser Stelle und sind Ihnen weitere Schäden aufgefallen?"
+    ],
+    "methodNote": "Eine dunkle Oberfläche allein beweist weder Verschleiß noch das Material darunter.",
+    "moreHeading": "Weiterlesen",
+    "links": [
+      {
+        "href": "/de/guides/alte-bratpfanne-griff-pruefen.html",
+        "label": "Griff einer gebrauchten Pfanne prüfen"
+      }
+    ],
+    "last": "Lassen Sie sich Zustand und Versandkosten an Ihre Adresse vor dem Kauf bestätigen."
   }
 ]

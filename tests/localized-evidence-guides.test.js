@@ -14,7 +14,7 @@ const domain='https://cookandcollect.eu';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('standalone localized registry and public archive evidence fail closed in a new family',()=>{
-  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,2);
+  assert.equal(engine.routes().filter(p=>p.startsWith('/nl/')).length,3);
   assert.throws(()=>engine.registered([guide,guide]),/Duplicate/);
   assert.throws(()=>engine.registered([{...guide,slug:'../x'}]),/Invalid/);
   assert.throws(()=>engine.registered([{...guide,locale:'nl-BE'}]),/Invalid/);
@@ -92,7 +92,7 @@ test('Portuguese enamel guide stays a standalone canonical with five archive vie
   const html=read(pt.route);
   assert.match(html,/<html lang="pt">/);
   assert.ok(html.includes(`<link rel="canonical" href="${domain+pt.route}">`));
-  assert.doesNotMatch(html,/rel="alternate"|hreflang|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+  assert.doesNotMatch(html,/noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
   assert.equal([...html.matchAll(/<img /g)].length,5);
   assert.match(html,/não identifica nem certifica uma peça vintage/);
   assert.equal(read('sitemap.xml').split(`<loc>${domain+pt.route}</loc>`).length,2);
@@ -152,7 +152,7 @@ test('Spanish enamel inspection reuses five exact photographs with Spanish alter
  assert.ok(html.includes(`<link rel="canonical" href="${domain+es.route}">`));
  assert.match(html,/no están a la venta/);
  assert.match(html,/Mensaje para el vendedor antes de pagar/);
- assert.doesNotMatch(html,/rel="alternate"|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+ assert.doesNotMatch(html,/noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
  assert.equal([...html.matchAll(/<img /g)].length,5);
  assert.equal(read('sitemap.xml').split(`<loc>${domain+es.route}</loc>`).length,2);
  assert.ok(!read('sitemap-archive.xml').includes(es.route));
@@ -197,7 +197,7 @@ test('Italian enamel guide preserves exact archive evidence with localized image
  assert.match(html,/non articoli in vendita/);
  assert.match(html,/Un messaggio da mandare al venditore/);
  assert.match(html,/Base esterna blu della cocotte ovale capovolta/);
- assert.doesNotMatch(html,/rel="alternate"|noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
+ assert.doesNotMatch(html,/noindex|\{\{\w+\}\}|data-item-id=|€|\/collection\/[^"<]+\.html/);
  assert.equal([...html.matchAll(/<img /g)].length,5);
  assert.equal(read('sitemap.xml').split(`<loc>${domain+it.route}</loc>`).length,2);
  assert.ok(!read('sitemap-archive.xml').includes(it.route));
@@ -207,4 +207,25 @@ test('Italian enamel guide preserves exact archive evidence with localized image
   assert.match(read(`/en/archive/${specimen}.html`),/archive-not-for-sale/);
  }
  assert.throws(()=>engine.render(root,{...it,modern:{...it.modern,url:'https://example.com/'}},read('templates/guides/localized-evidence-guide.html')),/maker reference/);
+});
+
+test('enamel alternates are exact and reciprocal across the five matching photo-inspection owners',()=>{
+ const rows=engine.registered().filter(g=>g.workflow==='enamel-photo-inspection');
+ const map=Object.fromEntries(rows.map(r=>[r.locale,r.route]));
+ assert.deepEqual(Object.keys(map).sort(),['de','es','it','nl','pt']);
+ assert.deepEqual(engine.alternatesFor('/de/guides/nonexistent.html'),{});
+ for(const r of rows){
+  const html=read(r.route);
+  assert.deepEqual(engine.alternatesFor(r.route),map);
+  assert.equal((html.match(/rel="alternate"/g)||[]).length,5);
+  for(const [code,href] of Object.entries(map)) assert.ok(html.includes('hreflang="'+code+'" href="'+domain+href+'"'));
+  assert.ok(html.includes('rel="canonical" href="'+domain+r.route+'"'));
+  assert.equal((html.match(/<img /g)||[]).length,5);
+  assert.equal(read('sitemap.xml').split('<loc>'+domain+r.route+'</loc>').length,2);
+  if(['de','nl'].includes(r.locale)){
+   const parent=engine.registered().find(g=>g.locale===r.locale&&g.workflow==='pan-handle-inspection');
+   assert.ok(read(parent.route).includes('href="'+r.route+'"'));
+   for(const l of ['en','fr']) assert.ok(read(l+'/guides/index.html').includes('href="'+r.route+'"'));
+  }
+ }
 });

@@ -158,13 +158,18 @@ function guideLinks(links) {
 
 const copperAlternates=Object.freeze(Object.fromEntries(Object.entries(copperPair).map(([code,slug])=>
  [code,`/${code}/guides/${slug}.html`])));
-const alternatesFor=route=>Object.values(copperAlternates).includes(route)?copperAlternates:{};
+const enamelSlugs=Object.freeze({"pt":"cacarola-ferro-fundido-usada-verificar-esmalte","es":"cazuela-hierro-fundido-usada-revisar-esmalte","it":"cocotte-ghisa-usata-controllare-smalto","nl":"gebruikte-gietijzeren-braadpan-emaille-controleren","de":"gebrauchten-gusseisenbraeter-emaille-pruefen"});
+const enamelAlternates=Object.freeze(Object.fromEntries(Object.entries(enamelSlugs).map(([code,slug])=>[code,'/'+code+'/guides/'+slug+'.html'])));
+for(const [code,slug] of Object.entries(enamelSlugs))
+ if(!registry.some(x=>x.locale===code&&x.slug===slug&&x.workflow==='enamel-photo-inspection'))
+  throw Error('Missing enamel alternate owner: '+code);
+const alternatesFor=route=>[copperAlternates,enamelAlternates].find(group=>Object.values(group).includes(route))||{};
 const alternateTags=route=>Object.entries(alternatesFor(route)).map(([code,href])=>
  `<link rel="alternate" hreflang="${code}" href="${domain+href}">\n`).join('');
 function render(root, guide, template, pins=sourcePins) {
  const canonical=domain+guide.route, locale=guide.locale, view=evidence(root,guide,pins);
  const copper=guide.workflow==='copper-mark-reading';
- const noteOnly=copper||guide.workflow==='pan-handle-inspection';
+ const noteOnly=copper||guide.workflow==='pan-handle-inspection'||(guide.workflow==='enamel-photo-inspection'&&['nl','de'].includes(locale));
  if(noteOnly ? typeof guide.methodNote!=='string'||!guide.methodNote.trim() : !references[locale]?.test(guide.modern.url))
   throw Error('Invalid maker reference or observation note');
  const captions=guide.workflow?guide.roleLabels:guide.sideLabels;
