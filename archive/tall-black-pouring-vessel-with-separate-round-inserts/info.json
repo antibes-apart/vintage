@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The tall body has a projecting spout and an angular grip. A separate underside view records the circular base rather than the profile of the lid.",
+      "fr": "Le corps haut a un bec saillant et une prise angulaire. Une vue séparée du dessous documente le fond circulaire plutôt que le profil du couvercle."
+    },
+    {
+      "en": "Multiple round pieces are visible apart from the body. Ask the seller to show every piece separately if the contents matter; the photo does not establish a model, original contents or ability to work.",
+      "fr": "Plusieurs pièces rondes sont visibles à côté du corps. Demandez au vendeur de les montrer séparément si le contenu compte ; la photo ne confirme ni un modèle, ni le contenu d’origine, ni le fonctionnement."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare the assembled outline, base and separate round fittings in three archive views. Not for sale.",
+    "title": "Tall black pouring vessel with separate round inserts"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparer la silhouette assemblée, le fond et les éléments ronds séparés en trois vues. Non disponible à la vente.",
+    "title": "Verseuse noire haute à éléments ronds séparés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Tall black vessel with a projecting spout, angular grip and small top knob",
+        "fr": "Verseuse noire haute à bec saillant, prise angulaire et petit bouton en haut"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "The vessel photographed apart from multiple round interior pieces",
+        "fr": "Verseuse photographiée à côté de plusieurs éléments intérieurs ronds"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Circular underside of the tall black vessel",
+        "fr": "Dessous circulaire de la verseuse noire haute"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tall-black-pouring-vessel-with-separate-round-inserts/view-3-small.webp",
+        "width": 378
+      },
+      "width": 755
+    }
+  ],
+  "schema_version": "1",
+  "slug": "tall-black-pouring-vessel-with-separate-round-inserts"
+}

@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round piece has a long handle; the oval piece has an open centre. The two outlines let a reader identify which piece they are being shown, even if a listing groups them.",
+      "fr": "La pièce ronde a un long manche ; la pièce ovale a un centre ajouré. Les deux contours permettent de reconnaître la pièce montrée même si une annonce les regroupe."
+    },
+    {
+      "en": "The underside of the oval piece shows projecting points. Ask for the same view to check how each piece meets the table. These views do not establish original pairing or intended use.",
+      "fr": "Le dessous de la pièce ovale montre des points saillants. Demandez la même vue pour vérifier comment chaque pièce repose sur la table. Ces vues ne prouvent ni l’association d’origine ni l’usage prévu."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare two green openwork objects with different outlines and undersides. Archive reference only.",
+    "title": "Two green openwork pieces: a long handle and an oval ring"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Deux objets ajourés verts aux contours et dessous différents. Référence d’archive uniquement.",
+    "title": "Deux pièces ajourées vertes : un long manche et un anneau ovale"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Green openwork handled piece beside a low oval openwork frame",
+        "fr": "Pièce ajourée verte à manche à côté d’un cadre ovale ajouré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Top view of the two dark green frames and their coloured decoration",
+        "fr": "Vue du dessus des deux cadres vert foncé et de leurs décors colorés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Underside of the oval green frame with projecting points",
+        "fr": "Dessous du cadre ovale vert avec points saillants"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-green-openwork-pieces-with-a-handle-and-an-oval-ring/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-green-openwork-pieces-with-a-handle-and-an-oval-ring"
+}

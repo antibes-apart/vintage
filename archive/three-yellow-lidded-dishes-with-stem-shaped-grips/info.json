@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photograph shows three covered dishes with decorative raised grips. The open view lets a reader count the bodies separately from the lids.",
+      "fr": "La photo montre trois plats fermés à prises décoratives en relief. La vue ouverte permet de compter les cuves indépendamment des couvercles."
+    },
+    {
+      "en": "The interiors are pale. Ask for an overhead view and the opening measurements for each piece before assuming they are the same size or that the lids interchange.",
+      "fr": "Les intérieurs sont clairs. Demandez une vue de dessus et les mesures de l’ouverture de chaque pièce avant de supposer qu’elles ont la même taille ou que leurs couvercles sont interchangeables."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Three small yellow sculpted dishes, photographed covered and open. Archive reference only.",
+    "title": "Three yellow lidded dishes with stem-shaped grips"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Trois petits plats jaunes en relief, photographiés fermés puis ouverts. Référence d’archive uniquement.",
+    "title": "Trois plats jaunes à couvercles et prises en forme de tige"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Three yellow covered dishes with dark stem-shaped grips",
+        "fr": "Trois plats jaunes fermés, avec prises sombres en forme de tige"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "The three yellow bodies photographed alongside the three lids",
+        "fr": "Les trois cuves jaunes photographiées à côté des trois couvercles"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Close interior view showing the pale bowl and shaped rim",
+        "fr": "Vue rapprochée de l’intérieur clair et du contour du rebord"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/three-yellow-lidded-dishes-with-stem-shaped-grips/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "three-yellow-lidded-dishes-with-stem-shaped-grips"
+}

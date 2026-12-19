@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The front views show similar square panels with different surrounds. One surround has a raised grip and another has a wire-like edge around the panel.",
+      "fr": "De face, les plaques carrées se ressemblent mais leurs pourtours diffèrent. L’un présente une prise saillante, l’autre un bord en fil autour de la plaque."
+    },
+    {
+      "en": "The backs are shown separately from the decorated faces. Ask for the back and an edge close-up if you need to know whether a frame is included. These photos do not establish an original set.",
+      "fr": "Les dos sont montrés séparément des faces décorées. Demandez le dos et un gros plan du bord pour vérifier si un cadre est compris. Les photos ne prouvent pas qu’il s’agit d’un ensemble d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographic comparison of square decorated panels, frame with raised grip and backing details. Archives only.",
+    "title": "Square decorated panels in different metal-tone frames"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparaison photographique de plaques carrées décorées, d’un cadre à prise saillante et des dos. Archives uniquement.",
+    "title": "Plaques carrées décorées dans des cadres de teinte métallique différents"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Three decorated square panels shown together, one beneath a raised frame grip",
+        "fr": "Trois plaques carrées décorées, dont une sous la prise saillante d’un cadre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-1-small.webp",
+        "width": 356
+      },
+      "width": 712
+    },
+    {
+      "alt": {
+        "en": "Corner and wire-like edge around a decorated square panel",
+        "fr": "Angle et bord en fil autour d’une plaque carrée décorée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Two square backs side by side, with frame edges visible",
+        "fr": "Deux dos carrés côte à côte, avec bords des cadres visibles"
+      },
+      "height": 570,
+      "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-3.webp",
+      "small": {
+        "height": 285,
+        "key": "img/archive-specimens/square-decorated-panels-in-different-metal-frames/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "square-decorated-panels-in-different-metal-frames"
+}
