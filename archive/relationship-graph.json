@@ -74,14 +74,25 @@
   "owners": [
     {
       "id": "kettle-spout-profiles",
+      "landing": {
+        "archiveOnly": true,
+        "compare": {
+          "en": "Ask for a side view and a photo straight into the spout. If a tip or cover is present, ask whether it comes with the exact piece and request a close-up of its attachment. The orange photo does not show how its tip opens. The green photo shows an opening, not a missing part. The pale example has a visible projecting tab, but the photo does not establish a working whistle or whether the kettle can be used.",
+          "fr": "Demandez une vue de profil et une photo dans l’axe du bec. Si un embout ou un clapet est visible, vérifiez qu’il est fourni avec cette pièce et demandez un gros plan de sa fixation. La photo orange ne montre pas comment son embout s’ouvre. L’ouverture du bec vert ne prouve pas qu’il manque une pièce. L’exemplaire clair présente une languette, sans preuve que la bouilloire siffle ou peut être utilisée."
+        },
+        "scope": {
+          "en": "Compare three photographed pouring vessels: an orange example with a dark tip on its spout, a low green one with an open short spout, and a pale kettle with a dark fitting over the spout.",
+          "fr": "Comparez trois pièces photographiées : un exemplaire orange au bec muni d’un embout sombre, un modèle vert bas au bec court ouvert et une bouilloire claire avec une pièce sombre au-dessus du bec."
+        }
+      },
       "match": {
         "category": "Other",
         "edges": [
           {
-            "kind": "shape",
             "any": [
               "kettle-spout-profile"
-            ]
+            ],
+            "kind": "shape"
           }
         ]
       },
@@ -89,17 +100,6 @@
       "titles": {
         "en": "Vintage kettle spouts: compare three archived examples",
         "fr": "Becs de bouilloires vintage : trois pièces à comparer"
-      },
-      "landing": {
-        "archiveOnly": true,
-        "scope": {
-          "en": "Compare three photographed pouring vessels: an orange example with a dark tip on its spout, a low green one with an open short spout, and a pale kettle with a dark fitting over the spout.",
-          "fr": "Comparez trois pièces photographiées : un exemplaire orange au bec muni d’un embout sombre, un modèle vert bas au bec court ouvert et une bouilloire claire avec une pièce sombre au-dessus du bec."
-        },
-        "compare": {
-          "en": "Ask for a side view and a photo straight into the spout. If a tip or cover is present, ask whether it comes with the exact piece and request a close-up of its attachment. The orange photo does not show how its tip opens. The green photo shows an opening, not a missing part. The pale example has a visible projecting tab, but the photo does not establish a working whistle or whether the kettle can be used.",
-          "fr": "Demandez une vue de profil et une photo dans l’axe du bec. Si un embout ou un clapet est visible, vérifiez qu’il est fourni avec cette pièce et demandez un gros plan de sa fixation. La photo orange ne montre pas comment son embout s’ouvre. L’ouverture du bec vert ne prouve pas qu’il manque une pièce. L’exemplaire clair présente une languette, sans preuve que la bouilloire siffle ou peut être utilisée."
-        }
       }
     },
     {
@@ -109,14 +109,24 @@
         "editorialBucket": "le-creuset"
       },
       "min": 2,
+      "parent": "archive-baking-serving-dishes",
       "titles": {
         "en": "Le Creuset baking dishes in the archive",
         "fr": "Plats à four Le Creuset dans les archives"
-      },
-      "parent": "archive-baking-serving-dishes"
+      }
     },
     {
       "id": "archive-cocottes",
+      "landing": {
+        "compare": {
+          "en": "Start with the outline of the body and where the lid rests. Ask for the underside of the lid and the base before comparing marks. A visible number does not by itself establish the dimensions or the maker.",
+          "fr": "Commencez par la forme de la cuve et l’appui du couvercle. Demandez une photo de son revers et du fond avant de comparer les marques. Un numéro visible ne suffit pas à établir les dimensions ou le fabricant."
+        },
+        "scope": {
+          "en": "Compare documented vintage Dutch ovens and cocottes by shape, lid and observable markings. Explore photographed archive pieces and find related cookware for sale.",
+          "fr": "Comparez des cocottes vintage documentées par leur forme, leur couvercle et leurs marquages visibles. Retrouvez les pièces photographiées et les articles similaires disponibles."
+        }
+      },
       "match": {
         "category": "Cocottes"
       },
@@ -124,16 +134,6 @@
       "titles": {
         "en": "Vintage cocottes: lids, shapes and markings",
         "fr": "Cocottes vintage : couvercles, formes et marquages"
-      },
-      "landing": {
-        "scope": {
-          "en": "Compare documented vintage Dutch ovens and cocottes by shape, lid and observable markings. Explore photographed archive pieces and find related cookware for sale.",
-          "fr": "Comparez des cocottes vintage documentées par leur forme, leur couvercle et leurs marquages visibles. Retrouvez les pièces photographiées et les articles similaires disponibles."
-        },
-        "compare": {
-          "en": "Start with the outline of the body and where the lid rests. Ask for the underside of the lid and the base before comparing marks. A visible number does not by itself establish the dimensions or the maker.",
-          "fr": "Commencez par la forme de la cuve et l’appui du couvercle. Demandez une photo de son revers et du fond avant de comparer les marques. Un numéro visible ne suffit pas à établir les dimensions ou le fabricant."
-        }
       }
     },
     {
@@ -149,19 +149,19 @@
     },
     {
       "id": "archive-frying-pans",
-      "match": {
-        "category": "Skillets & Pans"
-      },
       "landing": {
-        "scope": {
-          "en": "Compare vintage frying-pan profiles, pouring rims and underside patterns in documented archive photographs. Start with shallow and high-sided examples, then browse the original specimen records.",
-          "fr": "Comparez le profil, les becs verseurs et le dessous de poêles vintage sur des photos d’archive. Commencez par deux profils, l’un peu profond et l’autre à bords hauts, puis consultez les fiches des pièces."
-        },
+        "archiveOnly": true,
         "compare": {
           "en": "Use a side view to compare how far the wall rises above the cooking surface. Ask for the interior depth from the cooking surface to the rim, then the flat cooking width. A photograph taken at an angle cannot supply either measurement.",
           "fr": "Comparez de profil la hauteur des bords au-dessus de la surface de cuisson. Demandez la profondeur intérieure entre le fond et le rebord, puis la largeur du fond plat. Une photo prise en biais ne donne aucune de ces deux mesures."
         },
-        "archiveOnly": true
+        "scope": {
+          "en": "Compare vintage frying-pan profiles, pouring rims and underside patterns in documented archive photographs. Start with shallow and high-sided examples, then browse the original specimen records.",
+          "fr": "Comparez le profil, les becs verseurs et le dessous de poêles vintage sur des photos d’archive. Commencez par deux profils, l’un peu profond et l’autre à bords hauts, puis consultez les fiches des pièces."
+        }
+      },
+      "match": {
+        "category": "Skillets & Pans"
       },
       "min": 3,
       "titles": {
@@ -250,6 +250,16 @@
     },
     {
       "id": "archive-baking-serving-dishes",
+      "landing": {
+        "compare": {
+          "en": "Look at the outline and how the dish is held: side grips and a simple rim take up different amounts of room. Confirm the overall and usable dimensions; do not rely on a number stamped beneath the dish.",
+          "fr": "Observez le contour et la façon de saisir le plat : les prises latérales et un simple rebord n’occupent pas le même espace. Vérifiez les dimensions hors tout et utiles, sans vous fier au seul numéro sous le fond."
+        },
+        "scope": {
+          "en": "Compare documented vintage baking and serving dishes by outline, grips and underside marks, with a photographed Le Creuset comparison and links to individual archive records.",
+          "fr": "Comparez des plats à four et de service vintage documentés : contour, prises et marques sous le fond, avec un comparatif Le Creuset en photos et des liens vers les fiches."
+        }
+      },
       "match": {
         "category": "Baking & Serving Dishes"
       },
@@ -257,16 +267,25 @@
       "titles": {
         "en": "Vintage baking and serving dishes: shapes, grips and marks",
         "fr": "Plats à four et de service vintage : formes, prises et marquages"
+      }
+    },
+    {
+      "id": "photographed-tea-coffee-services",
+      "match": {
+        "category": "Other",
+        "edges": [
+          {
+            "any": [
+              "photographed-tea-coffee-service-parts"
+            ],
+            "kind": "shape"
+          }
+        ]
       },
-      "landing": {
-        "scope": {
-          "en": "Compare documented vintage baking and serving dishes by outline, grips and underside marks, with a photographed Le Creuset comparison and links to individual archive records.",
-          "fr": "Comparez des plats à four et de service vintage documentés : contour, prises et marques sous le fond, avec un comparatif Le Creuset en photos et des liens vers les fiches."
-        },
-        "compare": {
-          "en": "Look at the outline and how the dish is held: side grips and a simple rim take up different amounts of room. Confirm the overall and usable dimensions; do not rely on a number stamped beneath the dish.",
-          "fr": "Observez le contour et la façon de saisir le plat : les prises latérales et un simple rebord n’occupent pas le même espace. Vérifiez les dimensions hors tout et utiles, sans vous fier au seul numéro sous le fond."
-        }
+      "min": 2,
+      "titles": {
+        "en": "Photographed tea and coffee services",
+        "fr": "Services à thé et à café photographiés"
       }
     }
   ],
@@ -274,45 +293,45 @@
   "typedEdges": [
     {
       "basis": "public-photo-shape-scoped",
-      "kind": "shape",
-      "specimen": "le-creuset-kettle-or-teapot-orange-cd7bd1d439",
-      "value": "kettle-spout-profile",
       "evidence": {
-        "subject": "visible-vessel-profile",
-        "recordSha256": "3461d0f255485135d1c5bbfd0ecb440790852d2b928f33b6122e418e2625edbf",
         "asset": {
           "path": "/img/archive-specimens/le-creuset-kettle-or-teapot-orange-cd7bd1d439/view-1.webp",
           "sha256": "f6526948e2882fc4388dde92feb2719c49ca9a2d2d5ec6075fe66d69675fb9e3"
-        }
-      }
+        },
+        "recordSha256": "3461d0f255485135d1c5bbfd0ecb440790852d2b928f33b6122e418e2625edbf",
+        "subject": "visible-vessel-profile"
+      },
+      "kind": "shape",
+      "specimen": "le-creuset-kettle-or-teapot-orange-cd7bd1d439",
+      "value": "kettle-spout-profile"
     },
     {
       "basis": "public-photo-shape-scoped",
-      "kind": "shape",
-      "specimen": "round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3",
-      "value": "kettle-spout-profile",
       "evidence": {
-        "subject": "visible-vessel-profile",
-        "recordSha256": "575cae1364927d397f9b7fe32000f2e050797864f2888511a27f788cbcd276a2",
         "asset": {
           "path": "/img/archive-specimens/round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3/view-2.webp",
           "sha256": "2ba82b6ebc83009853ca9310b9e749763349f86520f5e171beece1df4789c52e"
-        }
-      }
+        },
+        "recordSha256": "575cae1364927d397f9b7fe32000f2e050797864f2888511a27f788cbcd276a2",
+        "subject": "visible-vessel-profile"
+      },
+      "kind": "shape",
+      "specimen": "round-green-kettle-with-raised-metal-tone-handle-9d4a1177b3",
+      "value": "kettle-spout-profile"
     },
     {
       "basis": "public-photo-shape-scoped",
-      "kind": "shape",
-      "specimen": "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061",
-      "value": "kettle-spout-profile",
       "evidence": {
-        "subject": "visible-vessel-profile",
-        "recordSha256": "166d9fb04fac6e3e3aac4bb7cc2952a2445a18c31a7ae030a4d7d092fea58b92",
         "asset": {
           "path": "/img/archive-specimens/white-kettle-with-black-upright-handle-and-separate-lid-86ded97061/view-1.webp",
           "sha256": "f5ff4566421750b89be59bb4484f9d66a48f1b8853b4b738f29c32d97825d305"
-        }
-      }
+        },
+        "recordSha256": "166d9fb04fac6e3e3aac4bb7cc2952a2445a18c31a7ae030a4d7d092fea58b92",
+        "subject": "visible-vessel-profile"
+      },
+      "kind": "shape",
+      "specimen": "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061",
+      "value": "kettle-spout-profile"
     },
     {
       "basis": "public-specimen-description-scoped",
@@ -364,17 +383,17 @@
     },
     {
       "basis": "public-photo-inscription-scoped",
-      "kind": "champagne-house",
-      "specimen": "piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784",
-      "value": "piper-heidsieck",
       "evidence": {
-        "subject": "one-visible-vessel",
-        "recordSha256": "aa8a6540282c7ab3b1c8060c3c55bbc69f157048878bbf91f5804e61c7ed4d47",
         "asset": {
           "path": "/img/archive-specimens/piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784/view-1.webp",
           "sha256": "773ede89c108fa6f6eb1c8d49e5ad35b3c366487cf5d2741bf58e34759cbefb1"
-        }
-      }
+        },
+        "recordSha256": "aa8a6540282c7ab3b1c8060c3c55bbc69f157048878bbf91f5804e61c7ed4d47",
+        "subject": "one-visible-vessel"
+      },
+      "kind": "champagne-house",
+      "specimen": "piper-lettered-champagne-coolers-in-red-and-silver-toned-finis-f71be4a784",
+      "value": "piper-heidsieck"
     },
     {
       "basis": "public-specimen-description-scoped",
@@ -1131,6 +1150,34 @@
       "kind": "shape",
       "specimen": "le-creuset-cocotte-oval-4bdf4b6563",
       "value": "oval"
+    },
+    {
+      "basis": "public-photo-shape-scoped",
+      "evidence": {
+        "asset": {
+          "path": "/img/archive-specimens/coffee-service-with-yellow-floral-bands/view-1.webp",
+          "sha256": "7e471a091889a6384c9180925860ff241a897a3dfe2fe5ce66199d94a4c659a2"
+        },
+        "recordSha256": "02861030a69f294ae1345fd20ad4991657f755170056abf778607bc376579abc",
+        "subject": "visible-vessel-profile"
+      },
+      "kind": "shape",
+      "specimen": "coffee-service-with-yellow-floral-bands",
+      "value": "photographed-tea-coffee-service-parts"
+    },
+    {
+      "basis": "public-photo-shape-scoped",
+      "evidence": {
+        "asset": {
+          "path": "/img/archive-specimens/pale-floral-tea-and-coffee-service-group-46731a13a1/view-1.webp",
+          "sha256": "ca2a0322f38f2c35ce511840ffe8bafb28ae9533e3222422f86343a1f0aa6680"
+        },
+        "recordSha256": "3f0290e5763359a3f3e8e53d2bf6a81aa286a529757c4402c2dd4d1fecfac49a",
+        "subject": "visible-vessel-profile"
+      },
+      "kind": "shape",
+      "specimen": "pale-floral-tea-and-coffee-service-group-46731a13a1",
+      "value": "photographed-tea-coffee-service-parts"
     }
   ]
 }
