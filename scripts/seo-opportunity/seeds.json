@@ -1,0 +1,75 @@
+[
+  {
+    "market": "FR",
+    "language": "fr",
+    "query": "plat ancien marqué 32",
+    "intent_id": "plat-marque-32",
+    "canonical_owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+    "canonical_reviewed": true,
+    "evidence": [
+      "archive/baking-dish-listed-ref-32-91956b9a2f/info.json"
+    ],
+    "commercial_relevance": 4,
+    "effort": 2,
+    "scale": 3,
+    "family": null
+  },
+  {
+    "market": "FR",
+    "language": "fr",
+    "query": "marquage 32 plat vintage",
+    "intent_id": "plat-marque-32",
+    "canonical_owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+    "canonical_reviewed": true,
+    "evidence": [
+      "archive/baking-dish-listed-ref-32-91956b9a2f/info.json"
+    ],
+    "commercial_relevance": 4,
+    "effort": 2,
+    "scale": 3,
+    "family": null
+  },
+  {
+    "market": "FR",
+    "language": "fr",
+    "query": "plat vintage anses fil",
+    "intent_id": "anses-fil",
+    "canonical_owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+    "canonical_reviewed": true,
+    "evidence": [
+      "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+    ],
+    "commercial_relevance": 4,
+    "effort": 2,
+    "scale": 3,
+    "family": "baking-serving"
+  },
+  {
+    "market": "FR",
+    "language": "fr",
+    "query": "marque inconnue plat",
+    "intent_id": "attribution-inconnue",
+    "canonical_owner": null,
+    "canonical_reviewed": true,
+    "evidence": [],
+    "commercial_relevance": 4,
+    "effort": 2,
+    "scale": 3,
+    "family": null
+  },
+  {
+    "market": "FR",
+    "language": "fr",
+    "query": "rebord plat ancien",
+    "intent_id": "rebord-sans-demande",
+    "canonical_owner": null,
+    "canonical_reviewed": true,
+    "evidence": [
+      "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+    ],
+    "commercial_relevance": 4,
+    "effort": 2,
+    "scale": 3,
+    "family": null
+  }
+]
