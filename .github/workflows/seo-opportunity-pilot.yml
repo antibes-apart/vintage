@@ -40,3 +40,64 @@ jobs:
           path: ${{ runner.temp }}/cook-opportunity-fixture.json
           retention-days: 7
           if-no-files-found: error
+
+  fixture-collector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.collect.outputs.digest }}
+      artifact_id: ${{ steps.handoff-upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Simulate the collector, reservation and READY receipt
+        id: collect
+        shell: bash
+        run: |
+          set -euo pipefail
+          handoff="$RUNNER_TEMP/cook-handoff"
+          mkdir "$handoff"
+          run_id="handoff-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          script=scripts/seo-opportunity/handoff_rehearsal.py
+          python3 "$script" --db "$handoff/state.sqlite" start --run-id "$run_id" --at 2026-12-19T02:17:00+01:00 --estimate 15000
+          receipt=$(python3 "$script" --db "$handoff/state.sqlite" ready --run-id "$run_id" --at 2026-12-19T02:17:00+01:00 --artifact "$handoff/ready.json")
+          printf '%s\n' "$receipt"
+          digest=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["sha256"])' <<< "$receipt")
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        id: handoff-upload
+        with:
+          name: cook-handoff-fixture
+          path: |
+            ${{ runner.temp }}/cook-handoff/state.sqlite
+            ${{ runner.temp }}/cook-handoff/ready.json
+          retention-days: 7
+          if-no-files-found: error
+  fixture-consumer:
+    needs: fixture-collector
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.fixture-collector.outputs.artifact_id }}
+          path: ${{ runner.temp }}/cook-handoff
+          digest-mismatch: error
+      - name: Verify the exact receipt and claim in a distinct runner
+        env:
+          EXPECTED_DIGEST: ${{ needs.fixture-collector.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          handoff="$RUNNER_TEMP/cook-handoff"
+          run_id="handoff-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          script=scripts/seo-opportunity/handoff_rehearsal.py
+          receipt=$(python3 "$script" --db "$handoff/state.sqlite" claim --run-id "$run_id" --sha256 "$EXPECTED_DIGEST" --artifact "$handoff/ready.json" --at 2026-12-19T02:19:00+01:00 --canonical-review scripts/seo-opportunity/fixtures/canonical-review.json --consumer ci-independent-runner)
+          printf '%s\n' "$receipt"
+          python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["status"]=="PROCESSING" and r["result"]=="CLAIMED" and not r["publish_enabled"] and not r["dispatch_enabled"]' <<< "$receipt"
+          python3 "$script" --db "$handoff/state.sqlite" complete --run-id "$run_id" --consumer ci-independent-runner

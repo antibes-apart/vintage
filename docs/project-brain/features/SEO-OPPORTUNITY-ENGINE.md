@@ -1,6 +1,6 @@
 # SEO Opportunity Engine — Cook & Collect
 
-**State:** zero-spend offline fixture and protected manual provider smoke paths; no scheduled collection or publishing. Provider smoke steps have been developed against mocks; no external provider session has been run. Independent of the [programmatic roadmap](../COOK-NEXT-100.md), existing Search Console checks, feeds, GEO, and stock. Apart Antibes is a separate implementation only after this pilot is verified.
+**State:** zero-spend offline fixture and protected manual provider smoke paths; no scheduled collection or publishing. Both narrow provider smokes have been verified as manual runs. No paid lookup, live queue write, recurring workflow or publication was enabled. Independent of the [programmatic roadmap](../COOK-NEXT-100.md), existing Search Console checks, feeds, GEO, and stock. Apart Antibes is a separate implementation only after this pilot is verified.
 
 ## Reuse and scope
 
@@ -23,6 +23,22 @@ The new GitHub workflow executes these same entry points with public fixtures. T
 
 Metrics are explicitly synthetic. Pre-approved normalized seeds may persist. A synthetic non-seed signal is reviewed in memory against evidence and distinct intent and may persist only under an approved safe ID, never as the raw provider phrase. Live unknown-query review is not enabled. Equivalent intents share a market/language/intent identity. Unverified evidence, canonical review or observed demand holds; high volume alone does not pass. Low-volume but observed commercial or collector opportunities stay eligible. Known canonical owners win over new routes; any “new” classification is a review candidate only. Claim rereads an independent, explicitly time-bounded ownership review. Missing, stale or incomplete review holds, as does an exact owner with no remaining distinct question. The wire-handle comparison already belongs to the existing archival baking/serving hub. If a reviewed owner appears after collection and a gap is confirmed, claim can only improve that owner. The acceptance test changes the owner after collection and checks both hold and owner reuse. This rehearsal uses a fixed synthetic clock; it is not evidence that a production scan ran. Evidence and pricing always outrank forecasts or placeholders.
 
+## Cross-process handoff rehearsal (no external rights)
+
+The fixture workflow runs independent collector and consumer runners. The collector commits the simulated reservation and READY control record in one local CAS version per transition, stages the safe-ID-only artifact, and passes its digest independently via job output. The consumer downloads the exact current-run artifact ID, checks the trusted digest, run ID and independently persisted READY receipt, rereads fresh canonical review, and runs an atomic claim. The claim is never a Codex dispatch or permission to publish. The SQLite backend is temporary and shares the same version/read-and-conditional-write semantics as the separately mocked GitHub Contents client; this is not a live GitHub state backend. The handoff artifact is synthetic; it is not replayed into live automation.
+
+```sh
+tmp=$(mktemp -d)
+script=scripts/seo-opportunity/handoff_rehearsal.py
+python3 "$script" --db "$tmp/state.sqlite" start --run-id demo --at 2026-12-19T02:17:00+01:00 --estimate 15000
+receipt=$(python3 "$script" --db "$tmp/state.sqlite" ready --run-id demo --at 2026-12-19T02:17:00+01:00 --artifact "$tmp/ready.json")
+expected=$(printf '%s\n' "$receipt" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha256"])')
+python3 "$script" --db "$tmp/state.sqlite" claim --run-id demo --artifact "$tmp/ready.json" --sha256 "$expected" --at 2026-12-19T02:19:00+01:00 --canonical-review scripts/seo-opportunity/fixtures/canonical-review.json --consumer independent-demo
+python3 "$script" --db "$tmp/state.sqlite" complete --run-id demo --consumer independent-demo
+```
+
+With a simulated uncertain failure, the full estimate remains reserved, retrying the same attempt is idempotent and late success cannot replace that failure. Tests drive independent Python processes, an overlapping claim, state restart before READY artifact save, external digest mismatch, wrong run, expired/superseded receipt, and an explicitly reconciled failure. No external API costs are incurred. Dates and cost estimates here are fixture-only, not a production clock or price quote.
+
 ## Live design and gates (not enabled)
 
 1. **Collection:** Use final, read-only Search Console query/page/country data first, not paid data when enough. Google notes it returns top rows, not a census. Use reviewed keyword seeds and incremental cache keyed by endpoint, parameters, market and language. Start with one bounded Keyword Suggestions task (20 results, no SERP or clickstream data), cache 30 days, compare with Keyword Overview if exact-keyword data needed. Related Keywords/Ideas for expansion only after uncovered coverage; Search Intent/Bulk Keyword Difficulty only when not available in cached data; Domain Intersection and SERP on individual tie-breaks or unowned intents, never a default fan-out.
@@ -31,6 +47,12 @@ Metrics are explicitly synthetic. Pre-approved normalized seeds may persist. A s
 4. **Schedule proposal:** cook workflow daily off-peak at 02:17 Europe/Paris with persistent 72-hour gate, Dot at about 04:00/08:00, meaningful report around 09:00 only after result. Apart separate when approved, initial 14:17/16:00/20:00/21:00. GitHub documents IANA timezone schedules and possible delays; fixed waiting is not a completion check. Use one actual Codex task at a time; when limited, retain queue and execute directly where possible. Do not disturb current watches.
 5. **Feedback:** Persist only verified release cohort, origin date and canonical URLs. Enqueue 28/60/90-day checkpoints from the production verification date. Reuse GSC cohort monitoring for impressions/clicks/CTR/position; distinguish URL Inspection/indexed from fetched and count enquiries/orders via independently measured attribution only. Record API cost per qualified opportunity/published page only when both numerator and denominator are measured.
 6. **Apart replication:** Take the tested state/cost/scoring ideas, not the Cook URL, inputs, Github repo, credentials or job state. Match only official dated tourism/transport records with expiry and existing language canonicals; leave Send Inquiry, rates, calculator and availability assumptions alone.
+
+## Verified manual connections and durable authentication
+
+- [DataForSEO sandbox 50504126886](https://github.com/antibes-apart/vintage/actions/runs/50504126886), exact default-branch commit `2dfabe629632e466c2ec7e53864513f0d87010c2`, job `155833738337`: PASS, one task, one result set, USD 0, dummy data. Search Console skipped. This proves sandbox connectivity only, not live demand collection.
+- [Search Console 50508815601](https://github.com/antibes-apart/vintage/actions/runs/50508815601), exact default-branch commit `4b4d29ce60cf670705a65ae6d4db4a7efdebf6fa`, job `155848275681`: PASS with read-only scope and one property aggregate row for 2026-12-12. DataForSEO skipped. This proves one read-only connection, not durable authentication or query-level collection.
+- Durable candidate: [Google OAuth Personal mode](https://support.google.com/cloud/answer/15549945?hl=en) for one authorizing account, set up in a [new project](https://console.cloud.google.com/auth/overview/personal) and limited to the separate Restricted Search Console account and the exact existing read-only scope. Owner setup and a replacement smoke are pending. Keep the existing Testing project untouched as fallback for manually supervised tests while valid. Do not schedule recurring tasks based on a Testing refresh token. GitHub OIDC / Google Workload Identity Federation remains optional future work, not implemented or assumed to have Search Console property access in this project.
 
 ## Controlled provider smoke and CAS checkout
 
