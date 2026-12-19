@@ -1,0 +1,80 @@
+{
+  "archive_findings": [
+    {
+      "en": "The bowl has coloured dots on the outside and a long pale handle with an opening at its end. Ask for a direct end-on photo to distinguish that opening from a mark or a missing component.",
+      "fr": "Le bol a des pois colorés à l’extérieur et un long manche clair ouvert à son extrémité. Demandez une photo de face de cette extrémité pour distinguer l’ouverture d’un marquage ou d’un élément absent."
+    },
+    {
+      "en": "The turned-over photo documents the bowl and handle from below. It does not show whether an accessory originally fitted the opening or identify the manufacturer.",
+      "fr": "La photo de la pièce retournée montre le bol et le manche par le dessous. Elle ne permet pas de savoir si un accessoire s’insérait à l’origine ni d’identifier le fabricant."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare the dotted exterior, open handle end and underside in three archive views. Not for sale.",
+    "title": "Pale dotted bowl with an open-ended handle"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparer l’extérieur à pois, l’extrémité ouverte du manche et le dessous en trois vues. Non disponible à la vente.",
+    "title": "Bol clair à pois et manche ouvert à l’extrémité"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Pale bowl with colourful exterior dots and a side handle",
+        "fr": "Bol clair à pois de couleur sur l’extérieur, avec manche latéral"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side view showing the circular opening at the handle tip",
+        "fr": "Vue latérale montrant l’ouverture circulaire au bout du manche"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale bowl from below with the base and handle visible",
+        "fr": "Bol clair vu du dessous, avec fond et manche visibles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pale-dotted-bowl-with-an-open-ended-handle/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pale-dotted-bowl-with-an-open-ended-handle"
+}
