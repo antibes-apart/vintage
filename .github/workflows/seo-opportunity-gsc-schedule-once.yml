@@ -1,7 +1,7 @@
 name: Cook automatic single SEO integration smoke
 on:
   schedule:
-    - cron: "15 19 19 12 *"
+    - cron: "20 19 19 12 *"
 
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   guard:
-    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '15 19 19 12 *'
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '20 19 19 12 *'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -25,7 +25,7 @@ jobs:
         run: python3 scripts/seo-opportunity/scheduled_gsc_once.py guard
   gsc-only:
     needs: guard
-    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '15 19 19 12 *'
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '20 19 19 12 *'
     environment: seo-opportunity-gsc
     outputs:
       summary: ${{ steps.safe_gsc.outputs.summary }}
@@ -50,7 +50,7 @@ jobs:
           printf 'summary=%s\n' "$result" >> "$GITHUB_OUTPUT"
   dataforseo-only:
     needs: [guard, gsc-only]
-    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '15 19 19 12 *'
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '20 19 19 12 *'
     environment: seo-opportunity-sandbox
     outputs:
       summary: ${{ steps.safe_dataforseo.outputs.summary }}
@@ -74,7 +74,7 @@ jobs:
           printf 'summary=%s\n' "$result" >> "$GITHUB_OUTPUT"
   report:
     needs: [gsc-only, dataforseo-only]
-    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '15 19 19 12 *'
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '20 19 19 12 *'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
