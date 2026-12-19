@@ -1,0 +1,7 @@
+# Instant step 10: five-market enamel inspection
+
+Local candidate on #251 (2be6e671). Retain the ES/PT/IT inspection canonicals and add NL/DE equivalents, including Dutch-speaking Belgium without a duplicate. The same three reviewed public cookware records and five pinned photos address the same buyer task in all five locales: request interior floor, exterior base and two views of a mark at the rim. Photos do not confirm a crack, condition, safety, or availability.
+
+Two net new editorial URLs (NL/DE), five reciprocal members, zero new specimens/media or changes to stock, feed and Identify Agent. NL/DE have exact inbound links from an existing same-locale inspection guide and existing FR/EN discovery. New pages are static and independent of browser JavaScript. No GSC acquisition/CTR/indexing/uplift claimed; measure by canonical and country after release, distinguishing NL/BE where reported.
+
+Prerequisite #251 production verified: Pages run 50476545048 succeeded, 14/14 origin checks, four existing archive HTML pages changed, zero new URLs, 260/434 sitemap URLs unchanged. This localization retains those production recommendations byte-for-byte. Local candidate: 391/391 unit tests; 10/10 Chromium journeys across five locales at 320px touch and 1280px desktop without JavaScript; exact stage scope two new HTML, seven changed HTML and main sitemap 260→262. Archive sitemap 434 and both public CSV files unchanged.
