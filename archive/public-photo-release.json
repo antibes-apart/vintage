@@ -3664,6 +3664,35 @@
       ],
       "record_sha256": "97da1722efb02dd7762dcbe643c09fa0a6ca2a22a797d00088eb20a87cf6183a"
     },
+    "pale-yellow-frying-pan-with-curved-light-interior-and-long-grip": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-1-small.webp",
+          "sha256": "98402048e3612e8d38cbbc71006f0bbdf6b9d015c9f43f245cbf90fb014de54c"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-1.webp",
+          "sha256": "6a5a5d5bd54bcce71f1a07121bc73ca0fc63e2f7c38c4dc4c503c0d9388412c3"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-2-small.webp",
+          "sha256": "3ed29c679eb4fd861903788f521a55f8d1ead2638852f3fdeee070e76122dead"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-2.webp",
+          "sha256": "9bb051cf1c2ac4c4df3d5a1b19eeaf542abaccc9162cada0278d88adaaf79fa3"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-3-small.webp",
+          "sha256": "6ada075e2e6f1b4e5111c0eaca1e9948699a6dd7c9c87c436d5cedf5a6458bc8"
+        },
+        {
+          "path": "/img/archive-specimens/pale-yellow-frying-pan-with-curved-light-interior-and-long-grip/view-3.webp",
+          "sha256": "9c956a70f2a1a58ced9ab85a4ee7f5032bddc3c605590059030e7173eede0f6c"
+        }
+      ],
+      "record_sha256": "d04492710aeef91cbc233c0a945b86cd8dd3eadaf7a3436053add93b9670819c"
+    },
     "pale-yellow-lidded-pan-with-contrasting-knob-7c262fb8a9": {
       "assets": [
         {
@@ -3868,6 +3897,35 @@
         }
       ],
       "record_sha256": "5bdbf4362f5c6fb5d62d73503e3741242c710bf8050c5c7414157ffd46a8d4f0"
+    },
+    "red-flared-frying-pan-with-grey-interior-and-long-grip": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-1-small.webp",
+          "sha256": "8fc7dcd2c1b3fb596af1ca6744779dbba9a280df15b2652e778f5d239b5b58f6"
+        },
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-1.webp",
+          "sha256": "2c7a0d0318189bf500bc2e3add0e3b5999f1e4629a69a5b092b7972c0c510f80"
+        },
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-2-small.webp",
+          "sha256": "e4c9a49174d3faf74216249d6b9b260c82c5838995ac18977eff68c2d6515819"
+        },
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-2.webp",
+          "sha256": "edef988a13cf89d3e6d05d3f3f00df09db235189139ab0e9d081ddbd71617c35"
+        },
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-3-small.webp",
+          "sha256": "ec4c0067ae78bec231c9109b8677dd2ebbd3a80f361b54c192c635a1461f6a15"
+        },
+        {
+          "path": "/img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-3.webp",
+          "sha256": "074b35a0cd962380a9033845f40e0cb79e80372417632ba50bc41ffa2767ee3d"
+        }
+      ],
+      "record_sha256": "d8172ced0aee83edef7cdec68851f544d30fcbeb73555e1d4bef0c3444117b38"
     },
     "red-floral-round-plates-with-pointed-serving-dish": {
       "assets": [

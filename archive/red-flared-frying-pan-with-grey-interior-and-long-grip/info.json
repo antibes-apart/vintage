@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "Overhead view of the grey central floor and flared wall of the red pan.",
+      "fr": "Vue de dessus du fond gris et de la paroi évasée de la poêle rouge."
+    },
+    {
+      "en": "Low profile of the flared red wall and the long grip on the near side.",
+      "fr": "Profil bas de la paroi rouge évasée et du long manche."
+    },
+    {
+      "en": "The underside shows an orange centre enclosed by a red edge.",
+      "fr": "Le dessous montre un centre orange bordé de rouge."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-19",
+  "date_published": "2026-12-19",
+  "dimensions": [],
+  "en": {
+    "condition": "These photographs record the shape. They do not establish maker, material, exact dimensions, condition or suitability for use.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Overhead view of the grey central floor and flared wall of the red pan.",
+    "title": "Red flared frying pan with grey interior and long grip"
+  },
+  "fr": {
+    "condition": "Ces photographies documentent la forme, sans établir le fabricant, la matière, les mesures exactes, l’état ou l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non proposé à la vente."
+    ],
+    "meta_description": "Vue de dessus du fond gris et de la paroi évasée de la poêle rouge.",
+    "title": "Poêle rouge évasée à intérieur gris et long manche"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Overhead view of the grey central floor and flared wall of the red pan.",
+        "fr": "Vue de dessus du fond gris et de la paroi évasée de la poêle rouge."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-1-small.webp",
+        "width": 236
+      },
+      "width": 506
+    },
+    {
+      "alt": {
+        "en": "Low profile of the flared red wall and the long grip on the near side.",
+        "fr": "Profil bas de la paroi rouge évasée et du long manche."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-2.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-2-small.webp",
+        "width": 420
+      },
+      "width": 900
+    },
+    {
+      "alt": {
+        "en": "The underside shows an orange centre enclosed by a red edge.",
+        "fr": "Le dessous montre un centre orange bordé de rouge."
+      },
+      "height": 506,
+      "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/red-flared-frying-pan-with-grey-interior-and-long-grip/view-3-small.webp",
+        "width": 420
+      },
+      "width": 900
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-flared-frying-pan-with-grey-interior-and-long-grip"
+}

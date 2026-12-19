@@ -4,7 +4,8 @@ const collector = require('./collector-photo-requests.cjs');
 const configured = require('./archive-anatomy-profiles.json');
 const owners = Object.freeze({
   'archive-baking-serving-dishes':'reference-archive-baking-serving-dishes.html',
-  'archive-cocottes':'reference-archive-cocottes.html'
+  'archive-cocottes':'reference-archive-cocottes.html',
+  'archive-frying-pans':'reference-archive-frying-pans.html'
 });
 
 function select(inputs, data=configured) {
