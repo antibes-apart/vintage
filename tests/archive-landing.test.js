@@ -19,7 +19,7 @@ test('one production renderer emits distinct bilingual comparison topics and arc
  const outRoot=fs.mkdtempSync(path.join(os.tmpdir(),'cc-landings-'));
  t.after(()=>fs.rmSync(outRoot,{recursive:true,force:true}));
  const themes=get(graph).filter(g=>g.landing);
- assert.deepEqual(themes.map(x=>x.id),['archive-baking-serving-dishes','archive-cocottes','archive-frying-pans',...slugs]);
+ assert.deepEqual(themes.map(x=>x.id),['archive-baking-serving-dishes','archive-cocottes','archive-frying-pans','kettle-spout-profiles',...slugs]);
  assert.ok(themes.every(x=>x.objects.length>=3));
  assert.deepEqual(themes.flatMap(x=>x.memberSlugs).length,new Set(themes.flatMap(x=>x.memberSlugs)).size);
  const read=(...parts)=>fs.readFileSync(path.join(outRoot,...parts),'utf8');
@@ -133,4 +133,19 @@ test('reviewed gallery profiles require exact owner and photo pins',()=>{
  const id=baking[0].records[0].slug;
  const drifted={...pins,[id]:{...pins[id],assets:[]}};
  assert.throws(()=>selectProfileGroups(sourceDir,outRoot,themes,drifted),/requires its reviewed record and image/);
+});
+
+test('kettle spout pair needs three independently pinned spout observations',()=>{
+ const owner='kettle-spout-profiles';
+ const cohort=get(graph).find(g=>g.id===owner);
+ const edges=config.typedEdges.filter(e=>e.value==='kettle-spout-profile');
+ assert.deepEqual(cohort.memberSlugs,edges.map(e=>e.specimen).sort());
+ assert.equal(cohort.memberSlugs.length,3);
+ assert.equal(cohort.landing.archiveOnly,true);
+ for(const edge of edges){
+  const original=pins[edge.specimen];
+  for(const changed of [{...original,record_sha256:'0'.repeat(64)}, {...original,assets:original.assets.filter(a=>a.path!==edge.evidence.asset.path)}]){
+   assert.ok(!get(graph,published,{...pins,[edge.specimen]:changed}).some(g=>g.id===owner));
+  }
+ }
 });

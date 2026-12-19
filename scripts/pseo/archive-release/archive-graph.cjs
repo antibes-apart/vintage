@@ -24,12 +24,14 @@ function galleryAssignments(file,pinned={}){
   }
   return assigned;
 }
-function hasScopedInscription(edge, pin, record) {
+function hasScopedPhoto(edge, pin, record) {
   const evidence = edge.evidence;
   exact(evidence, ['subject', 'recordSha256', 'asset']);
   exact(evidence.asset, ['path', 'sha256']);
-  if (edge.kind !== 'champagne-house' || evidence.subject !== 'one-visible-vessel')
-    throw Error('Invalid photographed inscription scope');
+  const valid = edge.basis === 'public-photo-inscription-scoped'
+    ? edge.kind === 'champagne-house' && evidence.subject === 'one-visible-vessel'
+    : edge.kind === 'shape' && evidence.subject === 'visible-vessel-profile';
+  if (!valid) throw Error('Invalid photographed graph scope');
   const asset = evidence.asset;
   return pin?.record_sha256 === evidence.recordSha256 &&
     record.photos.some(photo => '/' + photo.key === asset.path) &&
@@ -48,8 +50,8 @@ function projection(file, all, linked, pinned, brands, categories, existing=[], 
     exact(edge, ['specimen', 'kind', 'value', 'basis', 'evidence']);
     if (!slug(edge.specimen) || !KINDS.has(edge.kind) || !slug(edge.value)) throw Error('Unscoped archive graph edge');
     const record = records.get(edge.specimen);
-    if (edge.basis === 'public-photo-inscription-scoped') {
-      if (!record || !hasScopedInscription(edge, pinned[edge.specimen], record)) continue;
+    if (['public-photo-inscription-scoped','public-photo-shape-scoped'].includes(edge.basis)) {
+      if (!record || !hasScopedPhoto(edge, pinned[edge.specimen], record)) continue;
     } else if (edge.basis !== 'public-specimen-description-scoped' || edge.evidence !== undefined) {
       throw Error('Unscoped archive graph edge');
     }
