@@ -1,0 +1,404 @@
+{
+  "archive-baking-serving-dishes": {
+    "schema": "cc.collector-photo-requests/1",
+    "profiles": [
+      {
+        "id": "dish-outline",
+        "kind": "dish-outline",
+        "copy": {
+          "en": {
+            "title": "Is it round, oval or rectangular? Start at the rim",
+            "intro": "Photograph the opening straight from above, with the grips entirely in frame. Trace the inside of the rim, not the footprint that includes the grips.",
+            "evidence": "What the photo shows",
+            "request": "Which photo to ask for",
+            "record": "View the archive specimen",
+            "back": "Return to the illustrated anatomy",
+            "note": "With only a side view, leave the shape unconfirmed. Outline alone cannot name the maker or date the object."
+          },
+          "fr": {
+            "title": "Rond, ovale ou rectangulaire ? Regardez d’abord le bord",
+            "intro": "Photographiez l’ouverture à la verticale, en cadrant toutes les anses. Suivez le contour intérieur du bord, pas l’encombrement total avec les prises.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à l’anatomie illustrée",
+            "note": "Avec une seule photo de profil, laissez la forme non confirmée. Le contour seul ne permet ni d’identifier le fabricant ni de dater la pièce."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3",
+            "group": "dish-outline",
+            "feature": "round",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Round bowl with projecting grips",
+              "fr": "Cuve ronde à prises saillantes"
+            },
+            "observation": {
+              "en": "The opening curves continuously although the grips interrupt the outside silhouette.",
+              "fr": "L’ouverture suit une courbe continue, même si les prises interrompent le contour extérieur."
+            },
+            "request": {
+              "en": "Ask for the opening from directly above before counting the grips in the outline.",
+              "fr": "Demandez une vue de l’ouverture à la verticale avant d’inclure les prises dans le contour."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/four-shallow-round-dishes-in-two-interior-finishes-cd78e35ad3/view-1-small.webp",
+              "sha256": "1bcf42fc176288b5d0855a6d09e719a22278eb836f46d8d002e81e85c19d549e"
+            },
+            "recordSha256": "1b4f5b18d2a14afc19f23fa38b6282c8e3e739e67aa8a33d89a974448251eab8"
+          },
+          {
+            "specimen": "blue-oval-and-rectangular-dishes-with-pale-interiors",
+            "group": "dish-outline",
+            "feature": "oval-and-rectangular",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Oval and rectangular side by side",
+              "fr": "Un ovale et un rectangle côte à côte"
+            },
+            "observation": {
+              "en": "The oval keeps curving; the rectangular example has longer straight runs even with rounded corners.",
+              "fr": "L’ovale conserve une courbe continue ; le rectangle a de longs côtés droits malgré ses angles arrondis."
+            },
+            "request": {
+              "en": "Request the same overhead angle for both pieces.",
+              "fr": "Demandez le même cadrage à la verticale pour les deux pièces."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/blue-oval-and-rectangular-dishes-with-pale-interiors/view-1-small.webp",
+              "sha256": "798d62175c413b61f1af9be2857d77034aa8db96f84c2aa2e3ecd7585398a02d"
+            },
+            "recordSha256": "ddcdea230e43f8159f5a89a0efddd940d815933d174fbbaef660a15ee626dacf"
+          },
+          {
+            "specimen": "narrow-yellow-serving-dish-with-tapered-ends",
+            "group": "dish-outline",
+            "feature": "tapered",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Tapered at both ends",
+              "fr": "Effilé aux deux extrémités"
+            },
+            "observation": {
+              "en": "The outline narrows toward both ends rather than continuing at a constant width.",
+              "fr": "Le contour se resserre vers les deux extrémités au lieu de garder une largeur constante."
+            },
+            "request": {
+              "en": "Ask for an overhead shot without cropping either end.",
+              "fr": "Demandez une vue de dessus qui ne coupe aucune extrémité."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-1-small.webp",
+              "sha256": "9b5e15319dfdd4cffce093966d56be8e4a3c0dd6e7e518b6b5f47e1e0f78d56e"
+            },
+            "recordSha256": "9cfd2ae0b1d98ffbb792363b2b38083d6624faaaf919c2c3144cd8e11e89aaad"
+          }
+        ]
+      },
+      {
+        "id": "dish-wall-profile",
+        "kind": "dish-wall",
+        "copy": {
+          "en": {
+            "title": "Shallow basin or raised wall? Change the viewing angle",
+            "intro": "Use a side view at the level of the rim to compare the visible wall; use an interior view to find the inside floor.",
+            "evidence": "What the photo shows",
+            "request": "Which photo to ask for",
+            "record": "View the archive specimen",
+            "back": "Return to the illustrated anatomy",
+            "note": "Body height and height with a lid, knob or feet are different measurements. No depth or capacity is inferred from either photo."
+          },
+          "fr": {
+            "title": "Cuvette basse ou paroi haute ? Changez d’angle",
+            "intro": "Observez la paroi de profil à hauteur du rebord, puis repérez le fond sur une vue intérieure.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à l’anatomie illustrée",
+            "note": "La hauteur du corps diffère de la hauteur avec couvercle, bouton ou pieds. Ces photos ne donnent ni profondeur chiffrée ni contenance."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "narrow-yellow-serving-dish-with-tapered-ends",
+            "group": "dish-wall-profile",
+            "feature": "shallow-basin",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Low side profile",
+              "fr": "Profil latéral bas"
+            },
+            "observation": {
+              "en": "The side view shows a shallow basin above a yellow outer wall.",
+              "fr": "Le profil montre une cuvette basse au-dessus de la paroi extérieure jaune."
+            },
+            "request": {
+              "en": "Ask for a ruler from the interior floor to the rim, not along the outside wall.",
+              "fr": "Demandez une règle du fond intérieur au rebord, pas le long de la paroi extérieure."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/narrow-yellow-serving-dish-with-tapered-ends/view-3-small.webp",
+              "sha256": "aec84fdf978c85912306c7fdaa5a536410b10c45ed9950f8fe1d87e78e96c34d"
+            },
+            "recordSha256": "9cfd2ae0b1d98ffbb792363b2b38083d6624faaaf919c2c3144cd8e11e89aaad"
+          },
+          {
+            "specimen": "rectangular-red-dish-with-dark-interior-and-flat-base",
+            "group": "dish-wall-profile",
+            "feature": "raised-wall",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Interior floor below its rim",
+              "fr": "Fond intérieur en retrait du rebord"
+            },
+            "observation": {
+              "en": "The oblique view separates a dark floor, rising walls and a visibly higher rim.",
+              "fr": "La vue oblique distingue le fond foncé, les parois montantes et le rebord plus haut."
+            },
+            "request": {
+              "en": "Ask for the empty vessel in strict side view and a separate inside measurement.",
+              "fr": "Demandez une vue de profil du plat vide et une mesure intérieure séparée."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-1-small.webp",
+              "sha256": "048a15fe02a26cd93d3252096864a91f5cd68dfb50d43d9504eafa28c9220ade"
+            },
+            "recordSha256": "d32e6041cbb7cb9de7824e9b10ea0de5adc521d4833b7ee14d130e3370b5e3ad"
+          }
+        ]
+      },
+      {
+        "id": "dish-grip-form",
+        "kind": "grip-form",
+        "copy": {
+          "en": {
+            "title": "Recognize four grip forms before comparing dishes",
+            "intro": "Identify both where the grip sits and whether it is open, flat, projecting or recessed. A lid grip is not a carrying handle.",
+            "evidence": "What the photo shows",
+            "request": "Which photo to ask for",
+            "record": "View the archive specimen",
+            "back": "Return to the illustrated anatomy",
+            "note": "These photos show geometry only, not attachment method, carrying strength, originals or compatibility."
+          },
+          "fr": {
+            "title": "Reconnaître quatre formes de prise avant de comparer des plats",
+            "intro": "Repérez l’emplacement de la prise, puis si elle est ajourée, plate, saillante ou en creux. Une prise de couvercle n’est pas une anse de transport.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à l’anatomie illustrée",
+            "note": "Ces photos montrent uniquement la géométrie, pas le mode de fixation, la résistance, l’origine des pièces ou leur compatibilité."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "brown-rectangular-baking-dish-loop-handles",
+            "group": "dish-grip-form",
+            "feature": "open-loop",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Open side loop",
+              "fr": "Anse latérale ajourée"
+            },
+            "observation": {
+              "en": "Space is visible inside both end loops from underneath.",
+              "fr": "Un espace est visible à l’intérieur des deux anses vues du dessous."
+            },
+            "request": {
+              "en": "Ask for a straight side view through the opening.",
+              "fr": "Demandez une vue de profil à travers l’ouverture."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/brown-rectangular-baking-dish-loop-handles/view-2-small.webp",
+              "sha256": "31d83e923a77dd775cef1b2d1a2e0b0a05c78a47ff22888f647fa6bb0b8a67d5"
+            },
+            "recordSha256": "f0cd5d0d3f40cd027965402339e4c9f80bd3ad59d80cb01af4ba04519db78c2e"
+          },
+          {
+            "specimen": "pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e",
+            "group": "dish-grip-form",
+            "feature": "flat-tab",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Flat projecting tab",
+              "fr": "Patte plate saillante"
+            },
+            "observation": {
+              "en": "The pale oval dishes have flat tabs extending beyond the ends.",
+              "fr": "Les plats ovales clairs présentent des pattes plates qui dépassent aux extrémités."
+            },
+            "request": {
+              "en": "Ask for a side view to check how far the tab extends.",
+              "fr": "Demandez une vue de profil pour voir de combien la patte dépasse."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/pair-of-off-white-oval-dishes-with-tab-handles-fc8133eb3e/view-1-small.webp",
+              "sha256": "b86fb694226b75d05655e35870a80eb6e8de6392d17c4673181fd865ff7514b3"
+            },
+            "recordSha256": "a64e6ef0ac2546ca5f542c836cafde42e76476921b6d20a60ed751072790c5ff"
+          },
+          {
+            "specimen": "rectangular-red-dish-with-dark-interior-and-flat-base",
+            "group": "dish-grip-form",
+            "feature": "end-ear",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Short angular end ear",
+              "fr": "Courte oreille angulaire"
+            },
+            "observation": {
+              "en": "Short angular grips interrupt the two narrow ends of the rectangular outline.",
+              "fr": "De courtes prises angulaires interrompent les deux extrémités du contour rectangulaire."
+            },
+            "request": {
+              "en": "Ask for a profile close-up at one narrow end.",
+              "fr": "Demandez un gros plan de profil à l’une des extrémités."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/rectangular-red-dish-with-dark-interior-and-flat-base/view-2-small.webp",
+              "sha256": "7c5819f4db77b6d112fa724d3c9fd1d7a5b46a2bd904a74b0ba56d5094778a69"
+            },
+            "recordSha256": "d32e6041cbb7cb9de7824e9b10ea0de5adc521d4833b7ee14d130e3370b5e3ad"
+          },
+          {
+            "specimen": "yellow-square-covered-dish-with-recessed-grips",
+            "group": "dish-grip-form",
+            "feature": "recessed-top",
+            "category": "Baking & Serving Dishes",
+            "brand": "other",
+            "caption": {
+              "en": "Recessed top grip",
+              "fr": "Prise supérieure en creux"
+            },
+            "observation": {
+              "en": "The dark grip is recessed into the cover, not on the outside wall of the vessel.",
+              "fr": "La prise sombre est encastrée dans le couvercle, pas sur la paroi du récipient."
+            },
+            "request": {
+              "en": "Ask for the cover from directly above and the vessel separately.",
+              "fr": "Demandez une vue de dessus du couvercle et une photo séparée du récipient."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/yellow-square-covered-dish-with-recessed-grips/view-1-small.webp",
+              "sha256": "ae80592e2e13e4a32bb4ab03d11f75510e514217f4df09d0abfc38db0db45fba"
+            },
+            "recordSha256": "5eb81171eaccb96b561798b962a5f52a2df862f57d28dc3b651c7f262a49f578"
+          }
+        ]
+      }
+    ]
+  },
+  "archive-cocottes": {
+    "schema": "cc.collector-photo-requests/1",
+    "profiles": [
+      {
+        "id": "lid-anatomy",
+        "kind": "lid-anatomy",
+        "copy": {
+          "en": {
+            "title": "Which part of the lid is in the photo?",
+            "intro": "A top view tells you about the grip; an underside view shows the inner rim. Describe the visible part before asking about a replacement.",
+            "evidence": "What the photo shows",
+            "request": "Which photo to ask for",
+            "record": "View the archive specimen",
+            "back": "Return to the illustrated anatomy",
+            "note": "Use the word flange only if a projecting lip is clearly visible. A dark line or mark below a lid proves neither an original pairing nor fit."
+          },
+          "fr": {
+            "title": "Quelle partie du couvercle voit-on sur la photo ?",
+            "intro": "Le dessus montre la prise ; le dessous montre le rebord intérieur. Décrivez la partie visible avant de chercher un couvercle de remplacement.",
+            "evidence": "Ce que montre la photo",
+            "request": "Quelle photo demander",
+            "record": "Voir la fiche d’archive",
+            "back": "Revenir à l’anatomie illustrée",
+            "note": "Parlez de lèvre saillante seulement si le relief est clairement visible. Un trait sombre ou une inscription sous un couvercle ne prouve ni l’appairage d’origine ni la compatibilité."
+          }
+        },
+        "specimens": [
+          {
+            "specimen": "tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0",
+            "group": "lid-anatomy",
+            "feature": "central-knob",
+            "category": "Cocottes",
+            "brand": "other",
+            "caption": {
+              "en": "Raised central knob",
+              "fr": "Bouton central saillant"
+            },
+            "observation": {
+              "en": "A small raised knob in the centre of the lid is separate from the body’s side loops.",
+              "fr": "Un petit bouton saillant occupe le centre du couvercle, séparé des anses latérales du corps."
+            },
+            "request": {
+              "en": "Ask for the top in profile and the underside if you need to see the join.",
+              "fr": "Demandez le dessus de profil et le dessous si vous devez voir la jonction."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/tall-brown-lidded-cocotte-with-rounded-loop-handles-567e52dcf0/view-1-small.webp",
+              "sha256": "a6009b0cb8fc8d91142e3df4ac045d8266da7f64306c40c9fa1c42b0f83db375"
+            },
+            "recordSha256": "9951ebe2cae97d4144efe30de7c77cd8baf8b3a220638a775ccc6b0c8004d047"
+          },
+          {
+            "specimen": "green-rounded-cocotte-with-recessed-knobless-lid",
+            "group": "lid-anatomy",
+            "feature": "recessed-lid",
+            "category": "Cocottes",
+            "brand": "other",
+            "caption": {
+              "en": "Recessed top without a raised knob",
+              "fr": "Dessus en creux sans bouton saillant"
+            },
+            "observation": {
+              "en": "The centre of the pictured lid sits low between the side loops, without a high knob.",
+              "fr": "Sur la photo, le centre du couvercle reste bas entre les anses, sans bouton saillant."
+            },
+            "request": {
+              "en": "Ask for a low oblique photo across the top and the lid removed.",
+              "fr": "Demandez une vue oblique basse du dessus et une photo du couvercle retiré."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/green-rounded-cocotte-with-recessed-knobless-lid/view-1-small.webp",
+              "sha256": "7507a6dc34f8ac22941c185368cfc2e0169b1f229b22e525f87f7369679e1d48"
+            },
+            "recordSha256": "5d7a148bbd2206f8b62d9c7547b813991a90f9d4844c6c5d2dcf6f96cc608e80"
+          },
+          {
+            "specimen": "yellow-green-oval-cocotte-with-curved-side-grips",
+            "group": "lid-anatomy",
+            "feature": "inner-rim",
+            "category": "Cocottes",
+            "brand": "other",
+            "caption": {
+              "en": "Inner rim on the underside",
+              "fr": "Rebord intérieur côté dessous"
+            },
+            "observation": {
+              "en": "The lid is shown off the vessel, so its inner border is visible separately from the vessel rim.",
+              "fr": "Le couvercle est retiré : son bord intérieur est visible séparément du rebord de la cuve."
+            },
+            "request": {
+              "en": "Ask for the lid underside and the vessel rim photographed separately.",
+              "fr": "Demandez deux photos séparées : le dessous du couvercle et le bord de la cuve."
+            },
+            "asset": {
+              "path": "/img/archive-specimens/yellow-green-oval-cocotte-with-curved-side-grips/view-2-small.webp",
+              "sha256": "845421466bc53fda5db905dcdb7ad27c945a704eeae71879ccefa75da53fc080"
+            },
+            "recordSha256": "8d370636ac92f68d2e0491b1cbb72fd04692ccb67c5b601284d7a0ef25cad8ba"
+          }
+        ]
+      }
+    ]
+  }
+}

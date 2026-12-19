@@ -7,7 +7,13 @@ const plain=(s,max=520)=>typeof s==='string'&&s.trim()===s&&s.length>0&&s.length
 const fields=(v,ks)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===ks.slice().sort().join(',');
 const both=v=>fields(v,locales)&&locales.every(l=>plain(v[l]));
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
-const kinds={handle:['body-attachment','rim-attachment','handle-end','grip-opening']};
+const kinds={
+ handle:['body-attachment','rim-attachment','handle-end','grip-opening'],
+ 'dish-outline':['round','oval-and-rectangular','tapered'],
+ 'dish-wall':['shallow-basin','raised-wall'],
+ 'grip-form':['open-loop','flat-tab','end-ear','recessed-top'],
+ 'lid-anatomy':['central-knob','recessed-lid','inner-rim']
+};
 
 function select(inputs,data=configured){
  if(!fields(data,['schema','profiles'])||data.schema!=='cc.collector-photo-requests/1'||
@@ -61,8 +67,8 @@ function render(profiles,l,esc){
    ).join('')+'</div><p class="cc-note">'+esc(c.note)+'</p></section>';
  }).join('');
 }
-function backLinks(profiles,specimen,l,esc){
+function backLinks(profiles,specimen,l,esc,route='./'){
  return profiles.flatMap(p=>p.cards.filter(r=>r.specimen===specimen).map(r=>
-  '<p class="archive-guide-link"><a href="./#'+r.cardId+'">'+esc(p.copy[l].back)+'</a></p>')).join('');
+  '<p class="archive-guide-link"><a href="'+esc(route)+'#'+r.cardId+'">'+esc(p.copy[l].back)+'</a></p>')).join('');
 }
 module.exports={select,shortcuts,render,backLinks};
