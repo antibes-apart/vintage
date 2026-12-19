@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/seo-opportunity-pilot.yml"
       - ".github/workflows/seo-opportunity-provider-smoke.yml"
+      - ".github/workflows/seo-opportunity-observe.yml"
       - "scripts/seo-opportunity/**"
       - "docs/project-brain/features/SEO-OPPORTUNITY-ENGINE.md"
   workflow_dispatch:
