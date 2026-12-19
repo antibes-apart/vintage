@@ -1,0 +1,26 @@
+name: Cook SEO cron heartbeat (no providers)
+on:
+  schedule:
+    - cron: "13,33,53 20-22 19 12 *"
+
+permissions: {}
+
+jobs:
+  heartbeat:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '13,33,53 20-22 19 12 *' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    env:
+      SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
+    steps:
+      - name: Record automatic trigger without provider calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          now="$(date -u +%FT%TZ)"
+          case "$now" in
+            2026-12-19T*) ;;
+            *) printf 'Expired diagnostic\n'; exit 0 ;;
+          esac
+          printf 'COOK_CRON_HEARTBEAT event=%s cron=%s utc=%s run=%s sha=%s\n' \
+            "$GITHUB_EVENT_NAME" "$SCHEDULE_EXPRESSION" "$now" "$GITHUB_RUN_ID" "$GITHUB_SHA"
