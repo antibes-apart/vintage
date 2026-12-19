@@ -1,0 +1,123 @@
+{
+  "schema": "cc.archive-measurement-photo/1",
+  "families": [
+    {
+      "owner": "archive-cocottes",
+      "id": "cocotte-photo-spans",
+      "specimens": [
+        {
+          "specimen": "yellow-oval-cocotte-with-ribbed-base-and-arched-grip",
+          "recordSha256": "e4b5734c3d2c84dc1884eab0f0363f9f57d2b82e31a569ff971af09545f220b5",
+          "observations": [
+            {
+              "axis": "opening-rim-span",
+              "unit": "cm",
+              "range": [
+                24,
+                26
+              ],
+              "endpointNote": {
+                "en": "Tape hooks over one edge and crosses the short opening rim; the handles are outside this span.",
+                "fr": "Le ruban accroche un bord et traverse le petit axe de l’ouverture ; les anses ne sont pas incluses."
+              },
+              "asset": {
+                "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2-small.webp",
+                "sha256": "4e6d9b723479b7e026f526031152a820407c32eb3fd87bb7d62952c9c0fe503a"
+              },
+              "full": {
+                "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2.webp",
+                "sha256": "6073c1cef5bafc7121b07b04a1842fed994eb670ef3c8245e4c5024778e9c05a"
+              }
+            },
+            {
+              "axis": "body-height",
+              "unit": "cm",
+              "range": [
+                13,
+                14
+              ],
+              "endpointNote": {
+                "en": "Apparent tape reading at the near rim with the lid removed. The tape is in front of the body; confirm directly before using it.",
+                "fr": "Lecture apparente au bord avant, couvercle retiré. Le ruban est devant la cuve ; confirmez la mesure directement avant de l’utiliser."
+              },
+              "asset": {
+                "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3-small.webp",
+                "sha256": "e8fc50ff00fb6a8cccb4351ef7151c95d671efc69dd05e51f9fd3171410f0828"
+              },
+              "full": {
+                "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3.webp",
+                "sha256": "8fa3d848f6cd407b22739e6b595f42ef635f0df42ebf33af59815f3de6cbf14f"
+              }
+            }
+          ]
+        },
+        {
+          "specimen": "blue-rounded-cocotte-with-pale-knob-and-angular-grips",
+          "recordSha256": "07f58857595f0f2ff1860f17a038ab5a97b43ddab3e629a2230992188d2acfb4",
+          "observations": [
+            {
+              "axis": "opening-rim-span",
+              "unit": "cm",
+              "range": [
+                25,
+                26
+              ],
+              "endpointNote": {
+                "en": "The diagonal tape is read where it crosses the photographed rim. This is not the span across the handles.",
+                "fr": "La lecture se fait là où le ruban en diagonale traverse le bord photographié. Ce n’est pas l’encombrement avec les prises."
+              },
+              "asset": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2-small.webp",
+                "sha256": "f4de287ce2073af95fec8c5eeb9502c784521f2f87225c43b6102dd615c7986c"
+              },
+              "full": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2.webp",
+                "sha256": "3528a6b515e3832b2c864583c09416c922766c9817fdddbd852010acfc0e96ad"
+              }
+            },
+            {
+              "axis": "body-height",
+              "unit": "cm",
+              "range": [
+                11,
+                12
+              ],
+              "endpointNote": {
+                "en": "Apparent tape reading at the near rim, lid set aside. Confirm a direct body measurement rather than relying on perspective.",
+                "fr": "Lecture apparente au bord avant, couvercle à part. Mesurez directement la cuve plutôt que de vous fier à la perspective."
+              },
+              "asset": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3-small.webp",
+                "sha256": "6c2249551ea65196fd0bb152a129f7cf9d2669e251415779c7a4bfe06b6a7398"
+              },
+              "full": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3.webp",
+                "sha256": "537ff2b8e86ed8e95faefaad65cff7379c8c8bc0dfb8fb761f6362aad3641fd3"
+              }
+            },
+            {
+              "axis": "overall-handle-span",
+              "unit": "cm",
+              "range": [
+                32,
+                34
+              ],
+              "endpointNote": {
+                "en": "The tape runs grip to grip in this separate view. Only this record shows an overall span in the table.",
+                "fr": "Dans cette vue séparée, le ruban va d’une prise à l’autre. Ce relevé hors tout ne figure que pour cet exemplaire."
+              },
+              "asset": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4-small.webp",
+                "sha256": "44e767df4c5acc3c7b3103dc8c2dded53ccc45a88b7e0c209dadf8158716886f"
+              },
+              "full": {
+                "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4.webp",
+                "sha256": "bb8a2e70873433a3922942fd40347e67577f2b2f48e899a0b9723ec6e935ef10"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

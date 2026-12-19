@@ -386,6 +386,43 @@
       ],
       "record_sha256": "ddcdea230e43f8159f5a89a0efddd940d815933d174fbbaef660a15ee626dacf"
     },
+    "blue-rounded-cocotte-with-pale-knob-and-angular-grips": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-1-small.webp",
+          "sha256": "b69164bb99711e9d8a81e7357e63bb8ac1e8a74fa9effa479e211161768c1dfc"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-1.webp",
+          "sha256": "7f3a779e570fbf695aa19b3ecea7e579b35bf468d8c2fa69e590abe6a3c8f65e"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2-small.webp",
+          "sha256": "f4de287ce2073af95fec8c5eeb9502c784521f2f87225c43b6102dd615c7986c"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-2.webp",
+          "sha256": "3528a6b515e3832b2c864583c09416c922766c9817fdddbd852010acfc0e96ad"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3-small.webp",
+          "sha256": "6c2249551ea65196fd0bb152a129f7cf9d2669e251415779c7a4bfe06b6a7398"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-3.webp",
+          "sha256": "537ff2b8e86ed8e95faefaad65cff7379c8c8bc0dfb8fb761f6362aad3641fd3"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4-small.webp",
+          "sha256": "44e767df4c5acc3c7b3103dc8c2dded53ccc45a88b7e0c209dadf8158716886f"
+        },
+        {
+          "path": "/img/archive-specimens/blue-rounded-cocotte-with-pale-knob-and-angular-grips/view-4.webp",
+          "sha256": "bb8a2e70873433a3922942fd40347e67577f2b2f48e899a0b9723ec6e935ef10"
+        }
+      ],
+      "record_sha256": "07f58857595f0f2ff1860f17a038ab5a97b43ddab3e629a2230992188d2acfb4"
+    },
     "boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29": {
       "assets": [
         {
@@ -4717,6 +4754,43 @@
         }
       ],
       "record_sha256": "8d370636ac92f68d2e0491b1cbb72fd04692ccb67c5b601284d7a0ef25cad8ba"
+    },
+    "yellow-oval-cocotte-with-ribbed-base-and-arched-grip": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-1-small.webp",
+          "sha256": "81eaa3dbf4ff0f5a790cd6a7b79eeb89d71cabaf275cacb16e185b9513ae41e8"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-1.webp",
+          "sha256": "3aa2741f089c7f28a2569af69cdbced59de34e555a8c1a5abe0b7a8677c3f8e0"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2-small.webp",
+          "sha256": "4e6d9b723479b7e026f526031152a820407c32eb3fd87bb7d62952c9c0fe503a"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-2.webp",
+          "sha256": "6073c1cef5bafc7121b07b04a1842fed994eb670ef3c8245e4c5024778e9c05a"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3-small.webp",
+          "sha256": "e8fc50ff00fb6a8cccb4351ef7151c95d671efc69dd05e51f9fd3171410f0828"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-3.webp",
+          "sha256": "8fa3d848f6cd407b22739e6b595f42ef635f0df42ebf33af59815f3de6cbf14f"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-4-small.webp",
+          "sha256": "0a2028f6842ad052fbbaed32ddc6338dbf2f84d8880a55dde8b884926023a587"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-oval-cocotte-with-ribbed-base-and-arched-grip/view-4.webp",
+          "sha256": "68c666c94844b61169fc334dc34068620b8f23ea4ceb676e3df49782da5d4b5b"
+        }
+      ],
+      "record_sha256": "e4b5734c3d2c84dc1884eab0f0363f9f57d2b82e31a569ff971af09545f220b5"
     },
     "yellow-oval-oven-dish-with-dark-underside-and-no-projecting-grips": {
       "assets": [
