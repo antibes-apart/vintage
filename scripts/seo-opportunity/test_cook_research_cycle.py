@@ -1,9 +1,10 @@
 import datetime as dt
 import json
+from urllib.error import HTTPError
 from unittest import TestCase
 from unittest.mock import patch, MagicMock
 
-from cook_research_cycle import PARIS, main, is_canonical, run_target, brief
+from cook_research_cycle import PARIS, main, cli, canonical_status, is_canonical, provider_status, run_target, brief
 
 URL="https://cookandcollect.eu/fr/guides/example.html"
 
@@ -128,3 +129,58 @@ class CycleTests(TestCase):
         paid.assert_called_once()
         settle.assert_called_once()
         self.assertEqual(settle.call_args.args[-3:],(lease,None,None))
+
+    def test_denied_canonical_has_fixed_status_without_transport_details(self):
+        with patch("cook_research_cycle.urllib.request.build_opener") as client:
+            client.return_value.open.side_effect=HTTPError(URL,403,"private-body",{},None)
+            self.assertEqual(canonical_status(URL),"http_403")
+            self.assertFalse(is_canonical(URL))
+        self.assertEqual(canonical_status("https://invalid.example/private"),"route_rejected")
+
+    def test_no_targets_can_read_only_preflight_but_live_never_authenticates(self):
+        now,ident,store,env=self.fixture_cycle()
+        store.read.return_value=json.dumps({"identity":ident,"selection":{"canonical_targets":[]}}).encode()
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.auth",return_value="fixture-auth") as auth, \
+             patch("cook_research_cycle.provider_status",return_value={"balance":0.012345}) as provider, \
+             patch("cook_research_cycle.load_proof",return_value=object()), \
+             patch("cook_research_cycle.reserve_cycle") as reserve, \
+             patch("cook_research_cycle.run_target") as paid, \
+             patch("builtins.print") as print_message:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            cli("preflight")
+            self.assertIn("no canonical targets; paid mode blocked",str(print_message.call_args))
+            with self.assertRaisesRegex(SystemExit,"halted at target_gate"):
+                cli("live")
+        auth.assert_called_once()
+        provider.assert_called_once()
+        reserve.assert_not_called()
+        paid.assert_not_called()
+
+    def test_cli_stage_never_includes_underlying_exception(self):
+        with patch("cook_research_cycle.identity",side_effect=ValueError("private-account-value")):
+            with self.assertRaises(SystemExit) as raised:
+                cli("preflight")
+        self.assertIn("workflow_identity",str(raised.exception))
+        self.assertNotIn("private-account-value",str(raised.exception))
+
+    def test_appendix_documented_envelope_only_passes_balance(self):
+        content={"status_code":20000,"cost":0,"tasks_count":1,"tasks_error":0,"tasks":[{
+          "status_code":20000,"cost":0,"result_count":1,"path":["v3","appendix","user_data"],
+          "result":[{"login":"private@example.invalid","money":{
+                     "balance":0.012345,"total":1,"limits":{"day":{}},"statistics":{"day":{}}}}]}]}
+        with patch("cook_research_cycle.urllib.request.build_opener") as client:
+            res=client.return_value.open.return_value.__enter__.return_value
+            res.status=200
+            res.read.return_value=json.dumps(content).encode()
+            self.assertEqual(provider_status("Basic fixture-auth"),{"balance":0.012345})
+            req=client.return_value.open.call_args.args[0]
+            self.assertEqual(req.get_method(),"GET")
+            self.assertEqual(req.full_url,"https://api.dataforseo.com/v3/appendix/user_data")
+            content["cost"]=0.000001
+            res.read.return_value=json.dumps(content).encode()
+            with self.assertRaises(ValueError):
+                provider_status("Basic fixture-auth")
