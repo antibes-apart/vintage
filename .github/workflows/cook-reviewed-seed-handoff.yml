@@ -4,6 +4,7 @@ on:
     paths:
       - ".github/workflows/cook-reviewed-seed-handoff.yml"
       - "scripts/seo-opportunity/cook_reviewed_seed_handoff.py"
+      - "scripts/seo-opportunity/cook_keyword_ideas_offline.py"
       - "scripts/seo-opportunity/test_cook_reviewed_seed_handoff.py"
   workflow_dispatch:
     inputs:
