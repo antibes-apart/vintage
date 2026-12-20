@@ -1,5 +1,7 @@
 # Account gateway rehearsal
 
+The [offline Labs adapter](../../../docs/project-brain/features/SEO-LABS-RECONCILIATION.md) adds a mandatory service-side proof before importing a synthetic statement.
+
 Run `npm ci` and `npm test` here with Node 24. Only package installation
 needs the registry. Miniflare starts local workerd instances, denies external
 Worker fetches and persists SQLite in a temporary directory across restarts.

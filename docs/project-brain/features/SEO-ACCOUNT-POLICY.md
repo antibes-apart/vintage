@@ -1,5 +1,7 @@
 # Research account and discovery runbook
 
+See [offline Labs reconciliation](SEO-LABS-RECONCILIATION.md) for bounded query checks and the independent account evidence still required.
+
 See the [local Durable Object adapter and recovery tests](../../../scripts/seo-opportunity/gateway/README.md) for the second offline milestone.
 
 **Offline rehearsal only.** Continue the [Opportunity Engine](SEO-OPPORTUNITY-ENGINE.md)

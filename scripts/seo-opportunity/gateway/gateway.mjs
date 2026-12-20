@@ -1,4 +1,6 @@
 // No public route, live tariff, network transport or provider credentials.
+import { coversBilling } from './reconciliation.mjs';
+
 const deny = () => new Response(null, { status: 403 });
 export default { fetch: deny };
 
@@ -86,6 +88,8 @@ export class Account {
       // The clock is an immutable service fixture, never request data.
       const now = f.clock;
       requireSafe(money(now));
+      // No ledger mutation or reservation until the independent fixture proof agrees.
+      requireSafe(await coversBilling(f.audit, f.billing));
       const day = localDay(now);
       const cycle = new Map([[1, 1_000_000], [4, 600_000]]).get(new Date(day).getUTCDay());
       const maximum = Math.ceil((10_000 + 21 * 220) * 11 / 10);

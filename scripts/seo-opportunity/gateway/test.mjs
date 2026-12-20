@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
+import { ledgerDigest } from './reconciliation.mjs';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from "node:sqlite";
 import { mkdtemp, rm, readdir } from 'node:fs/promises';
@@ -31,6 +33,13 @@ async function setup(t) {
         total: rows.reduce((sum, r) => sum + r.amount, 0), ...billing },
       ...changes
     };
+    // Explicit test double for the original ledger-only scenarios. An explicit
+    // missing/failed proof must never be silently replaced.
+    if (!Object.hasOwn(changes, 'audit')) {
+      const {month,asOf,total} = fixture.billing;
+      fixture.audit = {source:'synthetic-audit-v1', paidEnabled:false, accountComplete:true,
+        queryStable:true, month, asOf, total, ledgerSha256:await ledgerDigest(fixture.billing.rows)};
+    }
     const common = { compatibilityDate: '2025-09-01', modules: true,
       outboundService: () => { throw Error('no network'); } };
     mf = new Miniflare({ durableObjectsPersist: path, workers: [
@@ -154,4 +163,28 @@ test('late overrun stays charged and freezes the whole account', async t => {
   assert.equal(await send('apart'), 'suspended');
   assert.equal(await send('cook',{ ...body,id:'another' }), 'suspended');
   assert.equal((await send.inspect())[0].actual, 17000);
+});
+
+test('offline Labs adapter gates real emulator transactions before reservation', async t => {
+  const restart = await setup(t);
+  const cases = JSON.parse(execFileSync('python3', ['-B','-c',`
+import json
+from labs_fixture import fixture, NOW, audit
+f = fixture()
+ok = audit(f,NOW)
+del f["statement"]
+print(json.dumps([ok,audit(f,NOW)]))
+`],{cwd:'..',encoding:'utf8'}));
+  const [audit, labsOnly] = cases;
+  const rows = [manual('fixture-1'), manual('fixture-2')];
+  const billing = {asOf:clock - 20000};
+  for (const evidence of [null, labsOnly, {...audit,queryStable:false}]) {
+    const send = await restart({rows,billing,audit:evidence});
+    assert.equal(await send(),409);
+    assert.equal((await send.inspect()).length,0);
+  }
+  const mismatched = await restart({rows:[rows[0],manual('fixture-2',14400,'2026-12-21')],billing,audit});
+  assert.equal(await mismatched(),409);
+  const valid = await restart({rows,billing,audit});
+  assert.equal(await valid(),'settled');
 });
