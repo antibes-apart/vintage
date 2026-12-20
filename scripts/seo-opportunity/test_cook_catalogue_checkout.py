@@ -41,7 +41,7 @@ class RealCheckoutProposals(TestCase):
         with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
              patch("cook_research_cycle.datetime") as clock, \
              patch("cook_research_cycle.Storage",return_value=store), \
-             patch("cook_research_cycle.canonical_status",return_value="http_403"), \
+             patch("cook_research_cycle.canonical_status",side_effect=AssertionError("Actions must not probe origin")) as origin, \
              patch("cook_research_cycle.provider_status") as provider, \
              patch("cook_research_cycle.run_target") as paid, \
              patch("cook_research_cycle.output"), \
@@ -50,8 +50,11 @@ class RealCheckoutProposals(TestCase):
             cli("select")
         provider.assert_not_called()
         paid.assert_not_called()
+        origin.assert_not_called()
         discovery=store.put.call_args_list[0].args[1]["selection"]
         self.assertEqual(discovery["canonical_targets"],[])
+        self.assertTrue(discovery["canonical_checks"])
+        self.assertTrue(all(x["status"]=="pending_dot_editorial_review" for x in discovery["canonical_checks"]))
         self.assertEqual(discovery["paid_requests"],0)
         self.assertTrue(discovery["primary_seed_plan"]["ranked_seeds"])
         self.assertEqual(discovery["primary_seed_plan"]["ranked_seeds"][0]["phrase"],"cocotte cousances")

@@ -193,10 +193,11 @@ def main(mode, checkpoint=lambda _: None):
         checkpoint("finalized_gsc_seed_ranking")
         result=shortlist(data,archived,catalogue)
         valid(result["verified_public_archive_records"]>0,"verified archive unavailable")
-        checkpoint("canonical_production_checks")
-        canonical_checks=[(p,canonical_status(p["target"])) for p in result["dataforseo_proposals_not_sent"]]
+        checkpoint("editorial_targets_pending")
+        # The protected selector proposes only. Dot alone can attest origin.
+        canonical_checks=[(p,"pending_dot_editorial_review") for p in result["dataforseo_proposals_not_sent"]]
         result["complementary_url_research_only"]=True
-        result["canonical_targets"]=[p for p,status in canonical_checks if status=="verified"][:MAX_TARGETS]
+        result["canonical_targets"]=[]
         result["canonical_checks"]=[{"target":p["target"],"status":status} for p,status in canonical_checks]
         checkpoint("discovery_receipt_write")
         value=store.put(dest+"/discovery.json",{"identity":ident,"selection":result})
