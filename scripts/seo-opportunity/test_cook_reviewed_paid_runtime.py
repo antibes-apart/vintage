@@ -8,6 +8,7 @@ from unittest.mock import patch, MagicMock
 
 import cook_budget_guard as g
 import cook_reviewed_paid_runtime as rt
+from cook_research_cycles import cycle_day, cycle_id_for
 import test_cook_budget_guard as base
 
 NOW=datetime(2026,12,21,1,17,tzinfo=timezone.utc)
@@ -90,7 +91,7 @@ class ProtectedRuntime(TestCase):
              "GITHUB_WORKFLOW_REF":"antibes-apart/vintage/.github/workflows/cook-reviewed-paid-runtime.yml@refs/heads/main",
              "GITHUB_WORKFLOW_SHA":"e"*40,"TARGET_CYCLE":CYCLE,"PROPOSAL_COMMIT":"b"*40,"PROPOSAL_SHA256":"b"*64,
              "REVIEW_COMMIT":"d"*40,"REVIEW_SHA256":"d"*64,"RUNTIME_APPROVAL":"COOK_REVIEWED_PAID",
-             "SEO_OPS_REVIEW_READ_TOKEN":"fixture-readonly","SEO_OPS_EXCLUSIVE_CAS_WRITE_TOKEN":"fixture-writer"}
+             "SEO_OPS_STORAGE_TOKEN":"fixture-private-contents"}
         self.approve={"schema":"cook-reviewed-paid-approval/1","mode":"owner_protected_exclusive_issuer","cycle":CYCLE,
              "runtime_commit":"e"*40,"source_identity":self.source,"proposal_commit":"b"*40,"proposal_sha256":"b"*64,
              "review_commit":"d"*40,"review_sha256":"d"*64,"guard_commit":"f"*40,"guard_sha256":"f"*64,
@@ -129,8 +130,8 @@ class ProtectedRuntime(TestCase):
              patch("builtins.print") as out:
             rt.run(self.env,clock=lambda:NOW,execute=execute)
         execute.assert_called_once()
-        self.assertEqual(storage.call_args_list[0].args,("fixture-readonly",))
-        self.assertEqual(storage.call_args_list[1].args,("fixture-writer",))
+        storage.assert_called_once_with("fixture-private-contents")
+        self.assertIs(execute.call_args.args[2],self.store)
         self.assertTrue(execute.call_args.kwargs["runtime_authorized"])
         self.assertIn("paid_requests=1",str(out.call_args))
 
@@ -142,4 +143,16 @@ class ProtectedRuntime(TestCase):
         self.assertNotIn("schedule:",w)
         fixtures=w.split("  protected_runtime:",1)[0]
         self.assertNotIn("secrets.",fixtures)
+        self.assertIn("secrets.SEO_OPS_STORAGE_TOKEN",w)
+        self.assertNotIn("SEO_OPS_REVIEW_READ_TOKEN",w)
+        self.assertNotIn("SEO_OPS_EXCLUSIVE_CAS_WRITE_TOKEN",w)
         self.assertFalse(rt.RUNTIME_ENABLED)
+
+    def test_cycle_slots_use_exact_paris_monday_and_thursday_dates(self):
+        self.assertEqual(cycle_id_for(NOW.date()),"cook-monday-2026-12-21")
+        thu=datetime(2026,12,24,tzinfo=timezone.utc).date()
+        self.assertEqual(cycle_id_for(thu),"cook-thursday-2026-12-24")
+        self.assertEqual(cycle_day("cook-thursday-2026-12-24"),thu)
+        with self.assertRaisesRegex(ValueError,"weekday mismatch"):
+            cycle_day("cook-monday-2026-12-24")
+        self.assertIsNone(cycle_id_for(datetime(2026,12,25,tzinfo=timezone.utc).date()))

@@ -19,7 +19,7 @@ on:
         required: true
         type: string
       target_cycle:
-        description: 'Paris cycle cook-monday-YYYY-MM-DD'
+        description: 'Paris cycle cook-monday-YYYY-MM-DD or cook-thursday-YYYY-MM-DD'
         required: true
         type: string
       proposal_commit:
@@ -72,8 +72,7 @@ jobs:
       - run: python3 scripts/seo-opportunity/cook_reviewed_paid_runtime.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          SEO_OPS_REVIEW_READ_TOKEN: ${{ secrets.SEO_OPS_REVIEW_READ_TOKEN }}
-          SEO_OPS_EXCLUSIVE_CAS_WRITE_TOKEN: ${{ secrets.SEO_OPS_EXCLUSIVE_CAS_WRITE_TOKEN }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
           DATAFORSEO_LOGIN: ${{ secrets.COOK_CAS_ISSUER_DATAFORSEO_LOGIN }}
           DATAFORSEO_PASSWORD: ${{ secrets.COOK_CAS_ISSUER_DATAFORSEO_PASSWORD }}
           APPROVAL_COMMIT: ${{ secrets.COOK_PAID_APPROVAL_COMMIT }}

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 from cook_private_report import Storage, directory, identity, valid
 from cook_dynamic_discovery import landing
+from cook_research_cycles import cycle_day
 from cook_keyword_ideas_offline import OfflineKeywordIdeaPlan, compile_reviewed_keyword_ideas
 from smoke import NoRedirect, REPO
 
@@ -33,6 +34,13 @@ def strict_json(data, *, decimal=False):
         raise ValueError("invalid nonfinite JSON token")
     return json.loads(data,object_pairs_hook=object_pairs,parse_constant=reject_constant,
                       parse_float=Decimal if decimal else float)
+
+class ReviewReadOnly:
+    """The observer's private storage capability exposes only immutable reads."""
+    def __init__(self, storage):
+        self._storage=storage
+    def read(self,path,commit):
+        return self._storage.read(path,commit)
 
 def private_json(store,path,commit,digest):
     valid(SHA(commit) and DIGEST(digest),"invalid immutable report pin")
@@ -70,10 +78,10 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
     day=source["date_paris"]
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
           and source["source_repo"]==REPO and source["project"]=="cook-and-collect"
-          and re.fullmatch(r"\d{4}-\d{2}-\d{2}",day) and 0<=(today-date.fromisoformat(day)).days<=7
-          and re.fullmatch(r"cook-monday-\d{4}-\d{2}-\d{2}",cycle),"bad source or cycle")
-    service_day=date.fromisoformat(cycle.removeprefix("cook-monday-"))
-    valid(service_day.weekday()==0 and 0<=(service_day-today).days<=7
+          and re.fullmatch(r"\d{4}-\d{2}-\d{2}",day) and 0<=(today-date.fromisoformat(day)).days<=7,
+          "bad source or cycle")
+    service_day=cycle_day(cycle)
+    valid(0<=(service_day-today).days<=7
           and 0<=(service_day-date.fromisoformat(day)).days<=7,"cycle outside review window")
     root=directory(source)
     proposal=private_json(store,root+"/proposal-receipt.json",*proposal_pin)
@@ -144,7 +152,7 @@ def main(env):
     today=datetime.now(PARIS).date()
     valid(env["REVIEW_ACK"]=="COOK_REVIEW_ONLY","review-only acknowledgement required")
     _,source=source_context(env,today)
-    count=read_review(Storage(env.get("SEO_OPS_REVIEW_READ_TOKEN")),source,env["TARGET_CYCLE"],
+    count=read_review(ReviewReadOnly(Storage(env.get("SEO_OPS_STORAGE_TOKEN"))),source,env["TARGET_CYCLE"],
          (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
     print(f"PASS: privately validated {count} reviewed seed(s), paid_requests=0.")
 
