@@ -50,6 +50,7 @@ async function setup(t) {
         return 'blocked';
       }
     };
+    call.probe = (path, init) => mf.dispatchFetch(`http://local.invalid${path}`, init);
     return call;
   };
 }
@@ -133,5 +134,28 @@ test('resume cannot provision missing state', async t => {
   assert.equal(await call('write','no-prepare'), 'ready');
   assert.equal(await call('read'), 'blocked');
   assert.equal(await call('prepare'), 'prepared');
+  assert.equal(await call('read'), 'verified');
+});
+
+test('closed to anonymous HTTP clients without an Access login or cookies', async t => {
+  const call = await (await setup(t))();
+  assert.equal(await call('write'), 'ready');
+  for (const [path, init] of [
+    ['/take', {}],
+    ['/take', {method:'POST', body:'{}'}],
+    ['/take', {method:'POST', body:'{}', headers:{Cookie:'CF_Authorization=fake',Authorization:'Bearer fake'}}],
+    ['/take', {method:'POST', body:'{}', headers:{'X-Time':String(start),'X-Signature':'0'.repeat(64)}}],
+    ['/claim', {method:'POST', body:'{}'}],
+    ['/put', {method:'POST', body:'{}'}],
+    ['/ack', {method:'POST', body:'{}'}],
+    ['/take?preview=1', {method:'POST', body:'{}'}]
+  ]) {
+    const response = await call.probe(path, init);
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Location'), null);
+    assert.equal(await response.text(), '');
+  }
+  assert.equal(await call('read','writer'), 'blocked');
   assert.equal(await call('read'), 'verified');
 });
