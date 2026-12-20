@@ -11,7 +11,7 @@ import cook_reviewed_paid_runtime as rt
 from cook_research_cycles import cycle_day, cycle_id_for
 import test_cook_budget_guard as base
 
-NOW=datetime(2026,12,21,1,17,tzinfo=timezone.utc)
+NOW=datetime(2026,12,21,2,30,tzinfo=timezone.utc)
 FP="a"*64
 CYCLE="cook-monday-2026-12-21"
 
@@ -96,8 +96,8 @@ class ProtectedRuntime(TestCase):
              "runtime_commit":"e"*40,"source_identity":self.source,"proposal_commit":"b"*40,"proposal_sha256":"b"*64,
              "review_commit":"d"*40,"review_sha256":"d"*64,"guard_commit":"f"*40,"guard_sha256":"f"*64,
              "quote_commit":"c"*40,"quote_sha256":"c"*64,"site_evidence_commit":"2"*40,"site_evidence_sha256":"2"*64,
-             "website_commit":"e"*40,"deployment_run":"123","evidence_scope":"live_origin","not_before_utc":"2026-12-21T01:15:00+00:00",
-             "expires_utc":"2026-12-21T01:25:00+00:00","max_cost_micro_usd":14400}
+             "website_commit":"e"*40,"deployment_run":"123","evidence_scope":"live_origin","not_before_utc":"2026-12-21T02:25:00+00:00",
+             "expires_utc":"2026-12-21T02:40:00+00:00","max_cost_micro_usd":14400}
         self.store=base.MockStorage()
         self.pin()
 
@@ -107,23 +107,54 @@ class ProtectedRuntime(TestCase):
 
     def test_default_runtime_cannot_use_storage_or_execute_with_any_secret(self):
         execute=MagicMock()
-        with patch.object(rt,"Storage") as storage, self.assertRaisesRegex(ValueError,"runtime disabled"):
+        with patch.object(rt,"RUNTIME_ENABLED",False), patch.object(rt,"Storage") as storage, \
+             self.assertRaisesRegex(ValueError,"runtime disabled"):
             rt.run(self.env,clock=lambda:NOW,execute=execute)
         storage.assert_not_called()
         execute.assert_not_called()
 
     def test_rejects_replayed_wrong_sha_or_overlong_owner_approval(self):
         for changes in ({"runtime_commit":"f"*40},{"review_commit":"c"*40},
-                        {"expires_utc":"2026-12-21T01:50:01+00:00"}):
+                        {"expires_utc":"2026-12-21T03:01:01+00:00"}):
             with self.subTest(changed=tuple(changes)),self.assertRaises(ValueError):
                 self.approve.update(changes)
                 self.pin()
                 rt.approved(self.store,self.env,self.here,self.source,NOW)
 
+    def test_rejects_wrong_time_event_attempt_and_cycle_before_storage(self):
+        for changes, hour in (({},1), ({},4), ({"GITHUB_EVENT_NAME":"schedule"},2),
+                              ({"GITHUB_RUN_ATTEMPT":"2"},2), ({"TARGET_CYCLE":"cook-thursday-2026-12-24"},2)):
+            with self.subTest(changes=changes,hour=hour), patch.object(rt,"Storage") as storage, self.assertRaises(ValueError):
+                rt.run({**self.env,**changes},clock=lambda:NOW.replace(hour=hour))
+            storage.assert_not_called()
+        with self.assertRaisesRegex(ValueError,"slot is closed"):
+            rt.one_shot_clock(rt.ONE_SHOT_END)
+
+    def test_rejects_approval_over_twenty_thousand_micros(self):
+        self.approve["max_cost_micro_usd"]=20_001
+        self.pin()
+        with self.assertRaisesRegex(ValueError,"approval binding"):
+            rt.approved(self.store,self.env,self.here,self.source,NOW)
+
+    def test_two_reviewed_seeds_are_blocked_before_provider_or_budget(self):
+        prepared=MagicMock()
+        prepared.offline.request_bodies=(b"seed1",b"seed2")
+        prepared.private_owner_urls=(None,None)
+        execute=MagicMock()
+        with patch.object(rt,"Storage",return_value=self.store), \
+             patch.object(rt,"source_context",return_value=(self.here,self.source)), \
+             patch.object(rt,"prepare_review",return_value=prepared),patch.object(rt,"load_proof") as proof, \
+             self.assertRaisesRegex(ValueError,"one reviewed keyword request"):
+            rt.run(self.env,clock=lambda:NOW,execute=execute)
+        proof.assert_not_called()
+        execute.assert_not_called()
+
     def test_exact_entry_delegates_to_injected_adapter_only_under_whole_proof(self):
         execute=MagicMock(return_value={"paid_requests":1})
         prepared=MagicMock()
         prepared.offline.estimated_max_micro_usd=14400
+        prepared.offline.request_bodies=(b"fixture",)
+        prepared.private_owner_urls=(None,)
         proof=MagicMock(mode="exclusive_cas",account_fingerprint=FP)
         with patch.object(rt,"RUNTIME_ENABLED",True),patch.object(rt,"Storage",return_value=self.store) as storage, \
              patch.object(rt,"source_context",return_value=(self.here,self.source)), \
@@ -137,9 +168,11 @@ class ProtectedRuntime(TestCase):
         self.assertTrue(execute.call_args.kwargs["runtime_authorized"])
         self.assertIn("paid_requests=1",str(out.call_args))
 
-    def test_protected_workflow_is_fixture_only_and_serialized(self):
+    def test_protected_workflow_is_first_attempt_manual_one_shot_and_serialized(self):
         w=(Path(__file__).resolve().parents[2]/".github/workflows/cook-reviewed-paid-runtime.yml").read_text()
-        self.assertIn("if: ${{ false }}",w)
+        self.assertIn("github.event_name == 'workflow_dispatch'",w)
+        self.assertIn("github.run_attempt == '1'",w)
+        self.assertIn("inputs.target_cycle == 'cook-monday-2026-12-21'",w)
         self.assertIn("environment: cook-reviewed-paid-runtime",w)
         self.assertIn("group: dataforseo-account-exclusive-cas-main",w)
         self.assertNotIn("schedule:",w)
@@ -148,7 +181,7 @@ class ProtectedRuntime(TestCase):
         self.assertIn("secrets.SEO_OPS_STORAGE_TOKEN",w)
         self.assertNotIn("SEO_OPS_REVIEW_READ_TOKEN",w)
         self.assertNotIn("SEO_OPS_EXCLUSIVE_CAS_WRITE_TOKEN",w)
-        self.assertFalse(rt.RUNTIME_ENABLED)
+        self.assertTrue(rt.RUNTIME_ENABLED)
 
     def test_cycle_slots_use_exact_paris_monday_and_thursday_dates(self):
         self.assertEqual(cycle_id_for(NOW.date()),"cook-monday-2026-12-21")
