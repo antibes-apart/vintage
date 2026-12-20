@@ -1,4 +1,4 @@
-"""Protected Cook reviewed-seed runtime. Deployment activation is off."""
+"""Protected Cook reviewed-seed runtime, limited to the Dec 21 one-shot."""
 from datetime import datetime, timedelta, timezone
 import os
 import sys
@@ -14,13 +14,22 @@ from cook_reviewed_seed_handoff import DIGEST, RUN, SHA, ReviewReadOnly, prepare
 from cook_research_cycles import cycle_id_for
 
 PARIS=ZoneInfo("Europe/Paris")
-RUNTIME_ENABLED=False
+RUNTIME_ENABLED=True
+ONE_SHOT_CYCLE="cook-monday-2026-12-21"
+ONE_SHOT_START=datetime(2026,12,21,2,30,tzinfo=timezone.utc)
+ONE_SHOT_END=datetime(2026,12,21,3,30,tzinfo=timezone.utc)
+ONE_SHOT_MAX_MICRO_USD=20_000
 ACK="COOK_REVIEWED_PAID"
 APPROVAL_AGE=timedelta(minutes=30)
 
+def one_shot_clock(now):
+    valid(isinstance(now,datetime) and now.utcoffset() is not None
+          and ONE_SHOT_START<=now<ONE_SHOT_END,"one-shot slot is closed")
+    return now
+
 def approved(store, env, here, source, now):
     cycle=env["TARGET_CYCLE"]
-    valid(cycle and cycle==cycle_id_for(now.astimezone(PARIS).date()),"unexpected Paris cycle")
+    valid(cycle==ONE_SHOT_CYCLE and cycle==cycle_id_for(now.astimezone(PARIS).date()),"unexpected Paris cycle")
     body=private_json(store,"budget/approvals/"+cycle+".json",env["APPROVAL_COMMIT"],env["APPROVAL_SHA256"])
     fields={"schema","mode","cycle","runtime_commit","source_identity","proposal_commit","proposal_sha256",
             "review_commit","review_sha256","guard_commit","guard_sha256","quote_commit","quote_sha256",
@@ -36,7 +45,7 @@ def approved(store, env, here, source, now):
           and SHA(body["site_evidence_commit"]) and DIGEST(body["site_evidence_sha256"])
           and SHA(body["website_commit"]) and RUN(body["deployment_run"])
           and body["evidence_scope"] in ("live_origin","repository_content")
-          and type(body["max_cost_micro_usd"]) is int and 0<body["max_cost_micro_usd"]<=60_000,
+          and type(body["max_cost_micro_usd"]) is int and 0<body["max_cost_micro_usd"]<=ONE_SHOT_MAX_MICRO_USD,
           "invalid protected paid approval binding")
     start=datetime.fromisoformat(body["not_before_utc"])
     end=datetime.fromisoformat(body["expires_utc"])
@@ -46,11 +55,11 @@ def approved(store, env, here, source, now):
     return body,end
 
 def run(env, *, clock=lambda:datetime.now(timezone.utc), execute=execute_reviewed_keyword_ideas):
-    # This independent compile-time lock makes an accidentally configured
-    # workflow/environment unable to spend. A later exact PR must unlock it.
+    # This independent compile-time switch does not open a recurring path.
     valid(RUNTIME_ENABLED is True,"reviewed paid runtime disabled")
     valid(env.get("RUNTIME_APPROVAL")==ACK,"protected environment approval unavailable")
-    now=clock()
+    now=one_shot_clock(clock())
+    valid(env.get("TARGET_CYCLE")==ONE_SHOT_CYCLE,"wrong one-shot cycle")
     today=now.astimezone(PARIS).date()
     here=identity(env,today)
     valid(env.get("GITHUB_WORKFLOW_REF")=="antibes-apart/vintage/.github/workflows/cook-reviewed-paid-runtime.yml@refs/heads/main"
@@ -61,13 +70,15 @@ def run(env, *, clock=lambda:datetime.now(timezone.utc), execute=execute_reviewe
     control,end=approved(review,env,here,source,now)
     prepared=prepare_review(review,source,env["TARGET_CYCLE"],
          (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
-    valid(prepared.offline.estimated_max_micro_usd<=control["max_cost_micro_usd"],"approved batch too small")
+    valid(len(prepared.offline.request_bodies)==1 and len(prepared.private_owner_urls)==1
+          and 0<prepared.offline.estimated_max_micro_usd<=control["max_cost_micro_usd"]<=ONE_SHOT_MAX_MICRO_USD,
+          "one reviewed keyword request within the exact approval cap required")
     proof=load_proof(writer,now,control["guard_commit"],control["guard_sha256"])
     valid(proof.mode=="exclusive_cas" and proof.account_fingerprint,"exclusive issuer proof required")
     verifier=repository_evidence if control["evidence_scope"]=="repository_content" else editorial_evidence
     verified,origin_expiry=verifier(review,control,prepared,source,now,env["GITHUB_TOKEN"])
     def bounded_clock():
-        t=clock()
+        t=one_shot_clock(clock())
         valid(t.astimezone(timezone.utc)<=min(end,origin_expiry),"protected approval or origin evidence expired before execution")
         return t
     summary=execute(prepared,here,writer,bounded_clock,
