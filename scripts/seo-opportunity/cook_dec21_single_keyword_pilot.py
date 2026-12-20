@@ -79,8 +79,8 @@ def run(env,*,clock=lambda: datetime.now(timezone.utc), storage=Storage, transpo
         return observed
 
     authorization=authorize()
-    valid(isinstance(authorization,str) and authorization.startswith("Basic ") and "\\n" not in authorization
-          and "\\r" not in authorization,"provider authorization unavailable")
+    valid(isinstance(authorization,str) and authorization.startswith("Basic ") and "\n" not in authorization
+          and "\r" not in authorization,"provider authorization unavailable")
     fresh()
     balance=read_balance(authorization)
     valid(type(balance) is int and balance>=ESTIMATE_PER_SEED,"insufficient verified available balance")
