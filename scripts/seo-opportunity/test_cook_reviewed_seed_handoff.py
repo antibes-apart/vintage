@@ -5,6 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch, MagicMock
 
 from cook_private_report import REPO, directory
+from cook_keyword_ideas_offline import ENDPOINT, compile_reviewed_keyword_ideas
 from cook_reviewed_seed_handoff import read_review, source_event, WORKFLOW, main
 
 class ReviewBoundary(TestCase):
@@ -98,3 +99,35 @@ class ReviewBoundary(TestCase):
         self.store.put.assert_not_called()
         self.assertIn("paid_requests=0",str(msg.call_args))
         self.assertNotIn("synthetic private phrase",str(msg.call_args))
+
+    def test_exact_review_constructs_only_approved_phrase_without_transport(self):
+        with patch("cook_reviewed_seed_handoff.compile_reviewed_keyword_ideas",
+                   wraps=compile_reviewed_keyword_ideas) as compiled:
+            self.assertEqual(self.read(),1)
+        compiled.assert_called_once_with(("synthetic private phrase",))
+        self.store.put.assert_not_called()
+
+    def test_offline_exact_french_payload_caps_and_redaction(self):
+        a,b="poêle émaillée", "cocotte cousances"
+        compiled=compile_reviewed_keyword_ideas((a,b))
+        self.assertFalse(compiled.provider_dispatch_enabled)
+        self.assertEqual(compiled.estimated_max_micro_usd,28_800)
+        self.assertEqual(ENDPOINT,"https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live")
+        self.assertEqual(len(compiled.request_bodies),2)
+        for expected,body in zip((a,b),compiled.request_bodies):
+            self.assertEqual(json.loads(body),[{"keywords":[expected],"location_code":2250,
+                        "language_code":"fr","limit":20,"closely_variants":True,
+                        "include_serp_info":False,"include_clickstream_data":False}])
+            self.assertNotIn(expected,repr(compiled))
+        four=compile_reviewed_keyword_ideas((a,b,"plat vintage","terrine ovale"))
+        self.assertEqual(four.estimated_max_micro_usd,57_600)
+
+    def test_request_compiler_rejects_duplicate_and_unapproved_shapes_without_echo(self):
+        attempts=((),("poêle émaillée","POELE EMAILLEE"),("cocotte 01 12 23 34 45",),("plat https://example.invalid",),
+                  ("cocotte\u202e cousances",),("cocotte cousances  d'occasion",),
+                  ("a b","c d","e f","g h","i j"))
+        for values in attempts:
+            with self.assertRaises(ValueError) as raised:
+                compile_reviewed_keyword_ideas(values)
+            for value in values:
+                self.assertNotIn(value,str(raised.exception))
