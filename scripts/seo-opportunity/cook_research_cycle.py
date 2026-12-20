@@ -159,9 +159,14 @@ def main(mode, checkpoint=lambda _: None):
         saved=store.read(dest+"/search-console.json",source_commit)
         data=json.loads(saved)
         valid(data.get("identity")==ident,"wrong GSC report")
-        checkpoint("evidence_and_canonicals")
-        result=shortlist(data,archive_evidence(Path.cwd()),catalog_evidence(Path.cwd()))
+        checkpoint("archive_evidence_read")
+        archived=archive_evidence(Path.cwd())
+        checkpoint("built_catalogue_evidence_read")
+        catalogue=catalog_evidence(Path.cwd())
+        checkpoint("finalized_gsc_seed_ranking")
+        result=shortlist(data,archived,catalogue)
         valid(result["verified_public_archive_records"]>0,"verified archive unavailable")
+        checkpoint("canonical_production_checks")
         canonical_checks=[(p,canonical_status(p["target"])) for p in result["dataforseo_proposals_not_sent"]]
         result["complementary_url_research_only"]=True
         result["canonical_targets"]=[p for p,status in canonical_checks if status=="verified"][:MAX_TARGETS]

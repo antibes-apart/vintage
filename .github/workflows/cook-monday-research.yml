@@ -24,9 +24,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - name: Build current regular catalogue evidence (no provider credentials)
+        run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - run: |
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_*py'
           python3 -m py_compile scripts/seo-opportunity/cook_research_cycle.py
+          SEO_OPS_CHECKOUT_FIXTURE=1 python3 -m unittest discover -s scripts/seo-opportunity -p test_cook_catalogue_checkout.py
   gsc:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1
     needs: test
@@ -59,6 +65,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - name: Build current regular catalogue evidence (no provider credentials)
+        run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - id: report
         run: python3 scripts/seo-opportunity/cook_research_cycle.py select
         env:
