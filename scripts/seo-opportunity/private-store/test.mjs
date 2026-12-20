@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Miniflare } from 'miniflare';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { execFile } from 'node:child_process';
+
+const exec = promisify(execFile);
+const start = Date.parse('2099-12-21T02:15:00+01:00');
+
+async function setup(t) {
+  const dir = await mkdtemp(join(tmpdir(), 'private-gsc-'));
+  const reader = join(dir,'key.pem');
+  await exec('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=fixture',
+    '-keyout',reader,'-out',join(dir,'public.pem')]);
+  let mf;
+  t.after(async () => {
+    await mf?.dispose();
+    await rm(dir,{ recursive:true, force:true });
+  });
+  return async (elapsed = 0) => {
+    await mf?.dispose();
+    mf = new Miniflare({
+      modules:true, compatibilityDate:'2025-09-01', scriptPath:'harness.mjs',
+      script:`import worker, {Reports} from './store.mjs';
+        export default worker;
+        export class Local extends Reports { now() { return ${start + elapsed}; } }`,
+      durableObjects:{ REPORTS:{ className:'Local', useSQLite:true } },
+      durableObjectsPersist:join(dir,'sqlite'),
+      bindings:{ WRITER:'1'.repeat(64), READER:'2'.repeat(64), APPROVED_COMMIT:'a'.repeat(40), ACCESS:'cook-private-v1' },
+      outboundService:() => { throw Error('network disabled'); }
+    });
+    const {port} = await mf.ready;
+    return async (role, scenario='normal') => {
+      try {
+        const {stdout} = await exec('python3',['fixture.py',role,port,dir,scenario,String(start+elapsed)],
+          { env:{PATH:process.env.PATH,PYTHONDONTWRITEBYTECODE:'1'} });
+        if (role === 'write') {
+          assert.match(stdout.trim(),/^[a-f0-9]{64}$/);
+          await writeFile(join(dir,'receipt'),stdout.trim());
+          return 'ready';
+        }
+        return stdout.trim();
+      } catch (e) {
+        assert.equal(e.stderr,'blocked\n');
+        return 'blocked';
+      }
+    };
+  };
+}
+
+test('independent writer and reader survive restart and reject replay', async t => {
+  const restart = await setup(t);
+  let call = await restart();
+  assert.equal(await call('write'), 'ready');
+  call = await restart(1000);
+  assert.equal(await call('write','wrong-run'), 'blocked');
+  assert.equal(await call('write'), 'blocked');
+  for (const bad of ['wrong-digest','writer','wrong-run','wrong-commit','wrong-project'])
+    assert.equal(await call('read',bad),'blocked');
+  assert.deepEqual((await Promise.all([call('read'),call('read')])).sort(),['blocked','verified']);
+  call = await restart(2000);
+  assert.equal(await call('read'),'blocked');
+});
+
+test('expiry fails closed before cleanup', async t => {
+  const restart = await setup(t);
+  const write = await restart();
+  assert.equal(await write('write'),'ready');
+  const read = await restart(6*3600_000);
+  assert.equal(await read('read'),'blocked');
+});
