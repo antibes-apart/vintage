@@ -16,6 +16,94 @@ WORD = re.compile(r"[^\W_]+", re.UNICODE)
 STOP = frozenset("a au aux avec c d dans de des du en et il l la le les mais ou par pas pour qu que qui s sans se sur un une".split())
 DIMS = ["query", "page", "country", "device"]
 MAX_REVIEW = 12
+MAX_PRIMARY_SEEDS = 4
+# Intent words are not facts about an object. Remaining identity/attribute
+# tokens must occur together on a single authorized public evidence record.
+INTENT_WORDS = {
+    "buy":frozenset("acheter achat occasion prix disponible vente trouver vendre vintage".split()),
+    "identify_date":frozenset("comment identifier identification dater datation age annee fabrication".split()),
+    "fit":frozenset("compatible compatibilite remplacement remplacer adapte".split()),
+    "compare":frozenset("comparaison comparer difference versus vs".split()),
+}
+BROAD_OBJECT_WORDS = frozenset("plat cocotte poele casserole fonte emaille emaillee emaillees cuivre cuisson couvercle ustensile faitout marmite piece objet".split())
+
+def catalog_evidence(root):
+    root=Path(root)
+    manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))["items"]
+    merchandising=json.loads((root/"internal-ads-catalogue.json").read_text(encoding="utf-8"))["items"]
+    listed={row.get("id"):row for row in manifest if isinstance(row,dict)}
+    indexed={row.get("id"):row for row in merchandising if isinstance(row,dict)}
+    conflicts={k for k,n in Counter(row.get("id") for row in manifest+merchandising if isinstance(row,dict)).items() if n>2}
+    facts=[]
+    for key in sorted(k for k in indexed if isinstance(k,str) and re.fullmatch(r"[a-z0-9-]+",k) and k not in conflicts):
+        m,j=listed.get(key,{}),indexed[key]
+        title=(m.get("fr") or {}).get("title","")
+        cover=m.get("cover","")
+        route=ORIGIN+"/fr/collection/"+key+".html"
+        if (m.get("sold") is not False or j.get("sold") is not False
+            or m.get("directSale") is not True or j.get("directSale") is not True
+            or not isinstance(title,str) or len(terms(title))<2 or (j.get("fr") or {}).get("title")!=title
+            or not isinstance(cover,str) or cover!=j.get("cover")
+            or not re.fullmatch(r"items/"+re.escape(key)+r"/[a-zA-Z0-9._-]+",cover)
+            or not (root/cover).is_file() or (root/cover).is_symlink()
+            or (root/cover).parent.is_symlink() or not landing(route)):
+            continue
+        facts.append({"title":title,"record":"catalog:"+key,"reference_route":route})
+    return facts
+
+def seed_plan(candidates, archived, catalog, window):
+    evidence=[(kind,f,set(terms(f["title"]))) for kind,facts in
+              (("photo_pinned_archive",archived),("available_regular_snapshot",catalog)) for f in facts if landing(f.get("reference_route"))]
+    eligible=[]; holds=[]
+    modifiers=frozenset().union(*INTENT_WORDS.values())
+    for candidate in candidates:
+        phrase=candidate["seed_observed_form"]
+        words=set(terms(phrase))
+        classes=sorted(name for name,vocab in INTENT_WORDS.items() if words & vocab)
+        identity=words-modifiers
+        if len(identity)<2 or not identity-BROAD_OBJECT_WORDS:
+            holds.append({"phrase":phrase,"reason":"insufficient_distinct_identity"})
+            continue
+        matches=sorted(((kind,f) for kind,f,tokens in evidence if identity<=tokens),
+                       key=lambda pair:(pair[0],pair[1]["record"]))
+        if not matches:
+            holds.append({"phrase":phrase,"reason":"identity_or_attribute_not_supported_by_one_public_record"})
+            continue
+        intent=classes[0] if len(classes)==1 else "mixed" if classes else "product_research"
+        canonical=candidate["observed_landing_page"]
+        owner="review_observed_existing_owner"
+        if candidate["observed_other_pages"]:
+            owner="review_canonical_overlap_before_action"
+        elif intent in ("identify_date","fit","compare") and "/fr/guides/" not in canonical:
+            owner="review_possible_distinct_intent_no_new_url_approved"
+        archive=any(k=="photo_pinned_archive" for k,_ in matches)
+        stock=any(k=="available_regular_snapshot" for k,_ in matches)
+        impressions=candidate["impressions"]
+        demand=min(30,int(impressions)*3)
+        score=demand+(24 if archive else 0)+(12 if stock else 0)+(8 if intent!="mixed" else 0)
+        eligible.append({"phrase":phrase,"intent":intent,"market":"FR","language":"fr",
+                         "observed_landing_page":canonical,"intent_disposition":owner,
+                         "observed_impressions":impressions,"observed_clicks":candidate["clicks"],
+                         "score":score,"why":{"gsc_demand_points":demand,"archive_points":24 if archive else 0,
+                            "commercial_snapshot_points":12 if stock else 0,"clear_intent_points":8 if intent!="mixed" else 0},
+                         "evidence":[{"kind":k,"reference":f["reference_route"],"record":f["record"]}
+                                     for kind in ("photo_pinned_archive","available_regular_snapshot")
+                                     for k,f in [(k,f) for k,f in matches if k==kind][:2]],
+                         "_key":(intent,tuple(sorted(identity)))})
+    ranked=sorted(eligible,key=lambda c:(-c["score"],-c["observed_impressions"],c["phrase"]))
+    out=[]; seen=set()
+    for candidate in ranked:
+        key=candidate.pop("_key")
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(candidate)
+        if len(out)==MAX_PRIMARY_SEEDS:
+            break
+    return {"schema":"cook-private-seed-plan/1","endpoint":"keyword_ideas/live","mode":"review_only_no_spend",
+            "source_window":window,"market":"FR","language":"fr","location_code":2250,
+            "ranked_seeds":out,"holds":holds[:MAX_REVIEW],"hold_count":len(holds),"paid_dispatch_enabled":False,"publication_authorized":False}
+
 
 def terms(text):
     folded = unicodedata.normalize("NFKD", text.casefold())
@@ -59,7 +147,7 @@ def archive_evidence(root):
                 break
     return facts
 
-def shortlist(report, facts):
+def shortlist(report, facts, catalog=()):
     if report.get("data_kind") != "live-finalized" or report.get("provider") != "search-console" or report.get("property") != "sc-domain:cookandcollect.eu":
         raise ValueError("finalized Cook Search Console report required")
     data = report["data"]
@@ -72,6 +160,7 @@ def shortlist(report, facts):
     if period is None:
         raise ValueError("current finalized 28-day window missing")
     per_query = defaultdict(dict)
+    observed_forms = defaultdict(set)
     for row in period["rows"]:
         q, url, country, _device = row["keys"]
         if country != "fra" or not landing(url) or not valid_query(q):
@@ -79,7 +168,9 @@ def shortlist(report, facts):
         imp, clk, pos = (row[k] for k in ("impressions", "clicks", "position"))
         if any(type(x) not in (int, float) or not math.isfinite(x) or x < 0 for x in (imp, clk, pos)) or clk > imp:
             raise ValueError("invalid observed metrics")
-        metrics = per_query[" ".join(terms(q))].setdefault(url, [0, 0, 0])
+        group=" ".join(terms(q))
+        observed_forms[(group,url)].add(" ".join(q.casefold().split()))
+        metrics = per_query[group].setdefault(url, [0, 0, 0])
         metrics[0] += imp
         metrics[1] += clk
         metrics[2] += imp * pos
@@ -99,14 +190,15 @@ def shortlist(report, facts):
                 hits.append((sum(1 / prevalence[w] for w in common), facts[i]["record"], i))
         evidence_ids = [i for _, _, i in sorted(hits, key=lambda x: (-x[0], x[1]))[:3]]
         covered.update(evidence_ids)
-        selected.append({"query_normalized": q, "observed_landing_page": page,
+        selected.append({"query_normalized": q, "seed_observed_form": min(observed_forms[(q,page)]), "observed_landing_page": page,
                          "observed_other_pages": len(by_page) - 1,
                          "impressions": impressions, "clicks": clicks,
                          "weighted_position": round(weighted_position / impressions, 2),
                          "archive_evidence": [facts[i] for i in evidence_ids],
                          "action": "verify_existing_owner_or_intent_overlap"})
     selected.sort(key=lambda c: (-bool(c["archive_evidence"]), -c["impressions"], c["query_normalized"]))
-    selected = selected[:MAX_REVIEW]
+    ranking_input=selected
+    selected=ranking_input[:MAX_REVIEW]
     archive_only = sorted((f for i, f in enumerate(facts) if i not in covered),
                           key=lambda f: (-sum(1 / prevalence[w] for w in set(terms(f["title"]))), f["record"]))[:6]
     proposals = []
@@ -120,8 +212,9 @@ def shortlist(report, facts):
         if landing(page) and page not in proposals and len(proposals) < 4:
             proposals.append(page)
             break
-    return {"market": "FR", "language": "fr", "source_window": {"start":period["start"], "end":period["end"],
-            "at_row_limit":period["at_limit"]}, "verified_public_archive_records": len(facts),
+    window={"start":period["start"],"end":period["end"],"at_row_limit":period["at_limit"]}
+    return {"market": "FR", "language": "fr", "source_window": window,
+            "verified_public_archive_records": len(facts), "primary_seed_plan":seed_plan(ranking_input,facts,catalog,window),
             "search_console_candidates": selected,
             "archive_candidates_without_match_in_selected_window": [
                 {**f, "search_demand": None, "action":"check_intent_and_existing_owner"} for f in archive_only],
@@ -157,7 +250,7 @@ def main():
     valid(all(item.get(k)==v for k,v in checked.items()), "source digest mismatch")
     report = json.loads(saved)
     valid(report.get("identity")==expected, "source identity mismatch")
-    result = shortlist(report, archive_evidence(Path.cwd()))
+    result = shortlist(report, archive_evidence(Path.cwd()),catalog_evidence(Path.cwd()))
     valid(result["verified_public_archive_records"]>0, "public evidence missing")
     store.put(root + f"/discovery/run-{execution['run_id']}.json",
               {"source":expected, "execution":execution, "created_at":now.isoformat(), "result":result})

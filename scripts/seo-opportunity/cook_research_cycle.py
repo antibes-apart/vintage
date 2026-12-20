@@ -12,13 +12,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from cook_budget_guard import balance_micro_usd, load_proof, reserve_cycle, settle_cycle
-from cook_dynamic_discovery import archive_evidence, landing, shortlist, terms
+from cook_dynamic_discovery import archive_evidence, catalog_evidence, landing, shortlist, terms
 from cook_private_report import ESTIMATE, LIVE_ENDPOINT, Storage, directory, identity, money, output, receipt, valid, volume
 from smoke import NoRedirect, request
 
 PARIS = ZoneInfo("Europe/Paris")
 APPROVAL = "COOK_MONDAY_RESEARCH_MAX_006_USD"
 MAX_TARGETS = 4
+# Disabled until primary evidence-ranked Keyword Ideas has its own reviewed
+# transport, canonical eligibility, stable dedup and account reservation.
+SEED_PLAN_LIVE_ALLOWED = False
 TRIAL_LIMIT = 60_000
 FIRST_LIVE_DATE = date(2026, 12, 21)
 UTC = ZoneInfo("UTC")
@@ -142,6 +145,8 @@ def brief(discovery, paid):
             "publication_authorized":False}
 
 def main(mode, checkpoint=lambda _: None):
+    checkpoint("primary_seed_paid_dispatch_disabled")
+    valid(mode!="live" or SEED_PLAN_LIVE_ALLOWED,"primary seed paid dispatch is not implemented")
     checkpoint("workflow_identity")
     now=datetime.now(PARIS)
     ident=identity(os.environ,now.date())
@@ -155,9 +160,10 @@ def main(mode, checkpoint=lambda _: None):
         data=json.loads(saved)
         valid(data.get("identity")==ident,"wrong GSC report")
         checkpoint("evidence_and_canonicals")
-        result=shortlist(data,archive_evidence(Path.cwd()))
+        result=shortlist(data,archive_evidence(Path.cwd()),catalog_evidence(Path.cwd()))
         valid(result["verified_public_archive_records"]>0,"verified archive unavailable")
         canonical_checks=[(p,canonical_status(p["target"])) for p in result["dataforseo_proposals_not_sent"]]
+        result["complementary_url_research_only"]=True
         result["canonical_targets"]=[p for p,status in canonical_checks if status=="verified"][:MAX_TARGETS]
         result["canonical_checks"]=[{"target":p["target"],"status":status} for p,status in canonical_checks]
         checkpoint("discovery_receipt_write")
