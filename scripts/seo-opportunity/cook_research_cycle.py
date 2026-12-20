@@ -33,7 +33,7 @@ def auth():
     valid(login and password and ":" not in login and not any(c in login+password for c in "\r\n"), "provider credentials unavailable")
     return "Basic "+base64.b64encode(f"{login}:{password}".encode()).decode()
 
-def provider_status(authorization):
+def provider_status(authorization, *, decode=None):
     # Official Appendix User Data GET is non-billable. Whitelist outputs; no name,
     # credentials, raw billing metadata, or query rows are exposed to Actions logs.
     client = urllib.request.build_opener(NoRedirect())
@@ -42,7 +42,7 @@ def provider_status(authorization):
         valid(res.status==200,"billing HTTP")
         raw = res.read(2_000_001)
     valid(len(raw)<=2_000_000,"billing response size")
-    response=json.loads(raw, parse_float=Decimal)
+    response=json.loads(raw, parse_float=Decimal) if decode is None else decode(raw)
     valid(response.get("status_code")==20000 and response.get("cost")==0
           and isinstance(response.get("tasks"),list) and len(response["tasks"])==1,"billing envelope")
     task=response["tasks"][0]

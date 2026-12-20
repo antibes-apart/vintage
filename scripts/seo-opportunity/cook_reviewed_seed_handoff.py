@@ -1,5 +1,7 @@
 """Rehearse the Cook private two-run boundary; no provider transport exists here."""
+from dataclasses import dataclass, field
 from datetime import date, datetime
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -9,7 +11,8 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 from cook_private_report import Storage, directory, identity, valid
-from cook_keyword_ideas_offline import compile_reviewed_keyword_ideas
+from cook_dynamic_discovery import landing
+from cook_keyword_ideas_offline import OfflineKeywordIdeaPlan, compile_reviewed_keyword_ideas
 from smoke import NoRedirect, REPO
 
 PARIS=ZoneInfo("Europe/Paris")
@@ -18,11 +21,24 @@ DIGEST=lambda s: isinstance(s,str) and re.fullmatch(r"[a-f0-9]{64}",s)
 RUN=lambda s: isinstance(s,str) and re.fullmatch(r"[1-9][0-9]{0,19}",s)
 WORKFLOW=".github/workflows/cook-monday-research.yml"
 
+def strict_json(data, *, decimal=False):
+    """Reject ambiguous objects and unsupported JSON values before binding."""
+    def object_pairs(pairs):
+        out={}
+        for key,value in pairs:
+            valid(key not in out,"ambiguous duplicate JSON key")
+            out[key]=value
+        return out
+    def reject_constant(_):
+        raise ValueError("invalid nonfinite JSON token")
+    return json.loads(data,object_pairs_hook=object_pairs,parse_constant=reject_constant,
+                      parse_float=Decimal if decimal else float)
+
 def private_json(store,path,commit,digest):
     valid(SHA(commit) and DIGEST(digest),"invalid immutable report pin")
     body=store.read(path,commit)
     valid(hashlib.sha256(body).hexdigest()==digest,"private artifact digest mismatch")
-    result=json.loads(body)
+    result=strict_json(body)
     valid(isinstance(result,dict),"private artifact must be an object")
     return result
 
@@ -40,7 +56,17 @@ def source_event(run, jobs, source):
     valid(all(states.get(k)=="success" for k in ("test","gsc","select"))
           and states.get("research")=="skipped","source not proposals-only")
 
-def read_review(store, source, cycle, proposal_pin, review_pin, today):
+@dataclass(frozen=True)
+class VerifiedReviewedKeywordInputs:
+    source_run: str
+    source_workflow_commit: str
+    cycle: str
+    review_commit: str
+    review_sha256: str
+    private_owner_urls: tuple[str,...]=field(repr=False)
+    offline: OfflineKeywordIdeaPlan=field(repr=False)
+
+def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
     day=source["date_paris"]
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
           and source["source_repo"]==REPO and source["project"]=="cook-and-collect"
@@ -83,7 +109,13 @@ def read_review(store, source, cycle, proposal_pin, review_pin, today):
         seen.add(entry["phrase"])
     offline=compile_reviewed_keyword_ideas(tuple(entry["phrase"] for entry in chosen))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
-    return len(seen) # request bytes stay in memory; no serialize, log or transport
+    owners=tuple(allowed[entry["phrase"]].get("observed_landing_page") for entry in chosen)
+    valid(all(landing(url) for url in owners),"review lacks an exact public canonical candidate")
+    return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,owners,offline)
+
+def read_review(store, source, cycle, proposal_pin, review_pin, today):
+    exact=prepare_review(store,source,cycle,proposal_pin,review_pin,today)
+    return len(exact.offline.request_bodies) # no private bytes go to the observer
 
 def github_json(token,path):
     valid(token and "\n" not in token and "\r" not in token,"missing source verifier")
@@ -94,7 +126,7 @@ def github_json(token,path):
         valid(result.status==200,"GitHub source status")
         body=result.read(1000001)
     valid(len(body)<=1000000,"GitHub source response too large")
-    return json.loads(body)
+    return strict_json(body)
 
 def main(env):
     today=datetime.now(PARIS).date()

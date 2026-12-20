@@ -171,7 +171,7 @@ def _cas(store,old,value):
             "Private CAS reservation not confirmed; no provider request")
     return commit
 
-def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof_digest):
+def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof_digest,*,require_clear=False):
     """Return a lease only after exactly one immutable confirmed CAS write."""
     require(isinstance(cycle_id,str) and KEY.fullmatch(cycle_id)
             and isinstance(request_id,str) and KEY.fullmatch(request_id)
@@ -185,6 +185,9 @@ def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof
             "Duplicate reservation/cycle: never send a retry")
     require(not any(r["state"]=="OVER_ESTIMATE" for r in rows.values()),
             "Unreconciled over-estimate freezes the account")
+    if require_clear:
+        require(not any(r["state"] in {"RESERVED","UNCERTAIN"} for r in rows.values()),
+                "Previous uncertain or incomplete request freezes new paid batch")
     # Conservative: prior observed spend may already include some settled
     # entries. We intentionally count those again rather than assume overlap.
     used=proof.prior_spend+proof.other_unsettled+sum(
@@ -231,13 +234,18 @@ def _read_receipt(store,receipt):
     return value
 
 def balance_micro_usd(value):
-    require(type(value) in (int,float), "Provider balance is unavailable")
-    micro=Decimal(str(value))*1_000_000
-    require(micro.is_finite() and micro==micro.to_integral_value() and 0<=micro<=100_000_000_000,
-            "Provider balance cannot be reconciled")
-    return int(micro)
+    require(type(value) in (int,float,Decimal), "Provider balance is unavailable")
+    raw=Decimal(str(value))
+    require(raw.is_finite() and 0<=raw<=100_000 and len(raw.as_tuple().digits)<=32,"Provider balance cannot be reconciled")
+    if raw==0:
+        return 0
+    require(raw>=Decimal("0.000001"),"Provider balance is not a whole micro-unit")
+    n,d=raw.as_integer_ratio()
+    micro,remainder=divmod(n*1_000_000,d)
+    require(remainder==0,"Provider balance is not a whole micro-unit")
+    return micro
 
-def reserve_cycle(store,now_paris_aware,cycle,amount_micro,identity,provider_money_dict,provider_readback_receipt):
+def reserve_cycle(store,now_paris_aware,cycle,amount_micro,identity,provider_money_dict,provider_readback_receipt,*,require_clear=False):
     """Storage integration wrapper; the immutable guard and provider readback differ."""
     require(isinstance(identity,dict) and isinstance(provider_money_dict,dict),"Billing context missing")
     readback=_read_receipt(store,provider_readback_receipt)
@@ -255,7 +263,7 @@ def reserve_cycle(store,now_paris_aware,cycle,amount_micro,identity,provider_mon
     proof=load_proof(store,now,cm,dg)
     if proof.trial_balance_ceiling is not None:
         require(claimed_balance<=proof.trial_balance_ceiling, "Trial-only account funding changed")
-    return authorize(store,now,cycle,identity.get("request_id"),amount_micro,cm,dg)
+    return authorize(store,now,cycle,identity.get("request_id"),amount_micro,cm,dg,require_clear=require_clear)
 
 def settle_cycle(store,now_paris_aware,cycle,reservation_token,actual_micro,private_dataforseo_report_receipt):
     require(isinstance(reservation_token,Lease) and reservation_token.cycle_id==cycle,
