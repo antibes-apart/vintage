@@ -11,9 +11,11 @@ REMOVED={
     "seo-opportunity-dataforseo-private-20261220.yml",
 }
 RETAINED={
+    "cook-dec21-single-keyword-pilot.yml",
     "cook-dynamic-discovery.yml",
     "cook-gsc-research.yml",
     "cook-monday-research.yml",
+    "cook-private-cas-rehearsal.yml",
     "cook-private-github-storage-smoke.yml",
     "cook-private-seo-report.yml",
     "cook-reviewed-paid-runtime.yml",
@@ -35,11 +37,19 @@ class ExpiredWorkflowCleanup(TestCase):
             body=path.read_text(encoding="utf-8")
             self.assertTrue(all(name not in body for name in REMOVED),path.name)
 
+    def test_orphaned_fixed_native_probe_has_no_workflow_or_python_consumer(self):
+        scripts=ROOT/"scripts/seo-opportunity"
+        self.assertFalse((scripts/"scheduled_gsc_once.py").exists())
+        self.assertFalse((scripts/"test_scheduled_gsc_once.py").exists())
+        for path in (*WORKFLOWS.glob("*.yml"),*scripts.rglob("*.py")):
+            if path.resolve()!=Path(__file__).resolve():
+                self.assertNotIn("scheduled_gsc_once",path.read_text(encoding="utf-8"),path.name)
+
     def test_reusable_main_entrances_and_both_paid_locks_are_unchanged(self):
         self.assertIn('if: ${{ false }}',(WORKFLOWS/"cook-reviewed-paid-runtime.yml").read_text())
         self.assertIn("RUNTIME_ENABLED=False",(ROOT/"scripts/seo-opportunity/cook_reviewed_paid_runtime.py").read_text())
         self.assertIn("SEED_PLAN_LIVE_ALLOWED = False",(ROOT/"scripts/seo-opportunity/cook_research_cycle.py").read_text())
         self.assertIn("default: proposals",(WORKFLOWS/"cook-monday-research.yml").read_text())
         self.assertIn("cook_reviewed_seed_handoff.py",(WORKFLOWS/"cook-reviewed-seed-handoff.yml").read_text())
-        for name in ("scheduled_gsc_once.py","test_cook_budget_guard.py","test_cook_keyword_ideas_paid_adapter.py"):
+        for name in ("test_cook_budget_guard.py","test_cook_keyword_ideas_paid_adapter.py","test_cook_dec21_single_keyword_pilot.py"):
             self.assertTrue((ROOT/"scripts/seo-opportunity"/name).is_file())
