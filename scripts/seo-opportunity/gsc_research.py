@@ -56,6 +56,10 @@ def collect(cycle, credentials, transport):
     # No default network transport. The CLI supplies only the synthetic implementation.
     day = cycle_date(cycle)
     anchor = dt.datetime.combine(day, dt.time(2, 15), PARIS).astimezone(PT).date()
+    return collect_for_anchor(anchor, credentials, transport)
+
+
+def collect_for_anchor(anchor, credentials, transport):
     form = urlencode(dict(grant_type="refresh_token", scope=READONLY_SCOPE,
                           client_id=credentials["GSC_OAUTH_CLIENT_ID"],
                           client_secret=credentials["GSC_OAUTH_CLIENT_SECRET"],
