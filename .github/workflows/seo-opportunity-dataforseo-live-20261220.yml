@@ -1,0 +1,87 @@
+name: Cook DataForSEO live one-shot (2026-12-20)
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledgment:
+        description: "Enter ONE_LIVE_REQUEST_MAX_002_USD"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cook-dataforseo-live-one-shot-20261220
+  cancel-in-progress: false
+jobs:
+  guard:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_number == '1' && github.run_attempt == '1' && inputs.acknowledgment == 'ONE_LIVE_REQUEST_MAX_002_USD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate the fixed payload and cost with a fixture and no secrets
+        working-directory: scripts/seo-opportunity
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          from scheduled_gsc_once import live_keyword_ideas
+          now = dt.datetime.now(dt.timezone.utc)
+          if now.date().isoformat() != "2026-12-20" or not 11 <= now.hour < 19:
+              raise SystemExit("Authorized one-shot window closed")
+          calls = []
+          def fixture(url, data, headers):
+              calls.append(url)
+              assert url == "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
+              assert json.loads(data) == [{"keywords":["cocotte cousances doufeu"], "location_code":2250,
+                  "language_code":"fr", "limit":20, "include_serp_info":False, "include_clickstream_data":False}]
+              return {"status_code":20000,"cost":0.01212,"tasks":[{"status_code":20000,"cost":0.01212,
+                  "result":[{"items":[{"keyword":"cocotte cousances doufeu"}]}]}]}
+          summary = live_keyword_ideas({"DATAFORSEO_LOGIN":"fixture","DATAFORSEO_PASSWORD":"fixture"}, fixture)
+          assert len(calls) == 1 and summary["cost_micro_usd"] == 12120
+          assert summary["max_estimate_micro_usd"] == 14400 and summary["public_seed_exact_match"]
+          print("Fixture passed; no network request and no credentials used.")
+          PY
+  dataforseo-live:
+    needs: guard
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_number == '1' && github.run_attempt == '1' && inputs.acknowledgment == 'ONE_LIVE_REQUEST_MAX_002_USD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: seo-opportunity-sandbox
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Make one live request and retain only the safe summary
+        working-directory: scripts/seo-opportunity
+        env:
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import pathlib
+          from scheduled_gsc_once import live_keyword_ideas
+          now = dt.datetime.now(dt.timezone.utc)
+          if now.date().isoformat() != "2026-12-20" or not 11 <= now.hour < 19:
+              raise SystemExit("Authorized one-shot window closed; no request")
+          try:
+              result = live_keyword_ideas(os.environ)
+          except Exception:
+              raise SystemExit("No validated provider summary; cost unconfirmed; do not retry")
+          result["run_id"] = os.environ["GITHUB_RUN_ID"]
+          result["run_attempt"] = int(os.environ["GITHUB_RUN_ATTEMPT"])
+          payload = json.dumps(result, sort_keys=True)
+          target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "cook-dataforseo-live-safe.json"
+          target.write_text(payload + "\n", encoding="utf-8")
+          print(payload)
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cook-dataforseo-live-safe
+          path: ${{ runner.temp }}/cook-dataforseo-live-safe.json
+          retention-days: 7
+          if-no-files-found: error
