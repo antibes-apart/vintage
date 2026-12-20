@@ -196,6 +196,8 @@ class ProtectedRuntime(TestCase):
         execute=MagicMock(return_value={"paid_requests":1})
         prepared=MagicMock()
         prepared.offline.estimated_max_micro_usd=14400
+        prepared.offline.request_bodies=(b"fixture",)
+        prepared.private_owner_urls=(None,)
         proof=MagicMock(mode="exclusive_cas",account_fingerprint=FP)
         self.approve["evidence_scope"]="repository_content"
         self.pin()
