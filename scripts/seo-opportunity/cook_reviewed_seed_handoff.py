@@ -1,0 +1,116 @@
+"""Rehearse the Cook private two-run boundary; no provider transport exists here."""
+from datetime import date, datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.request
+from zoneinfo import ZoneInfo
+
+from cook_private_report import Storage, directory, identity, valid
+from smoke import NoRedirect, REPO
+
+PARIS=ZoneInfo("Europe/Paris")
+SHA=lambda s: isinstance(s,str) and re.fullmatch(r"[a-f0-9]{40}",s)
+DIGEST=lambda s: isinstance(s,str) and re.fullmatch(r"[a-f0-9]{64}",s)
+RUN=lambda s: isinstance(s,str) and re.fullmatch(r"[1-9][0-9]{0,19}",s)
+WORKFLOW=".github/workflows/cook-monday-research.yml"
+
+def private_json(store,path,commit,digest):
+    valid(SHA(commit) and DIGEST(digest),"invalid immutable report pin")
+    body=store.read(path,commit)
+    valid(hashlib.sha256(body).hexdigest()==digest,"private artifact digest mismatch")
+    result=json.loads(body)
+    valid(isinstance(result,dict),"private artifact must be an object")
+    return result
+
+def source_event(run, jobs, source):
+    valid(str(run.get("id"))==source["run_id"] and run.get("run_attempt")==1
+          and run.get("event")=="workflow_dispatch" and run.get("head_branch")=="main"
+          and run.get("head_sha")==source["workflow_commit"] and run.get("path") in (WORKFLOW,WORKFLOW+"@main",WORKFLOW+"@refs/heads/main")
+          and run.get("repository",{}).get("full_name")==REPO
+          and run.get("actor",{}).get("login")=="antibes-apart"
+          and run.get("status")=="completed" and run.get("conclusion")=="success","bad source run")
+    states={}
+    for job in jobs:
+        valid(isinstance(job,dict) and job.get("name") not in states,"bad source jobs")
+        states[job.get("name")]=job.get("conclusion")
+    valid(all(states.get(k)=="success" for k in ("test","gsc","select"))
+          and states.get("research")=="skipped","source not proposals-only")
+
+def read_review(store, source, cycle, proposal_pin, review_pin, today):
+    day=source["date_paris"]
+    valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
+          and source["source_repo"]==REPO and source["project"]=="cook-and-collect"
+          and re.fullmatch(r"\d{4}-\d{2}-\d{2}",day) and 0<=(today-date.fromisoformat(day)).days<=7
+          and re.fullmatch(r"cook-monday-\d{4}-\d{2}-\d{2}",cycle),"bad source or cycle")
+    service_day=date.fromisoformat(cycle.removeprefix("cook-monday-"))
+    valid(service_day.weekday()==0 and 0<=(service_day-today).days<=7
+          and 0<=(service_day-date.fromisoformat(day)).days<=7,"cycle outside review window")
+    root=directory(source)
+    proposal=private_json(store,root+"/proposal-receipt.json",*proposal_pin)
+    valid(proposal.get("schema")=="cook-private-proposal-receipt/1" and proposal.get("identity")==source
+          and proposal.get("paid_requests")==0 and SHA(proposal.get("gsc_commit")),"bad proposal receipt")
+    disc=private_json(store,root+"/discovery.json",proposal["discovery_commit"],proposal["discovery_sha256"])
+    valid(disc.get("identity")==source and disc["selection"].get("paid_requests")==0,"bad proposal report")
+    plan=disc["selection"]["primary_seed_plan"]
+    valid(plan.get("schema")=="cook-private-seed-plan/1" and plan.get("paid_dispatch_enabled") is False
+          and plan.get("mode")=="review_only_no_spend" and plan.get("endpoint")=="keyword_ideas/live"
+          and (plan.get("market"),plan.get("language"),plan.get("location_code"))==("FR","fr",2250),"bad seed plan")
+    allowed={}
+    for item in plan["ranked_seeds"]:
+        phrase=item["phrase"]
+        valid(isinstance(phrase,str) and 2<=len(phrase)<=100 and phrase not in allowed
+              and item.get("market")=="FR" and item.get("language")=="fr"
+              and isinstance(item.get("evidence"),list) and item["evidence"],"bad proposal seed")
+        allowed[phrase]=item
+    valid(len(allowed)<=4,"proposal seed bound")
+    reviewed=private_json(store,root+"/reviews/"+cycle+".json",*review_pin)
+    valid(reviewed.get("schema")=="cook-private-reviewed-seeds/1" and reviewed.get("purpose")=="dot_review_no_spend"
+          and reviewed.get("source_identity")==source and reviewed.get("cycle")==cycle
+          and reviewed.get("proposal_commit")==proposal_pin[0] and reviewed.get("proposal_sha256")==proposal_pin[1]
+          and reviewed.get("market")=="FR" and reviewed.get("language")=="fr"
+          and reviewed.get("paid_dispatch_authorized") is False,"bad review binding")
+    chosen=reviewed["approved_seeds"]
+    valid(isinstance(chosen,list) and 0<len(chosen)<=min(4,len(allowed)),"review seed count")
+    seen=set()
+    for entry in chosen:
+        valid(set(entry)=={"phrase","review_reason"} and entry["phrase"] in allowed
+              and entry["phrase"] not in seen and isinstance(entry["review_reason"],str)
+              and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
+        seen.add(entry["phrase"])
+    return len(seen) # only safe bounded count leaves this function
+
+def github_json(token,path):
+    valid(token and "\n" not in token and "\r" not in token,"missing source verifier")
+    client=urllib.request.build_opener(NoRedirect())
+    req=urllib.request.Request("https://api.github.com/repos/"+REPO+path,headers={
+        "Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+    with client.open(req,timeout=15) as result:
+        valid(result.status==200,"GitHub source status")
+        body=result.read(1000001)
+    valid(len(body)<=1000000,"GitHub source response too large")
+    return json.loads(body)
+
+def main(env):
+    today=datetime.now(PARIS).date()
+    here=identity(env,today)
+    valid(env["REVIEW_ACK"]=="COOK_REVIEW_ONLY","review-only acknowledgement required")
+    source={**here,"run_id":env["SOURCE_RUN"],"workflow_commit":env["SOURCE_SHA"],"date_paris":env["SOURCE_DAY"]}
+    valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["run_id"]!=here["run_id"],"bad separate run")
+    token=env["GITHUB_TOKEN"]
+    base="/actions/runs/"+source["run_id"]
+    run=github_json(token,base)
+    jobs=github_json(token,base+"/attempts/1/jobs?per_page=30")
+    valid(type(jobs.get("total_count")) is int and jobs["total_count"]==len(jobs["jobs"])<=30,"source job count")
+    source_event(run,jobs["jobs"],source)
+    count=read_review(Storage(env.get("SEO_OPS_REVIEW_READ_TOKEN")),source,env["TARGET_CYCLE"],
+         (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
+    print(f"PASS: privately validated {count} reviewed seed(s), paid_requests=0.")
+
+if __name__=="__main__":
+    try:
+        main(os.environ)
+    except Exception:
+        sys.exit("Cook reviewed seed handoff rejected an unverified receipt. No seed data or paid calls.")

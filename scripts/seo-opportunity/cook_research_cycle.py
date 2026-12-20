@@ -168,7 +168,15 @@ def main(mode, checkpoint=lambda _: None):
         result["canonical_checks"]=[{"target":p["target"],"status":status} for p,status in canonical_checks]
         checkpoint("discovery_receipt_write")
         value=store.put(dest+"/discovery.json",{"identity":ident,"selection":result})
-        output(commit=value["storage_commit"])
+        if os.environ.get("CYCLE_MODE")=="proposals":
+            proposal=store.put(dest+"/proposal-receipt.json",{
+                "schema":"cook-private-proposal-receipt/1","identity":ident,
+                "discovery_commit":value["storage_commit"],"discovery_sha256":value["sha256"],
+                "gsc_commit":source_commit,"paid_requests":0})
+            output(commit=value["storage_commit"],proposal_commit=proposal["storage_commit"],
+                   proposal_sha256=proposal["sha256"])
+        else:
+            output(commit=value["storage_commit"])
         outcomes=sorted({status for _,status in canonical_checks})
         print("PASS: dynamic discovery stored privately; no provider charge. Canonical outcomes: "
               + (", ".join(outcomes) if outcomes else "no_proposals") + ".")

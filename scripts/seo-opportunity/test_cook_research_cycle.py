@@ -200,3 +200,29 @@ class CycleTests(TestCase):
         auth.assert_not_called()
         reserve.assert_not_called()
         paid.assert_not_called()
+
+    def test_select_proposals_pins_private_report_without_provider(self):
+        now,ident,store,env=self.fixture_cycle()
+        env.update({"GSC_COMMIT":"f"*40,"CYCLE_MODE":"proposals"})
+        store.read.return_value=json.dumps({"identity":ident}).encode()
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.archive_evidence",return_value=[]), \
+             patch("cook_research_cycle.catalog_evidence",return_value=[]), \
+             patch("cook_research_cycle.shortlist",return_value={
+                 "verified_public_archive_records":1,"dataforseo_proposals_not_sent":[],
+                 "primary_seed_plan":{"ranked_seeds":[{"phrase":"private fixture"}]} }), \
+             patch("cook_research_cycle.provider_status") as provider, \
+             patch("cook_research_cycle.output") as output, \
+             patch("builtins.print") as msg:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            cli("select")
+        provider.assert_not_called()
+        self.assertEqual(len(store.put.call_args_list),2)
+        self.assertTrue(store.put.call_args.args[0].endswith("/proposal-receipt.json"))
+        self.assertEqual(store.put.call_args.args[1]["discovery_sha256"],"b"*64)
+        self.assertEqual(store.put.call_args.args[1]["paid_requests"],0)
+        self.assertIn("proposal_sha256",output.call_args.kwargs)
+        self.assertNotIn("private fixture",str(msg.call_args))
