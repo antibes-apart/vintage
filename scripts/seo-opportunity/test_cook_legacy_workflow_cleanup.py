@@ -35,9 +35,12 @@ class ExpiredWorkflowCleanup(TestCase):
             body=path.read_text(encoding="utf-8")
             self.assertTrue(all(name not in body for name in REMOVED),path.name)
 
-    def test_reusable_main_entrances_and_both_paid_locks_are_unchanged(self):
-        self.assertIn('if: ${{ false }}',(WORKFLOWS/"cook-reviewed-paid-runtime.yml").read_text())
-        self.assertIn("RUNTIME_ENABLED=False",(ROOT/"scripts/seo-opportunity/cook_reviewed_paid_runtime.py").read_text())
+    def test_reusable_main_entrances_and_legacy_paid_lock_remain_guarded(self):
+        runtime=(WORKFLOWS/"cook-reviewed-paid-runtime.yml").read_text()
+        self.assertNotIn("schedule:",runtime)
+        self.assertIn("github.event_name == 'workflow_dispatch'",runtime)
+        self.assertIn("inputs.target_cycle == 'cook-monday-2026-12-21'",runtime)
+        self.assertIn('ONE_SHOT_CYCLE="cook-monday-2026-12-21"',(ROOT/"scripts/seo-opportunity/cook_reviewed_paid_runtime.py").read_text())
         self.assertIn("SEED_PLAN_LIVE_ALLOWED = False",(ROOT/"scripts/seo-opportunity/cook_research_cycle.py").read_text())
         self.assertIn("default: proposals",(WORKFLOWS/"cook-monday-research.yml").read_text())
         self.assertIn("cook_reviewed_seed_handoff.py",(WORKFLOWS/"cook-reviewed-seed-handoff.yml").read_text())
