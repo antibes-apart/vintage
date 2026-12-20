@@ -11,7 +11,8 @@ from cook_keyword_ideas_offline import (ENDPOINT, BASE_MICRO_USD, PER_RESULT_MIC
     ESTIMATE_PER_SEED, RESULT_LIMIT, compile_reviewed_keyword_ideas)
 from cook_private_report import directory, valid, volume
 from cook_reviewed_seed_handoff import VerifiedReviewedKeywordInputs, private_json, strict_json
-from cook_research_cycle import provider_status
+from cook_research_cycle import provider_status, preflight_balance_micro_usd
+from cook_research_cycles import cycle_id_for
 from smoke import NoRedirect, MAX_BYTES
 
 PARIS=ZoneInfo("Europe/Paris")
@@ -33,13 +34,19 @@ def decode_provider_record(raw):
 def provider_balance_readback(authorization, store, here, cycle, now):
     # The same credential goes to this non-billable read and to each paid
     # POST. Never accept a balance obtained on a different billing account.
-    money=provider_status(authorization,decode=decode_provider_record)
+    money=provider_status(authorization,decode=decode_provider_record,bind_account=True)
+    # Budget only the conservative whole-micro available balance. Provider
+    # charges, exposure and proof remain exact and are never rounded down.
+    available,rounded_down=preflight_balance_micro_usd(money["balance"])
+    settled_money={**money,"balance":Decimal(available).scaleb(-6)}
     path=directory(here)+"/reviewed-provider-balance.json"
     rec=store.put(path,{"schema":"cook-dataforseo-money-readback/1","identity":here,"cycle_id":cycle,
         "observed_at_utc":now.astimezone(timezone.utc).isoformat(),
         "provider":"dataforseo","currency":"USD","source":"appendix/user_data (non-billable)",
-        "balance_micro_usd":balance_micro_usd(money["balance"])})
-    return money,{**rec,"path":path}
+        "balance_micro_usd":balance_micro_usd(settled_money["balance"]),
+        "available_balance_precision":"floored" if rounded_down else "exact",
+        "account_fingerprint":money.get("account_fingerprint")})
+    return settled_money,{**rec,"path":path}
 
 def validate_quote(store, pin, now):
     quote=private_json(store,QUOTE_FILE,*pin)
@@ -103,7 +110,7 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
           and re.fullmatch(r"[1-9][0-9]{0,19}",here["run_id"]) and here["run_id"]!=inputs.source_run
           and re.fullmatch(r"[a-f0-9]{40}",here.get("workflow_commit","")),"paid source run identity required")
     now=clock()
-    valid(now.utcoffset() is not None and inputs.cycle=="cook-monday-"+now.astimezone(PARIS).date().isoformat()
+    valid(now.utcoffset() is not None and inputs.cycle==cycle_id_for(now.astimezone(PARIS).date())
           and here.get("date_paris")==now.astimezone(PARIS).date().isoformat(),"paid cycle not current")
     originals=tuple(json.loads(x)[0]["keywords"][0] for x in inputs.offline.request_bodies)
     plan=compile_reviewed_keyword_ideas(originals)
@@ -123,7 +130,7 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
     results=[]
     try:
         for payload in plan.request_bodies:
-            valid(cycle=="cook-monday-"+clock().astimezone(PARIS).date().isoformat(),"cycle expired before request")
+            valid(cycle==cycle_id_for(clock().astimezone(PARIS).date()),"cycle expired before request")
             results.append(parse_result(transport(payload,authorization),payload))
             if results[-1]["cost_micro_usd"]>ESTIMATE_PER_SEED:
                 break # settle the observed charge, never dispatch another body

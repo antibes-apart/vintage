@@ -142,7 +142,7 @@ class PaidAdapterFixtures(TestCase):
         with patch("cook_keyword_ideas_paid_adapter.provider_status",return_value={"balance":Decimal("0.09")}) as provider:
             amount,receipt=provider_balance_readback("Basic fixture-auth",self.store,self.here,self.inputs.cycle,self.now)
         from cook_keyword_ideas_paid_adapter import decode_provider_record
-        provider.assert_called_once_with("Basic fixture-auth",decode=decode_provider_record)
+        provider.assert_called_once_with("Basic fixture-auth",decode=decode_provider_record,bind_account=True)
         self.assertEqual(amount["balance"],Decimal("0.09"))
         stored=json.loads(self.store.read(receipt["path"],receipt["storage_commit"]))
         self.assertEqual(stored["balance_micro_usd"],90_000)
@@ -185,3 +185,14 @@ class PaidAdapterFixtures(TestCase):
         self.assertNotIn("runtime_authorized",w)
         self.assertNotIn("cook_keyword_ideas_paid_adapter.py \"",w)
         self.assertNotIn("schedule:",w)
+
+    def test_paid_budget_readback_bounds_fractional_available_balance_only(self):
+        from cook_keyword_ideas_paid_adapter import provider_balance_readback
+        with patch("cook_keyword_ideas_paid_adapter.provider_status",return_value={
+                "balance":Decimal("0.0455999999999"),"account_fingerprint":"e"*64}):
+            amount,receipt=provider_balance_readback("Basic fixture-auth",self.store,self.here,self.inputs.cycle,self.now)
+        stored=json.loads(self.store.read(receipt["path"],receipt["storage_commit"]))
+        self.assertEqual(amount["balance"],Decimal("0.045599"))
+        self.assertEqual(stored["balance_micro_usd"],45599)
+        self.assertEqual(stored["available_balance_precision"],"floored")
+        self.assertEqual(stored["account_fingerprint"],"e"*64)

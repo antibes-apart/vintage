@@ -86,7 +86,7 @@ class ReviewBoundary(TestCase):
              "GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_RUN_ATTEMPT":"1","GITHUB_RUN_ID":"200",
              "GITHUB_SHA":"f"*40,"SOURCE_RUN":"100","SOURCE_SHA":"a"*40,"SOURCE_DAY":"2026-12-20",
              "REVIEW_ACK":"COOK_REVIEW_ONLY","GITHUB_TOKEN":"fixture-readonly-github",
-             "SEO_OPS_REVIEW_READ_TOKEN":"fixture-readonly-store","TARGET_CYCLE":self.cycle,
+             "SEO_OPS_STORAGE_TOKEN":"fixture-private-store","TARGET_CYCLE":self.cycle,
              "PROPOSAL_COMMIT":self.proposal[0],"PROPOSAL_SHA256":self.proposal[1],
              "REVIEW_COMMIT":review[0],"REVIEW_SHA256":review[1]}
         with patch("cook_reviewed_seed_handoff.datetime") as clock, \
@@ -95,7 +95,7 @@ class ReviewBoundary(TestCase):
              patch("builtins.print") as msg:
             clock.now.return_value.date.return_value=self.today
             main(env)
-        storage.assert_called_once_with("fixture-readonly-store")
+        storage.assert_called_once_with("fixture-private-store")
         self.store.put.assert_not_called()
         self.assertIn("paid_requests=0",str(msg.call_args))
         self.assertNotIn("synthetic private phrase",str(msg.call_args))
@@ -131,3 +131,12 @@ class ReviewBoundary(TestCase):
                 compile_reviewed_keyword_ideas(values)
             for value in values:
                 self.assertNotIn(value,str(raised.exception))
+
+    def test_thursday_reviews_are_tied_to_thursday_not_relabelled_monday(self):
+        self.cycle="cook-thursday-2026-12-24"
+        self.review["cycle"]=self.cycle
+        self.assertEqual(self.read(),1)
+        self.cycle="cook-monday-2026-12-24"
+        self.review["cycle"]=self.cycle
+        with self.assertRaisesRegex(ValueError,"weekday mismatch"):
+            self.read()

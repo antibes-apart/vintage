@@ -1,0 +1,88 @@
+name: Cook reviewed paid runtime (activation disabled)
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cook-reviewed-paid-runtime.yml"
+      - "scripts/seo-opportunity/**"
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'First workflow run ID'
+        required: true
+        type: string
+      source_sha:
+        description: 'Exact first workflow commit'
+        required: true
+        type: string
+      source_day:
+        description: 'Paris report YYYY-MM-DD'
+        required: true
+        type: string
+      target_cycle:
+        description: 'Paris cycle cook-monday-YYYY-MM-DD or cook-thursday-YYYY-MM-DD'
+        required: true
+        type: string
+      proposal_commit:
+        description: 'Private proposal receipt commit'
+        required: true
+        type: string
+      proposal_sha256:
+        description: 'Private proposal receipt SHA-256'
+        required: true
+        type: string
+      review_commit:
+        description: 'Private reviewed selection commit'
+        required: true
+        type: string
+      review_sha256:
+        description: 'Private reviewed selection SHA-256'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: dataforseo-account-exclusive-cas-main
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_reviewed_paid_runtime.py'
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_budget_guard.py'
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_keyword_ideas_paid_adapter.py'
+  protected_runtime:
+    # Must stay disabled until a separately reviewed activation changes
+    # both this gate and RUNTIME_ENABLED in the exact application commit.
+    if: ${{ false }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: cook-reviewed-paid-runtime
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/cook_reviewed_paid_runtime.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          DATAFORSEO_LOGIN: ${{ secrets.COOK_CAS_ISSUER_DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.COOK_CAS_ISSUER_DATAFORSEO_PASSWORD }}
+          APPROVAL_COMMIT: ${{ secrets.COOK_PAID_APPROVAL_COMMIT }}
+          APPROVAL_SHA256: ${{ secrets.COOK_PAID_APPROVAL_SHA256 }}
+          RUNTIME_APPROVAL: ${{ secrets.COOK_PAID_RUNTIME_APPROVAL }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SOURCE_DAY: ${{ inputs.source_day }}
+          TARGET_CYCLE: ${{ inputs.target_cycle }}
+          PROPOSAL_COMMIT: ${{ inputs.proposal_commit }}
+          PROPOSAL_SHA256: ${{ inputs.proposal_sha256 }}
+          REVIEW_COMMIT: ${{ inputs.review_commit }}
+          REVIEW_SHA256: ${{ inputs.review_sha256 }}
