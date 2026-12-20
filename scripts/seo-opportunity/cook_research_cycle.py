@@ -2,6 +2,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 import base64
+import hashlib
 import json
 import os
 import re
@@ -33,7 +34,7 @@ def auth():
     valid(login and password and ":" not in login and not any(c in login+password for c in "\r\n"), "provider credentials unavailable")
     return "Basic "+base64.b64encode(f"{login}:{password}".encode()).decode()
 
-def provider_status(authorization, *, decode=None):
+def provider_status(authorization, *, decode=None, bind_account=False):
     # Official Appendix User Data GET is non-billable. Whitelist outputs; no name,
     # credentials, raw billing metadata, or query rows are exposed to Actions logs.
     client = urllib.request.build_opener(NoRedirect())
@@ -47,9 +48,16 @@ def provider_status(authorization, *, decode=None):
           and isinstance(response.get("tasks"),list) and len(response["tasks"])==1,"billing envelope")
     task=response["tasks"][0]
     valid(task["status_code"]==20000 and task["cost"]==0 and len(task["result"])==1,"billing task")
-    live=task["result"][0]["money"]
+    account=task["result"][0]
+    live=account["money"]
     valid(isinstance(live,dict) and "balance" in live,"billing money object")
-    return {"balance":live["balance"]}
+    result={"balance":live["balance"]}
+    if bind_account:
+        login=account.get("login")
+        valid(isinstance(login,str) and 1<=len(login)<=254 and login==login.strip()
+              and all(ord(c)>=32 and ord(c)!=127 for c in login),"verified provider identity unavailable")
+        result["account_fingerprint"]=hashlib.sha256(("dataforseo:account:"+login).encode()).hexdigest()
+    return result
 
 class NegativeBalance(ValueError):
     pass

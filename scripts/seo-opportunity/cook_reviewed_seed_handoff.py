@@ -128,10 +128,8 @@ def github_json(token,path):
     valid(len(body)<=1000000,"GitHub source response too large")
     return strict_json(body)
 
-def main(env):
-    today=datetime.now(PARIS).date()
+def source_context(env,today):
     here=identity(env,today)
-    valid(env["REVIEW_ACK"]=="COOK_REVIEW_ONLY","review-only acknowledgement required")
     source={**here,"run_id":env["SOURCE_RUN"],"workflow_commit":env["SOURCE_SHA"],"date_paris":env["SOURCE_DAY"]}
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["run_id"]!=here["run_id"],"bad separate run")
     token=env["GITHUB_TOKEN"]
@@ -140,6 +138,12 @@ def main(env):
     jobs=github_json(token,base+"/attempts/1/jobs?per_page=30")
     valid(type(jobs.get("total_count")) is int and jobs["total_count"]==len(jobs["jobs"])<=30,"source job count")
     source_event(run,jobs["jobs"],source)
+    return here,source
+
+def main(env):
+    today=datetime.now(PARIS).date()
+    valid(env["REVIEW_ACK"]=="COOK_REVIEW_ONLY","review-only acknowledgement required")
+    _,source=source_context(env,today)
     count=read_review(Storage(env.get("SEO_OPS_REVIEW_READ_TOKEN")),source,env["TARGET_CYCLE"],
          (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
     print(f"PASS: privately validated {count} reviewed seed(s), paid_requests=0.")

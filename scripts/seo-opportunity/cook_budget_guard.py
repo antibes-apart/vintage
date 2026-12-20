@@ -67,6 +67,7 @@ class GuardProof:
     commit:str
     digest:str
     trial_balance_ceiling:int|None
+    account_fingerprint:str|None=None
 
 @dataclass(frozen=True)
 class Lease:
@@ -75,6 +76,43 @@ class Lease:
     request_id:str
     ceiling_micro_usd:int
     commit:str
+
+def _strict_object(raw):
+    def pairs(xs):
+        result={}
+        for key,value in xs:
+            require(key not in result,"Duplicate billing evidence key")
+            result[key]=value
+        return result
+    def constant(_):
+        raise Blocked("Unsupported billing evidence number")
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=constant)
+
+def _exclusive_cutover(store, value, month, baseline_through, verified, p, q):
+    fp,commit,digest=(value[k] for k in ("account_fingerprint","cutover_commit","cutover_sha256"))
+    require(isinstance(fp,str) and HEX64.fullmatch(fp) and isinstance(commit,str) and HEX40.fullmatch(commit)
+            and isinstance(digest,str) and HEX64.fullmatch(digest),"Missing independent exclusive issuer cutover pin")
+    path="budget/issuer/"+month+"-cutover.json"
+    raw=store.read(path,commit)
+    require(isinstance(raw,bytes) and len(raw)<=MAX_BYTES and hashlib.sha256(raw).hexdigest()==digest,
+            "Incomplete exclusive issuer evidence")
+    cutover=_strict_object(raw)
+    expected={"schema","mode","month_paris","account_fingerprint","cutover_at_utc","verified_at_utc",
+              "previous_credentials_revoked","new_credential_exclusive_to_cas_issuer","all_clients_either_disabled_or_cas",
+              "outside_charges_disabled","independent_pending_bound_verified","independent_settled_baseline_verified",
+              "prior_spend_micro_usd","other_unsettled_micro_usd"}
+    require(isinstance(cutover,dict) and set(cutover)==expected and
+            cutover["schema"]=="cook-dataforseo-exclusive-cutover/1" and cutover["mode"]=="owner_protected_exclusive_issuer"
+            and cutover["month_paris"]==month and cutover["account_fingerprint"]==fp
+            and all(cutover[k] is True for k in ("previous_credentials_revoked","new_credential_exclusive_to_cas_issuer",
+                "all_clients_either_disabled_or_cas","outside_charges_disabled","independent_pending_bound_verified",
+                "independent_settled_baseline_verified"))
+            and integer(cutover["prior_spend_micro_usd"],CAP) and cutover["prior_spend_micro_usd"]==p
+            and integer(cutover["other_unsettled_micro_usd"],CAP) and cutover["other_unsettled_micro_usd"]==q
+            and timestamp(cutover["cutover_at_utc"])<=baseline_through
+            and baseline_through<=timestamp(cutover["verified_at_utc"])<=verified,
+            "Exclusive billing scope or pending exposure not independently verified")
+    return fp
 
 def load_proof(store,now,commit,digest):
     """Pinned proof must be commissioned independently; missing proof never passes."""
@@ -87,15 +125,17 @@ def load_proof(store,now,commit,digest):
     body=store.read(path,commit)
     require(isinstance(body,bytes) and len(body)<=MAX_BYTES and hashlib.sha256(body).hexdigest()==digest,
             "Account evidence differs from independently pinned immutable record")
-    value=json.loads(body)
+    value=_strict_object(body)
     base={"schema","mode","month_paris","verified_at_utc","baseline_utc_from","baseline_utc_through",
           "prior_spend_micro_usd","other_unsettled_micro_usd","auto_recharge_disabled",
           "account_wide_verified"}
     daily={"global_daily_limit_micro_usd","provider_setting_verified","utc_reset_verified"}
     trial={"maximum_trial_balance_micro_usd","trial_only_funding_verified","no_overdraft_verified",
            "no_topup_until_month_end_verified"}
+    exclusive={"account_fingerprint","cutover_commit","cutover_sha256"}
     require(isinstance(value,dict) and ((value.get("mode")=="global_daily" and set(value)==base|daily)
-           or (value.get("mode")=="trial_only" and set(value)==base|trial)),
+           or (value.get("mode")=="trial_only" and set(value)==base|trial)
+           or (value.get("mode")=="exclusive_cas" and set(value)==base|exclusive)),
            "Account guard proof schema rejected")
     p,q=value["prior_spend_micro_usd"],value["other_unsettled_micro_usd"]
     verified=timestamp(value["verified_at_utc"])
@@ -117,13 +157,14 @@ def load_proof(store,now,commit,digest):
         remaining=((end-dt.timedelta(microseconds=1)).date()-baseline_through.date()).days+1
         require(p+q+remaining*value["global_daily_limit_micro_usd"]<=CAP,
                 "Pre-existing spend plus provider daily maximum exceeds Paris month ceiling")
-    else:
+    elif value["mode"]=="trial_only":
         ceiling=value["maximum_trial_balance_micro_usd"]
         require(integer(ceiling,CAP) and value["trial_only_funding_verified"] is True
                 and value["no_overdraft_verified"] is True and
                 value["no_topup_until_month_end_verified"] is True and p+q+ceiling<=CAP,
                 "Verified trial-only funding bound missing or too high")
-    return GuardProof(month,p,q,value["mode"],commit,digest,ceiling if value["mode"]=="trial_only" else None)
+    fingerprint=_exclusive_cutover(store,value,month,baseline_through,verified,p,q) if value["mode"]=="exclusive_cas" else None
+    return GuardProof(month,p,q,value["mode"],commit,digest,ceiling if value["mode"]=="trial_only" else None,fingerprint)
 
 def _schema(value):
     require(isinstance(value,dict) and set(value)=={"schema","requests"}
@@ -171,7 +212,7 @@ def _cas(store,old,value):
             "Private CAS reservation not confirmed; no provider request")
     return commit
 
-def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof_digest,*,require_clear=False):
+def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof_digest,*,require_clear=False,account_fingerprint=None):
     """Return a lease only after exactly one immutable confirmed CAS write."""
     require(isinstance(cycle_id,str) and KEY.fullmatch(cycle_id)
             and isinstance(request_id,str) and KEY.fullmatch(request_id)
@@ -185,7 +226,9 @@ def authorize(store,now,cycle_id,request_id,ceiling_micro_usd,proof_commit,proof
             "Duplicate reservation/cycle: never send a retry")
     require(not any(r["state"]=="OVER_ESTIMATE" for r in rows.values()),
             "Unreconciled over-estimate freezes the account")
-    if require_clear:
+    if proof.mode=="exclusive_cas":
+        require(account_fingerprint==proof.account_fingerprint,"Exclusive issuer account binding failed")
+    if require_clear or proof.mode=="exclusive_cas":
         require(not any(r["state"] in {"RESERVED","UNCERTAIN"} for r in rows.values()),
                 "Previous uncertain or incomplete request freezes new paid batch")
     # Conservative: prior observed spend may already include some settled
@@ -229,7 +272,7 @@ def _read_receipt(store,receipt):
     body=store.read(path,commit)
     require(isinstance(body,bytes) and len(body)<=MAX_BYTES and hashlib.sha256(body).hexdigest()==digest,
             "Private receipt is not exact")
-    value=json.loads(body)
+    value=_strict_object(body)
     require(isinstance(value,dict), "Private receipt body schema invalid")
     return value
 
@@ -263,7 +306,11 @@ def reserve_cycle(store,now_paris_aware,cycle,amount_micro,identity,provider_mon
     proof=load_proof(store,now,cm,dg)
     if proof.trial_balance_ceiling is not None:
         require(claimed_balance<=proof.trial_balance_ceiling, "Trial-only account funding changed")
-    return authorize(store,now,cycle,identity.get("request_id"),amount_micro,cm,dg,require_clear=require_clear)
+    fp=provider_money_dict.get("account_fingerprint")
+    if proof.mode=="exclusive_cas":
+        require(fp==proof.account_fingerprint and readback.get("account_fingerprint")==fp,
+                "Exclusive account id differs from fresh provider evidence")
+    return authorize(store,now,cycle,identity.get("request_id"),amount_micro,cm,dg,require_clear=require_clear,account_fingerprint=fp)
 
 def settle_cycle(store,now_paris_aware,cycle,reservation_token,actual_micro,private_dataforseo_report_receipt):
     require(isinstance(reservation_token,Lease) and reservation_token.cycle_id==cycle,
