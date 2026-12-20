@@ -1,0 +1,81 @@
+name: Cook reviewed seed handoff (no paid calls)
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cook-reviewed-seed-handoff.yml"
+      - "scripts/seo-opportunity/cook_reviewed_seed_handoff.py"
+      - "scripts/seo-opportunity/test_cook_reviewed_seed_handoff.py"
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'First workflow run ID'
+        required: true
+        type: string
+      source_sha:
+        description: 'Exact first workflow commit'
+        required: true
+        type: string
+      source_day:
+        description: 'First workflow report day YYYY-MM-DD (Paris)'
+        required: true
+        type: string
+      target_cycle:
+        description: 'Paris cycle cook-monday-YYYY-MM-DD'
+        required: true
+        type: string
+      proposal_commit:
+        description: 'Private proposal receipt storage commit'
+        required: true
+        type: string
+      proposal_sha256:
+        description: 'Private proposal receipt SHA-256'
+        required: true
+        type: string
+      review_commit:
+        description: 'Private reviewed plan storage commit'
+        required: true
+        type: string
+      review_sha256:
+        description: 'Private reviewed plan SHA-256'
+        required: true
+        type: string
+      review_ack:
+        description: 'Enter COOK_REVIEW_ONLY; no provider calls'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_reviewed_seed_handoff.py'
+  observe:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: seo-opportunity-review
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/cook_reviewed_seed_handoff.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEO_OPS_REVIEW_READ_TOKEN: ${{ secrets.SEO_OPS_REVIEW_READ_TOKEN }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SOURCE_DAY: ${{ inputs.source_day }}
+          TARGET_CYCLE: ${{ inputs.target_cycle }}
+          PROPOSAL_COMMIT: ${{ inputs.proposal_commit }}
+          PROPOSAL_SHA256: ${{ inputs.proposal_sha256 }}
+          REVIEW_COMMIT: ${{ inputs.review_commit }}
+          REVIEW_SHA256: ${{ inputs.review_sha256 }}
+          REVIEW_ACK: ${{ inputs.review_ack }}

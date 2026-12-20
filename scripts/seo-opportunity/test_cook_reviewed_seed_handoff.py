@@ -1,0 +1,100 @@
+import hashlib
+import json
+from datetime import date
+from unittest import TestCase
+from unittest.mock import patch, MagicMock
+
+from cook_private_report import REPO, directory
+from cook_reviewed_seed_handoff import read_review, source_event, WORKFLOW, main
+
+class ReviewBoundary(TestCase):
+    def setUp(self):
+        self.today=date(2026,12,20)
+        self.source={"schema_version":1,"project":"cook-and-collect","date_paris":"2026-12-20",
+            "source_repo":REPO,"run_id":"100","attempt":1,"workflow_commit":"a"*40}
+        self.cycle="cook-monday-2026-12-21"
+        self.root=directory(self.source)
+        self.index={}
+        self.store=MagicMock()
+        self.store.read.side_effect=lambda path,commit:self.index[(path,commit)]
+        self.plan={"schema":"cook-private-seed-plan/1","endpoint":"keyword_ideas/live",
+            "mode":"review_only_no_spend","market":"FR","language":"fr","location_code":2250,
+            "paid_dispatch_enabled":False,"ranked_seeds":[
+                {"phrase":"synthetic private phrase","market":"FR","language":"fr","evidence":[{"record":"fixture"}]}]}
+        discovery=self.pin("discovery.json","b",{"identity":self.source,"selection":{
+            "paid_requests":0,"primary_seed_plan":self.plan}})
+        self.proposal=self.pin("proposal-receipt.json","c",{
+            "schema":"cook-private-proposal-receipt/1","identity":self.source,"paid_requests":0,
+            "gsc_commit":"d"*40,"discovery_commit":discovery[0],"discovery_sha256":discovery[1]})
+        self.review={"schema":"cook-private-reviewed-seeds/1","purpose":"dot_review_no_spend",
+            "source_identity":self.source,"cycle":self.cycle,
+            "proposal_commit":self.proposal[0],"proposal_sha256":self.proposal[1],
+            "market":"FR","language":"fr","paid_dispatch_authorized":False,
+            "approved_seeds":[{"phrase":"synthetic private phrase","review_reason":"fixture exact identity and future demand check"}]}
+
+    def pin(self,name,short,obj):
+        body=json.dumps(obj,sort_keys=True).encode()
+        commit=short*40
+        self.index[(self.root+"/"+name,commit)]=body
+        return commit,hashlib.sha256(body).hexdigest()
+
+    def read(self,review=None):
+        pin=self.pin("reviews/"+self.cycle+".json","e",self.review if review is None else review)
+        return read_review(self.store,self.source,self.cycle,self.proposal,pin,self.today)
+
+    def test_exact_source_and_private_review(self):
+        self.assertEqual(self.read(),1)
+        self.assertEqual(self.store.read.call_count,3)
+        self.store.put.assert_not_called()
+
+    def test_fails_tampered_receipt_wrong_run_duplicate_or_unranked(self):
+        for changes in ({"cycle":"cook-monday-2026-12-28"},
+                        {"source_identity":{**self.source,"run_id":"101"}},
+                        {"paid_dispatch_authorized":True},
+                        {"proposal_sha256":"0"*64},
+                        {"approved_seeds":self.review["approved_seeds"]*2},
+                        {"approved_seeds":[{"phrase":"invented private term","review_reason":"not proposed source term"}]}):
+            with self.subTest(changed=tuple(changes)),self.assertRaises(ValueError):
+                self.read({**self.review,**changes})
+        self.proposal=(self.proposal[0],"0"*64)
+        with self.assertRaises(ValueError):
+            self.read()
+
+    def run_metadata(self):
+        run={"id":100,"run_attempt":1,"event":"workflow_dispatch","head_branch":"main",
+             "head_sha":"a"*40,"path":WORKFLOW+"@main","repository":{"full_name":REPO},
+             "actor":{"login":"antibes-apart"},"status":"completed","conclusion":"success"}
+        jobs=[{"name":k,"conclusion":"success" if k!="research" else "skipped"}
+                for k in ("test","gsc","select","research")]
+        return run,jobs
+
+    def test_only_exact_completed_proposals_run_accepted(self):
+        run,jobs=self.run_metadata()
+        source_event(run,jobs,self.source)
+        for changes in ({"run_attempt":2},{"event":"pull_request"},{"path":".github/workflows/other.yml"},
+                        {"head_sha":"b"*40},{"conclusion":"failure"}):
+            with self.assertRaises(ValueError):
+                source_event({**run,**changes},jobs,self.source)
+        with self.assertRaises(ValueError):
+            source_event(run,[*jobs[:3],{"name":"research","conclusion":"success"}],self.source)
+
+    def test_manual_entry_displays_count_only_and_uses_read_only_storage(self):
+        run,jobs=self.run_metadata()
+        review=self.pin("reviews/"+self.cycle+".json","e",self.review)
+        env={"GITHUB_REPOSITORY":REPO,"GITHUB_REF":"refs/heads/main","GITHUB_ACTOR":"antibes-apart",
+             "GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_RUN_ATTEMPT":"1","GITHUB_RUN_ID":"200",
+             "GITHUB_SHA":"f"*40,"SOURCE_RUN":"100","SOURCE_SHA":"a"*40,"SOURCE_DAY":"2026-12-20",
+             "REVIEW_ACK":"COOK_REVIEW_ONLY","GITHUB_TOKEN":"fixture-readonly-github",
+             "SEO_OPS_REVIEW_READ_TOKEN":"fixture-readonly-store","TARGET_CYCLE":self.cycle,
+             "PROPOSAL_COMMIT":self.proposal[0],"PROPOSAL_SHA256":self.proposal[1],
+             "REVIEW_COMMIT":review[0],"REVIEW_SHA256":review[1]}
+        with patch("cook_reviewed_seed_handoff.datetime") as clock, \
+             patch("cook_reviewed_seed_handoff.Storage",return_value=self.store) as storage, \
+             patch("cook_reviewed_seed_handoff.github_json", side_effect=[run,{"total_count":4,"jobs":jobs}]), \
+             patch("builtins.print") as msg:
+            clock.now.return_value.date.return_value=self.today
+            main(env)
+        storage.assert_called_once_with("fixture-readonly-store")
+        self.store.put.assert_not_called()
+        self.assertIn("paid_requests=0",str(msg.call_args))
+        self.assertNotIn("synthetic private phrase",str(msg.call_args))
