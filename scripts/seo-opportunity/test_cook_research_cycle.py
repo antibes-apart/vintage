@@ -61,7 +61,8 @@ class CycleTests(TestCase):
 
     def test_preflight_actual_entry_point_never_reserves_or_sends_paid(self):
         now,ident,store,env=self.fixture_cycle()
-        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+        with patch("cook_research_cycle.SEED_PLAN_LIVE_ALLOWED",True), \
+             patch.dict("cook_research_cycle.os.environ",env,clear=True), \
              patch("cook_research_cycle.datetime") as clock, \
              patch("cook_research_cycle.identity",return_value=ident), \
              patch("cook_research_cycle.Storage",return_value=store), \
@@ -85,7 +86,8 @@ class CycleTests(TestCase):
 
     def test_live_entry_point_missing_account_proof_stops_before_provider_auth(self):
         now,ident,store,env=self.fixture_cycle()
-        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+        with patch("cook_research_cycle.SEED_PLAN_LIVE_ALLOWED",True), \
+             patch.dict("cook_research_cycle.os.environ",env,clear=True), \
              patch("cook_research_cycle.datetime") as clock, \
              patch("cook_research_cycle.identity",return_value=ident), \
              patch("cook_research_cycle.Storage",return_value=store), \
@@ -111,7 +113,8 @@ class CycleTests(TestCase):
         def vendor(*args):
             order.append("paid")
             raise TimeoutError("cost unknown")
-        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+        with patch("cook_research_cycle.SEED_PLAN_LIVE_ALLOWED",True), \
+             patch.dict("cook_research_cycle.os.environ",env,clear=True), \
              patch("cook_research_cycle.datetime") as clock, \
              patch("cook_research_cycle.identity",return_value=ident), \
              patch("cook_research_cycle.Storage",return_value=store), \
@@ -140,7 +143,8 @@ class CycleTests(TestCase):
     def test_no_targets_can_read_only_preflight_but_live_never_authenticates(self):
         now,ident,store,env=self.fixture_cycle()
         store.read.return_value=json.dumps({"identity":ident,"selection":{"canonical_targets":[]}}).encode()
-        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+        with patch("cook_research_cycle.SEED_PLAN_LIVE_ALLOWED",True), \
+             patch.dict("cook_research_cycle.os.environ",env,clear=True), \
              patch("cook_research_cycle.datetime") as clock, \
              patch("cook_research_cycle.identity",return_value=ident), \
              patch("cook_research_cycle.Storage",return_value=store), \
@@ -184,3 +188,15 @@ class CycleTests(TestCase):
             res.read.return_value=json.dumps(content).encode()
             with self.assertRaises(ValueError):
                 provider_status("Basic fixture-auth")
+
+    def test_real_live_entry_is_disabled_before_any_access(self):
+        with patch("cook_research_cycle.Storage") as storage, \
+             patch("cook_research_cycle.auth") as auth, \
+             patch("cook_research_cycle.reserve_cycle") as reserve, \
+             patch("cook_research_cycle.run_target") as paid:
+            with self.assertRaisesRegex(SystemExit,"primary_seed_paid_dispatch_disabled"):
+                cli("live")
+        storage.assert_not_called()
+        auth.assert_not_called()
+        reserve.assert_not_called()
+        paid.assert_not_called()
