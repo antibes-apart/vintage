@@ -1,5 +1,6 @@
 """Cook Monday live research runner. Flow: finalized GSC -> evidence -> reserve -> one POST/target."""
 from datetime import date, datetime
+from decimal import Decimal
 import base64
 import json
 import os
@@ -41,7 +42,7 @@ def provider_status(authorization):
         valid(res.status==200,"billing HTTP")
         raw = res.read(2_000_001)
     valid(len(raw)<=2_000_000,"billing response size")
-    response=json.loads(raw)
+    response=json.loads(raw, parse_float=Decimal)
     valid(response.get("status_code")==20000 and response.get("cost")==0
           and isinstance(response.get("tasks"),list) and len(response["tasks"])==1,"billing envelope")
     task=response["tasks"][0]
@@ -49,6 +50,24 @@ def provider_status(authorization):
     live=task["result"][0]["money"]
     valid(isinstance(live,dict) and "balance" in live,"billing money object")
     return {"balance":live["balance"]}
+
+class NegativeBalance(ValueError):
+    pass
+
+def preflight_balance_micro_usd(value):
+    """Floor only the available balance shown in the free connectivity receipt."""
+    valid(type(value) in (int,float,Decimal),"invalid provider balance type")
+    if type(value) is not Decimal:
+        value=Decimal(str(value))
+    valid(value.is_finite() and value<=100_000 and len(value.as_tuple().digits)<=64,
+          "invalid or unbounded provider balance")
+    if value<0:
+        raise NegativeBalance("appendix_balance_negative")
+    if value<Decimal("0.000001"):
+        return 0, bool(value)
+    numerator,denominator=value.as_integer_ratio()
+    whole,sub_micro=divmod(numerator*1_000_000,denominator)
+    return whole, bool(sub_micro)
 
 class PageSignals(HTMLParser):
     def __init__(self):
@@ -216,7 +235,15 @@ def main(mode, checkpoint=lambda _: None):
     checkpoint("appendix_http_and_schema")
     provider=provider_status(provider_auth)
     checkpoint("appendix_balance_precision")
-    spendable_balance=balance_micro_usd(provider.get("balance"))
+    rounded_down=False
+    if mode=="preflight":
+        try:
+            spendable_balance,rounded_down=preflight_balance_micro_usd(provider.get("balance"))
+        except NegativeBalance:
+            checkpoint("appendix_balance_negative")
+            raise
+    else:
+        spendable_balance=balance_micro_usd(provider.get("balance"))
     checkpoint("private_balance_receipt_write")
     provider_path=dest+"/provider-budget-read.json"
     provider_receipt=store.put(provider_path,{"schema":"cook-dataforseo-money-readback/1",
@@ -231,7 +258,8 @@ def main(mode, checkpoint=lambda _: None):
         except Exception:
             guard_status="verified account evidence unavailable; paid mode blocked"
         target_status="canonical candidates present" if targets else "no canonical targets; paid mode blocked"
-        print(f"PASS: non-billable provider authorization and private balance read; {guard_status}; {target_status}. No paid calls.")
+        rounding_status="; available balance precision normalized downward" if rounded_down else ""
+        print(f"PASS: non-billable provider authorization and private balance read{rounding_status}; {guard_status}; {target_status}. No paid calls.")
         return
     request_id=cycle+":run-"+ident["run_id"]
     budget_identity={"guard_commit":guard_commit,"guard_sha256":guard_sha,"request_id":request_id}

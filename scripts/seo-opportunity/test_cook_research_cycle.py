@@ -1,10 +1,11 @@
 import datetime as dt
 import json
+from decimal import Decimal
 from urllib.error import HTTPError
 from unittest import TestCase
 from unittest.mock import patch, MagicMock
 
-from cook_research_cycle import PARIS, main, cli, canonical_status, is_canonical, provider_status, run_target, brief
+from cook_research_cycle import PARIS, main, cli, canonical_status, is_canonical, NegativeBalance, preflight_balance_micro_usd, provider_status, run_target, brief
 
 URL="https://cookandcollect.eu/fr/guides/example.html"
 
@@ -180,7 +181,7 @@ class CycleTests(TestCase):
             res=client.return_value.open.return_value.__enter__.return_value
             res.status=200
             res.read.return_value=json.dumps(content).encode()
-            self.assertEqual(provider_status("Basic fixture-auth"),{"balance":0.012345})
+            self.assertEqual(provider_status("Basic fixture-auth"),{"balance":Decimal("0.012345")})
             req=client.return_value.open.call_args.args[0]
             self.assertEqual(req.get_method(),"GET")
             self.assertEqual(req.full_url,"https://api.dataforseo.com/v3/appendix/user_data")
@@ -199,6 +200,42 @@ class CycleTests(TestCase):
         storage.assert_not_called()
         auth.assert_not_called()
         reserve.assert_not_called()
+        paid.assert_not_called()
+
+    def test_only_preflight_floors_nonnegative_decimal_balance(self):
+        for v,expected in [(Decimal("0.012345987654"),(12345,True)),
+                           (Decimal("0.00000099999"),(0,True)),(Decimal("0"),(0,False)),
+                           (Decimal("1.234567"),(1234567,False))]:
+            self.assertEqual(preflight_balance_micro_usd(v),expected)
+        with self.assertRaisesRegex(NegativeBalance,"appendix_balance_negative"):
+            preflight_balance_micro_usd(Decimal("-0.000001"))
+        for v in (Decimal("NaN"),Decimal("Infinity"),
+                  Decimal("100000.000001"),None,True,"0.012345"):
+            with self.assertRaises(ValueError):
+                preflight_balance_micro_usd(v)
+
+    def test_fractional_preflight_and_negative_are_safely_distinguished(self):
+        now,ident,store,env=self.fixture_cycle()
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.auth",return_value="fixture-auth"), \
+             patch("cook_research_cycle.provider_status",side_effect=[
+                {"balance":Decimal("0.098765432")},{"balance":Decimal("-0.012345678")}]), \
+             patch("cook_research_cycle.load_proof",side_effect=ValueError("not verified")), \
+             patch("cook_research_cycle.run_target") as paid, \
+             patch("builtins.print") as msg:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            cli("preflight")
+            self.assertIn("normalized downward",str(msg.call_args))
+            self.assertNotIn("098765432",str(msg.call_args))
+            self.assertEqual(store.put.call_args.args[1]["balance_micro_usd"],98765)
+            with self.assertRaises(SystemExit) as caught:
+                cli("preflight")
+            self.assertIn("appendix_balance_negative",str(caught.exception))
+            self.assertNotIn("012345678",str(caught.exception))
+        store.put.assert_called_once()
         paid.assert_not_called()
 
     def test_select_proposals_pins_private_report_without_provider(self):
