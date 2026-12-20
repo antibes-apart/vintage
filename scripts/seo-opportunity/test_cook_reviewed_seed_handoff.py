@@ -21,7 +21,7 @@ class ReviewBoundary(TestCase):
         self.plan={"schema":"cook-private-seed-plan/1","endpoint":"keyword_ideas/live",
             "mode":"review_only_no_spend","market":"FR","language":"fr","location_code":2250,
             "paid_dispatch_enabled":False,"ranked_seeds":[
-                {"phrase":"synthetic private phrase","market":"FR","language":"fr","evidence":[{"record":"fixture"}]}]}
+                {"phrase":"synthetic private phrase","market":"FR","language":"fr","observed_landing_page":"https://cookandcollect.eu/fr/guides/example.html","evidence":[{"record":"fixture"}]}]}
         discovery=self.pin("discovery.json","b",{"identity":self.source,"selection":{
             "paid_requests":0,"primary_seed_plan":self.plan}})
         self.proposal=self.pin("proposal-receipt.json","c",{

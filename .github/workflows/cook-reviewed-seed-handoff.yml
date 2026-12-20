@@ -5,6 +5,9 @@ on:
       - ".github/workflows/cook-reviewed-seed-handoff.yml"
       - "scripts/seo-opportunity/cook_reviewed_seed_handoff.py"
       - "scripts/seo-opportunity/cook_keyword_ideas_offline.py"
+      - "scripts/seo-opportunity/cook_keyword_ideas_paid_adapter.py"
+      - "scripts/seo-opportunity/test_cook_keyword_ideas_paid_adapter.py"
+      - "scripts/seo-opportunity/cook_budget_guard.py"
       - "scripts/seo-opportunity/test_cook_reviewed_seed_handoff.py"
   workflow_dispatch:
     inputs:
@@ -53,7 +56,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_reviewed_seed_handoff.py'
+      - run: |
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_reviewed_seed_handoff.py'
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_keyword_ideas_paid_adapter.py'
   observe:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1
     needs: test
