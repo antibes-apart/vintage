@@ -132,13 +132,15 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
         for payload in plan.request_bodies:
             valid(cycle==cycle_id_for(clock().astimezone(PARIS).date()),"cycle expired before request")
             results.append(parse_result(transport(payload,authorization),payload))
+            results[-1]["purpose"]=("new_intent_research_only" if inputs.private_owner_urls[len(results)-1] is None
+                                   else "attached_to_existing_reviewed_target")
             if results[-1]["cost_micro_usd"]>ESTIMATE_PER_SEED:
                 break # settle the observed charge, never dispatch another body
         total=sum(x["cost_micro_usd"] for x in results)
         path=directory(here)+"/reviewed-keyword-ideas.json"
         saved=store.put(path,{"identity":here,"cycle_id":cycle,"request_id":request_id,"source_run":inputs.source_run,
                               "review_commit":inputs.review_commit,"review_sha256":inputs.review_sha256,
-                              "currency":"USD","cost_micro_usd":total,"research":results})
+                              "currency":"USD","cost_micro_usd":total,"research":results,"publication_authorized":False})
         saved["path"]=path
     except Exception:
         try:

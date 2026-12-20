@@ -71,7 +71,7 @@ class VerifiedReviewedKeywordInputs:
     cycle: str
     review_commit: str
     review_sha256: str
-    private_owner_urls: tuple[str,...]=field(repr=False)
+    private_owner_urls: tuple[str|None,...]=field(repr=False)
     offline: OfflineKeywordIdeaPlan=field(repr=False)
 
 def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
@@ -110,16 +110,36 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
     chosen=reviewed["approved_seeds"]
     valid(isinstance(chosen,list) and 0<len(chosen)<=min(4,len(allowed)),"review seed count")
     seen=set()
+    owners=[]
     for entry in chosen:
-        valid(set(entry)=={"phrase","review_reason"} and entry["phrase"] in allowed
+        fields={"phrase","review_reason"} | ({"disposition"} if "disposition" in entry else set())
+        if entry.get("disposition")=="new_intent_research_only":
+            fields|={"distinct_question","new_intent_evidence","overlap_review"}
+        valid(set(entry)==fields and entry["phrase"] in allowed
               and entry["phrase"] not in seen and isinstance(entry["review_reason"],str)
               and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
         seen.add(entry["phrase"])
+        item=allowed[entry["phrase"]]
+        disposition=entry.get("disposition","existing_target")
+        valid(disposition in ("existing_target","new_intent_research_only"),"unreviewed target disposition")
+        if disposition=="new_intent_research_only":
+            refs=entry["new_intent_evidence"]
+            seen_refs={ref.get("record") for ref in item["evidence"] if isinstance(ref,dict)}
+            question=entry["distinct_question"]
+            valid(item.get("intent_disposition")=="review_possible_distinct_intent_no_new_url_approved"
+                  and entry["overlap_review"]=="distinct_question_no_existing_owner_not_an_access_fallback"
+                  and isinstance(question,str) and 15<=len(question.strip())<=500
+                  and isinstance(refs,list) and 1<=len(refs)<=4
+                  and all(isinstance(ref,str) and ref in seen_refs for ref in refs)
+                  and len(set(refs))==len(refs),"new intent lacks an independent distinct-owner review")
+            owners.append(None)
+        else:
+            url=item.get("observed_landing_page")
+            valid(landing(url),"review lacks an exact public canonical candidate")
+            owners.append(url)
     offline=compile_reviewed_keyword_ideas(tuple(entry["phrase"] for entry in chosen))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
-    owners=tuple(allowed[entry["phrase"]].get("observed_landing_page") for entry in chosen)
-    valid(all(landing(url) for url in owners),"review lacks an exact public canonical candidate")
-    return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,owners,offline)
+    return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline)
 
 def read_review(store, source, cycle, proposal_pin, review_pin, today):
     exact=prepare_review(store,source,cycle,proposal_pin,review_pin,today)

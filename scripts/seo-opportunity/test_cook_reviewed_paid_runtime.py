@@ -91,11 +91,12 @@ class ProtectedRuntime(TestCase):
              "GITHUB_WORKFLOW_REF":"antibes-apart/vintage/.github/workflows/cook-reviewed-paid-runtime.yml@refs/heads/main",
              "GITHUB_WORKFLOW_SHA":"e"*40,"TARGET_CYCLE":CYCLE,"PROPOSAL_COMMIT":"b"*40,"PROPOSAL_SHA256":"b"*64,
              "REVIEW_COMMIT":"d"*40,"REVIEW_SHA256":"d"*64,"RUNTIME_APPROVAL":"COOK_REVIEWED_PAID",
-             "SEO_OPS_STORAGE_TOKEN":"fixture-private-contents"}
+             "SEO_OPS_STORAGE_TOKEN":"fixture-private-contents","GITHUB_TOKEN":"fixture-actions-read"}
         self.approve={"schema":"cook-reviewed-paid-approval/1","mode":"owner_protected_exclusive_issuer","cycle":CYCLE,
              "runtime_commit":"e"*40,"source_identity":self.source,"proposal_commit":"b"*40,"proposal_sha256":"b"*64,
              "review_commit":"d"*40,"review_sha256":"d"*64,"guard_commit":"f"*40,"guard_sha256":"f"*64,
-             "quote_commit":"c"*40,"quote_sha256":"c"*64,"not_before_utc":"2026-12-21T01:15:00+00:00",
+             "quote_commit":"c"*40,"quote_sha256":"c"*64,"site_evidence_commit":"2"*40,"site_evidence_sha256":"2"*64,
+             "website_commit":"e"*40,"deployment_run":"123","not_before_utc":"2026-12-21T01:15:00+00:00",
              "expires_utc":"2026-12-21T01:25:00+00:00","max_cost_micro_usd":14400}
         self.store=base.MockStorage()
         self.pin()
@@ -127,6 +128,7 @@ class ProtectedRuntime(TestCase):
         with patch.object(rt,"RUNTIME_ENABLED",True),patch.object(rt,"Storage",return_value=self.store) as storage, \
              patch.object(rt,"source_context",return_value=(self.here,self.source)), \
              patch.object(rt,"prepare_review",return_value=prepared),patch.object(rt,"load_proof",return_value=proof), \
+             patch.object(rt,"editorial_evidence",return_value=(frozenset({"https://cookandcollect.eu/fr/guides/test.html"}),NOW+rt.APPROVAL_AGE)), \
              patch("builtins.print") as out:
             rt.run(self.env,clock=lambda:NOW,execute=execute)
         execute.assert_called_once()

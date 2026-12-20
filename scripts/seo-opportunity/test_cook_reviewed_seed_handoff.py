@@ -140,3 +140,23 @@ class ReviewBoundary(TestCase):
         self.review["cycle"]=self.cycle
         with self.assertRaisesRegex(ValueError,"weekday mismatch"):
             self.read()
+
+    def test_explicit_new_intent_never_gets_a_production_candidate_url(self):
+        from cook_reviewed_seed_handoff import prepare_review
+        self.plan["ranked_seeds"][0]["intent_disposition"]="review_possible_distinct_intent_no_new_url_approved"
+        discovery=self.pin("discovery.json","b",{"identity":self.source,"selection":{
+            "paid_requests":0,"primary_seed_plan":self.plan}})
+        self.proposal=self.pin("proposal-receipt.json","c",{
+            "schema":"cook-private-proposal-receipt/1","identity":self.source,"paid_requests":0,
+            "gsc_commit":"d"*40,"discovery_commit":discovery[0],"discovery_sha256":discovery[1]})
+        self.review["proposal_sha256"]=self.proposal[1]
+        self.review["approved_seeds"][0].update(disposition="new_intent_research_only",
+            distinct_question="Fixture: identify this particular intended label",new_intent_evidence=["fixture"],
+            overlap_review="distinct_question_no_existing_owner_not_an_access_fallback")
+        pin=self.pin("reviews/"+self.cycle+".json","e",self.review)
+        checked=prepare_review(self.store,self.source,self.cycle,self.proposal,pin,self.today)
+        self.assertEqual(checked.private_owner_urls,(None,))
+        self.review["approved_seeds"][0]["overlap_review"]="page_returned_403"
+        denied=self.pin("reviews/"+self.cycle+".json","e",self.review)
+        with self.assertRaisesRegex(ValueError,"distinct-owner"):
+            prepare_review(self.store,self.source,self.cycle,self.proposal,denied,self.today)
