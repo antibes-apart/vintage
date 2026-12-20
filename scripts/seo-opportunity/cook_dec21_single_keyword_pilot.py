@@ -182,7 +182,7 @@ def run(env,*,clock=lambda: datetime.now(timezone.utc), storage=Storage, transpo
     finally:
         # Even if this fails after the POST, the durable original claim still
         # consumes the only slot. Reporting never makes further provider calls.
-        store.put(ROOT+"/outcome.json",outcome)
+        store.put(root+"/outcome.json",outcome)
     valid(outcome["status"]=="SETTLED","provider quote mismatch; no retry")
     print(f"PASS: paid_requests={count}; settled in private storage; no publication.")
 
