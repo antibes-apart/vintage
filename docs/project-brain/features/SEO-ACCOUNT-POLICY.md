@@ -1,5 +1,7 @@
 # Research account and discovery runbook
 
+See the [local Durable Object adapter and recovery tests](../../../scripts/seo-opportunity/gateway/README.md) for the second offline milestone.
+
 **Offline rehearsal only.** Continue the [Opportunity Engine](SEO-OPPORTUNITY-ENGINE.md)
 and [existing roadmap](../ROADMAP.md) within the authorized ten-step batch.
 The financial rules here supersede older pilot allocations. No funding, recharge,
