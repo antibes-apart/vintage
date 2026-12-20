@@ -1,0 +1,45 @@
+name: Cook dynamic SEO discovery (no paid calls)
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cook-dynamic-discovery.yml"
+      - "scripts/seo-opportunity/**"
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Completed combined report run ID
+        required: true
+        type: string
+      source_day:
+        description: Report date in Paris (YYYY-MM-DD)
+        required: true
+        type: string
+      source_sha:
+        description: Exact combined workflow commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/seo-opportunity -p test_cook_dynamic_discovery.py
+  discover:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/cook_dynamic_discovery.py
+        env:
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          SOURCE_DAY: ${{ inputs.source_day }}
+          SOURCE_SHA: ${{ inputs.source_sha }}

@@ -1,0 +1,5 @@
+# Cook dynamic SEO discovery
+
+This FR/France read-only provider rehearsal consumes a completed private combined report by its Paris date, run ID and source commit. It verifies the immutable Search Console receipt, combines finalized query/page data with hash-pinned public archive records and images, and saves a private shortlist under the source folder's `discovery/` directory. It does not retrieve the private archive or publish any site pages.
+
+GSC impressions are observed, not market volume. Archive titles and photos supply factual research leads, not proof of demand. Observed landing pages are candidates for canonical review, not confirmed content owners. Candidate DataForSEO requests use the best eligible observed URL targets rather than manual keywords or raw private search queries. These are only proposals; the workflow has no provider credentials and cannot incur DataForSEO charges. Review intent and canonical ownership and verify the shared account ceiling before connecting execution. Keep other markets and Apart independent.
