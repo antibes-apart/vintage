@@ -102,9 +102,11 @@ def parse_result(raw, expected):
     return {"seed":target["keywords"][0],"cost_micro_usd":actual,"rows":observed}
 
 def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, quote_pin, authorize_vendor,
-                    verify_canonical, *, runtime_authorized=False, transport=provider_post, balance_reader=provider_balance_readback):
+                    verify_canonical, *, runtime_authorized=False, transport=provider_post, balance_reader=provider_balance_readback,
+                    evidence_mode="live_origin"):
     # No production workflow passes this switch or any vendor credentials.
     valid(runtime_authorized is True and isinstance(inputs,VerifiedReviewedKeywordInputs),"paid execution not activated")
+    valid(evidence_mode in ("live_origin","repository_content"),"unrecognized research evidence mode")
     valid(here.get("source_repo")=="antibes-apart/vintage" and here.get("project")=="cook-and-collect"
           and here.get("attempt")==1 and isinstance(here.get("run_id"),str)
           and re.fullmatch(r"[1-9][0-9]{0,19}",here["run_id"]) and here["run_id"]!=inputs.source_run
@@ -140,7 +142,8 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
         path=directory(here)+"/reviewed-keyword-ideas.json"
         saved=store.put(path,{"identity":here,"cycle_id":cycle,"request_id":request_id,"source_run":inputs.source_run,
                               "review_commit":inputs.review_commit,"review_sha256":inputs.review_sha256,
-                              "currency":"USD","cost_micro_usd":total,"research":results,"publication_authorized":False})
+                              "currency":"USD","cost_micro_usd":total,"research":results,
+                              "content_evidence_scope":evidence_mode,"publication_authorized":False})
         saved["path"]=path
     except Exception:
         try:

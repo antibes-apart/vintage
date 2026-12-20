@@ -96,7 +96,7 @@ class ProtectedRuntime(TestCase):
              "runtime_commit":"e"*40,"source_identity":self.source,"proposal_commit":"b"*40,"proposal_sha256":"b"*64,
              "review_commit":"d"*40,"review_sha256":"d"*64,"guard_commit":"f"*40,"guard_sha256":"f"*64,
              "quote_commit":"c"*40,"quote_sha256":"c"*64,"site_evidence_commit":"2"*40,"site_evidence_sha256":"2"*64,
-             "website_commit":"e"*40,"deployment_run":"123","not_before_utc":"2026-12-21T01:15:00+00:00",
+             "website_commit":"e"*40,"deployment_run":"123","evidence_scope":"live_origin","not_before_utc":"2026-12-21T01:15:00+00:00",
              "expires_utc":"2026-12-21T01:25:00+00:00","max_cost_micro_usd":14400}
         self.store=base.MockStorage()
         self.pin()
@@ -158,3 +158,21 @@ class ProtectedRuntime(TestCase):
         with self.assertRaisesRegex(ValueError,"weekday mismatch"):
             cycle_day("cook-monday-2026-12-24")
         self.assertIsNone(cycle_id_for(datetime(2026,12,25,tzinfo=timezone.utc).date()))
+
+    def test_repository_mode_is_explicit_and_never_uses_live_origin_observer(self):
+        execute=MagicMock(return_value={"paid_requests":1})
+        prepared=MagicMock()
+        prepared.offline.estimated_max_micro_usd=14400
+        proof=MagicMock(mode="exclusive_cas",account_fingerprint=FP)
+        self.approve["evidence_scope"]="repository_content"
+        self.pin()
+        with patch.object(rt,"RUNTIME_ENABLED",True),patch.object(rt,"Storage",return_value=self.store), \
+             patch.object(rt,"source_context",return_value=(self.here,self.source)), \
+             patch.object(rt,"prepare_review",return_value=prepared),patch.object(rt,"load_proof",return_value=proof), \
+             patch.object(rt,"repository_evidence",return_value=(frozenset({"https://cookandcollect.eu/fr/guides/test.html"}),NOW+rt.APPROVAL_AGE)) as repo, \
+             patch.object(rt,"editorial_evidence",side_effect=AssertionError("not a live origin claim")) as origin, \
+             patch("builtins.print"):
+            rt.run(self.env,clock=lambda:NOW,execute=execute)
+        repo.assert_called_once()
+        origin.assert_not_called()
+        self.assertEqual(execute.call_args.kwargs["evidence_mode"],"repository_content")

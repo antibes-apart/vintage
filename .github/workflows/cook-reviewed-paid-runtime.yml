@@ -53,6 +53,7 @@ jobs:
       - run: |
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_reviewed_paid_runtime.py'
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_dot_origin_evidence.py'
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_repository_evidence.py'
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_budget_guard.py'
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_keyword_ideas_paid_adapter.py'
   protected_runtime:
