@@ -26,6 +26,7 @@ jobs:
     permissions:
       contents: read
       pages: read
+      actions: read
     runs-on: ubuntu-latest
     outputs:
       artifact_name: ${{ steps.package.outputs.name }}
@@ -64,6 +65,23 @@ jobs:
         with:
           name: ${{ steps.package.outputs.name }}
           path: ${{ runner.temp }}/cc-pages
+
+      - name: Index public research content alongside the exact Pages artifact
+        id: content_index
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/seo-opportunity/cook_pages_content_index.py "$RUNNER_TEMP/cc-pages" "$RUNNER_TEMP/cook-pages-content-index.json"
+
+      - name: Upload optional compact content index (not part of publication)
+        if: steps.content_index.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: cook-pages-content-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cook-pages-content-index.json
+          retention-days: 7
+          if-no-files-found: error
 
   deploy:
     if: github.ref == 'refs/heads/main'

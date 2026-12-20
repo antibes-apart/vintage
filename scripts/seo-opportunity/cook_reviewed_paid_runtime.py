@@ -9,6 +9,7 @@ from cook_keyword_ideas_paid_adapter import execute_reviewed_keyword_ideas
 from cook_private_report import Storage, identity, valid
 from cook_research_cycle import auth
 from cook_dot_origin_evidence import editorial_evidence
+from cook_repository_evidence import repository_evidence
 from cook_reviewed_seed_handoff import DIGEST, RUN, SHA, ReviewReadOnly, prepare_review, private_json, source_context
 from cook_research_cycles import cycle_id_for
 
@@ -24,7 +25,7 @@ def approved(store, env, here, source, now):
     fields={"schema","mode","cycle","runtime_commit","source_identity","proposal_commit","proposal_sha256",
             "review_commit","review_sha256","guard_commit","guard_sha256","quote_commit","quote_sha256",
             "not_before_utc","expires_utc","max_cost_micro_usd","site_evidence_commit","site_evidence_sha256",
-            "website_commit","deployment_run"}
+            "website_commit","deployment_run","evidence_scope"}
     valid(set(body)==fields and body["schema"]=="cook-reviewed-paid-approval/1"
           and body["mode"]=="owner_protected_exclusive_issuer" and body["cycle"]==cycle
           and body["runtime_commit"]==here["workflow_commit"] and body["source_identity"]==source
@@ -34,6 +35,7 @@ def approved(store, env, here, source, now):
           and SHA(body["quote_commit"]) and DIGEST(body["quote_sha256"])
           and SHA(body["site_evidence_commit"]) and DIGEST(body["site_evidence_sha256"])
           and SHA(body["website_commit"]) and RUN(body["deployment_run"])
+          and body["evidence_scope"] in ("live_origin","repository_content")
           and type(body["max_cost_micro_usd"]) is int and 0<body["max_cost_micro_usd"]<=60_000,
           "invalid protected paid approval binding")
     start=datetime.fromisoformat(body["not_before_utc"])
@@ -62,14 +64,15 @@ def run(env, *, clock=lambda:datetime.now(timezone.utc), execute=execute_reviewe
     valid(prepared.offline.estimated_max_micro_usd<=control["max_cost_micro_usd"],"approved batch too small")
     proof=load_proof(writer,now,control["guard_commit"],control["guard_sha256"])
     valid(proof.mode=="exclusive_cas" and proof.account_fingerprint,"exclusive issuer proof required")
-    verified,origin_expiry=editorial_evidence(review,control,prepared,source,now,env["GITHUB_TOKEN"])
+    verifier=repository_evidence if control["evidence_scope"]=="repository_content" else editorial_evidence
+    verified,origin_expiry=verifier(review,control,prepared,source,now,env["GITHUB_TOKEN"])
     def bounded_clock():
         t=clock()
         valid(t.astimezone(timezone.utc)<=min(end,origin_expiry),"protected approval or origin evidence expired before execution")
         return t
     summary=execute(prepared,here,writer,bounded_clock,
          {"guard_commit":control["guard_commit"],"guard_sha256":control["guard_sha256"]},
-         (control["quote_commit"],control["quote_sha256"]),auth,lambda url:url in verified,runtime_authorized=True)
+         (control["quote_commit"],control["quote_sha256"]),auth,lambda url:url in verified,runtime_authorized=True,evidence_mode=control["evidence_scope"])
     # No selected phrases, provider response, private paths or balance figures.
     print(f"PASS: execution completed; paid_requests={summary['paid_requests']}.")
 
