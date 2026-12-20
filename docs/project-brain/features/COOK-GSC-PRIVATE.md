@@ -182,7 +182,7 @@ Logical SQLite deletion cannot confirm erasure from snapshots or physical media.
 | Capability | Evidence and limit |
 |---|---|
 | GitHub fixture CI | The existing repository ran credential-free synthetic jobs and local workerd with temporary storage. This supports emulator checks only. |
-| Dot observation | The GitHub connector returned exact hosted fixture jobs and logs. The job list exposed IDs, statuses and steps, but lacked job SHA and attempt in the inspected response. Obtain complete independently authenticated run/job metadata with Actions read permission before private delivery. |
+| Dot observation | The GitHub connector returned exact hosted fixture jobs and logs. The connector's job list lacked SHA and attempt. The official attempt-specific API supplied both on an existing public synthetic run. Use the independent evidence procedure below before private delivery. |
 | Free private hosting | No owner-authorized private hosting entitlement, deployed namespace or endpoint was verified. The checkout has no Wrangler deployment config or Cloudflare provisioning workflow. No Cloudflare connector was available here. Documented free-plan eligibility alone proves no account authorization. |
 | Dot persistence | The process-restart tests reuse one temporary directory. No persistent private mount, key broker, unattended cleanup supervisor or protected receipt registry outside the test is verified. |
 
@@ -196,3 +196,49 @@ live keys. Use a separate approved synthetic producer without Google access,
 protected from untrusted PR code. Prove exact job evidence, denied wrong-role
 requests, restart recovery and deletion remotely before considering either
 live guard. No probe endpoint or cloud resources were created here.
+
+## Independent evidence and closed synthetic staging
+
+Use the [official exact attempt API](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt).
+Fetch the independently approved run ID directly from the official GitHub REST API,
+then fetch attempt 1 jobs using `per_page=100` and ordered numeric pages. Require
+all requested requests to succeed and the list to be complete; do not follow a
+URL derived from a receipt. The current bounded contract allows at most four
+pages. The `github_attempt.verify_attempt` helper checks repo, workflow, branch,
+event, SHA, run time, success and unique collector metadata offline. Feed only
+the original verified metadata to `read_verified_run`, which retains its own
+digest, collector step, receipt and custody checks. This is not a dispatcher.
+On December 20 the helper verified [fixture run 50634882460](https://github.com/antibes-apart/vintage/actions/runs/50634882460)
+and both attempt-1 jobs against expected main SHA, workflow and producer job ID.
+No reports, OAuth tokens or account data were fetched for that check.
+
+`private-store/wrangler.synthetic.toml` is an unprovisioned, closed staging
+configuration for the existing SQLite object. It declares no routes or secrets,
+disables version/preview and workers.dev URLs, and disables observability in that
+configuration. CI checks the no-route contract and exercises the existing local
+emulator; it does not provision this configuration. No remote test is enabled.
+
+Before considering a hosted synthetic-only probe:
+
+1. Verify account ownership, Workers Free entitlement/quotas and permission for a
+   disposable Cook-only Worker without changing existing Workers, DNS, Pages,
+   or billing. Verify Cloudflare Access is already available on a free plan;
+   stop if setup asks for payment. Scope protection to this Worker only.
+2. With no public route, set up and verify a single-worker, deny-by-default
+   [Cloudflare Access policy](https://developers.cloudflare.com/workers/configuration/cloudflare-access/).
+   Only after an explicit, reviewed staging configuration and a verified policy
+   may this non-production Worker accept HTTPS, with preview paths still off.
+   Use separate, short-lived test service identities for writer and reader,
+   plus the independent application keys. Set no GSC credentials.
+3. Test first as an anonymous client and wrong-role client: both must fail with
+   no private data and no alternate routable preview. Then use only a fixed
+   synthetic payload for one claim/upload/take/ack, expiry and restart tests.
+   Validate independently that the remote policy holds, response or body
+   logging is off, and the synthetic namespace is not shared. A failed
+   access check stops the rehearsal; never weaken the protection to proceed.
+4. Clean up the disposable setup after the test: first disable ingress, revoke
+   the two short-lived service identities, confirm no remaining ciphertext in
+   the test namespace, then remove only resources created for this probe.
+   Verify the test URL is no longer reachable and record the scoped deletion.
+   Local SQLite clearing does not certify deletion from provider backups.
+   Keep the real collector disabled; the probe cannot authorize production.
