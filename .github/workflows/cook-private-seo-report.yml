@@ -1,0 +1,65 @@
+name: Cook combined private SEO report
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cook-combined-private-seo-report
+  cancel-in-progress: false
+jobs:
+  gsc:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: seo-opportunity-gsc
+    outputs:
+      date: ${{ steps.report.outputs.date }}
+      commit: ${{ steps.report.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: report
+        name: Store real finalized Search Console data
+        run: python3 scripts/seo-opportunity/cook_private_report.py gsc
+        env:
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
+  dataforseo:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    needs: gsc
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: seo-opportunity-sandbox
+    outputs:
+      commit: ${{ steps.report.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: report
+        name: Store zero-cost DataForSEO sandbox output
+        run: python3 scripts/seo-opportunity/cook_private_report.py sandbox
+        env:
+          REPORT_DATE: ${{ needs.gsc.outputs.date }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+  verify:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    needs: [gsc, dataforseo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify both private commits and write manifest
+        run: python3 scripts/seo-opportunity/cook_private_report.py manifest
+        env:
+          REPORT_DATE: ${{ needs.gsc.outputs.date }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          GSC_COMMIT: ${{ needs.gsc.outputs.commit }}
+          DATAFORSEO_COMMIT: ${{ needs.dataforseo.outputs.commit }}
