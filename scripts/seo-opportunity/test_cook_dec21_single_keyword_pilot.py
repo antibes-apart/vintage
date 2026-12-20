@@ -92,6 +92,7 @@ class OneShot(TestCase):
         self.read_balance.return_value=20_000
         self.seed.private_owner_urls=(None,None)
         self.seed.offline=compile_reviewed_keyword_ideas(("cocotte cousances doufeu","cocotte fonte française"))
+        self.ctrl["max_cost_micro_usd"]=500_000 # normal approval covers quote; the balance is the only blocker
         self.read_balance.return_value=20_000 # enough for one, not the reviewed two
         with self.assertRaisesRegex(ValueError,"balance"):
             self.perform()
