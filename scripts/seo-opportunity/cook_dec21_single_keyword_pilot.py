@@ -2,11 +2,19 @@
 from datetime import datetime, timedelta, timezone
 import os
 import sys
+import re
+from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener
 
 from cook_keyword_ideas_offline import ESTIMATE_PER_SEED, compile_reviewed_keyword_ideas
 from cook_keyword_ideas_paid_adapter import parse_result, provider_post, validate_quote
 from cook_private_report import Storage, directory, valid
-from cook_repository_evidence import repository_evidence
+from cook_repository_evidence import MAX_ZIP, author_checks, validate_snapshot_index
+from cook_dot_origin_evidence import MAX_AGE, current_deployment
+from cook_pages_content_index import named_artifact
+from smoke import NoRedirect
 from cook_research_cycle import auth, provider_status, preflight_balance_micro_usd
 from cook_reviewed_seed_handoff import DIGEST, RUN, SHA, ReviewReadOnly, prepare_review, private_json, source_context, strict_json
 from cook_reviewed_paid_runtime import PARIS
@@ -32,14 +40,14 @@ def slot(now,start=START,end=END):
 def plan(store,env,here,source,now,root=ROOT,maximum=MAX_COST,slot_end=END):
     body=private_json(store,root+"/plan.json",env["PILOT_PLAN_COMMIT"],env["PILOT_PLAN_SHA256"])
     fields={"schema","mode","cycle","runtime_commit","source_identity","proposal_commit","proposal_sha256",
-            "review_commit","review_sha256","site_evidence_commit","site_evidence_sha256","website_commit",
+            "review_commit","review_sha256","website_commit",
             "deployment_run","quote_commit","quote_sha256","reviewed_at_utc","expires_utc","max_cost_micro_usd"}
     valid(set(body)==fields and body["schema"]=="cook-dec21-one-shot-plan/1"
           and body["mode"]=="owner_authorized_single_request" and body["cycle"]==CYCLE
           and body["runtime_commit"]==here["workflow_commit"] and body["source_identity"]==source
           and all(body[k]==env[k.upper()] for k in ("proposal_commit","proposal_sha256","review_commit","review_sha256"))
-          and all(SHA(body[k]) for k in ("site_evidence_commit","website_commit","quote_commit"))
-          and all(DIGEST(body[k]) for k in ("site_evidence_sha256","quote_sha256"))
+          and all(SHA(body[k]) for k in ("website_commit","quote_commit"))
+          and all(DIGEST(body[k]) for k in ("quote_sha256",))
           and RUN(body["deployment_run"]) and type(body["max_cost_micro_usd"]) is int
           and ESTIMATE_PER_SEED<=body["max_cost_micro_usd"]<=maximum,"wrong private one-shot plan")
     start=datetime.fromisoformat(body["reviewed_at_utc"])
@@ -47,6 +55,52 @@ def plan(store,env,here,source,now,root=ROOT,maximum=MAX_COST,slot_end=END):
     valid(start.utcoffset()==timedelta(0) and end.utcoffset()==timedelta(0) and start<=now<end
           and end<=slot_end and timedelta(0)<end-start<=timedelta(minutes=30),"stale pilot plan")
     return body,end
+
+def download_zip(token,asset_id,limit,open_client=build_opener):
+    valid(type(asset_id) is int and asset_id>0 and type(limit) is int and 0<limit<=MAX_ZIP
+          and token and "\n" not in token and "\r" not in token,"bad compact artifact download request")
+    client=open_client(NoRedirect())
+    endpoint=f"https://api.github.com/repos/antibes-apart/vintage/actions/artifacts/{asset_id}/zip"
+    api=Request(endpoint,headers={"Authorization":"Bearer "+token,
+        "Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+    try:
+        with client.open(api,timeout=15):
+            raise ValueError("compact artifact redirect missing")
+    except HTTPError as exc:
+        valid(exc.code==302,"compact artifact unavailable")
+        location=exc.headers.get("Location","")
+    u=urlsplit(location)
+    valid(u.scheme=="https" and u.username is None and u.password is None and u.port in (None,443)
+          and not u.fragment and u.query and u.hostname and
+          re.fullmatch(r"productionresultssa[0-9]+[.]blob[.]core[.]windows[.]net",u.hostname),
+          "unexpected compact artifact storage host")
+    # Never send the GitHub token or log the signed URL to a storage host.
+    with client.open(Request(location),timeout=15) as result:
+        valid(result.status==200,"compact artifact download failed")
+        blob=result.read(limit+1)
+    valid(len(blob)==limit,"compact archive length mismatch")
+    return blob
+
+def repository_evidence(storage,root,control,prepared,source,now,token,*,deploy=current_deployment,
+                        artifact=named_artifact,download=download_zip):
+    commit,run=control["website_commit"],control["deployment_run"]
+    deploy(token,commit,run)
+    found=artifact(token,run,commit,f"cook-pages-content-{run}-1")
+    blob=download(token,found["id"],found["size_in_bytes"])
+    with NamedTemporaryFile() as tmp:
+        tmp.write(blob)
+        tmp.flush()
+        index,index_digest=validate_snapshot_index(tmp.name,found,commit,run)
+    original=artifact(token,run,commit,f"github-pages-{run}-1")
+    valid(original==index["pages_artifact"],"compact index points to a different deployment package")
+    checks=author_checks(index,prepared.private_owner_urls)
+    storage.put(root+"/site-evidence-"+prepared.review_commit+".json",{
+        "schema":"cook-research-pilot-content/1","purpose":"keyword_research_only","public_host_verified":False,
+        "publication_authorized":False,"verified_at_utc":now.isoformat(),"source_identity":source,
+        "review_commit":prepared.review_commit,"review_sha256":prepared.review_sha256,"deployment_run":run,
+        "website_commit":commit,"index_artifact":found,"pages_artifact":original,"index_content_sha256":index_digest,
+        "checks":checks})
+    return frozenset(row["url"] for row in checks),now+MAX_AGE
 
 def available(authorization):
     money=provider_status(authorization,decode=lambda raw: strict_json(raw,decimal=True))
@@ -83,7 +137,7 @@ def run(env,*,clock=lambda: datetime.now(timezone.utc), storage=Storage, transpo
     keywords=tuple(strict_json(body)[0]["keywords"][0] for body in bodies)
     valid(compile_reviewed_keyword_ideas(keywords)==selection.offline,"fixed request envelope required")
     validate_quote(readonly,(control["quote_commit"],control["quote_sha256"]),now)
-    verified,evidence_deadline=repository_evidence(readonly,control,selection,source,now,env["GITHUB_TOKEN"])
+    verified,evidence_deadline=repository_evidence(store,root,control,selection,source,now,env["GITHUB_TOKEN"])
     valid(all(url in verified for url in selection.private_owner_urls),"current exact repository content proof required")
 
     def fresh():
