@@ -1,0 +1,18 @@
+name: SEO connector trigger probe
+on:
+  push:
+    branches: [dot/seo-trigger-probe]
+    paths:
+      - '.github/workflows/dot-seo-trigger-probe.yml'
+      - '.github/seo-connector-probe.txt'
+permissions: {}
+jobs:
+  verify-event:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/dot/seo-trigger-probe' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record connector event identity
+        env:
+          PROBE_ACTOR: ${{ github.actor }}
+        run: printf 'Browser-free probe: %s (%s) at %s\n' "$PROBE_ACTOR" "$GITHUB_ACTOR_ID" "$GITHUB_SHA"
