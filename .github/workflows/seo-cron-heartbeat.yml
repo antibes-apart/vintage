@@ -1,13 +1,13 @@
 name: Cook SEO cron heartbeat (no providers)
 on:
   schedule:
-    - cron: "13,33,53 20-22 19 12 *"
+    - cron: "0 7 20 12 *"
 
 permissions: {}
 
 jobs:
   heartbeat:
-    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '13,33,53 20-22 19 12 *' && github.run_attempt == 1
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '0 7 20 12 *' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 1
     env:
@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           now="$(date -u +%FT%TZ)"
           case "$now" in
-            2026-12-19T*) ;;
+            2026-12-20T*) ;;
             *) printf 'Expired diagnostic\n'; exit 0 ;;
           esac
           printf 'COOK_CRON_HEARTBEAT event=%s cron=%s utc=%s run=%s sha=%s\n' \
