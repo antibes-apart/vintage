@@ -1,0 +1,34 @@
+name: Cook finalized GSC research (fixture only)
+on:
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: "Paris Monday or Thursday, cook-gsc-YYYY-MM-DD (synthetic only)"
+        type: string
+        required: true
+  pull_request:
+    paths:
+      - ".github/workflows/cook-gsc-research.yml"
+      - "scripts/seo-opportunity/gsc_research.py"
+      - "scripts/seo-opportunity/test_gsc_research.py"
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check finalized windows, scope and replay protection
+        run: python3 -m unittest discover -s scripts/seo-opportunity -p test_gsc_research.py
+      - name: Collect, encrypt and retrieve synthetic report
+        env:
+          CYCLE_ID: ${{ github.event_name == 'pull_request' && 'cook-gsc-2026-12-21' || inputs.cycle }}
+        run: |
+          python3 scripts/seo-opportunity/gsc_research.py \
+            --state "$RUNNER_TEMP/cook-gsc.sqlite" --cycle="$CYCLE_ID"
