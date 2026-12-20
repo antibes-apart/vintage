@@ -15,4 +15,5 @@ jobs:
       - name: Record connector event identity
         env:
           PROBE_ACTOR: ${{ github.actor }}
-        run: printf 'Browser-free probe: %s (%s) at %s\n' "$PROBE_ACTOR" "$GITHUB_ACTOR_ID" "$GITHUB_SHA"
+        run: |
+          printf 'Browser-free probe: %s (%s) at %s\n' "$PROBE_ACTOR" "$GITHUB_ACTOR_ID" "$GITHUB_SHA"
