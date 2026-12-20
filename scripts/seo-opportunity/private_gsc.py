@@ -80,7 +80,7 @@ class Store:
         g.check(hmac.compare_digest(mac(f"response\n{sig}\n".encode() + output), proof))
         receipt = json.loads(output)
         g.check(receipt["binding"] == b and receipt["status"] ==
-                {"/claim":"held", "/put":"ready", "/take":"consumed"}[path])
+                {"/claim":"held", "/put":"ready", "/take":"leased", "/ack":"acknowledged"}[path])
         return receipt
 
 
@@ -101,16 +101,43 @@ def produce(store, b, cert, fingerprint, credentials, transport):
     return digest
 
 
-def consume(store, b, key, digest):
-    g.check(HEX.fullmatch(digest))
-    receipt = store.call("/take", b, digest=digest)
+def save_ciphertext(folder, digest, encrypted):
+    """Publish one immutable private copy before acknowledging to storage."""
+    g.check(folder.is_dir() and not folder.is_symlink() and folder.stat().st_mode & 0o077 == 0
+            and folder.stat().st_uid == os.getuid())
+    target = folder / (digest + ".p7m")
+    with tempfile.NamedTemporaryFile(dir=folder) as temp:
+        temp.write(encrypted)
+        temp.flush()
+        os.fsync(temp.fileno())
+        try:
+            os.link(temp.name, target)
+        except FileExistsError:
+            g.check(not target.is_symlink() and target.is_file() and target.stat().st_mode & 0o077 == 0
+                    and target.stat().st_uid == os.getuid() and target.stat().st_size == len(encrypted)
+                    and target.read_bytes() == encrypted)
+    directory = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def consume(store, b, key, digest, delivery, folder):
+    g.check(HEX.fullmatch(digest) and HEX.fullmatch(delivery))
+    receipt = store.call("/take", b, digest=digest, delivery=delivery)
+    g.check(receipt["delivery"] == delivery)
     encrypted = base64.b64decode(receipt["ciphertext"], validate=True)
     g.check(receipt["digest"] == digest == hashlib.sha256(encrypted).hexdigest())
     raw = g.openssl("cms", "-decrypt", "-binary", "-inform", "DER", "-inkey", str(key),
                     data=encrypted)
     obj = json.loads(raw)
     g.check(obj["binding"] == b and obj["schema"] == 1)
-    return obj["report"]
+    report = obj["report"]
+    save_ciphertext(folder, digest, encrypted)
+    ack = store.call("/ack", b, digest=digest, delivery=delivery)
+    g.check(ack["delivery"] == delivery and ack["digest"] == digest)
+    return report
 
 
 def hosted(secret):
@@ -118,9 +145,20 @@ def hosted(secret):
     return Store(secret, lambda path, raw, headers: request(ORIGIN + path, raw, headers))
 
 
-def read_verified_run(receipt, run, key, reader_secret):
+def read_verified_run(receipt, run, key, reader_secret, *, expected_cycle, approved_sha,
+                      expected_run, collector_id, jobs, delivery, folder):
     """Private Dot-side API. Supply exact successful run metadata from GitHub."""
     g.check(not os.getenv("GITHUB_ACTIONS"))
+    g.check(type(expected_run) is int and expected_run > 0 and run["id"] == expected_run and
+            type(collector_id) is int and collector_id > 0 and run["head_sha"] == approved_sha)
+    matches = [job for job in jobs if job["name"] == "collect"]
+    g.check(len(matches) == 1)
+    job = matches[0]
+    g.check(job["id"] == collector_id and job["run_id"] == expected_run and
+            job.get("run_attempt", 1) == 1 and job.get("head_sha", approved_sha) == approved_sha and
+            job["status"] == "completed" and job["conclusion"] == "success")
+    steps = [step for step in job["steps"] if step["name"] == "Collect and seal for private retrieval"]
+    g.check(len(steps) == 1 and steps[0]["status"] == "completed" and steps[0]["conclusion"] == "success")
     b = receipt["binding"]
     g.check(receipt["status"] == "ready" and run["repository"]["full_name"] == g.REPO and
             run["head_branch"] == "main" and run["event"] == "workflow_dispatch" and
@@ -130,10 +168,10 @@ def read_verified_run(receipt, run, key, reader_secret):
                             GITHUB_RUN_ID=str(run["id"]), GITHUB_RUN_ATTEMPT="1",
                             GITHUB_EVENT_NAME=run["event"], GITHUB_REF="refs/heads/main",
                             GITHUB_WORKFLOW_REF=f"{g.REPO}/{WORKFLOW}@refs/heads/main",
-                            CYCLE_ID=b["cycle"]), g.cycle_date(b["cycle"]))
+                            CYCLE_ID=expected_cycle), g.cycle_date(expected_cycle))
     g.check(expected == b and key.is_file() and not key.is_symlink() and
             key.stat().st_mode & 0o077 == 0)
-    return consume(hosted(reader_secret), expected, key, receipt["ciphertext_sha256"])
+    return consume(hosted(reader_secret), expected, key, receipt["ciphertext_sha256"], delivery, folder)
 
 
 def main():

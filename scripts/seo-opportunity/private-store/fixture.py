@@ -31,7 +31,10 @@ def main():
         req = urllib.request.Request("http://127.0.0.1:" + port + path, raw, headers)
         client = urllib.request.build_opener(urllib.request.ProxyHandler({}), p.NoRedirect())
         with client.open(req, timeout=5) as response:
-            return response.read(), response.headers["X-Signature"]
+            data = response.read()
+            if (scenario, path) in (("lost", "/take"), ("lost-ack", "/ack")):
+                raise TimeoutError
+            return data, response.headers["X-Signature"]
 
     folder = Path(folder)
     if role == "write":
@@ -47,13 +50,27 @@ def main():
     else:
         secret = ("1" if scenario == "writer" else "2") * 64
         digest = "0"*64 if scenario == "wrong-digest" else (folder / "receipt").read_text()
+        if scenario == "recover-ack":
+            saved = (folder / (digest+".p7m")).read_bytes()
+            assert hashlib.sha256(saved).hexdigest() == digest
+            ack = p.Store(secret, post).call("/ack", b, digest=digest, delivery="3"*64)
+            assert ack["digest"] == digest and ack["delivery"] == "3"*64
+            print("acknowledged")
+            return
         from unittest.mock import patch
         run = dict(repository={"full_name":p.g.REPO}, head_branch="main", event="workflow_dispatch",
                    path=p.WORKFLOW, status="completed", conclusion="success", run_attempt=1,
                    head_sha="a"*40, id=1234)
         receipt = dict(binding=b, status="ready", ciphertext_sha256=digest)
         with patch.object(p, "hosted", return_value=p.Store(secret, post)):
-            report = p.read_verified_run(receipt, run, folder / "key.pem", secret)
+            job = dict(id=5678, name="collect", run_id=1234, status="completed", conclusion="success",
+                       steps=[dict(name="Collect and seal for private retrieval",
+                                   status="completed", conclusion="success")])
+            report = p.read_verified_run(receipt, run, folder / "key.pem", secret,
+                expected_cycle="cook-gsc-2099-12-21", approved_sha="a"*40, expected_run=1234,
+                collector_id=5678, jobs=[job], delivery=("4" if scenario == "other" else "3")*64,
+                folder=folder / "missing" if scenario == "disk-error" else folder)
+        assert hashlib.sha256((folder / (digest+".p7m")).read_bytes()).hexdigest() == digest
         assert len(report["periods"]) == 4 and "do-not-retain" not in json.dumps(report)
         assert report["periods"]["current"]["rows"][0]["keys"][0] == "synthetic-private-term"
         print("verified")

@@ -35,14 +35,15 @@ export class Reports {
     this.sql = (statement,...params) => ctx.storage.sql.exec(statement,...params).toArray();
     this.sql(`CREATE TABLE IF NOT EXISTS reports (
       cycle TEXT PRIMARY KEY, run TEXT UNIQUE, binding TEXT UNIQUE,
-      expires INTEGER, status TEXT, digest TEXT, ciphertext TEXT)`);
+      expires INTEGER, status TEXT, digest TEXT, ciphertext TEXT,
+      delivery TEXT, leaseEnd INTEGER, reads INTEGER DEFAULT 0)`);
   }
 
   now() { return Date.now(); }
 
   async alarm() {
-    this.sql("UPDATE reports SET ciphertext=NULL,status='expired' WHERE expires<=? AND status IN ('ready','held')", this.now());
-    const [next] = this.sql("SELECT min(expires) AS due FROM reports WHERE status IN ('ready','held')");
+    this.sql("UPDATE reports SET ciphertext=NULL,status='expired' WHERE expires<=? AND status IN ('ready','held','leased')", this.now());
+    const [next] = this.sql("SELECT min(expires) AS due FROM reports WHERE status IN ('ready','held','leased')");
     if (next.due) await this.storage.setAlarm(next.due);
   }
 
@@ -50,14 +51,14 @@ export class Reports {
     try {
       const { pathname, search } = new URL(req.url);
       const { WRITER, READER, APPROVED_COMMIT } = this.env;
-      check(req.method === 'POST' && !search && ['/claim','/put','/take'].includes(pathname));
+      check(req.method === 'POST' && !search && ['/claim','/put','/take','/ack'].includes(pathname));
       check(validKey(WRITER) && validKey(READER) && WRITER !== READER);
       const size = Number(req.headers.get('Content-Length'));
       check(size > 0 && size <= (pathname === '/put' ? 3_000_000 : 2048));
       const ts = req.headers.get('X-Time');
       const sig = req.headers.get('X-Signature');
       check(validKey(sig) && /^\d{13}$/.test(ts) && Math.abs(this.now() - Number(ts)) <= 60_000);
-      const key = await crypto.subtle.importKey('raw', encoder.encode(pathname === '/take' ? READER : WRITER),
+      const key = await crypto.subtle.importKey('raw', encoder.encode(['/take','/ack'].includes(pathname) ? READER : WRITER),
         { name:'HMAC', hash:'SHA-256' }, false, ['verify','sign']);
       const raw = await req.text();
       const input = encoder.encode('request\n' + pathname + '\n' + ts + '\n' + raw);
@@ -66,7 +67,7 @@ export class Reports {
       const b = body.binding;
       validate(b, APPROVED_COMMIT);
       const binding = JSON.stringify(b);
-      check(Object.keys(body).sort().join() === (pathname === '/put' ? 'binding,ciphertext' : pathname === '/take' ? 'binding,digest' : 'binding'));
+      check(Object.keys(body).sort().join() === (pathname === '/put' ? 'binding,ciphertext' : ['/take','/ack'].includes(pathname) ? 'binding,delivery,digest' : 'binding'));
       let digest;
       if (pathname === '/put') {
         const bytes = Uint8Array.from(atob(body.ciphertext), c => c.charCodeAt(0));
@@ -85,7 +86,7 @@ export class Reports {
       }
       const receipt = this.storage.transactionSync(() => {
         if (pathname === '/claim') {
-          this.sql("INSERT INTO reports VALUES(?,?,?,?,'held',NULL,NULL)", b.cycle,b.run,binding,now+ttl);
+          this.sql("INSERT INTO reports(cycle,run,binding,expires,status,digest,ciphertext) VALUES(?,?,?,?,'held',NULL,NULL)", b.cycle,b.run,binding,now+ttl);
           return { binding:b, status:'held' };
         }
         const [record] = this.sql('SELECT * FROM reports WHERE binding=?', binding);
@@ -96,9 +97,22 @@ export class Reports {
             digest,body.ciphertext,binding);
           return { binding:b, status:'ready', digest };
         }
-        check(record.status === 'ready' && record.digest === body.digest);
-        this.sql("UPDATE reports SET status='consumed',ciphertext=NULL WHERE binding=?", binding);
-        return { binding:b, status:'consumed', digest:record.digest, ciphertext:record.ciphertext };
+        const delivery = body.delivery;
+        check(validKey(delivery) && record.digest === body.digest);
+        if (pathname === '/ack') {
+          check(record.delivery === delivery && ['leased','acknowledged'].includes(record.status));
+          if (record.status === 'leased') {
+            check(now < record.leaseEnd);
+            this.sql("UPDATE reports SET status='acknowledged',ciphertext=NULL WHERE binding=?", binding);
+          }
+          return { binding:b, status:'acknowledged', digest:record.digest, delivery };
+        }
+        check(record.status === 'ready' || (record.status === 'leased' &&
+          record.delivery === delivery && now < record.leaseEnd && record.reads < 3));
+        const leaseEnd = record.leaseEnd ?? Math.min(record.expires, now + 600_000);
+        this.sql("UPDATE reports SET status='leased',delivery=?,leaseEnd=?,reads=reads+1 WHERE binding=?",
+          delivery, leaseEnd, binding);
+        return { binding:b, status:'leased', digest:record.digest, delivery, ciphertext:record.ciphertext };
       });
       const output = JSON.stringify(receipt);
       const mac = await crypto.subtle.sign('HMAC',key,encoder.encode('response\n' + sig + '\n' + output));

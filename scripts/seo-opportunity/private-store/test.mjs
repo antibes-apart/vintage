@@ -60,7 +60,7 @@ test('independent writer and reader survive restart and reject replay', async t 
   assert.equal(await call('write'), 'blocked');
   for (const bad of ['wrong-digest','writer','wrong-run','wrong-commit','wrong-project'])
     assert.equal(await call('read',bad),'blocked');
-  assert.deepEqual((await Promise.all([call('read'),call('read')])).sort(),['blocked','verified']);
+  assert.deepEqual((await Promise.all([call('read'),call('read','other')])).sort(),['blocked','verified']);
   call = await restart(2000);
   assert.equal(await call('read'),'blocked');
 });
@@ -71,4 +71,43 @@ test('expiry fails closed before cleanup', async t => {
   assert.equal(await write('write'),'ready');
   const read = await restart(6*3600_000);
   assert.equal(await read('read'),'blocked');
+});
+
+test('lost response and failed persistence can be retried only by the same delivery', async t => {
+  const restart = await setup(t);
+  let call = await restart();
+  assert.equal(await call('write'), 'ready');
+  assert.equal(await call('read','lost'), 'blocked');
+  call = await restart(1000);
+  assert.equal(await call('read','other'), 'blocked');
+  assert.equal(await call('read','disk-error'), 'blocked');
+  assert.equal(await call('read'), 'verified');
+  assert.equal(await call('read'), 'blocked');
+});
+
+test('no fourth delivery or extension of the lease', async t => {
+  const restart = await setup(t);
+  const call = await restart();
+  assert.equal(await call('write'), 'ready');
+  for (let i=0; i<3; i++) assert.equal(await call('read','lost'), 'blocked');
+  assert.equal(await call('read'), 'blocked');
+});
+
+test('ten-minute deadline denies an otherwise eligible retry', async t => {
+  const restart = await setup(t);
+  const call = await restart();
+  assert.equal(await call('write'), 'ready');
+  assert.equal(await call('read','lost'), 'blocked');
+  const retry = await restart(600_000);
+  assert.equal(await retry('read'), 'blocked');
+});
+
+test('lost acknowledgement leaves an encrypted copy and supports ack-only recovery', async t => {
+  const restart = await setup(t);
+  const call = await restart();
+  assert.equal(await call('write'), 'ready');
+  assert.equal(await call('read','lost-ack'), 'blocked');
+  const retry = await restart(1000);
+  assert.equal(await retry('read'), 'blocked');
+  assert.equal(await retry('read','recover-ack'), 'acknowledged');
 });
