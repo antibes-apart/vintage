@@ -133,7 +133,18 @@ class OneShot(TestCase):
         with patch("builtins.print"):
             self.perform(trial_env,clock=lambda:pilot.TRIAL_START)
         self.assertIn("paid-pilot/cook/2026-12-20/claim.json",self.store.rows)
+        self.assertEqual(self.store.rows["paid-pilot/cook/2026-12-20/outcome.json"]["status"],"SETTLED")
         self.assertNotIn(pilot.ROOT+"/claim.json",self.store.rows)
+        self.assertNotIn(pilot.ROOT+"/outcome.json",self.store.rows)
+        self.source.update(date_paris=pilot.DAY,run_id="99")
+        self.here.update(date_paris=pilot.DAY,run_id="101")
+        self.ctrl["reviewed_at_utc"]=pilot.START.isoformat()
+        self.ctrl["expires_utc"]=(pilot.START+timedelta(minutes=20)).isoformat()
+        with patch.object(pilot,"directory",return_value="reports/cook/2026/12/21/run-101"),patch("builtins.print"):
+            self.perform()
+        self.assertEqual(self.store.rows[pilot.ROOT+"/outcome.json"]["status"],"SETTLED")
+        self.assertEqual(self.store.rows["paid-pilot/cook/2026-12-20/outcome.json"]["status"],"SETTLED")
+        self.assertEqual(self.transport.call_count,2)
 
     def test_normal_approved_multiple_requests_stop_before_next_on_uncertain(self):
         self.seed.private_owner_urls=(None,None)
