@@ -1,0 +1,38 @@
+{
+  "provenance": "synthetic_canonical_review",
+  "cycle": "cook-gsc-2026-12-21",
+  "intents": {
+    "FR:fr:plat-marque-32": {
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "remaining_intent_gap": true, "review_complete": true, "reviewed_at": "2026-12-21T02:17:00+01:00",
+      "evidence": "Distinguish the listed reference 32 from a measurement on the existing guide.",
+      "intent": true, "factual": true, "unique": true, "private_safe": true, "visitor_value": true,
+      "readiness": 94, "commercial": 85, "scale": 75, "timing": 60,
+      "additional_archive": []
+    },
+    "FR:fr:bord-compare-reviewed": {
+      "owner": null,
+      "remaining_intent_gap": true, "review_complete": true, "reviewed_at": "2026-12-21T02:17:00+01:00",
+      "evidence": "Compare rim profiles across rectangular and oval dishes using the existing baking-serving family.",
+      "intent": true, "factual": true, "unique": true, "private_safe": true, "visitor_value": true,
+      "readiness": 95, "commercial": 80, "scale": 96, "timing": null,
+      "additional_archive": ["archive/le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba/info.json"]
+    },
+    "FR:fr:anses-fil": {
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "remaining_intent_gap": false, "review_complete": true, "reviewed_at": "2026-12-21T02:17:00+01:00",
+      "evidence": "Wire-loop identification is already covered by the owner in this scenario.",
+      "intent": true, "factual": true, "unique": true, "private_safe": true, "visitor_value": true,
+      "readiness": 88, "commercial": 70, "scale": 50, "timing": 30,
+      "additional_archive": []
+    },
+    "FR:fr:attribution-inconnue": {
+      "owner": null,
+      "remaining_intent_gap": true, "review_complete": true, "reviewed_at": "2026-12-21T02:17:00+01:00",
+      "evidence": "No public object supports this attribution.",
+      "intent": true, "factual": false, "unique": false, "private_safe": true, "visitor_value": false,
+      "readiness": 0, "commercial": 0, "scale": null, "timing": null,
+      "additional_archive": []
+    }
+  }
+}

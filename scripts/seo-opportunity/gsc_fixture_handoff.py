@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 import gsc_research as g
+import priority
 from handoff_rehearsal import MAX_ARTIFACT, packed
 from observe_handoff import HEX64, exact_id
 
@@ -38,9 +39,12 @@ def summary(binding, report):
     for name, (start, end) in windows.items():
         period = report["periods"][name]
         g.check((period["start"], period["end"]) == (start, end) and len(period["rows"]) == 1)
-    return packed(dict(binding=binding, schema=1, source="synthetic_fixture",
-                       final_through=expected.isoformat(), windows=windows,
-                       rows_per_period=1, paid_requests=0, publish_enabled=False))
+    result = dict(binding=binding, schema=1, source="synthetic_fixture",
+                  final_through=expected.isoformat(), windows=windows,
+                  rows_per_period=1, paid_requests=0, publish_enabled=False)
+    if binding["mode"] == "ci-fixture":
+        result.update(schema=2, priority_sha256=priority.inputs_digest())
+    return packed(result)
 
 
 def produce(db, binding, target):
@@ -66,8 +70,16 @@ def consume(db, binding, target, digest, artifact_id):
     fake = {"GSC_OAUTH_" + k: "fixture" for k in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN")}
     g.check(data == summary(binding, g.collect(binding["cycle"], fake, g.synthetic)))
     g.claim(db, binding)
-    return dict(binding=binding, artifact_id=artifact_id, sha256=digest,
-                source="synthetic_fixture", status="VERIFIED", periods=4, paid_requests=0)
+    receipt = dict(binding=binding, artifact_id=artifact_id, sha256=digest,
+                   source="synthetic_fixture", status="VERIFIED", periods=4, paid_requests=0)
+    if binding["mode"] == "ci-fixture":
+        # Trusted binding comes from the runner, never from the downloaded document.
+        g.check(binding["event"] == "pull_request" and binding["cycle"] == "cook-gsc-2026-12-21")
+        backlog = priority.checked_backlog(binding["cycle"])
+        receipt["priority"] = dict(actions=[r["action"] for r in backlog["backlog"]],
+                                   sha256=hashlib.sha256(packed(backlog)).hexdigest(),
+                                   dispatch_enabled=False, publish_enabled=False)
+    return receipt
 
 
 def main():

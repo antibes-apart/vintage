@@ -1,0 +1,32 @@
+{
+  "source": "synthetic_fixture",
+  "cycle": "cook-gsc-2026-12-21",
+  "windows": {
+    "week": ["2026-12-11", "2026-12-17"],
+    "current": ["2026-11-20", "2026-12-17"],
+    "previous": ["2026-10-23", "2026-11-19"],
+    "quarter": ["2026-09-19", "2026-12-17"]
+  },
+  "signals": {
+    "FR:fr:plat-marque-32": {
+      "impressions": {"week": 36, "current": 99, "previous": 51, "quarter": 232},
+      "volume": 40, "organic_difficulty": 20, "paid_competition": 93
+    },
+    "FR:fr:bord-compare-reviewed": {
+      "impressions": {"week": 23, "current": 87, "previous": 71, "quarter": 206},
+      "volume": 9, "organic_difficulty": 18, "paid_competition": 97
+    },
+    "FR:fr:anses-fil": {
+      "impressions": {"week": 0, "current": 8, "previous": 12, "quarter": 41},
+      "volume": 0, "organic_difficulty": null, "paid_competition": 12
+    },
+    "FR:fr:attribution-inconnue": {
+      "impressions": {"week": 260, "current": 900, "previous": 530, "quarter": 2120},
+      "volume": 500, "organic_difficulty": 3, "paid_competition": null
+    },
+    "FR:fr:rebord-sans-demande": {
+      "impressions": {"week": null, "current": null, "previous": null, "quarter": null},
+      "volume": null, "organic_difficulty": null, "paid_competition": null
+    }
+  }
+}
