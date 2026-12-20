@@ -1,4 +1,4 @@
-name: Cook reviewed paid runtime (activation disabled)
+name: Cook reviewed paid runtime (Dec 21 one-shot)
 on:
   pull_request:
     paths:
@@ -19,7 +19,7 @@ on:
         required: true
         type: string
       target_cycle:
-        description: 'Paris cycle cook-monday-YYYY-MM-DD or cook-thursday-YYYY-MM-DD'
+        description: 'Exact one-shot cycle: cook-monday-2026-12-21'
         required: true
         type: string
       proposal_commit:
@@ -57,9 +57,11 @@ jobs:
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_budget_guard.py'
           python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_keyword_ideas_paid_adapter.py'
   protected_runtime:
-    # Must stay disabled until a separately reviewed activation changes
-    # both this gate and RUNTIME_ENABLED in the exact application commit.
-    if: ${{ false }}
+    # A separate Python gate enforces exact UTC time and one reviewed seed.
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' && github.repository == 'antibes-apart/vintage' &&
+          github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' &&
+          github.run_attempt == '1' && inputs.target_cycle == 'cook-monday-2026-12-21' }}
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 5
