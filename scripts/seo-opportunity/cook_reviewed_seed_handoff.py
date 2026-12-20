@@ -9,6 +9,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 from cook_private_report import Storage, directory, identity, valid
+from cook_keyword_ideas_offline import compile_reviewed_keyword_ideas
 from smoke import NoRedirect, REPO
 
 PARIS=ZoneInfo("Europe/Paris")
@@ -80,7 +81,9 @@ def read_review(store, source, cycle, proposal_pin, review_pin, today):
               and entry["phrase"] not in seen and isinstance(entry["review_reason"],str)
               and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
         seen.add(entry["phrase"])
-    return len(seen) # only safe bounded count leaves this function
+    offline=compile_reviewed_keyword_ideas(tuple(entry["phrase"] for entry in chosen))
+    valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
+    return len(seen) # request bytes stay in memory; no serialize, log or transport
 
 def github_json(token,path):
     valid(token and "\n" not in token and "\r" not in token,"missing source verifier")
