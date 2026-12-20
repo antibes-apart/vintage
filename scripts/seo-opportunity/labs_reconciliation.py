@@ -55,17 +55,29 @@ def unique(pairs):
     return dict(pairs)
 
 
-def parse_page(raw, expected):
+def parse_tasks(raw, count):
     require(type(raw) is bytes and 0 < len(raw) <= 256_000)
     obj = json.loads(raw.decode("utf8"), parse_float=Decimal, object_pairs_hook=unique,
                      parse_constant=lambda _: require(False))
-    require(type(obj["tasks_count"]) is int and obj["tasks_count"] == 1 and
+    require(type(obj["tasks_count"]) is int and obj["tasks_count"] == count and
             type(obj["tasks_error"]) is int and obj["tasks_error"] == 0 and
-            isinstance(obj["tasks"], list) and len(obj["tasks"]) == 1)
-    task = obj["tasks"][0]
-    for envelope in (obj, task):
+            isinstance(obj["tasks"], list) and len(obj["tasks"]) == count)
+    common = {"status_code", "status_message", "cost", "time"}
+    require(set(obj) <= common | {"version","tasks_count","tasks_error","tasks"})
+    for task in obj["tasks"]:
+        require(set(task) <= common | {"id","path","data","result_count","result"})
+    for envelope in (obj, *obj["tasks"]):
         require(type(envelope["status_code"]) is int and envelope["status_code"] == 20000
                 and micros(envelope["cost"]) == 0)
+    return obj["tasks"]
+
+
+def parse_page(raw, expected):
+    task, = parse_tasks(raw, 1)
+    return task_rows(task, expected)
+
+
+def task_rows(task, expected):
     require(task["path"] == ["v3", LABS, "id_list"])
     data = task["data"]
     require(set(data) == set(expected) and all(type(data[k]) is type(v) and data[k] == v

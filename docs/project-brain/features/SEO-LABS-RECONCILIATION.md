@@ -1,9 +1,8 @@
 # Cook offline billing reconciliation
 
-This fixture extends the [account safeguards](SEO-ACCOUNT-POLICY.md). No
-credentials, live configuration, transport, workflow dispatch or funding
-are needed. Only invented task identifiers and synthetic envelopes are
-accepted. The two previously reported Cook calls each cost USD 0.01440.
+This fixture extends the [account safeguards](SEO-ACCOUNT-POLICY.md). The offline accounting adapter accepts only invented task IDs and
+synthetic envelopes. Its separate manual metadata comparison is disabled
+in code and workflow. No credentials or live transport are used in tests. The two previously reported Cook calls each cost USD 0.01440.
 Their known subtotal is USD 0.02880 (28,800 micro-USD). No provider record
 was retrieved to confirm either charge in this rehearsal.
 
@@ -70,24 +69,83 @@ times alone cannot assign the debit. A prior-month overlap with unresolved
 billing, a missing source, an unknown project or any unmatched charge stops
 the simulation. The adapter intentionally supports only this Cook scenario.
 
-## Proposed private read-only check, disabled
+## Disabled historical comparison
 
-1. Obtain separate approval and an isolated, endpoint-restricted reader.
-   Confirm current no-charge terms, account identity and actual permission
-   boundaries. If provider credentials cannot be read-scoped, isolate them
-   behind an egress allowlist for the reviewed list and account reads.
-   Do not use public Actions or add credentials to this repository.
-2. Obtain the two independent historical task IDs and exact authorized
-   request identities from private receipts. If either is unavailable,
-   report unverifiable. Never identify a charge by price or timing alone.
-3. In private memory query only the bounded Labs ID List window covering
-   the original calls. Use fixed UTC bounds, explicit ascending offsets,
-   documented limits and a stable second traversal. Validate the response
-   schema and final statuses. Compare exact IDs, endpoint, account and
-   amounts. Strip provider echoes before parsing. Do not export IDs, URLs,
-   task times, keyword data, raw pages, metadata or credential material.
-4. Return only an aggregate pass/blocked result, matched count and verified
-   subtotal. A successful pair check cannot authorize further calls.
+The [manual workflow](../../../.github/workflows/cook-labs-trial-check.yml)
+is separate from the fixture adapter. It never populates the ledger. The
+job condition is literally false, the acknowledgement defaults to DISABLED
+and the Python guard is off. A skipped job is no evidence. To reproduce the
+mocked checks run
+`python3 -m unittest discover -s scripts/seo-opportunity -p test_labs_trial_check.py -v`.
+The existing SEO fixture workflow discovers these tests on PRs without
+provider credentials. It never dispatches the protected comparison.
+
+These 20 December 2026 UTC boundaries come from the request-step start
+and safe-summary log timestamps, rounded down to whole seconds. They are
+runner observations and cannot establish provider billing time.
+
+| Run and request job | Inclusive match seconds | Padded query bounds |
+|---|---|---|
+| [50622404626](https://github.com/antibes-apart/vintage/actions/runs/50622404626/job/156202853058) | 12:02:06 to 12:02:07 | 12:02:05 to 12:02:09 |
+| [50625743161](https://github.com/antibes-apart/vintage/actions/runs/50625743161/job/156213162635) | 12:34:19 to 12:34:20 | 12:34:18 to 12:34:22 |
+
+Only one direct TLS POST to the documented Labs ID List path is possible
+per enabled invocation. Its fixed array contains two queries with a limit
+of two each to detect an extra result. The client does not follow redirects,
+read proxy settings, retry or paginate. It requires JSON, bounded framing,
+a 10-second socket timeout and 25-second overall deadline. A conservative
+28-day expiry from the first request blocks old lookups before credentials
+are inspected. Never widen the bounds or substitute a new trial.
+
+Both response tasks must have successful zero-cost envelopes, exact echoed
+query parameters and one distinct successful historical Keyword Ideas Live
+row per window. Both post and completion timestamps must be inside the
+unpadded match range. Each historical cost must equal 14,400 micro-USD.
+The precise batch, echo, metadata and clock assumptions remain unverified
+against the live service. Schema drift, ambiguous framing, missing, repeated,
+extra or partial results, and any error produce HOLD with zero matches.
+No partial pass, automatic fallback or diagnostic payload is released.
+
+- ID_MATCH with two matches requires both privately supplied IDs to agree
+  in order. Partial, malformed or mismatched IDs block the check.
+- CORROBORATED with two matches is possible only when neither ID is supplied.
+  Timing, endpoint and cost agreement alone do not identify a transaction.
+- Neither outcome proves settlement, account identity, total spending or
+  approval to spend. The script outputs only the code and matched count.
+  Never upload provider data, IDs, query terms, logs of responses or artifacts.
+
+Any future use requires separate owner review of the code guards, documented
+zero pricing, access isolation and the approved full main SHA in the repository
+variable COOK_LABS_CHECK_SHA. Require a protected main-only environment named
+cook-labs-receipt-check with reviewer approval, isolated API authorization,
+and no debug logging. Restrict outbound access to the reviewed method and
+path. Use private environment secrets for both historical IDs if available.
+Never put them in inputs. Confirm the exact revision and first manual
+attempt. No such environment, variable, credential or access has been
+provisioned by this change. A timeout or ambiguous result requires private
+investigation, never a blind redispatch.
+
+## Global UTC-day backstop arithmetic
+
+[DataForSEO daily limits](https://dataforseo.com/help-center/limit-my-payments)
+describe a global option and per-API options on UTC days. The offline
+`utc_backstop.exposure` helper counts UTC dates intersecting a half-open
+Europe/Paris month, including partial days. December 2026 runs from
+30 November 23:00 UTC through the instant before 31 December 23:00 UTC.
+With one unchanged global limit effective throughout and no outstanding
+exposure, 32 × $0.31 = $9.92 and 32 × $0.32 = $10.24. The former leaves
+only $0.08 of arithmetic headroom. These are stress tests, not recommended
+settings. March and October tests cover daylight-saving changes.
+
+For a mid-month activation, require independently reconciled prior debits,
+remaining authorized monthly budget and an upper bound for unsettled exposure.
+The cash balance cannot supply that history. Add prior debits and unsettled
+exposure to the full cap for each remaining UTC date, including the day of
+activation. For example, $6.20 prior plus $0.09 pending plus 12 × $0.31
+is $10.01. Reject missing or inconsistent balances and discontinuous limits.
+Minimum accepted value, precision, delayed debits, exceptions and coverage
+of all charge types remain unverified. The helper never enables spending
+or writes settings. Keep project and cycle limits independently enforced.
 
 ## Funding remains blocked
 
