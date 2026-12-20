@@ -1,0 +1,61 @@
+name: Cook isolated GitHub CAS rehearsal (no providers)
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cook-private-cas-rehearsal.yml"
+      - "scripts/seo-opportunity/cook_private_cas_rehearsal.py"
+      - "scripts/seo-opportunity/test_cook_private_cas_rehearsal.py"
+      - "scripts/seo-opportunity/cook_budget_guard.py"
+  workflow_dispatch:
+    inputs:
+      acknowledgment:
+        description: Enter COOK_SYNTHETIC_GITHUB_CAS_ONLY (private isolated storage, zero provider calls)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cook-synthetic-github-contents-cas
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_private_cas_rehearsal.py'
+  race:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1 && inputs.acknowledgment == 'COOK_SYNTHETIC_GITHUB_CAS_ONLY'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: seo-opportunity-review
+    outputs:
+      receipt_commit: ${{ steps.race.outputs.receipt_commit }}
+      receipt_sha256: ${{ steps.race.outputs.receipt_sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: race
+        run: python3 scripts/seo-opportunity/cook_private_cas_rehearsal.py race
+        env:
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          CAS_ACK: ${{ inputs.acknowledgment }}
+  followup:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1 && inputs.acknowledgment == 'COOK_SYNTHETIC_GITHUB_CAS_ONLY'
+    needs: race
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: seo-opportunity-review
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo-opportunity/cook_private_cas_rehearsal.py followup
+        env:
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          CAS_ACK: ${{ inputs.acknowledgment }}
+          RECEIPT_COMMIT: ${{ needs.race.outputs.receipt_commit }}
+          RECEIPT_SHA256: ${{ needs.race.outputs.receipt_sha256 }}
