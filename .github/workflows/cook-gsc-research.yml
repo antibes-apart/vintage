@@ -2,6 +2,14 @@ name: Cook finalized GSC research (fixture only)
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Synthetic validation only
+        type: choice
+        required: true
+        default: roundtrip
+        options:
+          - roundtrip
+          - dot-fixture
       cycle:
         description: "Paris Monday or Thursday, cook-gsc-YYYY-MM-DD (synthetic only)"
         type: string
@@ -10,13 +18,53 @@ on:
     paths:
       - ".github/workflows/cook-gsc-research.yml"
       - "scripts/seo-opportunity/gsc_research.py"
+      - "scripts/seo-opportunity/gsc_fixture_handoff.py"
       - "scripts/seo-opportunity/test_gsc_research.py"
 
 permissions:
   contents: read
 
+env:
+  CYCLE_ID: ${{ github.event_name == 'pull_request' && 'cook-gsc-2026-12-21' || inputs.cycle }}
+  RESEARCH_MODE: ${{ github.event_name == 'pull_request' && 'ci-fixture' || inputs.mode }}
+
 jobs:
   rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cycle: ${{ steps.produce.outputs.cycle }}
+      digest: ${{ steps.produce.outputs.digest }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Require first manual attempt on main
+        if: github.event_name != 'pull_request'
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check finalized windows, scope and replay protection
+        run: python3 -m unittest discover -s scripts/seo-opportunity -p test_gsc_research.py
+      - name: Verify same-job encryption and prepare synthetic receipt
+        id: produce
+        run: python3 scripts/seo-opportunity/gsc_fixture_handoff.py produce
+      - uses: actions/upload-artifact@v7
+        id: upload
+        if: env.RESEARCH_MODE != 'roundtrip'
+        with:
+          name: cook-gsc-synthetic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic.json
+          retention-days: 1
+          if-no-files-found: error
+
+  verify:
+    needs: rehearse
+    if: github.event_name == 'pull_request' || inputs.mode == 'dot-fixture'
+    name: Verify ${{ needs.rehearse.outputs.cycle }} run ${{ github.run_id }} attempt ${{ github.run_attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,11 +72,13 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - name: Check finalized windows, scope and replay protection
-        run: python3 -m unittest discover -s scripts/seo-opportunity -p test_gsc_research.py
-      - name: Collect, encrypt and retrieve synthetic report
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.rehearse.outputs.artifact_id }}
+          path: ${{ runner.temp }}
+          digest-mismatch: error
+      - name: Verify synthetic receipt and consume once on this runner
         env:
-          CYCLE_ID: ${{ github.event_name == 'pull_request' && 'cook-gsc-2026-12-21' || inputs.cycle }}
-        run: |
-          python3 scripts/seo-opportunity/gsc_research.py \
-            --state "$RUNNER_TEMP/cook-gsc.sqlite" --cycle="$CYCLE_ID"
+          EXPECTED_DIGEST: ${{ needs.rehearse.outputs.digest }}
+          ARTIFACT_ID: ${{ needs.rehearse.outputs.artifact_id }}
+        run: python3 scripts/seo-opportunity/gsc_fixture_handoff.py consume

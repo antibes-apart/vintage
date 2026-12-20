@@ -111,3 +111,52 @@ class ResearchTests(unittest.TestCase):
                     self.assertTrue(json.loads(p.stdout)["retrieved"])
                 else:
                     self.assertEqual(p.stderr.strip(), b"Research rehearsal blocked")
+
+
+class HandoffTests(unittest.TestCase):
+    def setUp(self):
+        import gsc_fixture_handoff as handoff
+        self.h = handoff
+        self.env = dict(GITHUB_REPOSITORY=g.REPO, GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
+                        GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_REF="refs/heads/main",
+                        GITHUB_WORKFLOW_REF=f"{g.REPO}/{handoff.WORKFLOW}@refs/heads/main",
+                        GITHUB_SHA=subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
+                        CYCLE_ID=CYCLE, RESEARCH_MODE="dot-fixture")
+
+    def test_dispatch_guards(self):
+        self.assertEqual(self.h.context(self.env)["mode"], "dot-fixture")
+        for key, value in (("GITHUB_EVENT_NAME","push"), ("GITHUB_REF","refs/heads/feature"),
+                           ("GITHUB_RUN_ATTEMPT","2"), ("GITHUB_WORKFLOW_REF","other"),
+                           ("RESEARCH_MODE","live"), ("GITHUB_REPOSITORY","other"),
+                           ("CYCLE_ID","cook-gsc-2026-12-22")):
+            with self.assertRaises(ValueError):
+                self.h.context({**self.env,key:value})
+
+    def test_manual_entry_and_restarted_reader(self):
+        with tempfile.TemporaryDirectory() as producer, tempfile.TemporaryDirectory() as reader:
+            output = Path(producer) / "outputs"
+            env = {**os.environ, **self.env, "RUNNER_TEMP":producer, "GITHUB_OUTPUT":str(output)}
+            cmd = [sys.executable, self.h.__file__]
+            subprocess.run(cmd + ["produce"], env=env, capture_output=True, check=True)
+            meta = dict(line.split("=") for line in output.read_text().splitlines())
+            target = Path(reader) / "synthetic.json"
+            target.write_bytes((Path(producer) / target.name).read_bytes())
+            env.update(RUNNER_TEMP=reader, EXPECTED_DIGEST=meta["digest"], ARTIFACT_ID="999")
+            for change, expected in (({"GITHUB_RUN_ID":"124"},1), ({"EXPECTED_DIGEST":"0"*64},1),
+                                     ({"CYCLE_ID":"cook-gsc-2026-12-24"},1), ({},0), ({},1)):
+                p = subprocess.run(cmd + ["consume"], env={**env, **change}, capture_output=True)
+                self.assertEqual(p.returncode, expected)
+                if expected:
+                    self.assertEqual(p.stderr.strip(), b"Fixture handoff blocked")
+                else:
+                    self.assertEqual(json.loads(p.stdout)["status"], "VERIFIED")
+                for private in (b"synthetic-private-term", b"example.invalid", b"fixture-only",
+                                b"PRIVATE KEY", b"query", b"page"):
+                    self.assertNotIn(private, target.read_bytes() + p.stdout + p.stderr)
+
+    def test_roundtrip_never_exports(self):
+        binding = self.h.context(dict(self.env, RESEARCH_MODE="roundtrip"))
+        with tempfile.TemporaryDirectory() as tmp, sqlite3.connect(":memory:") as db:
+            path = Path(tmp) / "synthetic.json"
+            self.h.produce(db, binding, path)
+            self.assertFalse(path.exists())
