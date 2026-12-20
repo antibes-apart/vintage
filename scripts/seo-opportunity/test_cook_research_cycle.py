@@ -1,0 +1,130 @@
+import datetime as dt
+import json
+from unittest import TestCase
+from unittest.mock import patch, MagicMock
+
+from cook_research_cycle import PARIS, main, is_canonical, run_target, brief
+
+URL="https://cookandcollect.eu/fr/guides/example.html"
+
+class CycleTests(TestCase):
+    def canonical(self,text,header=""):
+        res=MagicMock()
+        res.status=200
+        res.geturl.return_value=URL
+        res.headers.get_content_type.return_value="text/html"
+        res.headers.get.return_value=header
+        res.read.return_value=text.encode()
+        with patch("cook_research_cycle.urllib.request.build_opener") as client:
+            client.return_value.open.return_value.__enter__.return_value=res
+            return is_canonical(URL)
+    def test_exact_canonical(self):
+        tag=f'<link rel="canonical" href="{URL}">'
+        self.assertTrue(self.canonical(tag))
+        self.assertFalse(self.canonical(tag+tag))
+        self.assertFalse(self.canonical(tag+'<meta name="robots" content="NOINDEX">'))
+        self.assertFalse(self.canonical(tag,"googlebot: noindex"))
+        self.assertFalse(is_canonical("https://example.com/fr/guides/not-ours.html"))
+    def test_provider_price_and_no_manual_seed(self):
+        response={"status_code":20000,"cost":.01212,"tasks":[{"status_code":20000,"cost":.01212,
+           "result":[{"target":URL,"location_code":2250,"language_code":"fr","items_count":1,
+                      "items":[{"keyword":"cocotte ovale","keyword_info":{"search_volume":4}}]}]}]}
+        transport=MagicMock(return_value=response)
+        r=run_target({"target":URL},"Basic fixture",transport)
+        self.assertEqual(r["cost_micro_usd"],12120)
+        self.assertNotIn("keywords",r["request"])
+        self.assertEqual(r["request"]["target"],URL)
+        self.assertEqual(transport.call_count,1)
+        response["cost"]=.02
+        with self.assertRaises(ValueError):
+            run_target({"target":URL},"Basic fixture",transport)
+        self.assertEqual(transport.call_count,2)
+    def test_actions_remain_review_only(self):
+        out=brief({"search_console_candidates":[{"query_normalized":"cocotte ovale"}],"source_window":{},
+                   "archive_candidates_without_match_in_selected_window":[]},
+                  [{"request":{"target":URL},"rows":[{"keyword":"cocotte ovale vintage"},{"keyword":"train antibes"}]}])
+        self.assertEqual(len(out["opportunities"][0]["related_estimates"]),1)
+        self.assertFalse(out["publication_authorized"])
+
+    def fixture_cycle(self):
+        now=dt.datetime(2026,12,21,2,17,tzinfo=PARIS)
+        ident={"date_paris":"2026-12-21","run_id":"123"}
+        store=MagicMock()
+        store.read.return_value=json.dumps({"identity":ident,"selection":{
+            "canonical_targets":[{"target":URL},{"target":"https://cookandcollect.eu/fr/archive/example.html"}]
+        }}).encode()
+        store.put.return_value={"storage_commit":"a"*40,"sha256":"b"*64}
+        env={"DISCOVERY_COMMIT":"c"*40,"CYCLE_APPROVAL":"COOK_MONDAY_RESEARCH_MAX_006_USD",
+             "SEO_OPS_BUDGET_GUARD_COMMIT":"d"*40,"SEO_OPS_BUDGET_GUARD_SHA256":"e"*64}
+        return now,ident,store,env
+
+    def test_preflight_actual_entry_point_never_reserves_or_sends_paid(self):
+        now,ident,store,env=self.fixture_cycle()
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.auth",return_value="fixture-auth"), \
+             patch("cook_research_cycle.provider_status",return_value={"balance":0.123,"statistics":{"never_store":123}}) as provider, \
+             patch("cook_research_cycle.load_proof",side_effect=ValueError("not verified")), \
+             patch("cook_research_cycle.reserve_cycle") as reserve, \
+             patch("cook_research_cycle.run_target") as paid, \
+             patch("builtins.print") as print_message:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            main("preflight")
+        provider.assert_called_once_with("fixture-auth")
+        reserve.assert_not_called()
+        paid.assert_not_called()
+        path,record=store.put.call_args.args
+        self.assertTrue(path.endswith("/provider-budget-read.json"))
+        self.assertEqual(record["balance_micro_usd"],123000)
+        self.assertNotIn("statistics",record)
+        self.assertNotIn("123",str(print_message.call_args))
+        self.assertIn("paid mode blocked",str(print_message.call_args))
+
+    def test_live_entry_point_missing_account_proof_stops_before_provider_auth(self):
+        now,ident,store,env=self.fixture_cycle()
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.load_proof",side_effect=ValueError("not verified")), \
+             patch("cook_research_cycle.auth") as auth, \
+             patch("cook_research_cycle.run_target") as paid:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            with self.assertRaises(ValueError):
+                main("live")
+        auth.assert_not_called()
+        paid.assert_not_called()
+
+    def test_interrupted_paid_entry_point_reserves_whole_cycle_and_never_tries_next_target(self):
+        now,ident,store,env=self.fixture_cycle()
+        order=[]
+        lease=object()
+        def reserve_budget(*args):
+            order.append("reserve")
+            self.assertEqual(args[2:4],("cook-monday-2026-12-21",28800))
+            self.assertEqual(args[4]["request_id"],"cook-monday-2026-12-21:run-123")
+            self.assertTrue(args[6]["path"].endswith("/provider-budget-read.json"))
+            return lease
+        def vendor(*args):
+            order.append("paid")
+            raise TimeoutError("cost unknown")
+        with patch.dict("cook_research_cycle.os.environ",env,clear=True), \
+             patch("cook_research_cycle.datetime") as clock, \
+             patch("cook_research_cycle.identity",return_value=ident), \
+             patch("cook_research_cycle.Storage",return_value=store), \
+             patch("cook_research_cycle.load_proof"), \
+             patch("cook_research_cycle.is_canonical",return_value=True), \
+             patch("cook_research_cycle.auth",return_value="fixture-auth"), \
+             patch("cook_research_cycle.provider_status",return_value={"balance":0.123}), \
+             patch("cook_research_cycle.reserve_cycle",side_effect=reserve_budget), \
+             patch("cook_research_cycle.settle_cycle") as settle, \
+             patch("cook_research_cycle.run_target",side_effect=vendor) as paid:
+            clock.now.side_effect=lambda tz:now.astimezone(tz)
+            with self.assertRaises(TimeoutError):
+                main("live")
+        self.assertEqual(order,["reserve","paid"])
+        paid.assert_called_once()
+        settle.assert_called_once()
+        self.assertEqual(settle.call_args.args[-3:],(lease,None,None))
