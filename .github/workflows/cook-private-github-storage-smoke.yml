@@ -1,0 +1,79 @@
+name: Cook private GitHub storage smoke
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: cook-private-storage-smoke
+  cancel-in-progress: false
+jobs:
+  roundtrip:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify storage write and read-back
+        env:
+          STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, secrets, urllib.request, urllib.error
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          token = os.environ.get("STORAGE_TOKEN")
+          if not token:
+              raise SystemExit("Missing SEO_OPS_STORAGE_TOKEN")
+          opener = urllib.request.build_opener(NoRedirect())
+          root = "https://api.github.com/repos/antibes-apart/seo-ops-private"
+          headers = {
+              "Authorization": "Bearer " + token,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json",
+          }
+
+          def api(stage, path="", body=None, expected=200):
+              payload = None if body is None else json.dumps(body).encode()
+              req = urllib.request.Request(root + path, data=payload, headers=headers,
+                                           method="GET" if body is None else "PUT")
+              try:
+                  with opener.open(req, timeout=20) as res:
+                      if res.status != expected:
+                          raise SystemExit(f"{stage}: unexpected status {res.status}")
+                      return json.loads(res.read(131072))
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f"{stage}: GitHub HTTP {exc.code}") from None
+              except (OSError, ValueError):
+                  raise SystemExit(f"{stage}: invalid or unavailable GitHub response") from None
+
+          repo = api("verify private repository")
+          if (repo.get("full_name") != "antibes-apart/seo-ops-private"
+              or repo.get("private") is not True or repo.get("visibility") != "private"
+              or repo.get("default_branch") != "main" or repo.get("archived") is not False):
+              raise SystemExit("Storage repository is not the expected writable private repository on main")
+          run_id = os.environ["GITHUB_RUN_ID"]
+          if not re.fullmatch(r"[0-9]+", run_id) or os.environ["GITHUB_RUN_ATTEMPT"] != "1":
+              raise SystemExit("Invalid smoke run")
+          key = f"smoke/cook/{run_id}.json"
+          data = json.dumps({"kind":"synthetic-storage-smoke", "run_id":run_id,
+                             "nonce":secrets.token_hex(16)},
+                            sort_keys=True, separators=(",",":")).encode()
+          result = api("create probe", "/contents/" + key, {
+              "message": "Cook storage smoke " + run_id,
+              "content": base64.b64encode(data).decode(),
+              "branch": "main",
+          }, expected=201)
+          sha = result.get("commit", {}).get("sha", "")
+          if not re.fullmatch(r"[0-9a-f]{40}", sha):
+              raise SystemExit("Missing private storage commit")
+          saved = api("read probe", "/contents/" + key + "?ref=" + sha)
+          if (saved.get("path") != key or saved.get("type") != "file"
+              or saved.get("encoding") != "base64" or saved.get("size") != len(data)):
+              raise SystemExit("Invalid storage receipt")
+          if base64.b64decode("".join(saved["content"].split()), validate=True) != data:
+              raise SystemExit("Storage read-back mismatch")
+          print("PASS: verified the private repository, committed a synthetic probe and read back identical bytes.")
+          PY
