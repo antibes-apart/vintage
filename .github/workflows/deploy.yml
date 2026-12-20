@@ -18,7 +18,7 @@ jobs:
 
   build:
     if: github.ref == 'refs/heads/main'
-    needs: tests
+    # Stage the exact main artifact while the required tests run.
     # Keep environment-scoped site variables without creating a deployment.
     environment:
       name: github-pages
@@ -84,8 +84,10 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [tests, build]
+    if: >-
+      ${{ github.ref == 'refs/heads/main' &&
+          needs.tests.result == 'success' && needs.build.result == 'success' }}
     permissions:
       pages: write
       id-token: write
@@ -94,7 +96,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      # A retry starts only this job and reuses the successful build's artifact.
+      # A deploy-only retry still requires the successful tests and the same build artifact.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
