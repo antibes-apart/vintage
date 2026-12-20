@@ -1,4 +1,4 @@
-name: Cook Dec 21 single keyword pilot
+name: Cook dated trial and normal keyword research
 on:
   pull_request:
     paths:
@@ -64,7 +64,7 @@ jobs:
       ${{ github.event_name == 'workflow_dispatch' && github.repository == 'antibes-apart/vintage' &&
           github.ref == 'refs/heads/main' && github.actor == 'antibes-apart' &&
           github.run_attempt == '1' && inputs.target_cycle == 'cook-monday-2026-12-21' &&
-          inputs.source_day == '2026-12-21' }}
+          (inputs.source_day == '2026-12-20' || inputs.source_day == '2026-12-21') }}
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 5
