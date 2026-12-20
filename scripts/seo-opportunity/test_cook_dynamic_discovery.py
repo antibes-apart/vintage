@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cook_dynamic_discovery import ORIGIN, archive_evidence, shortlist, landing, valid_query
+from cook_dynamic_discovery import ORIGIN, archive_evidence, catalog_evidence, shortlist, landing, valid_query
 
 class DynamicDiscovery(unittest.TestCase):
     def make_report(self, rows):
@@ -60,6 +60,49 @@ class DynamicDiscovery(unittest.TestCase):
             self.assertEqual(len(archive_evidence(root)),1)
             img.write_bytes(b"not the pin")
             self.assertEqual(archive_evidence(root),[])
+
+
+    def test_primary_seeds_rank_change_with_live_inputs_not_fixed(self):
+        facts=[{"title":"Cocotte ovale en fonte Cousances","record":"archive/c/info.json","photo":"/test",
+                "reference_route":ORIGIN+"/fr/archive/cocotte.html"},
+               {"title":"Gril hexagonal brun","record":"archive/g/info.json","photo":"/test",
+                "reference_route":ORIGIN+"/fr/archive/gril.html"}]
+        shop=[{"title":"Cocotte Cousances ovale","record":"catalog:stock",
+               "reference_route":ORIGIN+"/fr/collection/stock.html"}]
+        rows=[self.row("Comment dater une cocotte Cousances",page="/fr/shop/cousances.html",impressions=11),
+              self.row("prix gril hexagonal",impressions=5),
+              self.row("cocotte cousances raymond loewy",impressions=99),
+              self.row("dater une cocotte cousances",page="/fr/shop/cousances.html",impressions=6)]
+        result=shortlist(self.make_report(rows),facts,shop)
+        plan=result["primary_seed_plan"]
+        self.assertEqual(len(plan["ranked_seeds"]),2)
+        top=plan["ranked_seeds"][0]
+        self.assertEqual(top["intent"],"identify_date")
+        self.assertEqual(top["intent_disposition"],"review_possible_distinct_intent_no_new_url_approved")
+        self.assertIn("dater",top["phrase"])
+        self.assertEqual(set(x["kind"] for x in top["evidence"]),{"photo_pinned_archive","available_regular_snapshot"})
+        self.assertEqual(len(plan["holds"]),1)
+        self.assertIn("not_supported",plan["holds"][0]["reason"])
+        self.assertFalse(plan["paid_dispatch_enabled"])
+        self.assertFalse(plan["publication_authorized"])
+        self.assertEqual(shortlist(self.make_report(rows[1:2]),facts,shop)["primary_seed_plan"]["ranked_seeds"][0]["phrase"],"prix gril hexagonal")
+        reverse=shortlist(self.make_report(list(reversed(rows))),facts,shop)
+        self.assertEqual(reverse["primary_seed_plan"],plan)
+
+    def test_commerce_snapshot_requires_both_regular_sources_and_cover(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            cover=root/"items/live/cover.jpg"
+            cover.parent.mkdir(parents=True)
+            cover.write_bytes(b"fixture")
+            live={"id":"live","fr":{"title":"Cocotte ovale"},"directSale":True,"sold":False,"cover":"items/live/cover.jpg"}
+            stale={**live,"id":"sold","sold":True}
+            curated={**live,"id":"curated"}
+            (root/"manifest.json").write_text(json.dumps({"items":[live,stale,curated]}))
+            (root/"internal-ads-catalogue.json").write_text(json.dumps({"items":[live,{**stale,"sold":False}]}))
+            self.assertEqual([x["record"] for x in catalog_evidence(root)],["catalog:live"])
+            cover.unlink()
+            self.assertEqual(catalog_evidence(root),[])
 
 if __name__=="__main__":
     unittest.main()
