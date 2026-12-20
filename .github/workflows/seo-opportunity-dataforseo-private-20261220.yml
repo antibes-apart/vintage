@@ -1,0 +1,140 @@
+name: Cook DataForSEO private keyword report (one-shot)
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledgment:
+        description: "Enter ONE_PRIVATE_REPORT_MAX_002_USD"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cook-dataforseo-private-report-20261220
+  cancel-in-progress: false
+jobs:
+  keyword-report:
+    if: github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_number == '1' && github.run_attempt == '1' && inputs.acknowledgment == 'ONE_PRIVATE_REPORT_MAX_002_USD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: seo-opportunity-sandbox
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Produce encrypted keyword report with a single bounded request
+        working-directory: scripts/seo-opportunity
+        env:
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, json, os, pathlib, subprocess, sys
+          from scheduled_gsc_once import live_keyword_ideas
+          from smoke import request
+          
+          cert = """-----BEGIN CERTIFICATE-----
+          MIIENzCCAp+gAwIBAgIUEsIhQC1LNoO3TjiUcsx0XwIjr78wDQYJKoZIhvcNAQEL
+          BQAwKzEpMCcGA1UEAwwgQ29vayBhbmQgQ29sbGVjdCBvbmUtdGltZSByZXBvcnQw
+          HhcNMjYxMjIwMTIyNTU3WhcNMjYxMjIzMTIyNTU3WjArMSkwJwYDVQQDDCBDb29r
+          IGFuZCBDb2xsZWN0IG9uZS10aW1lIHJlcG9ydDCCAaIwDQYJKoZIhvcNAQEBBQAD
+          ggGPADCCAYoCggGBANIaCnoJ7275/aCTyev1xCKDVvDJKxaKeN9XWaeGeSBKESrc
+          axu0hU3cpWLH40OLJLenZWIYak7iqvTs0sXNOnxLIF0EGsd3AC5gErx8Z3G7zXmq
+          xvxVYa7ijRlBHQYag2tMtGBy1qHSuKO28HsnmGJWOVmxJ6sW8OWytp0h9YtnXCHp
+          MacHmMe7jw2OTjkLnBYLY378fZwEMshX8svg1lFv2o0ApkaIlVAI0V3F0+CF9GDY
+          MLyligDGQ8AY2p4cfCCdJvDYH1h7qydiH6Mt7sbiYiB9T35ZoP/DOvk2kW7y8IWQ
+          6SaOERitwl5g97xiepaSCj43nxJHba/8OSuQPNZ7VTGXLmSoY09Cgf0LuxKWidnx
+          T/dZp4miJjfAMg4hi4G7SMAk/6Eh+s2d7Zo0GElMavBF1sqp+RKLENO1GvzmzEmQ
+          BRLMDR5o18v8Ww5l0T20dCH180nMvBd72Z3uFg0pVv4jU66H6+w2tkk7dUYNkOVF
+          DeQB4WWoHNtqy3vSfwIDAQABo1MwUTAdBgNVHQ4EFgQU+7ZxRm5tkh2KSOEUB91m
+          p61phQIwHwYDVR0jBBgwFoAU+7ZxRm5tkh2KSOEUB91mp61phQIwDwYDVR0TAQH/
+          BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEANbL6cdQrI3j07qYiDjoNaq3gTRCL
+          ZSoXMrT6/MS1X2HC53DIB52jj22aCJra//EIuIhg1pUTLL8xlyUBw21UvQ8rQTSq
+          HRf4cOp+FN8L2NU2OwujZ812GRZKRFiXFx/WpOvfzS8/t05OqwogGOzJTfwRh+Wk
+          c9OYzcoWLdt0X9RxqvxkoDxQxIjt3tKTiS7AbchMH2XmDIzac57WmfDssJsOHEyu
+          OjiCxKzYwORWGAxatHE/5X/NxIM5iDtNvqlF4Ibc49ygqaoo5FOyt5mJFV9SM9i4
+          FmxTUaJRI6vzl/5dLC05ikeYHKpms9tam7CaeV8vl2EFC4jEYh+pvrCa3peaFBxn
+          6O/pWyfCa+16AvfipB9KGivxVh5OQrK0M/91EYw9PI4no2I9jLjtDL675o1a8892
+          wpAzemV8ehtfJQiIblRr5yxmg5hvMJWbGnVr2bKhYKOW1QlI1Pd7z6yzrxa5+VaS
+          1299ruHUADdS6V+DaIEP89MpGGBXZTPtWMjq
+          -----END CERTIFICATE-----
+          """
+          def valid_int(value):
+              return value if type(value) is int and value >= 0 else None
+          
+          def reduce_items(response):
+              result = response["tasks"][0].get("result") or []
+              items = (result[0].get("items") or []) if result else []
+              rows = []
+              for item in items:
+                  term = item["keyword"]
+                  if not term or any(ord(char) < 32 or ord(char) == 127 for char in term):
+                      raise ValueError("Invalid keyword text")
+                  info = item.get("keyword_info") or {}
+                  monthly = []
+                  for entry in (info.get("monthly_searches") or [])[:12]:
+                      month, year = valid_int(entry.get("month")), valid_int(entry.get("year"))
+                      if month is not None and 1 <= month <= 12 and year and 2000 <= year <= 2100:
+                          monthly.append({"month":f"{year:04d}-{month:02d}", "volume":valid_int(entry.get("search_volume"))})
+                  rows.append({"keyword":term, "search_volume":valid_int(info.get("search_volume")), "monthly_searches":monthly})
+              return rows
+          
+          def report(environ, transport, run_id):
+              seen = []
+              def capture(url, data, headers):
+                  raw = transport(url, data, headers)
+                  seen.append(raw)
+                  return raw
+              summary = live_keyword_ideas(environ, capture)
+              assert len(seen) == 1
+              rows = reduce_items(seen[0])
+              assert len(rows) == summary["result_count"]
+              return {**summary,"run_id":run_id,"country":"FR","language":"fr","rows":rows}
+          
+          def fixture(url, data, headers):
+              assert url == "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
+              assert json.loads(data) == [{"keywords":["cocotte cousances doufeu"], "location_code":2250,
+                  "language_code":"fr", "limit":20, "include_serp_info":False, "include_clickstream_data":False}]
+              return {"status_code":20000,"cost":0.01212,"tasks":[{"status_code":20000,"cost":0.01212,
+                  "result":[{"items":[{"keyword":"fixture","keyword_info":{"search_volume":10,
+                  "monthly_searches":[{"year":2026,"month":11,"search_volume":20}]}}]}]}]}
+          
+          def encrypted(bundle, cert_file):
+              plaintext = (json.dumps(bundle,ensure_ascii=True,separators=(",",":"))+"\n").encode()
+              assert len(plaintext) <= 40000
+              ciphertext = subprocess.run(["openssl","cms","-encrypt","-binary","-aes-256-gcm","-outform","DER",str(cert_file)],
+                  input=plaintext,capture_output=True,check=True).stdout
+              assert ciphertext and b"fixture" not in ciphertext
+              return ciphertext
+          
+          def main():
+              directory = pathlib.Path(os.environ["RUNNER_TEMP"])
+              cert_file = directory / "cook-keyword-recipient.pem"
+              cert_file.write_text(cert)
+              sample = report({"DATAFORSEO_LOGIN":"fixture","DATAFORSEO_PASSWORD":"fixture"},fixture,"fixture")
+              assert sample["rows"] == [{"keyword":"fixture","search_volume":10,"monthly_searches":[{"month":"2026-11","volume":20}]}]
+              assert sample["cost_micro_usd"] == 12120 and sample["max_estimate_micro_usd"] == 14400
+              encrypted(sample,cert_file)
+              print("Private report fixture passed; no provider called by fixture.")
+              if sys.argv[1:] == ["--fixture"]:
+                  return
+              now = dt.datetime.now(dt.timezone.utc)
+              if now.date().isoformat() != "2026-12-20" or not 12 <= now.hour < 19:
+                  raise SystemExit("Authorized one-shot window closed; no request")
+              result = report(os.environ,request,os.environ["GITHUB_RUN_ID"])
+              bundle = encrypted(result,cert_file)
+              (directory / "cook-keyword-report.p7m").write_bytes(bundle)
+              print("PRIVATE_REPORT_CMS_BASE64=" + base64.b64encode(bundle).decode("ascii"))
+              safe = {k:v for k,v in result.items() if k != "rows"}
+              print(json.dumps(safe,sort_keys=True))
+          
+          try:
+              main()
+          except Exception:
+              sys.exit("No validated report; cost unconfirmed if real step began; do not retry.")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cook-keyword-report-encrypted
+          path: ${{ runner.temp }}/cook-keyword-report.p7m
+          retention-days: 7
+          if-no-files-found: error
