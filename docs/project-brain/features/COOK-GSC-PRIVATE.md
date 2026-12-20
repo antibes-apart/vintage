@@ -61,9 +61,9 @@ roles, not isolation by separate machines.
   authenticated take locks the digest to one random delivery ID. Allow at
   most three reads by that same ID within ten minutes of the first take,
   bounded by report expiry. Failed delivery never authorizes a new collection.
-  After CMS validation, the reader writes only ciphertext to an owner-only
-  directory, fsyncs the file, links it by digest without overwriting and
-  fsyncs the directory. Only then does it send a signed acknowledgement.
+  After CMS validation the reader commits the ciphertext and stored phase
+  together to the private SQLite journal with FULL synchronization. Only
+  then does it send a signed acknowledgement.
   If the response is lost, check the saved ciphertext against the trusted
   digest, then resend only /ack with the original binding, digest and delivery
   ID. Acknowledgement is idempotent until report expiry. Inspect a failed or
@@ -124,23 +124,75 @@ roles, not isolation by separate machines.
    and take its ID from GitHub and ready JSON from that job's log only.
    The reader rejects missing, skipped or duplicate collectors, incorrect
    job IDs and unsuccessful collection steps. The run must be attempt 1.
-   Additional job SHA and attempt fields are checked when GitHub exposes them.
+   Require explicit job head_sha and run_attempt and the run creation time.
+   Missing metadata blocks retrieval. Capture the trusted digest and exact
+   run and job metadata privately for recovery. Never infer a new cycle,
+   digest, run ID or approved SHA from the payload.
 
-7. Outside Actions, privately persist a random 32-byte hex delivery ID per
-   report before calling the reader. Preserve this ID across recovery. Use
-   an existing mode 0700 private directory on durable POSIX storage. Pass
-   Paths for the key and folder. Never log report contents.
+## Dot journal and recovery
 
-   ```python
-   report = private_gsc.read_verified_run(
-       receipt, run, key_path, reader_secret, expected_cycle=expected_cycle,
-       approved_sha=approved_sha, expected_run=expected_run,
-       collector_id=collector_id, jobs=jobs, delivery=delivery, folder=folder)
-   ```
+Provision once with `receipt_journal.initialize(folder)` in an empty private
+mode 0700 directory on a single durable local POSIX filesystem. Keep the key
+elsewhere. Do not share the database over a network filesystem. Restore a
+missing journal only from independently verified custody history. Never
+initialize a replacement to resume a lost delivery.
 
-   **Live blocker.** No durable private Dot mount, key delivery or delivery
-   ID registry has been established. Verify these, restore after restart,
-   local ciphertext deletion within six hours of claim, and secure backup
-   retention before enabling. Worker expiry cannot delete a reader copy.
-   Acknowledgement confirms a local ciphertext save only. Track subsequent
-   analysis separately and deduplicate it using the trusted run identity.
+Pass the independently checked metadata to the existing reader outside
+Actions. The caller is responsible for preserving that approved metadata.
+No API call is needed to reconstruct it on local restart.
+
+```python
+parameters = dict(expected_cycle=cycle, approved_sha=approved_sha,
+                  expected_run=run_id, collector_id=job_id, jobs=jobs,
+                  expected_digest=ciphertext_sha256, folder=folder)
+read_verified_run(receipt, run, key_path, reader_secret,
+                  operation="prepare", **parameters)
+# First delivery or a restart uses only this second operation.
+report = read_verified_run(receipt, run, key_path, reader_secret,
+                           operation="resume", **parameters)
+```
+
+| Committed phase | Permitted next operation |
+|---|---|
+| prepared | The random delivery ID, complete binding, collector, digest and absolute expiry are durable before any read. |
+| reading | Commit each attempt before /take. Only the same identity and delivery may retry within the original ten-minute lease and three-attempt limit. |
+| stored | Check the local ciphertext digest and decrypt again. Send only /ack. Never repeat /take. |
+| delivered | Terminal. No second reader or automatic downstream analysis. |
+| purging | Block all deliveries until cleanup confirms removal. |
+| clean | Metadata tombstone only. No replay. |
+
+An exclusive nonblocking file lock spans recovery and transport. Contention,
+missing or inconsistent state, clock rollback, a stale Paris cycle and expired
+unpurged records block progress. Never re-dispatch a workflow to recover a
+receipt. A failure after the delivered commit cannot establish whether the
+caller received the in-memory return. Track downstream processing separately.
+
+Local expiry is six hours from GitHub run creation, conservatively earlier
+than or equal to the remote deadline. A separate trusted local supervisor
+must call `receipt_journal.cleanup(folder)` at startup and by each expiry,
+independent of future reads, and retry on contention. Cleanup clears the
+ciphertext, commits purging, verifies empty custody and SQLite consistency,
+then commits clean. Expired data is inaccessible through the reader even
+if cleanup is late. No supervisor is installed. Verify unattended deletion,
+disk and backup policy, and protection from database rollback before live use.
+Logical SQLite deletion cannot confirm erasure from snapshots or physical media.
+
+## Hosted synthetic probe inventory
+
+| Capability | Evidence and limit |
+|---|---|
+| GitHub fixture CI | The existing repository ran credential-free synthetic jobs and local workerd with temporary storage. This supports emulator checks only. |
+| Dot observation | The GitHub connector returned exact hosted fixture jobs and logs. The job list exposed IDs, statuses and steps, but lacked job SHA and attempt in the inspected response. Obtain complete independently authenticated run/job metadata with Actions read permission before private delivery. |
+| Free private hosting | No owner-authorized private hosting entitlement, deployed namespace or endpoint was verified. The checkout has no Wrangler deployment config or Cloudflare provisioning workflow. No Cloudflare connector was available here. Documented free-plan eligibility alone proves no account authorization. |
+| Dot persistence | The process-restart tests reuse one temporary directory. No persistent private mount, key broker, unattended cleanup supervisor or protected receipt registry outside the test is verified. |
+
+For a later **synthetic-only** remote probe, first obtain explicit owner
+authorization and confirmation of zero-cost quotas, private ingress and
+least-privilege Worker deployment, SQLite migration and secret-binding
+permissions. Require an isolated test namespace, one approved revision,
+short-lived independent test identities, private transport from both clients,
+a persistent reader sandbox and verified cleanup. Isolate test keys from
+live keys. Use a separate approved synthetic producer without Google access,
+protected from untrusted PR code. Prove exact job evidence, denied wrong-role
+requests, restart recovery and deletion remotely before considering either
+live guard. No probe endpoint or cloud resources were created here.

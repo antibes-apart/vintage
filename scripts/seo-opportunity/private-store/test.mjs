@@ -33,21 +33,24 @@ async function setup(t) {
       outboundService:() => { throw Error('network disabled'); }
     });
     const {port} = await mf.ready;
-    return async (role, scenario='normal') => {
+    const call = async (role, scenario='normal') => {
       try {
         const {stdout} = await exec('python3',['fixture.py',role,port,dir,scenario,String(start+elapsed)],
           { env:{PATH:process.env.PATH,PYTHONDONTWRITEBYTECODE:'1'} });
         if (role === 'write') {
           assert.match(stdout.trim(),/^[a-f0-9]{64}$/);
           await writeFile(join(dir,'receipt'),stdout.trim());
+          if (scenario !== 'no-prepare') assert.equal(await call('prepare'), 'prepared');
           return 'ready';
         }
         return stdout.trim();
       } catch (e) {
+        if (e.code === 75 && scenario === 'crash') return 'interrupted';
         assert.equal(e.stderr,'blocked\n');
         return 'blocked';
       }
     };
+    return call;
   };
 }
 
@@ -60,7 +63,7 @@ test('independent writer and reader survive restart and reject replay', async t 
   assert.equal(await call('write'), 'blocked');
   for (const bad of ['wrong-digest','writer','wrong-run','wrong-commit','wrong-project'])
     assert.equal(await call('read',bad),'blocked');
-  assert.deepEqual((await Promise.all([call('read'),call('read','other')])).sort(),['blocked','verified']);
+  assert.deepEqual((await Promise.all([call('read'),call('read')])).sort(),['blocked','verified']);
   call = await restart(2000);
   assert.equal(await call('read'),'blocked');
 });
@@ -108,6 +111,27 @@ test('lost acknowledgement leaves an encrypted copy and supports ack-only recove
   assert.equal(await call('write'), 'ready');
   assert.equal(await call('read','lost-ack'), 'blocked');
   const retry = await restart(1000);
+  assert.equal(await retry('read','recover-ack'), 'verified');
   assert.equal(await retry('read'), 'blocked');
-  assert.equal(await retry('read','recover-ack'), 'acknowledged');
+});
+
+test('process death after local save resumes ACK only and expiry removes local payload', async t => {
+  const restart = await setup(t);
+  const call = await restart();
+  assert.equal(await call('write'), 'ready');
+  assert.equal(await call('read','crash'), 'interrupted');
+  const retry = await restart(1000);
+  assert.equal(await retry('prepare'),'blocked');
+  assert.equal(await retry('read','recover-ack'), 'verified');
+  const expired = await restart(6*3600_000);
+  assert.equal(await expired('cleanup'), 'clean');
+  assert.equal(await expired('read'),'blocked');
+});
+
+test('resume cannot provision missing state', async t => {
+  const call = await (await setup(t))();
+  assert.equal(await call('write','no-prepare'), 'ready');
+  assert.equal(await call('read'), 'blocked');
+  assert.equal(await call('prepare'), 'prepared');
+  assert.equal(await call('read'), 'verified');
 });

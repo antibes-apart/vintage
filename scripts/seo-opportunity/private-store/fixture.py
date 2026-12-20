@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import sqlite3
+import os
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -26,7 +28,28 @@ def main():
     if scenario == "wrong-project":
         b["project"] = "apart"
 
+    folder = Path(folder)
+    custody = folder / "custody"
+
+    def inspect():
+        db = sqlite3.connect((custody / p.journal.NAME).as_uri()+"?mode=ro", uri=True)
+        try:
+            return db.execute("SELECT phase,delivery,payload,attempts FROM custody").fetchone()
+        finally:
+            db.close()
+
     def post(path, raw, headers):
+        if role != "write":
+            assert path in ("/take", "/ack")
+            phase, delivery, payload, attempts = inspect()
+            assert json.loads(raw)["delivery"] == delivery
+            if path == "/take":
+                assert phase == "reading" and payload is None and 1 <= attempts <= 3
+                assert scenario != "recover-ack"
+            else:
+                assert phase == "stored" and hashlib.sha256(payload).hexdigest() == digest
+                if scenario == "crash":
+                    os._exit(75)
         assert b"synthetic-private-term" not in raw and b"example.invalid" not in raw
         req = urllib.request.Request("http://127.0.0.1:" + port + path, raw, headers)
         client = urllib.request.build_opener(urllib.request.ProxyHandler({}), p.NoRedirect())
@@ -36,7 +59,12 @@ def main():
                 raise TimeoutError
             return data, response.headers["X-Signature"]
 
-    folder = Path(folder)
+    if role == "cleanup":
+        p.journal.cleanup(custody)
+        phase, _, payload, _ = inspect()
+        assert phase == "clean" and payload is None
+        print("clean")
+        return
     if role == "write":
         cert = folder / "public.pem"
         fingerprint = hashlib.sha256(p.g.openssl("x509","-in",str(cert),"-outform","DER")).hexdigest()
@@ -50,27 +78,30 @@ def main():
     else:
         secret = ("1" if scenario == "writer" else "2") * 64
         digest = "0"*64 if scenario == "wrong-digest" else (folder / "receipt").read_text()
-        if scenario == "recover-ack":
-            saved = (folder / (digest+".p7m")).read_bytes()
-            assert hashlib.sha256(saved).hexdigest() == digest
-            ack = p.Store(secret, post).call("/ack", b, digest=digest, delivery="3"*64)
-            assert ack["digest"] == digest and ack["delivery"] == "3"*64
-            print("acknowledged")
-            return
+        if role == "prepare" and not custody.exists():
+            custody.mkdir(mode=0o700)
+            p.journal.initialize(custody)
         from unittest.mock import patch
         run = dict(repository={"full_name":p.g.REPO}, head_branch="main", event="workflow_dispatch",
                    path=p.WORKFLOW, status="completed", conclusion="success", run_attempt=1,
-                   head_sha="a"*40, id=1234)
+                   head_sha="a"*40, id=1234, created_at="2099-12-21T01:15:00Z")
         receipt = dict(binding=b, status="ready", ciphertext_sha256=digest)
         with patch.object(p, "hosted", return_value=p.Store(secret, post)):
-            job = dict(id=5678, name="collect", run_id=1234, status="completed", conclusion="success",
+            job = dict(run_attempt=1, head_sha="a"*40, id=5678, name="collect", run_id=1234, status="completed", conclusion="success",
                        steps=[dict(name="Collect and seal for private retrieval",
                                    status="completed", conclusion="success")])
+            if scenario == "disk-error":
+                p.journal.Custody.save = lambda *_: p.g.check(False)
             report = p.read_verified_run(receipt, run, folder / "key.pem", secret,
                 expected_cycle="cook-gsc-2099-12-21", approved_sha="a"*40, expected_run=1234,
-                collector_id=5678, jobs=[job], delivery=("4" if scenario == "other" else "3")*64,
-                folder=folder / "missing" if scenario == "disk-error" else folder)
-        assert hashlib.sha256((folder / (digest+".p7m")).read_bytes()).hexdigest() == digest
+                collector_id=5678, jobs=[job], expected_digest=(folder/"receipt").read_text(),
+                operation="prepare" if role == "prepare" else "resume",
+                folder=folder / "missing" if scenario == "other" else custody)
+        if role == "prepare":
+            assert report is None and inspect()[0] == "prepared"
+            print("prepared")
+            return
+        assert inspect()[0] == "delivered" and hashlib.sha256(inspect()[2]).hexdigest() == digest
         assert len(report["periods"]) == 4 and "do-not-retain" not in json.dumps(report)
         assert report["periods"]["current"]["rows"][0]["keys"][0] == "synthetic-private-term"
         print("verified")

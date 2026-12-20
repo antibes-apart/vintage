@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 
 import gsc_research as g
+import receipt_journal as journal
 from smoke import NoRedirect
 
 WORKFLOW = ".github/workflows/cook-gsc-private.yml"
@@ -101,42 +102,29 @@ def produce(store, b, cert, fingerprint, credentials, transport):
     return digest
 
 
-def save_ciphertext(folder, digest, encrypted):
-    """Publish one immutable private copy before acknowledging to storage."""
-    g.check(folder.is_dir() and not folder.is_symlink() and folder.stat().st_mode & 0o077 == 0
-            and folder.stat().st_uid == os.getuid())
-    target = folder / (digest + ".p7m")
-    with tempfile.NamedTemporaryFile(dir=folder) as temp:
-        temp.write(encrypted)
-        temp.flush()
-        os.fsync(temp.fileno())
-        try:
-            os.link(temp.name, target)
-        except FileExistsError:
-            g.check(not target.is_symlink() and target.is_file() and target.stat().st_mode & 0o077 == 0
-                    and target.stat().st_uid == os.getuid() and target.stat().st_size == len(encrypted)
-                    and target.read_bytes() == encrypted)
-    directory = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(directory)
-    finally:
-        os.close(directory)
-
-
-def consume(store, b, key, digest, delivery, folder):
-    g.check(HEX.fullmatch(digest) and HEX.fullmatch(delivery))
-    receipt = store.call("/take", b, digest=digest, delivery=delivery)
-    g.check(receipt["delivery"] == delivery)
-    encrypted = base64.b64decode(receipt["ciphertext"], validate=True)
-    g.check(receipt["digest"] == digest == hashlib.sha256(encrypted).hexdigest())
+def consume(store, b, key, custody):
+    row = custody.current()
+    digest, delivery = row["digest"], row["delivery"]
+    g.check(HEX.fullmatch(delivery))
+    if row["phase"] == "stored":
+        encrypted = row["payload"]  # The only remaining network operation is idempotent ACK.
+    else:
+        custody.before_take()
+        receipt = store.call("/take", b, digest=digest, delivery=delivery)
+        g.check(receipt["delivery"] == delivery and receipt["digest"] == digest)
+        encrypted = base64.b64decode(receipt["ciphertext"], validate=True)
+    g.check(hashlib.sha256(encrypted).hexdigest() == digest)
     raw = g.openssl("cms", "-decrypt", "-binary", "-inform", "DER", "-inkey", str(key),
                     data=encrypted)
     obj = json.loads(raw)
     g.check(obj["binding"] == b and obj["schema"] == 1)
     report = obj["report"]
-    save_ciphertext(folder, digest, encrypted)
+    if row["phase"] != "stored":
+        custody.save(encrypted)
+    g.check(custody.current()["phase"] == "stored")
     ack = store.call("/ack", b, digest=digest, delivery=delivery)
     g.check(ack["delivery"] == delivery and ack["digest"] == digest)
+    custody.finish()
     return report
 
 
@@ -146,7 +134,7 @@ def hosted(secret):
 
 
 def read_verified_run(receipt, run, key, reader_secret, *, expected_cycle, approved_sha,
-                      expected_run, collector_id, jobs, delivery, folder):
+                      expected_run, collector_id, jobs, expected_digest, folder, operation):
     """Private Dot-side API. Supply exact successful run metadata from GitHub."""
     g.check(not os.getenv("GITHUB_ACTIONS"))
     g.check(type(expected_run) is int and expected_run > 0 and run["id"] == expected_run and
@@ -155,7 +143,7 @@ def read_verified_run(receipt, run, key, reader_secret, *, expected_cycle, appro
     g.check(len(matches) == 1)
     job = matches[0]
     g.check(job["id"] == collector_id and job["run_id"] == expected_run and
-            job.get("run_attempt", 1) == 1 and job.get("head_sha", approved_sha) == approved_sha and
+            job["run_attempt"] == 1 and job["head_sha"] == approved_sha and
             job["status"] == "completed" and job["conclusion"] == "success")
     steps = [step for step in job["steps"] if step["name"] == "Collect and seal for private retrieval"]
     g.check(len(steps) == 1 and steps[0]["status"] == "completed" and steps[0]["conclusion"] == "success")
@@ -171,7 +159,19 @@ def read_verified_run(receipt, run, key, reader_secret, *, expected_cycle, appro
                             CYCLE_ID=expected_cycle), g.cycle_date(expected_cycle))
     g.check(expected == b and key.is_file() and not key.is_symlink() and
             key.stat().st_mode & 0o077 == 0)
-    return consume(hosted(reader_secret), expected, key, receipt["ciphertext_sha256"], delivery, folder)
+    g.check(operation in ("prepare", "resume") and HEX.fullmatch(expected_digest)
+            and expected_digest == receipt["ciphertext_sha256"])
+    created = dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+    g.check(created.utcoffset() is not None and
+            created.astimezone(g.PARIS).date() == g.cycle_date(expected_cycle) and
+            dt.datetime.fromtimestamp(journal.now()/1000, g.PARIS).date() == g.cycle_date(expected_cycle))
+    with journal.locked(folder) as db:
+        custody = journal.Custody(db, expected, collector_id, expected_digest, int(created.timestamp()*1000))
+        if operation == "prepare":
+            custody.prepare()
+            return None
+        custody.current()
+        return consume(hosted(reader_secret), expected, key, custody)
 
 
 def main():

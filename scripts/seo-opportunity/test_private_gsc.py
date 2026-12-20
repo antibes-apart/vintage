@@ -69,21 +69,28 @@ class PrivateTests(unittest.TestCase):
     def test_independent_identity_and_exact_collector_before_storage(self):
         run = dict(repository={"full_name":p.g.REPO}, head_branch="main", event="workflow_dispatch",
                    path=p.WORKFLOW, status="completed", conclusion="success", run_attempt=1,
-                   head_sha="a"*40, id=1234)
-        job = dict(id=5678, name="collect", run_id=1234, status="completed", conclusion="success",
+                   head_sha="a"*40, id=1234, created_at="2026-12-21T01:15:00Z")
+        job = dict(run_attempt=1, head_sha="a"*40, id=5678, name="collect", run_id=1234, status="completed", conclusion="success",
                    steps=[dict(name="Collect and seal for private retrieval",
                                status="completed", conclusion="success")])
         params = dict(expected_cycle="cook-gsc-2026-12-21", approved_sha="a"*40, expected_run=1234,
-                      collector_id=5678, jobs=[job], delivery="d"*64, folder=Path("."))
+                      collector_id=5678, jobs=[job], expected_digest="b"*64, operation="resume")
         binding = dict(project="cook-and-collect", repository=p.g.REPO, property=p.g.PROPERTY,
                        cycle=params["expected_cycle"], run="1234", attempt="1", commit="a"*40,
                        workflow=p.WORKFLOW, ref="refs/heads/main")
         receipt = dict(binding=binding, status="ready", ciphertext_sha256="b"*64)
         with patch.object(p, "hosted") as store, patch.object(p, "consume") as consume:
             import tempfile
-            with tempfile.NamedTemporaryFile() as temp:
+            stamp = int(dt.datetime.fromisoformat(run["created_at"].replace("Z","+00:00")).timestamp()*1000)
+            with tempfile.NamedTemporaryFile() as temp, tempfile.TemporaryDirectory() as folder, \
+                    patch.object(p.journal, "now", return_value=stamp):
+                params["folder"] = Path(folder)
+                p.journal.initialize(params["folder"])
                 args = (receipt, run, Path(temp.name), "c"*64)
-                for change in (dict(expected_cycle="cook-gsc-2026-12-24"), dict(approved_sha="e"*40),
+                with self.assertRaises(ValueError):
+                    p.read_verified_run(*args, **params)
+                p.read_verified_run(*args, **dict(params, operation="prepare"))
+                for change in (dict(expected_digest="c"*64), dict(expected_cycle="cook-gsc-2026-12-24"), dict(approved_sha="e"*40),
                                dict(expected_run=1235), dict(collector_id=5679), dict(jobs=[]),
                                dict(jobs=[job, job]), dict(jobs=[dict(job, run_id=1235)]),
                                dict(jobs=[dict(job, conclusion="skipped")]),
@@ -91,6 +98,79 @@ class PrivateTests(unittest.TestCase):
                                dict(jobs=[dict(job, head_sha="e"*40)])):
                     with self.assertRaises(ValueError):
                         p.read_verified_run(*args, **{**params, **change})
+                for changed in (dict(run,run_attempt=2), dict(run,created_at="2026-12-20T01:15:00Z")):
+                    with self.assertRaises(ValueError):
+                        p.read_verified_run(receipt,changed,*args[2:],**params)
+                with patch.object(p.journal,"now",return_value=stamp+24*3600_000):
+                    with self.assertRaises(ValueError):
+                        p.read_verified_run(*args, **params)
                 store.assert_not_called()
                 p.read_verified_run(*args, **params)
                 consume.assert_called_once()
+
+
+class JournalTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name)
+        self.clock = patch.object(p.journal, "now", return_value=1000)
+        self.time = self.clock.start()
+        self.addCleanup(self.clock.stop)
+        p.journal.initialize(self.folder)
+        self.payload = b"synthetic-ciphertext"
+        self.digest = p.hashlib.sha256(self.payload).hexdigest()
+
+    def record(self, db, **changes):
+        binding = dict(cycle="cook-gsc-2026-12-21",run="1",attempt="1",commit="a"*40)
+        return p.journal.Custody(db, {**binding, **changes}, 22, self.digest, 1000)
+
+    def test_conflicting_restart_and_missing_payload(self):
+        with p.journal.locked(self.folder) as db:
+            custody = self.record(db)
+            custody.prepare()
+            delivery = custody.before_take()["delivery"]
+        with p.journal.locked(self.folder) as db:
+            for change in (dict(run="2"), dict(attempt="2"), dict(commit="b"*40)):
+                with self.assertRaises(ValueError):
+                    self.record(db, **change).current()
+            custody = self.record(db)
+            self.assertEqual(custody.current()["delivery"], delivery)
+            custody.save(self.payload)
+            with db:
+                db.execute("UPDATE custody SET payload=?", (b"corrupt",))
+            with self.assertRaises(ValueError):
+                custody.current()
+
+    def test_unconfirmed_purge_blocks_even_new_cycle(self):
+        with p.journal.locked(self.folder) as db:
+            custody = self.record(db)
+            custody.prepare()
+            custody.before_take()
+            custody.save(self.payload)
+            self.time.return_value += p.journal.TTL
+            new = p.journal.Custody(db, dict(cycle="cook-gsc-2026-12-24",run="2"), 23,
+                                    "e"*64, self.time.return_value)
+            with self.assertRaises(ValueError):
+                new.prepare()
+            # Simulate interruption between the two cleanup commits.
+            with db:
+                db.execute("UPDATE custody SET phase='purging',payload=NULL")
+            with self.assertRaises(ValueError):
+                new.prepare()
+        p.journal.cleanup(self.folder)
+        with p.journal.locked(self.folder) as db:
+            self.assertEqual(tuple(db.execute("SELECT phase,payload FROM custody").fetchone()),
+                             ("clean",None))
+            p.journal.Custody(db, dict(cycle="cook-gsc-2026-12-24",run="2"), 23,
+                              "e"*64, self.time.return_value).prepare()
+
+    def test_missing_journal_never_reinitialized(self):
+        path = self.folder / p.journal.NAME
+        path.rename(self.folder / "offline")
+        with self.assertRaises(FileNotFoundError), p.journal.locked(self.folder):
+            self.fail("unexpected journal")
+        self.assertFalse(path.exists())
+        with self.assertRaises(ValueError):
+            p.journal.initialize(self.folder)
