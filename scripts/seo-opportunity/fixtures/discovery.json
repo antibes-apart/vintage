@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic_fixture",
+  "rows": [
+    {"keys":["petit plat à anses","https://cookandcollect.eu/fr/archive/","fra"],"impressions":180,"clicks":1,"ctr":0.00556,"position":12},
+    {"keys":["gril nervuré","https://cookandcollect.eu/fr/archive/","fra"],"impressions":52,"clicks":4,"ctr":0.07692,"position":9},
+    {"keys":["test exclu","https://cookandcollect.eu/fr/archive/","fra"],"impressions":2,"clicks":0,"ctr":0,"position":48}
+  ]
+}
