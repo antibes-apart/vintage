@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -43,7 +44,8 @@ def provider_status(authorization):
     task=response["tasks"][0]
     valid(task["status_code"]==20000 and task["cost"]==0 and len(task["result"])==1,"billing task")
     live=task["result"][0]["money"]
-    return {k:live[k] for k in ("balance","total","limits","statistics") if k in live}
+    valid(isinstance(live,dict) and "balance" in live,"billing money object")
+    return {"balance":live["balance"]}
 
 class PageSignals(HTMLParser):
     def __init__(self):
@@ -57,23 +59,38 @@ class PageSignals(HTMLParser):
         if tag=="meta" and values.get("name","").lower() in ("robots","googlebot"):
             self.exclude |= bool(re.search(r"\b(?:noindex|none)\b",values.get("content",""),re.I))
 
-def is_canonical(url):
+def canonical_status(url):
     if not landing(url):
-        return False
+        return "route_rejected"
     client=urllib.request.build_opener(NoRedirect())
     try:
         req=urllib.request.Request(url,headers={"Accept":"text/html"})
         with client.open(req,timeout=10) as res:
-            if res.status!=200 or res.geturl()!=url or res.headers.get_content_type()!="text/html" or re.search(r"\b(?:noindex|none)\b",res.headers.get("X-Robots-Tag",""),re.I):
-                return False
+            if res.status!=200:
+                return "http_"+str(res.status) if type(res.status) is int and 300<=res.status<=599 else "http_error"
+            if res.geturl()!=url:
+                return "url_mismatch"
+            if res.headers.get_content_type()!="text/html":
+                return "not_html"
+            if re.search(r"\b(?:noindex|none)\b",res.headers.get("X-Robots-Tag",""),re.I):
+                return "noindex_header"
             content=res.read(1_000_001)
         if len(content)>1_000_000:
-            return False
+            return "response_too_large"
         page=PageSignals()
         page.feed(content.decode("utf-8"))
-        return not page.exclude and page.canonicals==[url]
-    except (OSError,ValueError):
-        return False
+        if page.exclude:
+            return "noindex_markup"
+        return "verified" if page.canonicals==[url] else "canonical_mismatch"
+    except urllib.error.HTTPError as error:
+        return "http_"+str(error.code) if type(error.code) is int and 300<=error.code<=599 else "http_error"
+    except OSError:
+        return "transport_error"
+    except (TypeError, ValueError):
+        return "invalid_html"
+
+def is_canonical(url):
+    return canonical_status(url)=="verified"
 
 def run_target(candidate, authorization, transport=request):
     target=candidate["target"]
@@ -124,48 +141,69 @@ def brief(discovery, paid):
             "archive_research_queue":discovery["archive_candidates_without_match_in_selected_window"],
             "publication_authorized":False}
 
-def main(mode):
+def main(mode, checkpoint=lambda _: None):
+    checkpoint("workflow_identity")
     now=datetime.now(PARIS)
     ident=identity(os.environ,now.date())
+    checkpoint("private_storage_open")
     store=Storage(os.environ.get("SEO_OPS_STORAGE_TOKEN"))
     dest=directory(ident)
     if mode=="select":
+        checkpoint("gsc_report_read")
         source_commit=os.environ["GSC_COMMIT"]
         saved=store.read(dest+"/search-console.json",source_commit)
         data=json.loads(saved)
         valid(data.get("identity")==ident,"wrong GSC report")
+        checkpoint("evidence_and_canonicals")
         result=shortlist(data,archive_evidence(Path.cwd()))
         valid(result["verified_public_archive_records"]>0,"verified archive unavailable")
-        result["canonical_targets"]=[p for p in result["dataforseo_proposals_not_sent"] if is_canonical(p["target"])][:MAX_TARGETS]
+        canonical_checks=[(p,canonical_status(p["target"])) for p in result["dataforseo_proposals_not_sent"]]
+        result["canonical_targets"]=[p for p,status in canonical_checks if status=="verified"][:MAX_TARGETS]
+        result["canonical_checks"]=[{"target":p["target"],"status":status} for p,status in canonical_checks]
+        checkpoint("discovery_receipt_write")
         value=store.put(dest+"/discovery.json",{"identity":ident,"selection":result})
         output(commit=value["storage_commit"])
-        print("PASS: dynamic discovery stored privately; no provider charge.")
+        outcomes=sorted({status for _,status in canonical_checks})
+        print("PASS: dynamic discovery stored privately; no provider charge. Canonical outcomes: "
+              + (", ".join(outcomes) if outcomes else "no_proposals") + ".")
         return
+    checkpoint("dispatch_mode")
     valid(mode in ("preflight","live"),"invalid mode")
+    checkpoint("discovery_receipt_read")
     raw=store.read(dest+"/discovery.json",os.environ["DISCOVERY_COMMIT"])
     data=json.loads(raw)
     valid(data["identity"]==ident,"wrong discovery report")
     discovery=data["selection"]
+    checkpoint("target_gate")
     targets=discovery["canonical_targets"]
-    valid(0<len(targets)<=MAX_TARGETS and len({p["target"] for p in targets})==len(targets),"no fresh canonical targets")
+    valid(isinstance(targets,list) and len(targets)<=MAX_TARGETS and len({p["target"] for p in targets})==len(targets),"invalid canonical targets")
     cycle="cook-monday-"+now.date().isoformat()
     amount=len(targets)*ESTIMATE
-    valid(0<amount<=TRIAL_LIMIT,"cycle bound")
+    valid(0<=amount<=TRIAL_LIMIT,"cycle bound")
     guard_commit=os.environ.get("SEO_OPS_BUDGET_GUARD_COMMIT")
     guard_sha=os.environ.get("SEO_OPS_BUDGET_GUARD_SHA256")
     if mode=="live":
+        valid(targets and amount>0,"no fresh canonical targets")
+        checkpoint("live_authorization_window")
         valid(os.environ.get("CYCLE_APPROVAL")==APPROVAL and now.date()==FIRST_LIVE_DATE
               and now.hour==2 and 15<=now.minute<=50,"not the approved first Paris Monday window")
         # A missing/different guard must stop even before provider credentials are used.
+        checkpoint("account_guard_proof")
         load_proof(store,now,guard_commit,guard_sha)
+        checkpoint("live_canonical_recheck")
         valid(all(is_canonical(p["target"]) for p in targets),"recorded canonicals changed")
+    checkpoint("provider_credentials")
     provider_auth=auth()
+    checkpoint("appendix_http_and_schema")
     provider=provider_status(provider_auth)
+    checkpoint("appendix_balance_precision")
+    spendable_balance=balance_micro_usd(provider.get("balance"))
+    checkpoint("private_balance_receipt_write")
     provider_path=dest+"/provider-budget-read.json"
     provider_receipt=store.put(provider_path,{"schema":"cook-dataforseo-money-readback/1",
         "identity":ident,"cycle_id":cycle,"observed_at_utc":datetime.now(UTC).isoformat(),
         "provider":"dataforseo","currency":"USD","source":"appendix/user_data (non-billable)",
-        "balance_micro_usd":balance_micro_usd(provider.get("balance"))})
+        "balance_micro_usd":spendable_balance})
     provider_receipt["path"]=provider_path
     if mode=="preflight":
         try:
@@ -173,16 +211,20 @@ def main(mode):
             guard_status="account evidence verified; no live reservation attempted"
         except Exception:
             guard_status="verified account evidence unavailable; paid mode blocked"
-        print(f"PASS: non-billable provider authorization and private balance read; {guard_status}. No paid calls.")
+        target_status="canonical candidates present" if targets else "no canonical targets; paid mode blocked"
+        print(f"PASS: non-billable provider authorization and private balance read; {guard_status}; {target_status}. No paid calls.")
         return
     request_id=cycle+":run-"+ident["run_id"]
     budget_identity={"guard_commit":guard_commit,"guard_sha256":guard_sha,"request_id":request_id}
+    checkpoint("atomic_budget_reservation")
     account_lease=reserve_cycle(store,datetime.now(PARIS),cycle,amount,budget_identity,provider,provider_receipt)
     paid=[]
     try:
         # Unique canonical targets, maximum estimate reserved in one account-wide CAS.
+        checkpoint("paid_provider_request_possible")
         for p in targets:
             paid.append(run_target(p,provider_auth))
+        checkpoint("paid_report_write")
         total=sum(x["cost_micro_usd"] for x in paid)
         result_path=dest+"/dataforseo.json"
         saved=store.put(result_path,{"identity":ident,"cycle_id":cycle,"request_id":request_id,
@@ -197,8 +239,10 @@ def main(mode):
         except Exception:
             pass
         raise
+    checkpoint("budget_settlement")
     state=settle_cycle(store,datetime.now(PARIS),cycle,account_lease,total,saved)
     valid(state=="SETTLED","above-estimate account guard frozen")
+    checkpoint("private_report_finalization")
     review=store.put(dest+"/opportunities.json",{"identity":ident,"result":brief(discovery,paid)})
     manifest=[]
     for name,pin in (("search-console.json",os.environ["GSC_COMMIT"]),("discovery.json",os.environ["DISCOVERY_COMMIT"]),
@@ -212,8 +256,18 @@ def main(mode):
         "dataforseo_paid_requests":len(paid),"dataforseo_cost_micro_usd":total})
     print("PASS: completed live research and private read-back.")
 
-if __name__=="__main__":
+def cli(mode):
+    stage = "dispatch_mode"
+    def checkpoint(value):
+        nonlocal stage
+        stage = value
     try:
-        main(sys.argv[1])
+        main(mode, checkpoint)
     except Exception:
-        sys.exit("Cook cycle halted at an unverified gate. No private data logged; never retry a potentially paid run.")
+        # Only fixed in-code stage labels are public. The exception itself may
+        # contain private paths, provider bodies, or bearer credentials.
+        raise SystemExit(f"Cook cycle halted at {stage}. No private data logged; never retry a potentially paid run.") from None
+
+
+if __name__=="__main__":
+    cli(sys.argv[1] if len(sys.argv)==2 else None)
