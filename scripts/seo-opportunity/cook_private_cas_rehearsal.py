@@ -14,6 +14,8 @@ from cook_private_report import Storage, identity, output, valid
 
 ACK="COOK_SYNTHETIC_GITHUB_CAS_ONLY"
 PROOF_COMMIT="1"*40
+SYNTHETIC_SLOT=25_000
+SYNTHETIC_PRIOR_SPEND=guard.CAP-SYNTHETIC_SLOT
 RUN=re.compile(r"[1-9][0-9]{0,19}",re.ASCII)
 HEX=re.compile(r"[a-f0-9]{40}",re.ASCII)
 DIGEST=re.compile(r"[a-f0-9]{64}",re.ASCII)
@@ -26,11 +28,12 @@ def setup_context(meta,now):
     month,start,_=guard.month_window(now)
     floor=datetime.combine(start.date(),time.min,timezone.utc)
     proof={
-        "schema":"cook-dataforseo-account-guard/1","mode":"global_daily","month_paris":month,
+        "schema":"cook-dataforseo-account-guard/1","mode":"trial_only","month_paris":month,
         "verified_at_utc":now.astimezone(timezone.utc).isoformat(),"baseline_utc_from":floor.isoformat(),
-        "baseline_utc_through":now.astimezone(timezone.utc).isoformat(),"prior_spend_micro_usd":0,
+        "baseline_utc_through":now.astimezone(timezone.utc).isoformat(),"prior_spend_micro_usd":SYNTHETIC_PRIOR_SPEND,
         "other_unsettled_micro_usd":0,"auto_recharge_disabled":True,"account_wide_verified":True,
-        "global_daily_limit_micro_usd":300_000,"provider_setting_verified":True,"utc_reset_verified":True,
+        "maximum_trial_balance_micro_usd":SYNTHETIC_SLOT,"trial_only_funding_verified":True,
+        "no_overdraft_verified":True,"no_topup_until_month_end_verified":True,
     }
     # This synthetic proof exists in memory only. Never write it in any repo.
     body=json.dumps(proof,sort_keys=True,separators=(",",":")).encode()
@@ -82,7 +85,7 @@ def run_race(factory,meta,now):
         worker,number=args
         request=f"rehearsal:{meta['run_id']}:contender-{number}"
         try:
-            lease=guard.authorize(worker,now,"rehearsal:race",request,25000,PROOF_COMMIT,worker.proof_digest,require_clear=True)
+            lease=guard.authorize(worker,now,f"rehearsal:contender-{number}",request,SYNTHETIC_SLOT,PROOF_COMMIT,worker.proof_digest,require_clear=True)
             return "accepted",lease,worker
         except HTTPError as exc:
             if exc.code not in (409,422):
@@ -101,7 +104,7 @@ def run_race(factory,meta,now):
           "isolated read-back has unexpected rows")
     receipt=master.put(scope.prefix+"/race-receipt.json",{
         "schema":"cook-github-cas-rehearsal/1","identity":meta,"winning_request":lease.request_id,
-        "initial_blob":initial_blob,"uncertain_blob":blob,"successful_writes":1,"stale_conflicts":1,
+        "month_paris":lease.month,"remaining_slots_before":1,"initial_blob":initial_blob,"uncertain_blob":blob,"successful_writes":1,"stale_conflicts":1,
         "synthetic_state":"UNCERTAIN","provider_requests":0,"real_budget_touched":False})
     return receipt
 
@@ -112,6 +115,7 @@ def run_followup(storage,meta,now,commit,digest):
     valid(sha256(raw).hexdigest()==digest,"rehearsal receipt mismatch")
     receipt=json.loads(raw)
     valid(receipt.get("schema")=="cook-github-cas-rehearsal/1" and receipt.get("identity")==meta
+          and receipt.get("month_paris")==guard.month_window(now)[0] and receipt.get("remaining_slots_before")==1
           and receipt.get("successful_writes")==1 and receipt.get("stale_conflicts")==1
           and receipt.get("synthetic_state")=="UNCERTAIN" and receipt.get("provider_requests")==0
           and receipt.get("real_budget_touched") is False,"wrong isolated rehearsal evidence")
@@ -119,16 +123,20 @@ def run_followup(storage,meta,now,commit,digest):
     winner=receipt["winning_request"]
     valid(old==receipt["uncertain_blob"] and set(before["requests"])=={winner}
           and before["requests"][winner]["state"]=="UNCERTAIN","rehearsal state changed before follow-up")
-    try:
-        guard.authorize(scope,now,"rehearsal:next",f"rehearsal:{meta['run_id']}:next",25000,
-                        PROOF_COMMIT,scope.proof_digest,require_clear=True)
-    except guard.Blocked as exc:
-        valid("Previous uncertain or incomplete request freezes" in str(exc),"wrong reason for stopping next synthetic cycle")
-    else:
-        raise ValueError("unexpected next-cycle reservation")
+    # Exercise both independent gates on the real backend without allowing a write:
+    # strict uncertainty is checked first, and standalone capacity also rejects.
+    for require_clear,reason in ((True,"Previous uncertain or incomplete request freezes"),
+                                 (False,"Paris month budget exhausted")):
+        try:
+            guard.authorize(scope,now,"rehearsal:next",f"rehearsal:{meta['run_id']}:next",SYNTHETIC_SLOT,
+                            PROOF_COMMIT,scope.proof_digest,require_clear=require_clear)
+        except guard.Blocked as exc:
+            valid(reason in str(exc),"wrong reason for stopping next synthetic cycle")
+        else:
+            raise ValueError("unexpected next-cycle reservation")
     new,after=guard._read(scope)
     valid(new==old and after==before and scope.put_sha is None,"follow-up changed isolated ledger")
-    print("PASS: latest synthetic UNCERTAIN reservation blocked a different cycle; zero provider requests; real ledger untouched.")
+    print("PASS: latest synthetic UNCERTAIN reservation blocked a different cycle; independent budget gate also blocked; zero provider requests; real ledger untouched.")
 
 def main(mode,env, *, factory_from=Storage, clock=lambda:datetime.now(timezone.utc)):
     valid(env.get("CAS_ACK")==ACK,"synthetic-only acknowledgment required")
@@ -138,7 +146,7 @@ def main(mode,env, *, factory_from=Storage, clock=lambda:datetime.now(timezone.u
     if mode=="race":
         receipt=run_race(factory,meta,now)
         output(receipt_commit=receipt["storage_commit"],receipt_sha256=receipt["sha256"])
-        print("PASS: two synthetic contenders used the same initial blob; one won, one was rejected; winner UNCERTAIN.")
+        print("PASS: two synthetic contenders used the same initial blob for the final affordable slot; one won, one was rejected; winner UNCERTAIN.")
     elif mode=="followup":
         run_followup(factory(),meta,now,env["RECEIPT_COMMIT"],env["RECEIPT_SHA256"])
     else:

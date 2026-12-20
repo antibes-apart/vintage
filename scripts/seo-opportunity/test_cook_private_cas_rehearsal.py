@@ -10,7 +10,7 @@ from unittest import TestCase
 from unittest.mock import patch, MagicMock
 
 import cook_budget_guard as guard
-from cook_private_cas_rehearsal import ACK, IsolatedLedger, main
+from cook_private_cas_rehearsal import ACK, IsolatedLedger, SYNTHETIC_PRIOR_SPEND, SYNTHETIC_SLOT, main
 
 NOW=datetime(2026,12,21,1,17,tzinfo=timezone.utc)
 ROOT="ops/rehearsals/cook-cas/run-123/"
@@ -28,6 +28,7 @@ class MemoryGitHub:
         self.head={}
         self.history={}
         self.puts=[]
+        self.attempted_cycles=[]
         self.seq=0
         self.open_calls=[]
     def factory(self,token):
@@ -65,6 +66,8 @@ class MemoryGitHub:
                         "content":base64.b64encode(current).decode()}
             assert path=="/contents/"+LEDGER and expected==200
             self.puts.append(body["sha"])
+            payload=json.loads(base64.b64decode(body["content"]))
+            self.attempted_cycles.append(next(iter(payload["requests"].values()))["cycle_id"])
             if body["sha"]!=blob:
                 raise HTTPError(path,409,"fixture stale SHA",{},None)
             commit=self._save(LEDGER,base64.b64decode(body["content"]))
@@ -79,11 +82,15 @@ class PrivateRehearsal(TestCase):
             self.assertIn("one won, one was rejected",str(log.call_args))
         self.assertEqual(len(backend.puts),3) # two contenders and uncertainty marker
         self.assertEqual(backend.puts[0],backend.puts[1])
+        self.assertEqual(set(backend.attempted_cycles[:2]), {"rehearsal:contender-1", "rehearsal:contender-2"})
+        self.assertEqual(SYNTHETIC_PRIOR_SPEND+SYNTHETIC_SLOT,guard.CAP)
+        self.assertGreater(SYNTHETIC_PRIOR_SPEND+2*SYNTHETIC_SLOT,guard.CAP)
         _,blob,before=backend.head[LEDGER]
         self.assertEqual(next(iter(json.loads(before)["requests"].values()))["state"],"UNCERTAIN")
         with patch("builtins.print") as log:
             main("followup",{**ENV,"RECEIPT_COMMIT":receipt["receipt_commit"],"RECEIPT_SHA256":receipt["receipt_sha256"]},
                  factory_from=backend.factory,clock=lambda:NOW)
+        self.assertIn("independent budget gate also blocked",str(log.call_args))
         self.assertIn("zero provider requests",str(log.call_args))
         self.assertEqual(backend.head[LEDGER][1:],(blob,before))
         self.assertEqual(len(backend.puts),3)
