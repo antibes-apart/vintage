@@ -94,6 +94,17 @@ MAX_PRIORITY_LOCALES=2
 def priority_identity(phrase,language):
     return frozenset(terms(phrase))-PRIORITY_MODIFIERS[language]
 
+def priority_intent(phrase,language):
+    if not valid_query(phrase):
+        return None,frozenset()
+    words=frozenset(terms(phrase))
+    dictionary=INTENT_WORDS if language=="fr" else PRIORITY_INTENTS_EN
+    classes={name for name,vocab in dictionary.items() if words & vocab}
+    identifying=priority_identity(phrase,language)
+    if len(identifying-PRIORITY_GENERIC)<2 or bool(words&FOOD_INSTRUCTION) or len(classes)!=1:
+        return None,identifying
+    return next(iter(classes)),identifying
+
 def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit,locale):
     """Independently verify one privately reviewed out-of-rank existing owner."""
     url=entry["canonical"]
@@ -106,19 +117,16 @@ def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_r
           and today==service_day==date.fromisoformat(source["date_paris"])
           and landing(url,language=language) and valid_query(phrase)
           and phrase==" ".join(phrase.casefold().split()),"invalid owner-priority scope or checkout")
-    words=frozenset(terms(phrase))
-    dictionary=INTENT_WORDS if language=="fr" else PRIORITY_INTENTS_EN
-    classes={name for name,vocab in dictionary.items() if words & vocab}
-    identifying=priority_identity(phrase,language)
-    valid(len(identifying-PRIORITY_GENERIC)>=2 and not words&FOOD_INSTRUCTION
+    matched_intent,identifying=priority_intent(phrase,language)
+    valid(matched_intent is not None and matched_intent==kind
           and isinstance(record,str),"generic or unsupported owner-priority intent")
     if kind=="buy":
-        valid(classes=={"buy"} and url.startswith(f"https://cookandcollect.eu/{language}/collection/")
+        valid(url.startswith(f"https://cookandcollect.eu/{language}/collection/")
               and record=="catalog:"+url.rsplit("/",1)[1].removesuffix(".html"),
               "owner-priority purchase lacks exact catalogue scope")
         facts=catalog_evidence(evidence_root,language=language)
     elif kind in {"identify_date","fit","compare"}:
-        valid(classes=={kind} and url.startswith(f"https://cookandcollect.eu/{language}/archive/")
+        valid(url.startswith(f"https://cookandcollect.eu/{language}/archive/")
               and record=="archive/"+url.rsplit("/",1)[1].removesuffix(".html")+"/info.json",
               "owner-priority research lacks exact archive scope")
         facts=archive_evidence(evidence_root,language=language)
