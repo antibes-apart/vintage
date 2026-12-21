@@ -209,6 +209,32 @@ class OwnerPriorityReview(TestCase):
         return prepare_review(self.store,self.source,self.cycle,self.proposal,pin,self.today,
                               evidence_root=root,website_commit=website_commit)
 
+    def test_default_localized_review_reads_exact_sealed_candidate_without_an_owner_override(self):
+        root,fr,gsc,_=self.priority_fixture()
+        row=gsc["data"]["periods"]["week"]["rows"][0]
+        row["keys"][2]="bel"
+        _,digest=self.pin("search-console.json","d",gsc)
+        be={**fr,"market":"BE","gsc_sha256":digest,"disposition":"localized_existing_target"}
+        def reseal(supplement):
+            discovery=self.pin("discovery.json","b",{"identity":self.source,"selection":{
+                "paid_requests":0,"primary_seed_plan":self.plan,"localized_automatic_observations":supplement}})
+            self.proposal=self.pin("proposal-receipt.json","c",{
+                "schema":"cook-private-proposal-receipt/1","identity":self.source,"paid_requests":0,
+                "gsc_commit":"d"*40,"discovery_commit":discovery[0],"discovery_sha256":discovery[1]})
+            self.review["proposal_sha256"]=self.proposal[1]
+        item={**be,"record":be["stock_or_archive_record"]}
+        group={"market":"BE","language":"fr","ranked_seeds":[item]}
+        record={"schema":"cook-private-localized-observation/1","paid_dispatch_enabled":False,
+                "publication_authorized":False,"markets":[group]}
+        reseal(record)
+        selected=self.prepare_priority(root,[*self.review["approved_seeds"],be])
+        self.assertEqual(selected.locales,(("FR","fr"),("BE","fr")))
+        self.assertEqual(selected.private_owner_urls[1],be["canonical"])
+        for drift in ({**record,"markets":[]},{**record,"markets":[group,group]},{**record,"paid_dispatch_enabled":True}):
+            reseal(drift)
+            with self.assertRaises(ValueError):
+                self.prepare_priority(root,[be])
+
     def test_owner_priority_can_lead_ranked_entries_using_fresh_week_instead_of_capped_month(self):
         root,entry,_,_=self.priority_fixture()
         original=json.dumps(self.plan,sort_keys=True)

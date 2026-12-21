@@ -163,6 +163,22 @@ def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_r
           "owner-priority term has no unique positive exact localized query/page observation")
     return url
 
+LOCALIZED_DISPOSITION="localized_existing_target"
+
+def match_automatic_evidence(supplement,entry):
+    valid(isinstance(supplement,dict) and supplement.get("schema")=="cook-private-localized-observation/1"
+          and supplement.get("paid_dispatch_enabled") is False
+          and supplement.get("publication_authorized") is False,"missing sealed localized observations")
+    matches=[]
+    for group in supplement["markets"]:
+        if (group["market"],group["language"])!=(entry["market"],entry["language"]):
+            continue
+        for item in group["ranked_seeds"]:
+            if all(item.get(k)==entry[k] for k in ("phrase","canonical","intent","market","language","gsc_period")) \
+                    and item.get("record")==entry["stock_or_archive_record"]:
+                matches.append(item)
+    valid(len(matches)==1,"localized review does not match exactly one sealed candidate")
+
 def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
     day=source["date_paris"]
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
@@ -202,19 +218,21 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
     owners=[]
     priority_locales=set()
     locales=[]
+    ranked_count=0
     for number,entry in enumerate(chosen):
         valid(isinstance(entry,dict),"bad reviewed seed entry")
         fields={"phrase","review_reason"} | ({"disposition"} if "disposition" in entry else set())
         if entry.get("disposition")=="new_intent_research_only":
             fields|={"distinct_question","new_intent_evidence","overlap_review"}
         priority=entry.get("disposition")==PRIORITY_DISPOSITION
+        localized=entry.get("disposition")==LOCALIZED_DISPOSITION
         locale=DEFAULT_LOCALE
-        if priority:
+        if priority or localized:
             fields|={"canonical","intent","stock_or_archive_record","website_commit","gsc_period","gsc_sha256","market","language"}
             locale=(entry.get("market"),entry.get("language"))
             valid(all(isinstance(x,str) for x in locale) and locale in OWNER_PRIORITY_LOCALES,
                   "unsupported owner-priority market and language")
-        valid(set(entry)==fields and isinstance(entry["phrase"],str) and (priority or entry["phrase"] in allowed)
+        valid(set(entry)==fields and isinstance(entry["phrase"],str) and (priority or localized or entry["phrase"] in allowed)
               and (locale,entry["phrase"]) not in seen and isinstance(entry["review_reason"],str)
               and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
         seen.add((locale,entry["phrase"]))
@@ -228,6 +246,11 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
             owners.append(priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit,locale))
             priority_locales.add(locale)
             continue
+        if localized:
+            match_automatic_evidence(disc["selection"].get("localized_automatic_observations"),entry)
+            owners.append(priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit,locale))
+            continue
+        ranked_count+=1
         item=allowed[entry["phrase"]]
         disposition=entry.get("disposition","existing_target")
         valid(disposition in ("existing_target","new_intent_research_only"),"unreviewed target disposition")
@@ -246,9 +269,9 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
             url=item.get("observed_landing_page")
             valid(landing(url),"review lacks an exact public canonical candidate")
             owners.append(url)
-    valid(len(chosen)-len(priority_locales)<=len(allowed),"ranked review seed count")
+    valid(ranked_count<=len(allowed),"ranked review seed count")
     phrases=tuple(entry["phrase"] for entry in chosen)
-    offline=(compile_reviewed_keyword_ideas(phrases,locales=tuple(locales)) if priority_locales
+    offline=(compile_reviewed_keyword_ideas(phrases,locales=tuple(locales)) if any(i!=DEFAULT_LOCALE for i in locales)
              else compile_reviewed_keyword_ideas(phrases))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
     return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline,tuple(locales))
