@@ -15,4 +15,6 @@ To use the lane after independent authorization in a future paid cycle, the sepa
 
 Provider locale allowlist is evidence-reviewed against the [official Google Labs location and language reference](https://docs.dataforseo.com/v3/dataforseo_labs/locations_and_languages/). A listed pair is a research capability, not a seller shipping promise or owner authorization.
 
-The ordinary proposal calculation also emits `localized_automatic_observations` privately by default. This is query-and-canonical-led, ranks each supported market/language separately, never duplicates overlapping week/month metrics, does not inject a permanent owner-priority topic, and does not change the legacy FR primary list or enable sending.
+The ordinary proposal calculation emits `localized_automatic_observations` privately by default. It ranks supported market/language pairs independently, does not inject a permanent favored topic, and cannot dispatch.
+
+Owner geography scope: GB, IE, FR, BE, NL, LU, DE, AT, CH, PL, CZ, SK, HU, RO. The currently usable subset for this product/archive review is FR/fr, BE/fr, CH/fr, GB/en and IE/en, and each requires measured search and exact content. The provider CSV does not list Luxembourg. Dutch, German, Polish, Czech, Slovak, Hungarian, and Romanian market-language pairs are not routed through this verifier until exact localized product/archive evidence is implemented. No English-country default or France fallback. Canada and the United States are off-scope and rejected.
