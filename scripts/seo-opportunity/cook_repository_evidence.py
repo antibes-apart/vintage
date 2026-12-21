@@ -14,9 +14,10 @@ from cook_reviewed_seed_handoff import DIGEST, RUN, SHA, private_json, strict_js
 FILE="cook-pages-content-index.json"
 MAX_ZIP=3_000_000
 
-def validate_snapshot_index(zipped_file, index_artifact, pages_commit, run):
+def validate_snapshot_index(zipped_file, index_artifact, pages_commit, run, attempt=1):
     """Dot uses the authorized GitHub artifact download; no site network fetch."""
-    expected_name=f"cook-pages-content-{run}-1"
+    valid(type(attempt) is int and RUN(str(attempt)),"invalid Pages deployment attempt")
+    expected_name=f"cook-pages-content-{run}-{attempt}"
     valid(index_artifact["name"]==expected_name and index_artifact["digest"].startswith("sha256:")
           and DIGEST(index_artifact["digest"][7:]),"wrong compact GitHub artifact")
     p=Path(zipped_file)
@@ -35,14 +36,14 @@ def validate_snapshot_index(zipped_file, index_artifact, pages_commit, run):
     index=strict_json(source)
     valid(index.get("schema")=="cook-pages-content-index/1" and index.get("repository")=="antibes-apart/vintage"
           and index.get("website_commit")==pages_commit and index.get("deployment_run")==run
-          and index.get("deployment_attempt")==1 and index.get("publication_authorized") is False
+          and type(index.get("deployment_attempt")) is int and index["deployment_attempt"]==attempt and index.get("publication_authorized") is False
           and isinstance(index.get("rows"),dict),"repository snapshot identity mismatch")
-    validate_pages_artifact(index["pages_artifact"],run)
+    validate_pages_artifact(index["pages_artifact"],run,attempt)
     return index,sha256(source).hexdigest()
 
-def validate_pages_artifact(meta,run):
+def validate_pages_artifact(meta,run,attempt=1):
     valid(isinstance(meta,dict) and set(meta)=={"id","name","digest","size_in_bytes"}
-          and type(meta["id"]) is int and meta["id"]>0 and meta["name"]==f"github-pages-{run}-1"
+          and type(meta["id"]) is int and meta["id"]>0 and meta["name"]==f"github-pages-{run}-{attempt}"
           and type(meta["size_in_bytes"]) is int and meta["size_in_bytes"]>0
           and meta["digest"].startswith("sha256:") and DIGEST(meta["digest"][7:]),
           "exact Pages packaging identity required")
@@ -86,7 +87,6 @@ def repository_evidence(store, control, prepared, source, now, token, *,
           "repository receipt expired")
     run,commit=doc["deployment_run"],doc["website_commit"]
     valid(RUN(run) and SHA(commit),"invalid deployed repository source")
-    validate_pages_artifact(doc["pages_artifact"],run)
     rows=doc["checks"]
     valid(isinstance(rows,list) and len(rows)==len(prepared.private_owner_urls),"incomplete repository checklist")
     verified=set()
@@ -107,7 +107,10 @@ def repository_evidence(store, control, prepared, source, now, token, *,
               and row["tracked_inputs"]==pin_source(row["staged_path"],set(row["tracked_inputs"])),
               "invalid selected built content or attempted publication claim")
         verified.add(wanted)
-    deployment(token,commit,run)
-    official=get_artifact(token,run,commit,f"cook-pages-content-{run}-1")
+    attempt=deployment(token,commit,run)
+    validate_pages_artifact(doc["pages_artifact"],run,attempt)
+    official_pages=get_artifact(token,run,commit,f"github-pages-{run}-{attempt}")
+    valid(official_pages==doc["pages_artifact"],"Pages artifact identity/digest moved or expired")
+    official=get_artifact(token,run,commit,f"cook-pages-content-{run}-{attempt}")
     valid(official==doc["index_artifact"],"compact artifact identity/digest moved or expired")
     return frozenset(verified),checked+MAX_AGE
