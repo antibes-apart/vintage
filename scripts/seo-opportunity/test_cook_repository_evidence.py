@@ -87,9 +87,11 @@ class RepositoryContent(TestCase):
         deploy=MagicMock(return_value=2)
         artifact=MagicMock(side_effect=[meta,pages])
         download=MagicMock(return_value=blob)
-        verified,_=pilot_repository_evidence(self.store,"fixture",self.control,self.inputs,
+        storage=MagicMock()
+        verified,_=pilot_repository_evidence(storage,"fixture",self.control,self.inputs,
                 self.source,NOW,"fixture-reader",deploy=deploy,artifact=artifact,download=download)
         self.assertEqual(verified,{URL,None})
+        self.assertEqual(storage.put.call_args.args[1]["deployment_attempt"],2)
         self.assertEqual([call.args[-1] for call in artifact.call_args_list],
                          ["cook-pages-content-123-2","github-pages-123-2"])
         download.assert_called_once_with("fixture-reader",meta["id"],len(blob))
