@@ -52,10 +52,16 @@ def command(env,stage,*,now=None,event=None):
             and timedelta(0)<=now.astimezone(timezone.utc)-sent<=timedelta(minutes=20)
             and isinstance(comment.get("body"),str) and len(comment["body"])<=200)
     words=comment["body"].split(" ")
+    number=None
+    if stage=="research" and len(words)==6:
+        require(words[3] in ("1","2","3"))
+        number=int(words.pop(3))
     require(len(words)==(3 if stage=="gsc" else 5) and words[:2]==["/cook-seo",stage]
             and words[2]==cycle_id_for(day))
     result={"cycle":words[2],"date":day.isoformat(),"comment":comment["id"]}
     if stage=="research":
+        if number:
+            result["round"]=number
         require(SHA.fullmatch(words[3]) and DIGEST.fullmatch(words[4]))
         result["plan_commit"],result["plan_sha256"]=words[3:]
     return result
