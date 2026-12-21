@@ -48,3 +48,18 @@ class AutomaticLocales(TestCase):
                         row("aramis tea service vintage",EN,"usa",6),
                         row("aramis tea service vintage",EN,"rou",6)])
         self.assertEqual(localized_observation(payload,None,evidence=evidence)["markets"],[])
+
+    def test_scoped_gsc_coverage_is_not_confused_with_paid_eligibility(self):
+        rows=[row("an observed phrase",BASE+"/ro/guides/fictive.html","rou",2),
+              row("another observed phrase",BASE+"/nl/guides/fictive.html","nld",1),
+              row("aramis tea service vintage",EN,"can",20),
+              row("aramis tea service vintage",EN,"usa",30)]
+        result=localized_observation(report(rows),None,evidence=evidence)
+        coverage={r["market"]:r for r in result["market_coverage"]}
+        self.assertEqual(set(coverage),set("GB IE FR BE NL LU DE AT CH PL CZ SK HU RO ES PT IT".split()))
+        self.assertEqual(result["markets"],[])
+        self.assertEqual(coverage["RO"]["status"],"observed_without_eligible_target")
+        self.assertEqual(coverage["RO"]["windows"]["current"]["site_locale_prefix_rows"],{"ro":1})
+        self.assertEqual(coverage["NL"]["windows"]["current"]["impressions"],1)
+        self.assertEqual(coverage["LU"]["status"],"not_observed_in_export")
+        self.assertTrue(coverage["LU"]["windows"]["current"]["at_row_limit"])
