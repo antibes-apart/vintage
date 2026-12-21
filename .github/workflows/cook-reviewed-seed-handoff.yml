@@ -4,6 +4,8 @@ on:
     paths:
       - ".github/workflows/cook-reviewed-seed-handoff.yml"
       - "scripts/seo-opportunity/cook_reviewed_seed_handoff.py"
+      - "scripts/seo-opportunity/cook_dynamic_discovery.py"
+      - "scripts/seo-opportunity/build-catalogue-evidence.cjs"
       - "scripts/seo-opportunity/cook_keyword_ideas_offline.py"
       - "scripts/seo-opportunity/cook_keyword_ideas_paid_adapter.py"
       - "scripts/seo-opportunity/test_cook_keyword_ideas_paid_adapter.py"
@@ -72,6 +74,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - name: Rebuild public evidence from this pinned checkout
+        run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - run: python3 scripts/seo-opportunity/cook_reviewed_seed_handoff.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
