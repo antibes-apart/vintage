@@ -183,7 +183,7 @@ def match_automatic_evidence(supplement,entry):
                 matches.append(item)
     valid(len(matches)==1,"localized review does not match exactly one sealed candidate")
 
-def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
+def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None, round_no=None):
     day=source["date_paris"]
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
           and source["source_repo"]==REPO and source["project"]=="cook-and-collect"
@@ -210,7 +210,11 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
               and isinstance(item.get("evidence"),list) and item["evidence"],"bad proposal seed")
         allowed[phrase]=item
     valid(len(allowed)<=4,"proposal seed bound")
-    reviewed=private_json(store,root+"/reviews/"+cycle+".json",*review_pin)
+    valid(round_no in (None,1,2,3),"invalid review round")
+    suffix=f"-r{round_no}" if round_no else ""
+    reviewed=private_json(store,root+"/reviews/"+cycle+suffix+".json",*review_pin)
+    if round_no:
+        valid(type(reviewed.get("round")) is int and reviewed["round"]==round_no,"wrong round review")
     valid(reviewed.get("schema")=="cook-private-reviewed-seeds/1" and reviewed.get("purpose")=="dot_review_no_spend"
           and reviewed.get("source_identity")==source and reviewed.get("cycle")==cycle
           and reviewed.get("proposal_commit")==proposal_pin[0] and reviewed.get("proposal_sha256")==proposal_pin[1]

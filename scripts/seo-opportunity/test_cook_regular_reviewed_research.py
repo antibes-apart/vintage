@@ -123,3 +123,184 @@ class Flow(TestCase):
         self.assertNotIn("workflow_run:",w)
         self.assertIn("environment: seo-opportunity-sandbox",paid)
         self.assertNotIn("schedule:",w)
+
+
+class Numbered(TestCase):
+    """Exercise the actual locked issue command, immutable reads and paid parser."""
+    def setUp(self):
+        import cook_operator_command as op
+        from test_cook_operator_command import Operator
+        from cook_private_report import directory
+        from cook_keyword_ideas_paid_adapter import QUOTE_FILE, ENDPOINT
+        self.fixture=Flow()
+        self.fixture.setUp()
+        operator=Operator()
+        operator.setUp()
+        self.event=operator.event
+        self.env={**self.fixture.env,**operator.env,"GITHUB_WORKFLOW_REF":op.PAID_REF}
+        self.source=dict(self.fixture.source,attempt=1,schema_version=1,project="cook-and-collect",source_repo=op.REPO)
+        self.root=directory(self.source)
+        self.base=self.fixture.root
+        self.items=self.fixture.store.items
+        self.snapshots={}
+        self.fixture.store.put=self.put
+        self.fixture.store.read=lambda path,commit:self.snapshots[commit][path]
+        self.previous=[]
+        self.labels=["copper","enamel","porcelain","glass"]
+        self.phrases=["fictional "+label+" service" for label in self.labels]
+        ranked=[dict(phrase=p,market="FR",language="fr",evidence=[{"record":"fixture"}],
+                     observed_landing_page="https://cookandcollect.eu/fr/guides/example.html") for p in self.phrases]
+        plan=dict(schema="cook-private-seed-plan/1",endpoint="keyword_ideas/live",market="FR",language="fr",
+                  location_code=2250,mode="review_only_no_spend",paid_dispatch_enabled=False,ranked_seeds=ranked)
+        disc=self.put(self.root+"/discovery.json",dict(identity=self.source,selection=dict(
+            paid_requests=0,primary_seed_plan=plan)))
+        prop=self.put(self.root+"/proposal-receipt.json",dict(schema="cook-private-proposal-receipt/1",
+            identity=self.source,paid_requests=0,gsc_commit=S,discovery_commit=disc["storage_commit"],
+            discovery_sha256=disc["sha256"]))
+        quote=self.put(QUOTE_FILE,dict(schema="cook-keyword-ideas-price/1",currency="USD",base_micro_usd=12000,
+            endpoint=ENDPOINT,per_result_micro_usd=120,observed_at_utc=NOW.isoformat()))
+        self.doc=dict(self.fixture.doc,source_identity=self.source,reviewed_at_utc=NOW.isoformat(),
+            proposal_commit=prop["storage_commit"],proposal_sha256=prop["sha256"],
+            quote_commit=quote["storage_commit"],quote_sha256=quote["sha256"])
+        self.conclusion="success"
+
+    def put(self,path,data):
+        from cook_private_report import encode,receipt
+        if path in self.items:
+            raise ValueError("duplicate claim")
+        self.items[path]=data
+        commit=f"{len(self.items):040x}"
+        self.snapshots[commit]={k:encode(v) for k,v in self.items.items()}
+        return receipt(path.split("/")[-1],commit,self.snapshots[commit][path])
+
+    def api(self,token,path):
+        from cook_reviewed_seed_handoff import WORKFLOW
+        who=self.event["sender"]
+        run=path.split("/")[3]
+        gsc=run=="999"
+        if "/jobs?" in path:
+            names=("test","gsc","select","research") if gsc else ("test","private_research")
+            return dict(total_count=len(names),jobs=[dict(name=k,status="completed",head_sha=S,run_attempt=1,
+                run_id=int(run),conclusion="skipped" if k=="research" else "success") for k in names])
+        return dict(id=int(run),updated_at=NOW.isoformat(),run_attempt=1,event="issue_comment",head_branch="main",actor=who,triggering_actor=who,
+            path=WORKFLOW if gsc else ".github/workflows/cook-regular-reviewed-research.yml",head_sha=S,
+            repository=self.event["repository"],status="completed",conclusion="success" if gsc else self.conclusion)
+
+    def launch(self,n,seed=None,intent=None):
+        from copy import deepcopy
+        idx=(n or 1)-1
+        suffix=f"-r{n}" if n else ""
+        root=self.base+(f"/round-{n}" if n else "")
+        review=self.put(self.root+"/reviews/"+CYCLE+suffix+".json",dict(schema="cook-private-reviewed-seeds/1",
+            purpose="dot_review_no_spend",source_identity=self.source,cycle=CYCLE,market="FR",language="fr",
+            proposal_commit=self.doc["proposal_commit"],proposal_sha256=self.doc["proposal_sha256"],
+            paid_dispatch_authorized=False,round=n,approved_seeds=[dict(phrase=seed or self.phrases[idx],
+            review_reason="Current evidence supports the proposed question")]))
+        doc=dict(self.doc,review_commit=review["storage_commit"],review_sha256=review["sha256"])
+        if n:
+            doc.update(schema="cook-regular-reviewed-plan/2",round=n,prior=deepcopy(self.previous),questions=[
+                dict(intent=intent or self.labels[idx]+" identification",distinct_approved=True,
+                     question="Which marks identify "+self.labels[idx]+" service?",
+                     material_gain="Decide whether the archive needs identification guidance")])
+        pin=self.put(root+"/plan.json",doc)
+        number=f"{n} " if n else ""
+        self.event["comment"]["body"]=f"/cook-seo research {CYCLE} {number}{pin['storage_commit']} {pin['sha256']}"
+        self.env["GITHUB_RUN_ID"]=str(1000+(n or 0))
+        result=self.execute()
+        if n:
+            import hashlib
+            commit=f"{len(self.items):040x}"
+            raw=self.snapshots[commit][root+"/outcome.json"]
+            self.previous.append(dict(run_id=self.env["GITHUB_RUN_ID"],commit=commit,sha256=hashlib.sha256(raw).hexdigest()))
+        return result
+
+    def execute(self):
+        f=self.fixture
+        with patch("cook_reviewed_seed_handoff.github_json",self.api),patch.object(engine,"github_json",self.api):
+            return engine.run(self.env,clock=lambda:NOW,storage=lambda _:f.store,transport=f.transport,
+                read_balance=f.balance,authorize=f.authorize,verify=f.evidence,checkout_sha=S,event=self.event)
+
+    def test_three_then_stop(self):
+        for n in (1,2,3):
+            self.assertEqual(self.launch(n)["actual_cost_micro_usd"],QUOTE)
+            self.assertEqual(self.items[self.base+f"/round-{n}/outcome.json"]["cycle_micro_usd"],QUOTE*n)
+        with self.assertRaisesRegex(ValueError,"duplicate"): self.execute()
+        with self.assertRaisesRegex(ValueError,"operator"): self.launch(4)
+        self.assertEqual(self.fixture.transport.call_count,3)
+
+    def test_no_gap(self):
+        with self.assertRaisesRegex(ValueError,"previous rounds"): self.launch(2)
+        self.fixture.authorize.assert_not_called()
+
+    def test_mixed_modes(self):
+        for first,second in ((None,1),(1,None)):
+            self.setUp()
+            self.launch(first)
+            with self.assertRaisesRegex(ValueError,"duplicate"): self.launch(second)
+            self.assertEqual(self.fixture.transport.call_count,1)
+
+    def test_duplicate_question_or_seed(self):
+        for args in (dict(seed=self.phrases[0]),dict(intent="Identification CóPPER")):
+            self.setUp()
+            self.launch(1)
+            with self.assertRaisesRegex(ValueError,"duplicate research"): self.launch(2,**args)
+            self.assertEqual(self.fixture.authorize.call_count,1)
+
+    def test_cumulative_reservation(self):
+        self.launch(1)
+        self.doc["max_cost_micro_usd"]=QUOTE
+        with patch.object(engine,"CAP_MICRO_USD",2*QUOTE-1),self.assertRaisesRegex(ValueError,"budget"):
+            self.launch(2)
+        self.assertEqual(self.fixture.authorize.call_count,1)
+
+    def test_unverified_history(self):
+        for issue in ("job","digest","cost","status","report","pin"):
+            self.setUp()
+            self.launch(1)
+            last=self.previous[0]
+            if issue=="job": self.conclusion="failure"
+            if issue=="digest": last["sha256"]="0"*64
+            if issue=="pin": last["run_id"]="1234"
+            if issue=="cost": self.items[self.base+"/round-1/outcome.json"]["actual_cost_micro_usd"]=0
+            if issue=="status": self.items[self.base+"/round-1/outcome.json"]["status"]="UNCERTAIN"
+            if issue=="report":
+                path=next(k for k in self.items if k.endswith("reviewed-keyword-ideas.json"))
+                self.items[path]["research"][0]["cost_micro_usd"]=0
+            with self.subTest(issue=issue), self.assertRaises(ValueError): self.launch(2)
+            self.assertEqual(self.fixture.authorize.call_count,1)
+
+    def test_ambiguous_charge(self):
+        self.fixture.transport.side_effect=TimeoutError()
+        with self.assertRaises(TimeoutError): self.launch(1)
+        self.assertEqual(self.items[self.base+"/round-1/outcome.json"]["status"],"UNCERTAIN")
+        with self.assertRaisesRegex(ValueError,"duplicate"): self.execute()
+        with self.assertRaises(ValueError): self.launch(2)
+        self.assertEqual(self.fixture.transport.call_count,1)
+
+    def test_competing_first_round_commands(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier, Lock
+        f=self.fixture
+        # Prepare a valid command without accepting any claim.
+        with patch.object(self,"execute",side_effect=InterruptedError),self.assertRaises(InterruptedError):
+            self.launch(1)
+        barrier=Barrier(2,timeout=5)
+        lock=Lock()
+        def create(path,obj):
+            if path.endswith("/claim.json"):
+                barrier.wait()
+            with lock:
+                return self.put(path,obj)
+        f.store.put=create
+        def dispatch(run):
+            try:
+                engine.run(dict(self.env,GITHUB_RUN_ID=run),clock=lambda:NOW,storage=lambda _:f.store,
+                    transport=f.transport,read_balance=f.balance,authorize=f.authorize,verify=f.evidence,
+                    checkout_sha=S,event=self.event)
+                return "settled"
+            except ValueError as e:
+                self.assertEqual(str(e),"duplicate claim")
+                return "held"
+        with patch("cook_reviewed_seed_handoff.github_json",self.api),ThreadPoolExecutor(2) as pool:
+            self.assertCountEqual(pool.map(dispatch,["1010","1011"]),["settled","held"])
+        f.transport.assert_called_once()
