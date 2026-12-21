@@ -10,6 +10,7 @@ from cook_budget_guard import reserve_cycle, settle_cycle, load_proof, balance_m
 from cook_keyword_ideas_offline import (ENDPOINT, BASE_MICRO_USD, PER_RESULT_MICRO_USD,
     ESTIMATE_PER_SEED, RESULT_LIMIT, compile_reviewed_keyword_ideas)
 from cook_private_report import directory, valid, volume
+from cook_dynamic_discovery import landing
 from cook_reviewed_seed_handoff import VerifiedReviewedKeywordInputs, private_json, strict_json
 from cook_research_cycle import provider_status, preflight_balance_micro_usd
 from cook_research_cycles import cycle_id_for
@@ -115,9 +116,15 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
     valid(now.utcoffset() is not None and inputs.cycle==cycle_id_for(now.astimezone(PARIS).date())
           and here.get("date_paris")==now.astimezone(PARIS).date().isoformat(),"paid cycle not current")
     originals=tuple(json.loads(x)[0]["keywords"][0] for x in inputs.offline.request_bodies)
-    plan=compile_reviewed_keyword_ideas(originals)
+    plan=compile_reviewed_keyword_ideas(originals,locales=inputs.locales)
     valid(inputs.offline.provider_dispatch_enabled is False and plan==inputs.offline
           and len(inputs.private_owner_urls)==len(originals),"invalid private execution plan")
+    valid(all((url is None and locale==("FR","fr"))
+              or (url is not None and landing(url,language=locale[1]))
+              for url,locale in zip(inputs.private_owner_urls,inputs.locales)),
+          "reviewed market and canonical language mismatch")
+    valid(evidence_mode=="repository_content" or all(locale==("FR","fr") for locale in inputs.locales),
+          "localized research requires exact deployed repository content")
     load_proof(store,now,budget_identity.get("guard_commit"),budget_identity.get("guard_sha256"))
     validate_quote(store,quote_pin,now)
     valid(all(verify_canonical(url) for url in dict.fromkeys(inputs.private_owner_urls)),"fresh exact canonicals required")
@@ -131,10 +138,12 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
                         provider_money,balance_receipt,require_clear=True)
     results=[]
     try:
-        for payload in plan.request_bodies:
+        for payload,locale,target in zip(plan.request_bodies,inputs.locales,inputs.private_owner_urls):
             valid(cycle==cycle_id_for(clock().astimezone(PARIS).date()),"cycle expired before request")
             results.append(parse_result(transport(payload,authorization),payload))
-            results[-1]["purpose"]=("new_intent_research_only" if inputs.private_owner_urls[len(results)-1] is None
+            results[-1].update(market=locale[0],language=locale[1],location_code=json.loads(payload)[0]["location_code"],
+                               canonical=target)
+            results[-1]["purpose"]=("new_intent_research_only" if target is None
                                    else "attached_to_existing_reviewed_target")
             if results[-1]["cost_micro_usd"]>ESTIMATE_PER_SEED:
                 break # settle the observed charge, never dispatch another body

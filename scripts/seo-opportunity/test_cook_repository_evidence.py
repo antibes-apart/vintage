@@ -21,7 +21,7 @@ class RepositoryContent(TestCase):
         self.store=MockStorage()
         self.source={"run_id":"100","workflow_commit":"a"*40,"attempt":1}
         self.inputs=SimpleNamespace(cycle="cook-monday-2026-12-21",review_commit="b"*40,review_sha256="b"*64,
-                                   private_owner_urls=(URL,None))
+                                   private_owner_urls=(URL,None),locales=(("FR","fr"),("FR","fr")))
         self.control={"site_evidence_commit":"c"*40,"website_commit":"d"*40,"deployment_run":"123"}
         self.pages={"id":1234,"name":"github-pages-123-1","digest":"sha256:"+"a"*64,"size_in_bytes":300000000}
         self.index={"schema":"cook-pages-content-index/1","repository":"antibes-apart/vintage","website_commit":"d"*40,
@@ -53,6 +53,21 @@ class RepositoryContent(TestCase):
         self.assertFalse(checks[0]["public_host_verified"])
         self.assertFalse(checks[0]["publication_authorized"])
         self.assertIsNone(checks[1]["url"])
+
+    def test_localized_check_requires_exact_path_and_review_language(self):
+        target=URL.replace("/fr/","/en/")
+        rel=REL.replace("fr/","en/")
+        self.index["rows"][rel]={**self.index["rows"][REL],"canonical":target}
+        locales=(("BE","fr"),("GB","en"))
+        self.inputs.private_owner_urls=(URL,target)
+        self.inputs.locales=locales
+        self.doc["checks"]=author_checks(self.index,(URL,target),locales=locales)
+        self.assertEqual(self.verify()[0],{URL,target})
+        self.inputs.locales=(("BE","fr"),("BE","fr"))
+        with self.assertRaises(ValueError):
+            self.verify()
+        with self.assertRaises(ValueError):
+            author_checks(self.index,(URL,target),locales=self.inputs.locales)
 
     def test_bad_zip_hash_or_excluded_built_markup_is_held(self):
         with patch("cook_repository_evidence.Path.open",return_value=BytesIO(self.zip+b"x")),self.assertRaises(ValueError):

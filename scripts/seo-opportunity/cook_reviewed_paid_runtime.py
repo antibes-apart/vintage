@@ -1,7 +1,9 @@
 """Protected Cook reviewed-seed runtime. Deployment activation is off."""
 from datetime import datetime, timedelta, timezone
 import os
+from pathlib import Path
 import sys
+from subprocess import check_output
 from zoneinfo import ZoneInfo
 
 from cook_budget_guard import load_proof
@@ -59,8 +61,15 @@ def run(env, *, clock=lambda:datetime.now(timezone.utc), execute=execute_reviewe
     writer=Storage(env.get("SEO_OPS_STORAGE_TOKEN"))
     review=ReviewReadOnly(writer)
     control,end=approved(review,env,here,source,now)
+    checkout=Path(__file__).resolve().parents[2]
     prepared=prepare_review(review,source,env["TARGET_CYCLE"],
-         (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
+         (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today,
+         evidence_root=checkout,website_commit=here["workflow_commit"])
+    if any(locale!=("FR","fr") for locale in prepared.locales):
+        valid(control["evidence_scope"]=="repository_content" and control["website_commit"]==here["workflow_commit"],
+              "localized research must bind the exact deployed checkout")
+        valid(check_output(["git","-C",str(checkout),"rev-parse","HEAD"],text=True).strip()==control["website_commit"],
+              "localized research checkout SHA mismatch")
     valid(prepared.offline.estimated_max_micro_usd<=control["max_cost_micro_usd"],"approved batch too small")
     proof=load_proof(writer,now,control["guard_commit"],control["guard_sha256"])
     valid(proof.mode=="exclusive_cas" and proof.account_fingerprint,"exclusive issuer proof required")
