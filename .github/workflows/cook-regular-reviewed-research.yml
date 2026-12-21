@@ -1,51 +1,11 @@
-name: Cook regular reviewed keyword research (activation disabled)
+name: Cook reviewed keyword research
 on:
   pull_request:
     paths:
       - ".github/workflows/cook-regular-reviewed-research.yml"
       - "scripts/seo-opportunity/**"
-  workflow_dispatch:
-    inputs:
-      source_run:
-        description: 'source run (opaque pin or cycle/date)'
-        required: true
-        type: string
-      source_sha:
-        description: 'source sha (opaque pin or cycle/date)'
-        required: true
-        type: string
-      source_day:
-        description: 'source day (opaque pin or cycle/date)'
-        required: true
-        type: string
-      target_cycle:
-        description: 'target cycle (opaque pin or cycle/date)'
-        required: true
-        type: string
-      proposal_commit:
-        description: 'proposal commit (opaque pin or cycle/date)'
-        required: true
-        type: string
-      proposal_sha256:
-        description: 'proposal sha256 (opaque pin or cycle/date)'
-        required: true
-        type: string
-      review_commit:
-        description: 'review commit (opaque pin or cycle/date)'
-        required: true
-        type: string
-      review_sha256:
-        description: 'review sha256 (opaque pin or cycle/date)'
-        required: true
-        type: string
-      plan_commit:
-        description: 'plan commit (opaque pin or cycle/date)'
-        required: true
-        type: string
-      plan_sha256:
-        description: 'plan sha256 (opaque pin or cycle/date)'
-        required: true
-        type: string
+  issue_comment:
+    types: [created]
 permissions:
   contents: read
 concurrency:
@@ -53,18 +13,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    if: github.event_name == 'pull_request' || (github.event.issue.number == 307 && github.event.issue.locked == true && github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/cook-seo research '))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_regular_reviewed_research.py'
+      - run: |
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_regular_reviewed_research.py'
+          python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_operator_command.py'
   private_research:
-    # Main workflow remains disconnected from paid execution pending review.
-    if: ${{ false }}
+    if: github.event_name == 'issue_comment' && github.ref == 'refs/heads/main' && github.event.issue.number == 307 && github.actor == 'antibes-apart' && github.run_attempt == 1 && github.event.issue.locked == true && github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/cook-seo research ')
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     environment: seo-opportunity-sandbox
     permissions:
       contents: read
@@ -72,20 +35,15 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - run: python3 scripts/seo-opportunity/cook_regular_reviewed_research.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
           DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
           DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
-          SOURCE_RUN: ${{ inputs.source_run }}
-          SOURCE_SHA: ${{ inputs.source_sha }}
-          SOURCE_DAY: ${{ inputs.source_day }}
-          TARGET_CYCLE: ${{ inputs.target_cycle }}
-          PROPOSAL_COMMIT: ${{ inputs.proposal_commit }}
-          PROPOSAL_SHA256: ${{ inputs.proposal_sha256 }}
-          REVIEW_COMMIT: ${{ inputs.review_commit }}
-          REVIEW_SHA256: ${{ inputs.review_sha256 }}
-          PLAN_COMMIT: ${{ inputs.plan_commit }}
-          PLAN_SHA256: ${{ inputs.plan_sha256 }}

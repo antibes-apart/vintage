@@ -4,6 +4,8 @@ on:
     paths:
       - ".github/workflows/cook-monday-research.yml"
       - "scripts/seo-opportunity/**"
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       mode:
@@ -19,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    if: github.event_name != 'issue_comment' || (github.event_name == 'issue_comment' && github.event.issue.number == 307 && github.event.issue.locked == true && github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/cook-seo gsc '))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -34,7 +37,7 @@ jobs:
           python3 -m py_compile scripts/seo-opportunity/cook_research_cycle.py
           SEO_OPS_CHECKOUT_FIXTURE=1 python3 -m unittest discover -s scripts/seo-opportunity -p test_cook_catalogue_checkout.py
   gsc:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1
+    if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'issue_comment' && github.event.issue.number == 307 && github.event.issue.locked == true && github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/cook-seo gsc '))) && github.ref == 'refs/heads/main' && github.repository == 'antibes-apart/vintage' && github.actor == 'antibes-apart' && github.run_attempt == 1
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -76,7 +79,7 @@ jobs:
           SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
           REPORT_DATE: ${{ needs.gsc.outputs.date }}
           GSC_COMMIT: ${{ needs.gsc.outputs.commit }}
-          CYCLE_MODE: ${{ inputs.mode }}
+          CYCLE_MODE: ${{ github.event_name == 'issue_comment' && 'proposals' || inputs.mode }}
   research:
     if: inputs.mode == 'preflight'
     needs: [gsc, select]
