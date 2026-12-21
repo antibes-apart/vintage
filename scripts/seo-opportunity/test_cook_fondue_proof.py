@@ -68,6 +68,20 @@ class Proof(TestCase):
         with self.assertRaisesRegex(ValueError,"content changed"):
             p.deployed(*args,api=lambda _,k:api[k])
 
+    def test_built_catalogue_supports_both_exact_available_owners(self):
+        from cook_reviewed_seed_handoff import catalog_evidence, priority_intent
+        from cook_dynamic_discovery import terms
+        root=Path(__file__).resolve().parents[2]
+        if not (root/"manifest.json").is_file():
+            self.skipTest("local fixture checkout has no generated catalogue")
+        phrase="service à fondue le creuset vintage"
+        intent,words=priority_intent(phrase,"fr")
+        self.assertEqual(intent,"buy")
+        ids={"catalog:vintage-le-creuset-paon-fondue-set-made-in-france",
+             "catalog:vintage-le-creuset-fondue-bourguignonne-set-6420-c"}
+        found={r["record"] for r in catalog_evidence(root) if r["record"] in ids and words<=set(terms(r["title"]))}
+        self.assertEqual(found,ids)
+
     def test_no_browser_or_secret_in_ingress(self):
         root=Path(__file__).resolve().parents[2]/".github/workflows"
         ingress=(root/"cook-fondue-proof-request.yml").read_text()

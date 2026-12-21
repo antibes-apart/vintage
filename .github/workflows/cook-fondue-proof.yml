@@ -21,6 +21,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - run: python3 -m unittest discover -s scripts/seo-opportunity -p 'test_cook_fondue_proof.py'
   proof:
     if: github.event_name == 'workflow_run' && github.ref == 'refs/heads/main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.run_attempt == 1
@@ -36,6 +40,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+      - run: node scripts/seo-opportunity/build-catalogue-evidence.cjs
       - run: python3 scripts/seo-opportunity/cook_fondue_proof.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
