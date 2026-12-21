@@ -199,7 +199,8 @@ class OwnerPriorityReview(TestCase):
         _,digest=self.pin("search-console.json","d",report)
         entry={"phrase":phrase,"review_reason":"Owner prioritizes the evidenced commercial group.",
                "disposition":"owner_priority_existing_target","canonical":url,"website_commit":"f"*40,
-               "intent":"buy","stock_or_archive_record":"catalog:fictive-aramis","gsc_period":"week","gsc_sha256":digest}
+               "intent":"buy","stock_or_archive_record":"catalog:fictive-aramis","gsc_period":"week","gsc_sha256":digest,
+               "market":"FR","language":"fr"}
         return root,entry,report,fact
 
     def prepare_priority(self,root,chosen,website_commit="f"*40):
@@ -225,6 +226,8 @@ class OwnerPriorityReview(TestCase):
                            [{**entry,"canonical":"https://other.invalid/fr/collection/fictive-aramis.html"}],
                            [{**entry,"stock_or_archive_record":"catalog:not-this-item"}],
                            [{**entry,"intent":"compare"}],
+                           [{**entry,"market":"NL","language":"nl"}],
+                           [{**entry,"market":"BE","language":"fr"}],
                            [{**entry,"gsc_period":"current"}],
                            [{**entry,"website_commit":"9"*40}],
                            [{**entry,"gsc_sha256":"0"*64}]):
@@ -264,3 +267,39 @@ class OwnerPriorityReview(TestCase):
         _,digest=self.pin("search-console.json","d",report)
         with self.assertRaises(ValueError):
             self.prepare_priority(root,[{**entry,"gsc_sha256":digest}])
+
+    def test_same_observed_spelling_in_two_markets_requires_distinct_evidence(self):
+        root,fr,report,fact=self.priority_fixture()
+        report["data"]["periods"]["week"]["rows"].append(
+            {"keys":[fr["phrase"],fr["canonical"],"bel","DESKTOP"],"impressions":1})
+        _,digest=self.pin("search-console.json","d",report)
+        fr={**fr,"gsc_sha256":digest}
+        be={**fr,"market":"BE"}
+        exact=self.prepare_priority(root,[fr,be,*self.review["approved_seeds"]])
+        bodies=[json.loads(b)[0] for b in exact.offline.request_bodies]
+        self.assertEqual([(b["location_code"],b["language_code"]) for b in bodies],[(2250,"fr"),(2056,"fr"),(2250,"fr")])
+        self.assertFalse(exact.offline.provider_dispatch_enabled)
+        with self.assertRaises(ValueError):
+            self.prepare_priority(root,[fr,be,{**be,"market":"CH"}])
+        plain=self.prepare_priority(root,self.review["approved_seeds"])
+        self.assertEqual(plain.offline,compile_reviewed_keyword_ideas(("synthetic private phrase",)))
+
+    def test_english_market_requires_observed_english_canonical_and_product_title(self):
+        root,fr,report,fact=self.priority_fixture()
+        product={**fact,"title":"Vintage Aramis tea service set"}
+        for n in ("manifest.json","internal-ads-catalogue.json"):
+            (root/n).write_text(json.dumps({"items":[product],"selection":[]}))
+        phrase="vintage aramis tea service"
+        url="https://cookandcollect.eu/en/collection/fictive-aramis.html"
+        report["data"]["periods"]["week"]["rows"].append({"keys":[phrase,url,"can","MOBILE"],"impressions":1})
+        _,digest=self.pin("search-console.json","d",report)
+        en={**fr,"phrase":phrase,"market":"CA","language":"en","canonical":url,"gsc_sha256":digest}
+        exact=self.prepare_priority(root,[en])
+        self.assertEqual(exact.private_owner_urls,(url,))
+        body=json.loads(exact.offline.request_bodies[0])[0]
+        self.assertEqual((body["location_code"],body["language_code"]),(2124,"en"))
+        with self.assertRaises(ValueError):
+            self.prepare_priority(root,[{**en,"canonical":fr["canonical"]}])
+        (root/"manifest.json").write_text(json.dumps({"items":[{**product,"language":"fr"}],"selection":[]}))
+        with self.assertRaises(ValueError):
+            self.prepare_priority(root,[en])
