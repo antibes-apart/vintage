@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 from cook_private_report import Storage, directory, identity, valid
 from cook_dynamic_discovery import DIMS, INTENT_WORDS, archive_evidence, catalog_evidence, landing, terms, valid_query
 from cook_research_cycles import cycle_day
-from cook_keyword_ideas_offline import OfflineKeywordIdeaPlan, compile_reviewed_keyword_ideas
+from cook_keyword_ideas_offline import OWNER_PRIORITY_LOCALES, OfflineKeywordIdeaPlan, compile_reviewed_keyword_ideas
 from smoke import NoRedirect, REPO
 
 PARIS=ZoneInfo("Europe/Paris")
@@ -77,39 +77,51 @@ class VerifiedReviewedKeywordInputs:
 
 PRIORITY_DISPOSITION="owner_priority_existing_target"
 # Recipe/instruction intent cannot become shopping just because a maker is named.
-FOOD_INSTRUCTION=frozenset("recette recettes ingredient ingredients recette-etape cuisiner preparer preparation temps thermomix calories".split())
+FOOD_INSTRUCTION=frozenset("recette recettes ingredient ingredients recette-etape cuisiner preparer preparation temps thermomix calories recipe recipes ingredient ingredients preparation cooking homemade howto".split())
 # Broad descriptors do not by themselves establish product or maker identity.
 PRIORITY_GENERIC=frozenset("service services set appareil ensemble kit complet complete lot piece morceaux vintage fonte emaille emaillee".split())
-PRIORITY_MODIFIERS=frozenset().union(*INTENT_WORDS.values())
+PRIORITY_INTENTS_EN={
+    "buy":frozenset("buy buying price sale used vintage purchase".split()),
+    "identify_date":frozenset("identify identification dating date age".split()),
+    "fit":frozenset("fit fits compatible compatibility replacement replace".split()),
+    "compare":frozenset("compare compares comparison difference differences vs versus".split()),
+}
+PRIORITY_MODIFIERS={language:frozenset().union(*vocab.values()) for language,vocab in
+                    (("fr",INTENT_WORDS),("en",PRIORITY_INTENTS_EN))}
+DEFAULT_LOCALE=("FR","fr")
+MAX_PRIORITY_LOCALES=2
 
-def priority_identity(phrase):
-    return frozenset(terms(phrase))-PRIORITY_MODIFIERS
+def priority_identity(phrase,language):
+    return frozenset(terms(phrase))-PRIORITY_MODIFIERS[language]
 
-def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit):
+def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit,locale):
     """Independently verify one privately reviewed out-of-rank existing owner."""
     url=entry["canonical"]
     phrase=entry["phrase"]
     record=entry["stock_or_archive_record"]
     kind=entry["intent"]
+    language=locale[1]
+    country,_=OWNER_PRIORITY_LOCALES[locale]
     valid(evidence_root is not None and SHA(website_commit) and entry["website_commit"]==website_commit
           and today==service_day==date.fromisoformat(source["date_paris"])
-          and landing(url) and valid_query(phrase)
+          and landing(url,language=language) and valid_query(phrase)
           and phrase==" ".join(phrase.casefold().split()),"invalid owner-priority scope or checkout")
     words=frozenset(terms(phrase))
-    classes={name for name,vocab in INTENT_WORDS.items() if words & vocab}
-    identifying=priority_identity(phrase)
+    dictionary=INTENT_WORDS if language=="fr" else PRIORITY_INTENTS_EN
+    classes={name for name,vocab in dictionary.items() if words & vocab}
+    identifying=priority_identity(phrase,language)
     valid(len(identifying-PRIORITY_GENERIC)>=2 and not words&FOOD_INSTRUCTION
           and isinstance(record,str),"generic or unsupported owner-priority intent")
     if kind=="buy":
-        valid(classes=={"buy"} and url.startswith("https://cookandcollect.eu/fr/collection/")
+        valid(classes=={"buy"} and url.startswith(f"https://cookandcollect.eu/{language}/collection/")
               and record=="catalog:"+url.rsplit("/",1)[1].removesuffix(".html"),
               "owner-priority purchase lacks exact catalogue scope")
-        facts=catalog_evidence(evidence_root)
+        facts=catalog_evidence(evidence_root,language=language)
     elif kind in {"identify_date","fit","compare"}:
-        valid(classes=={kind} and url.startswith("https://cookandcollect.eu/fr/archive/")
+        valid(classes=={kind} and url.startswith(f"https://cookandcollect.eu/{language}/archive/")
               and record=="archive/"+url.rsplit("/",1)[1].removesuffix(".html")+"/info.json",
               "owner-priority research lacks exact archive scope")
-        facts=archive_evidence(evidence_root)
+        facts=archive_evidence(evidence_root,language=language)
     else:
         raise ValueError("unsupported owner-priority intent")
     matches=[f for f in facts if f.get("record")==record and f.get("reference_route")==url
@@ -134,12 +146,12 @@ def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_r
     matching=[r for r in period["rows"] if isinstance(r,dict) and isinstance(r.get("keys"),list)
               and len(r["keys"])==4 and isinstance(r["keys"][0],str)
               and " ".join(r["keys"][0].casefold().split())==phrase
-              and r["keys"][1:3]==[url,"fra"] and r["keys"][3] in ("DESKTOP","MOBILE","TABLET")]
+              and r["keys"][1:3]==[url,country] and r["keys"][3] in ("DESKTOP","MOBILE","TABLET")]
     devices={r["keys"][3] for r in matching}
     valid(matching and len(matching)==len(devices)
           and all(type(r.get("impressions")) in (int,float) and math.isfinite(r["impressions"])
                   and r["impressions"]>0 for r in matching),
-          "owner-priority term has no unique positive exact French query/page observation")
+          "owner-priority term has no unique positive exact localized query/page observation")
     return url
 
 def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
@@ -179,27 +191,33 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
     valid(isinstance(chosen,list) and 0<len(chosen)<=4,"review seed count")
     seen=set()
     owners=[]
-    private_priority=0
+    priority_locales=set()
+    locales=[]
     for number,entry in enumerate(chosen):
         valid(isinstance(entry,dict),"bad reviewed seed entry")
         fields={"phrase","review_reason"} | ({"disposition"} if "disposition" in entry else set())
         if entry.get("disposition")=="new_intent_research_only":
             fields|={"distinct_question","new_intent_evidence","overlap_review"}
         priority=entry.get("disposition")==PRIORITY_DISPOSITION
+        locale=DEFAULT_LOCALE
         if priority:
-            fields|={"canonical","intent","stock_or_archive_record","website_commit","gsc_period","gsc_sha256"}
+            fields|={"canonical","intent","stock_or_archive_record","website_commit","gsc_period","gsc_sha256","market","language"}
+            locale=(entry.get("market"),entry.get("language"))
+            valid(all(isinstance(x,str) for x in locale) and locale in OWNER_PRIORITY_LOCALES,
+                  "unsupported owner-priority market and language")
         valid(set(entry)==fields and isinstance(entry["phrase"],str) and (priority or entry["phrase"] in allowed)
-              and entry["phrase"] not in seen and isinstance(entry["review_reason"],str)
+              and (locale,entry["phrase"]) not in seen and isinstance(entry["review_reason"],str)
               and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
-        seen.add(entry["phrase"])
+        seen.add((locale,entry["phrase"]))
+        locales.append(locale)
         if priority:
-            valid(number==0 and all(priority_identity(p)!=priority_identity(entry["phrase"]) for p in allowed)
-                  and all(isinstance(other.get("phrase"),str)
-                          and priority_identity(other["phrase"])!=priority_identity(entry["phrase"])
-                          for other in chosen[1:] if isinstance(other,dict)),
-                  "owner-priority entry must be first and not duplicate the review")
-            owners.append(priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit))
-            private_priority=1
+            language=locale[1]
+            valid(number==len(priority_locales)<MAX_PRIORITY_LOCALES and locale not in priority_locales
+                  and (locale!=DEFAULT_LOCALE or all(priority_identity(p,language)!=priority_identity(entry["phrase"],language)
+                                                    for p in allowed)),
+                  "owner-priority locale entries must be distinct and first")
+            owners.append(priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit,locale))
+            priority_locales.add(locale)
             continue
         item=allowed[entry["phrase"]]
         disposition=entry.get("disposition","existing_target")
@@ -219,8 +237,10 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
             url=item.get("observed_landing_page")
             valid(landing(url),"review lacks an exact public canonical candidate")
             owners.append(url)
-    valid(len(chosen)-private_priority<=len(allowed),"ranked review seed count")
-    offline=compile_reviewed_keyword_ideas(tuple(entry["phrase"] for entry in chosen))
+    valid(len(chosen)-len(priority_locales)<=len(allowed),"ranked review seed count")
+    phrases=tuple(entry["phrase"] for entry in chosen)
+    offline=(compile_reviewed_keyword_ideas(phrases,locales=tuple(locales)) if priority_locales
+             else compile_reviewed_keyword_ideas(phrases))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
     return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline)
 
