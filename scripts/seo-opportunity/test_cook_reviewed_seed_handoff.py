@@ -291,15 +291,31 @@ class OwnerPriorityReview(TestCase):
             (root/n).write_text(json.dumps({"items":[product],"selection":[]}))
         phrase="vintage aramis tea service"
         url="https://cookandcollect.eu/en/collection/fictive-aramis.html"
-        report["data"]["periods"]["week"]["rows"].append({"keys":[phrase,url,"can","MOBILE"],"impressions":1})
+        report["data"]["periods"]["week"]["rows"].append({"keys":[phrase,url,"gbr","MOBILE"],"impressions":1})
         _,digest=self.pin("search-console.json","d",report)
-        en={**fr,"phrase":phrase,"market":"CA","language":"en","canonical":url,"gsc_sha256":digest}
+        en={**fr,"phrase":phrase,"market":"GB","language":"en","canonical":url,"gsc_sha256":digest}
         exact=self.prepare_priority(root,[en])
         self.assertEqual(exact.private_owner_urls,(url,))
         body=json.loads(exact.offline.request_bodies[0])[0]
-        self.assertEqual((body["location_code"],body["language_code"]),(2124,"en"))
+        self.assertEqual((body["location_code"],body["language_code"]),(2826,"en"))
         with self.assertRaises(ValueError):
             self.prepare_priority(root,[{**en,"canonical":fr["canonical"]}])
         (root/"manifest.json").write_text(json.dumps({"items":[{**product,"language":"fr"}],"selection":[]}))
         with self.assertRaises(ValueError):
             self.prepare_priority(root,[en])
+
+    def test_owner_scope_rejects_non_europe_even_with_exact_observed_english_product(self):
+        root,fr,report,fact=self.priority_fixture()
+        product={**fact,"title":"Vintage Aramis tea service set"}
+        for n in ("manifest.json","internal-ads-catalogue.json"):
+            (root/n).write_text(json.dumps({"items":[product],"selection":[]}))
+        phrase="vintage aramis tea service"
+        url="https://cookandcollect.eu/en/collection/fictive-aramis.html"
+        for market,country in (("CA","can"),("US","usa"),("RO","rou"),("NL","nld")):
+            report["data"]["periods"]["week"]["rows"].append({"keys":[phrase,url,country,"MOBILE"],"impressions":1})
+            _,digest=self.pin("search-console.json","d",report)
+            invalid={**fr,"phrase":phrase,"market":market,"language":"en","canonical":url,"gsc_sha256":digest}
+            with self.subTest(market=market),self.assertRaises(ValueError):
+                self.prepare_priority(root,[invalid])
+            with self.assertRaises(ValueError):
+                compile_reviewed_keyword_ideas((phrase,),locales=((market,"en"),))
