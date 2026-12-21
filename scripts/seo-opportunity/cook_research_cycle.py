@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from cook_budget_guard import balance_micro_usd, load_proof, reserve_cycle, settle_cycle
 from cook_dynamic_discovery import archive_evidence, catalog_evidence, landing, shortlist, terms
+from cook_localized_observation import localized_observation
 from cook_private_report import ESTIMATE, LIVE_ENDPOINT, Storage, directory, identity, money, output, receipt, valid, volume
 from smoke import NoRedirect, request
 
@@ -192,6 +193,10 @@ def main(mode, checkpoint=lambda _: None):
         catalogue=catalog_evidence(Path.cwd())
         checkpoint("finalized_gsc_seed_ranking")
         result=shortlist(data,archived,catalogue)
+        result["localized_automatic_observations"]=localized_observation(data,Path.cwd(),evidence={
+            "fr":(catalogue,archived),
+            "en":(catalog_evidence(Path.cwd(),language="en"),archive_evidence(Path.cwd(),language="en")),
+        })
         valid(result["verified_public_archive_records"]>0,"verified archive unavailable")
         checkpoint("editorial_targets_pending")
         # The protected selector proposes only. Dot alone can attest origin.
