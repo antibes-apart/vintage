@@ -1,0 +1,53 @@
+name: Cook private GSC emulator
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cook-gsc-private*.yml"
+      - "scripts/seo-opportunity/**"
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Verify private reader and disabled producer
+        run: python3 -m unittest discover -s scripts/seo-opportunity -p test_private_gsc.py
+      - name: Check exact GitHub attempts and closed staging config
+        run: |
+          python3 -m unittest discover -s scripts/seo-opportunity -p test_github_attempt.py
+          python3 - <<'PY'
+          import tomllib
+          with open('scripts/seo-opportunity/private-store/wrangler.synthetic.toml', 'rb') as f:
+              config = tomllib.load(f)
+          assert config['workers_dev'] is config['preview_urls'] is False
+          assert config['observability']['enabled'] is False
+          assert not {'route', 'routes', 'vars', 'env'}.intersection(config)
+          assert config['durable_objects']['bindings'] == [{'name':'REPORTS', 'class_name':'Reports'}]
+          assert config['migrations'] == [{'tag':'synthetic-v1', 'new_sqlite_classes':['Reports']}]
+          PY
+      - name: Install integrity-locked emulator without lifecycle scripts
+        working-directory: scripts/seo-opportunity/private-store
+        run: |
+          node - <<'JS'
+          const lock = require('./package-lock.json').packages;
+          const expected = 'sha512-1Z9SB9r/o//80UA02Re3QhtcecSHAyAjf5EcKBfQVlQrCg7Miy79hl2PvtkwFLIaJ5rcrOPdDcRr577okwZPsg==';
+          if (lock['node_modules/miniflare'].integrity !== expected) process.exit(1);
+          for (const [name, pkg] of Object.entries(lock)) {
+            if (name && (!pkg.resolved.startsWith('https://registry.npmjs.org/') ||
+                !pkg.integrity.startsWith('sha512-'))) process.exit(1);
+          }
+          JS
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise separate processes against local SQLite
+        working-directory: scripts/seo-opportunity/private-store
+        run: node --test test.mjs
