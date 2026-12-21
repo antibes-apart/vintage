@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 ORIGIN = "https://cookandcollect.eu"
 ROUTE = re.compile(r"/fr/(?:archive|guides|shop|collection)/(?:[a-z0-9-]+(?:/[a-z0-9-]+)*/?|[a-z0-9-]+(?:/[a-z0-9-]+)*\.html)?")
+ROUTES={"fr":ROUTE,"en":re.compile(ROUTE.pattern.replace("/fr/","/en/",1))}
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 STOP = frozenset("a au aux avec c d dans de des du en et il l la le les mais ou par pas pour qu que qui s sans se sur un une".split())
 DIMS = ["query", "page", "country", "device"]
@@ -27,7 +28,9 @@ INTENT_WORDS = {
 }
 BROAD_OBJECT_WORDS = frozenset("plat cocotte poele casserole fonte emaille emaillee emaillees cuivre cuisson couvercle ustensile faitout marmite piece objet".split())
 
-def catalog_evidence(root):
+def catalog_evidence(root, *, language="fr"):
+    if language not in ROUTES:
+        raise ValueError("unsupported catalogue evidence language")
     root=Path(root)
     manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))["items"]
     merchandising=json.loads((root/"internal-ads-catalogue.json").read_text(encoding="utf-8"))["items"]
@@ -37,16 +40,17 @@ def catalog_evidence(root):
     facts=[]
     for key in sorted(k for k in indexed if isinstance(k,str) and re.fullmatch(r"[a-z0-9-]+",k) and k not in conflicts):
         m,j=listed.get(key,{}),indexed[key]
-        title=(m.get("fr") or {}).get("title","")
+        title=(m.get("fr") or {}).get("title","") if language=="fr" else m.get("title","")
+        projected=(j.get("fr") or {}).get("title") if language=="fr" else j.get("title")
         cover=m.get("cover","")
-        route=ORIGIN+"/fr/collection/"+key+".html"
+        route=ORIGIN+f"/{language}/collection/"+key+".html"
         if (m.get("sold") is not False or j.get("sold") is not False
             or m.get("directSale") is not True or j.get("directSale") is not True
-            or not isinstance(title,str) or len(terms(title))<2 or (j.get("fr") or {}).get("title")!=title
+            or not isinstance(title,str) or len(terms(title))<2 or projected!=title or (language=="en" and (m.get("language")=="fr" or j.get("language")=="fr"))
             or not isinstance(cover,str) or cover!=j.get("cover")
             or not re.fullmatch(r"items/"+re.escape(key)+r"/[a-zA-Z0-9._-]+",cover)
             or not (root/cover).is_file() or (root/cover).is_symlink()
-            or (root/cover).parent.is_symlink() or not landing(route)):
+            or (root/cover).parent.is_symlink() or not landing(route,language=language)):
             continue
         facts.append({"title":title,"record":"catalog:"+key,"reference_route":route})
     return facts
@@ -114,13 +118,15 @@ def valid_query(q):
     return (isinstance(q, str) and 2 <= len(q) <= 100 and not re.search(r"[@/:\\]|[\x00-\x1f\x7f]", q)
             and not re.search(r"(?:\+?\d[\s().-]*){7,}", q) and len(terms(q)) >= 2)
 
-def landing(value):
+def landing(value, *, language="fr"):
     if not isinstance(value, str) or not value.startswith(ORIGIN + "/"):
         return None
     parsed = urlsplit(value)
-    return value if ROUTE.fullmatch(parsed.path) and not parsed.query and not parsed.fragment else None
+    return value if language in ROUTES and ROUTES[language].fullmatch(parsed.path) and not parsed.query and not parsed.fragment else None
 
-def archive_evidence(root):
+def archive_evidence(root, *, language="fr"):
+    if language not in ROUTES:
+        raise ValueError("unsupported archive evidence language")
     root = Path(root)
     release = json.loads((root / "archive/public-photo-release.json").read_text(encoding="utf-8"))["objects"]
     facts = []
@@ -134,7 +140,7 @@ def archive_evidence(root):
         if hashlib.sha256(raw).hexdigest() != pin.get("record_sha256"):
             continue
         obj = json.loads(raw)
-        title = obj.get("fr", {}).get("title", "")
+        title = obj.get(language, {}).get("title", "")
         if obj.get("slug") != slug or not isinstance(title, str) or len(terms(title)) < 2:
             continue
         for asset in pin.get("assets", []):
@@ -143,7 +149,7 @@ def archive_evidence(root):
                 continue
             photo = root / value[1:]
             if not photo.is_symlink() and photo.is_file() and hashlib.sha256(photo.read_bytes()).hexdigest() == asset.get("sha256"):
-                facts.append({"title": title, "record": f"archive/{slug}/info.json", "photo": value, "reference_route": f"{ORIGIN}/fr/archive/{slug}.html"})
+                facts.append({"title": title, "record": f"archive/{slug}/info.json", "photo": value, "reference_route": f"{ORIGIN}/{language}/archive/{slug}.html"})
                 break
     return facts
 

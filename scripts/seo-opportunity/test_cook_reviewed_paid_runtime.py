@@ -122,7 +122,7 @@ class ProtectedRuntime(TestCase):
 
     def test_exact_entry_delegates_to_injected_adapter_only_under_whole_proof(self):
         execute=MagicMock(return_value={"paid_requests":1})
-        prepared=MagicMock()
+        prepared=MagicMock(locales=(("FR","fr"),))
         prepared.offline.estimated_max_micro_usd=14400
         proof=MagicMock(mode="exclusive_cas",account_fingerprint=FP)
         with patch.object(rt,"RUNTIME_ENABLED",True),patch.object(rt,"Storage",return_value=self.store) as storage, \
@@ -136,6 +136,29 @@ class ProtectedRuntime(TestCase):
         self.assertIs(execute.call_args.args[2],self.store)
         self.assertTrue(execute.call_args.kwargs["runtime_authorized"])
         self.assertIn("paid_requests=1",str(out.call_args))
+
+    def test_localized_prepared_inputs_require_repository_evidence_at_runtime_revision(self):
+        execute=MagicMock()
+        now=NOW
+        prepared=MagicMock(locales=(("GB","en"),))
+        with patch.object(rt,"RUNTIME_ENABLED",True),patch.object(rt,"Storage",return_value=self.store), \
+             patch.object(rt,"source_context",return_value=(self.here,self.source)), \
+             patch.object(rt,"prepare_review",return_value=prepared), \
+             patch.object(rt,"load_proof") as proof,patch.object(rt,"auth") as auth, \
+             patch.object(rt,"check_output",return_value="f"*40+"\n"):
+            with self.assertRaisesRegex(ValueError,"exact deployed checkout"):
+                rt.run(self.env,clock=lambda:now,execute=execute)
+            self.approve.update(evidence_scope="repository_content",website_commit="f"*40)
+            self.pin()
+            with self.assertRaisesRegex(ValueError,"exact deployed checkout"):
+                rt.run(self.env,clock=lambda:now,execute=execute)
+            self.approve.update(website_commit=self.here["workflow_commit"])
+            self.pin()
+            with self.assertRaisesRegex(ValueError,"checkout SHA mismatch"):
+                rt.run(self.env,clock=lambda:now,execute=execute)
+        proof.assert_not_called()
+        auth.assert_not_called()
+        execute.assert_not_called()
 
     def test_protected_workflow_is_fixture_only_and_serialized(self):
         w=(Path(__file__).resolve().parents[2]/".github/workflows/cook-reviewed-paid-runtime.yml").read_text()
@@ -161,7 +184,7 @@ class ProtectedRuntime(TestCase):
 
     def test_repository_mode_is_explicit_and_never_uses_live_origin_observer(self):
         execute=MagicMock(return_value={"paid_requests":1})
-        prepared=MagicMock()
+        prepared=MagicMock(locales=(("FR","fr"),))
         prepared.offline.estimated_max_micro_usd=14400
         proof=MagicMock(mode="exclusive_cas",account_fingerprint=FP)
         self.approve["evidence_scope"]="repository_content"

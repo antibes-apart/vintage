@@ -17,15 +17,20 @@ MAX_BODY=1_000_000
 def current_deployment(token, commit, run_id, *, api=github_json):
     """Check deployment metadata only; never use Pages/artifact as origin proof."""
     valid(SHA(commit) and RUN(run_id),"invalid Pages deployment pin")
+    head=api(token,"/git/ref/heads/main")
+    valid(head.get("ref")=="refs/heads/main" and head.get("object",{}).get("type")=="commit"
+          and head["object"].get("sha")==commit,"current main Pages revision changed or unverified")
     latest=api(token,"/actions/workflows/deploy.yml/runs?branch=main&event=push&per_page=1")["workflow_runs"]
     valid(len(latest)==1,"latest main Pages push unknown")
     run=latest[0]
+    attempt=run.get("run_attempt")
+    valid(type(attempt) is int and RUN(str(attempt)),"invalid Pages deployment attempt")
     valid(str(run.get("id"))==run_id and run.get("head_sha")==commit
-          and run.get("run_attempt")==1 and run.get("event")=="push" and run.get("head_branch")=="main"
+          and run.get("event")=="push" and run.get("head_branch")=="main"
           and run.get("path") in (DEPLOY_PATH,DEPLOY_PATH+"@main",DEPLOY_PATH+"@refs/heads/main")
           and run.get("repository",{}).get("full_name")==REPO
           and run.get("status")=="completed" and run.get("conclusion")=="success","current Pages deployment changed or unverified")
-    jobs=api(token,"/actions/runs/"+run_id+"/attempts/1/jobs?per_page=30")
+    jobs=api(token,"/actions/runs/"+run_id+f"/attempts/{attempt}/jobs?per_page=30")
     rows=jobs["jobs"]
     valid(jobs["total_count"]==len(rows)<=30,"incomplete Pages deployment jobs")
     statuses={}
@@ -33,6 +38,7 @@ def current_deployment(token, commit, run_id, *, api=github_json):
         valid(job["name"] not in statuses,"ambiguous Pages deployment jobs")
         statuses[job["name"]]=job["conclusion"]
     valid(all(statuses.get(k)=="success" for k in ("tests / test","build","deploy")),"Pages deployment not verified")
+    return attempt
 
 def editorial_evidence(store, control, prepared, source, now, token, *, deployment=current_deployment):
     path="budget/site-evidence/"+prepared.cycle+".json"

@@ -1,3 +1,4 @@
+from dataclasses import replace
 import datetime as dt
 from decimal import Decimal
 import json
@@ -8,7 +9,7 @@ from pathlib import Path
 import test_cook_budget_guard as guard_fixture
 import test_cook_reviewed_seed_handoff as handoff_fixture
 import cook_budget_guard as guard
-from cook_keyword_ideas_offline import ENDPOINT
+from cook_keyword_ideas_offline import ENDPOINT, compile_reviewed_keyword_ideas
 from cook_keyword_ideas_paid_adapter import execute_reviewed_keyword_ideas, QUOTE_FILE
 from cook_reviewed_seed_handoff import prepare_review
 
@@ -62,13 +63,13 @@ class PaidAdapterFixtures(TestCase):
         body=json.loads(payload)[0]
         return {"status_code":20000,"cost":charge,"tasks_count":1,"tasks_error":0,"tasks":[{
             "status_code":20000,"cost":charge,"result_count":1,"result":[{
-            "se_type":"google","seed_keywords":body["keywords"],"location_code":2250,"language_code":"fr",
+            "se_type":"google","seed_keywords":body["keywords"],"location_code":body["location_code"],"language_code":body["language_code"],
             "items_count":1,"offset":0,"items":[{"keyword":"fixture related","keyword_info":{"search_volume":10}}]}]}]}
 
-    def call(self,enabled=True):
+    def call(self,enabled=True,mode="live_origin"):
         return execute_reviewed_keyword_ideas(self.inputs,self.here,self.store,lambda:self.now,self.billing,
              self.quote,self.auth,self.canonical,runtime_authorized=enabled,
-             transport=self.transport,balance_reader=self.balance_reader)
+             transport=self.transport,balance_reader=self.balance_reader,evidence_mode=mode)
 
     def states(self):
         return [r["state"] for r in json.loads(self.store.body)["requests"].values()]
@@ -105,6 +106,46 @@ class PaidAdapterFixtures(TestCase):
         self.transport.assert_not_called()
         self.auth.assert_called_once()
         self.balance_reader.assert_called_once()
+
+    def localize(self):
+        phrase="synthetic exact matching phrase"
+        locales=(("FR","fr"),("BE","fr"))
+        self.inputs=replace(self.inputs,locales=locales,
+            offline=compile_reviewed_keyword_ideas((phrase,phrase),locales=locales))
+
+    def test_differing_places_are_exact_and_private_even_with_same_phrase(self):
+        self.localize()
+        self.assertEqual(self.call(mode="repository_content")["paid_requests"],2)
+        calls=[json.loads(c.args[0])[0] for c in self.transport.call_args_list]
+        self.assertEqual([(b["location_code"],b["language_code"]) for b in calls],[(2250,"fr"),(2056,"fr")])
+        self.assertEqual(calls[0]["keywords"],calls[1]["keywords"])
+        ((_, _),body), = [(k,v) for k,v in self.store.history.items() if k[0].endswith("/reviewed-keyword-ideas.json")]
+        data=json.loads(body)
+        self.assertEqual([(b["market"],b["location_code"],b["language"],b["canonical"]) for b in data["research"]],
+                         [("FR",2250,"fr",self.inputs.private_owner_urls[0]),
+                          ("BE",2056,"fr",self.inputs.private_owner_urls[1])])
+
+    def test_localized_missing_expected_mode_or_tampered_explicit_locale_never_reads_auth(self):
+        self.localize()
+        with self.assertRaisesRegex(ValueError,"repository content"):
+            self.call()
+        self.inputs=replace(self.inputs,locales=(("FR","fr"),("CH","fr")))
+        with self.assertRaisesRegex(ValueError,"private execution plan"):
+            self.call(mode="repository_content")
+        self.auth.assert_not_called()
+        self.transport.assert_not_called()
+
+    def test_provider_wrong_result_locale_is_uncertain_and_never_tries_next(self):
+        self.localize()
+        def wrong(payload,auth):
+            r=self.reply(payload,auth)
+            r["tasks"][0]["result"][0]["location_code"]=2056
+            return r
+        self.transport.side_effect=wrong
+        with self.assertRaisesRegex(ValueError,"wrong provider seed"):
+            self.call(mode="repository_content")
+        self.assertEqual(self.states(),["UNCERTAIN"])
+        self.transport.assert_called_once()
 
     def test_timeout_keeps_reserve_and_blocks_subsequent_cycle(self):
         self.transport.side_effect=TimeoutError("fixture cannot determine charge")
