@@ -84,21 +84,21 @@ def download_zip(token,asset_id,limit,open_client=build_opener):
 def repository_evidence(storage,root,control,prepared,source,now,token,*,deploy=current_deployment,
                         artifact=named_artifact,download=download_zip):
     commit,run=control["website_commit"],control["deployment_run"]
-    deploy(token,commit,run)
-    found=artifact(token,run,commit,f"cook-pages-content-{run}-1")
+    attempt=deploy(token,commit,run)
+    found=artifact(token,run,commit,f"cook-pages-content-{run}-{attempt}")
     blob=download(token,found["id"],found["size_in_bytes"])
     with NamedTemporaryFile() as tmp:
         tmp.write(blob)
         tmp.flush()
-        index,index_digest=validate_snapshot_index(tmp.name,found,commit,run)
-    original=artifact(token,run,commit,f"github-pages-{run}-1")
+        index,index_digest=validate_snapshot_index(tmp.name,found,commit,run,attempt)
+    original=artifact(token,run,commit,f"github-pages-{run}-{attempt}")
     valid(original==index["pages_artifact"],"compact index points to a different deployment package")
     checks=author_checks(index,prepared.private_owner_urls)
     storage.put(root+"/site-evidence-"+prepared.review_commit+".json",{
         "schema":"cook-research-pilot-content/1","purpose":"keyword_research_only","public_host_verified":False,
         "publication_authorized":False,"verified_at_utc":now.isoformat(),"source_identity":source,
         "review_commit":prepared.review_commit,"review_sha256":prepared.review_sha256,"deployment_run":run,
-        "website_commit":commit,"index_artifact":found,"pages_artifact":original,"index_content_sha256":index_digest,
+        "website_commit":commit,"deployment_attempt":attempt,"index_artifact":found,"pages_artifact":original,"index_content_sha256":index_digest,
         "checks":checks})
     return frozenset(row["url"] for row in checks),now+MAX_AGE
 

@@ -76,10 +76,22 @@ class EditorialBoundary(TestCase):
              "path":".github/workflows/deploy.yml","repository":{"full_name":"antibes-apart/vintage"},
              "status":"completed","conclusion":"success"}
         jobs={"total_count":3,"jobs":[{"name":k,"conclusion":"success"} for k in ("tests / test","build","deploy")]}
-        api=MagicMock(side_effect=[{"workflow_runs":[run]},jobs])
-        current_deployment("fixture",run["head_sha"],"123",api=api)
-        api=MagicMock(return_value={"workflow_runs":[{**run,"id":124}]})
-        with self.assertRaisesRegex(ValueError,"changed"):
+        head={"ref":"refs/heads/main","object":{"type":"commit","sha":run["head_sha"]}}
+        for attempt in (1,2):
+            api=MagicMock(side_effect=[head,{"workflow_runs":[{**run,"run_attempt":attempt}]},jobs])
+            self.assertEqual(current_deployment("fixture",run["head_sha"],"123",api=api),attempt)
+            api.assert_called_with("fixture",f"/actions/runs/123/attempts/{attempt}/jobs?per_page=30")
+        for changed in ({"id":124},{"status":"in_progress"},{"conclusion":"failure"},{"head_sha":"c"*40},
+                        {"run_attempt":True},{"run_attempt":0}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api=MagicMock(side_effect=[head,{"workflow_runs":[{**run,**changed}]}])
+                current_deployment("fixture",run["head_sha"],"123",api=api)
+        api=MagicMock(return_value={**head,"object":{"type":"commit","sha":"c"*40}})
+        with self.assertRaisesRegex(ValueError,"revision changed"):
+            current_deployment("fixture",run["head_sha"],"123",api=api)
+        failed={**jobs,"jobs":[*jobs["jobs"][:2],{"name":"deploy","conclusion":"failure"}]}
+        api=MagicMock(side_effect=[head,{"workflow_runs":[{**run,"run_attempt":2}]},failed])
+        with self.assertRaisesRegex(ValueError,"not verified"):
             current_deployment("fixture",run["head_sha"],"123",api=api)
 
     def test_direct_authoring_helper_never_admits_noindex_or_bytes_changed(self):

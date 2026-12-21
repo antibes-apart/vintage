@@ -8,6 +8,7 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch
 from zipfile import ZipFile
 
+from cook_dec21_single_keyword_pilot import repository_evidence as pilot_repository_evidence
 from cook_pages_content_index import ContentSignals, named_artifact, pin_source
 from cook_repository_evidence import FILE, author_checks, repository_evidence, validate_snapshot_index
 from test_cook_budget_guard import MockStorage
@@ -54,6 +55,49 @@ class RepositoryContent(TestCase):
         self.assertFalse(checks[0]["publication_authorized"])
         self.assertIsNone(checks[1]["url"])
 
+    def test_attempt_two_requires_both_packages_and_manifest_to_match(self):
+        def validate(index, name="cook-pages-content-123-2", attempt=2):
+            buf=BytesIO()
+            with ZipFile(buf,"w") as archive:
+                archive.writestr(FILE,json.dumps(index))
+            blob=buf.getvalue()
+            meta={**self.artifact,"name":name,"digest":"sha256:"+sha256(blob).hexdigest(),
+                  "size_in_bytes":len(blob)}
+            with patch("cook_repository_evidence.Path.open",return_value=BytesIO(blob)):
+                return validate_snapshot_index("fixture.zip",meta,"d"*40,"123",attempt)
+        pages={**self.pages,"name":"github-pages-123-2"}
+        index={**self.index,"deployment_attempt":2,"pages_artifact":pages}
+        self.assertEqual(validate(index)[0],index)
+        with self.assertRaisesRegex(ValueError,"compact GitHub artifact"):
+            validate(index,"cook-pages-content-123-1")
+        with self.assertRaisesRegex(ValueError,"snapshot identity"):
+            validate({**index,"deployment_attempt":1})
+        with self.assertRaisesRegex(ValueError,"packaging identity"):
+            validate({**index,"pages_artifact":self.pages})
+
+    def test_paid_entrys_repository_check_uses_only_exact_attempt_two_artifacts(self):
+        pages={**self.pages,"name":"github-pages-123-2"}
+        index={**self.index,"deployment_attempt":2,"pages_artifact":pages}
+        buf=BytesIO()
+        with ZipFile(buf,"w") as archive:
+            archive.writestr(FILE,json.dumps(index))
+        blob=buf.getvalue()
+        meta={**self.artifact,"name":"cook-pages-content-123-2",
+              "digest":"sha256:"+sha256(blob).hexdigest(),"size_in_bytes":len(blob)}
+        deploy=MagicMock(return_value=2)
+        artifact=MagicMock(side_effect=[meta,pages])
+        download=MagicMock(return_value=blob)
+        verified,_=pilot_repository_evidence(self.store,"fixture",self.control,self.inputs,
+                self.source,NOW,"fixture-reader",deploy=deploy,artifact=artifact,download=download)
+        self.assertEqual(verified,{URL,None})
+        self.assertEqual([call.args[-1] for call in artifact.call_args_list],
+                         ["cook-pages-content-123-2","github-pages-123-2"])
+        download.assert_called_once_with("fixture-reader",meta["id"],len(blob))
+        artifact=MagicMock(side_effect=[meta,{**pages,"id":8888}])
+        with self.assertRaisesRegex(ValueError,"different deployment package"):
+            pilot_repository_evidence(MagicMock(),"fixture",self.control,self.inputs,
+                    self.source,NOW,"fixture-reader",deploy=deploy,artifact=artifact,download=download)
+
     def test_bad_zip_hash_or_excluded_built_markup_is_held(self):
         with patch("cook_repository_evidence.Path.open",return_value=BytesIO(self.zip+b"x")),self.assertRaises(ValueError):
             validate_snapshot_index("fixture.zip",self.artifact,"d"*40,"123")
@@ -64,8 +108,8 @@ class RepositoryContent(TestCase):
     def verify(self,artifact=None):
         self.control["site_evidence_sha256"]=self.store.seed("budget/site-evidence/"+self.inputs.cycle+".json",
                      self.control["site_evidence_commit"],self.doc)["sha256"]
-        self.deploy=MagicMock()
-        self.metadata=MagicMock(return_value=self.artifact if artifact is None else artifact)
+        self.deploy=MagicMock(return_value=1)
+        self.metadata=MagicMock(side_effect=[self.pages,self.artifact if artifact is None else artifact])
         return repository_evidence(self.store,self.control,self.inputs,self.source,NOW,"fixture-reader",
                                    deployment=self.deploy,get_artifact=self.metadata)
 
@@ -74,7 +118,8 @@ class RepositoryContent(TestCase):
         self.assertEqual(targets,{URL,None})
         self.assertEqual(expires,NOW+timedelta(minutes=15))
         self.deploy.assert_called_once_with("fixture-reader","d"*40,"123")
-        self.metadata.assert_called_once_with("fixture-reader","123","d"*40,"cook-pages-content-123-1")
+        self.assertEqual([call.args[-1] for call in self.metadata.call_args_list],
+                         ["github-pages-123-1","cook-pages-content-123-1"])
         with self.assertRaises(ValueError):
             self.verify({**self.artifact,"id":8888})
         self.doc["checks"][0]["public_host_verified"]=True
