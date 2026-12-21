@@ -35,7 +35,7 @@ class Flow(TestCase):
         self.source={**self.here,"run_id":"999"}
         self.env={"TARGET_CYCLE":CYCLE,"GITHUB_WORKFLOW_REF":engine.WORKFLOW,"GITHUB_WORKFLOW_SHA":S,
                   "PLAN_SHA256":PIN,"PLAN_COMMIT":S,"PROPOSAL_COMMIT":S,"PROPOSAL_SHA256":PIN,
-                  "REVIEW_COMMIT":S,"REVIEW_SHA256":PIN,"GITHUB_TOKEN":"fixture token"}
+                  "REVIEW_COMMIT":S,"REVIEW_SHA256":PIN,"GITHUB_TOKEN":"fixture token","GITHUB_SHA":S,"GITHUB_RUN_ID":"1000"}
         self.doc={"schema":"cook-regular-reviewed-plan/1","cycle":CYCLE,"runtime_commit":S,
                   "source_identity":self.source,"proposal_commit":S,"proposal_sha256":PIN,"review_commit":S,
                   "review_sha256":PIN,"website_commit":S,"deployment_run":"123","quote_commit":S,
@@ -63,7 +63,9 @@ class Flow(TestCase):
             "language_code":body["language_code"],"items_count":0,"offset":0,"items":None}]}]}
 
     def call(self,enabled=True):
-        with patch.object(engine,"ENABLED",enabled),patch.object(engine,"source_context",return_value=(self.here,self.source)), \
+        with patch.object(engine,"command",side_effect=None if enabled else ValueError("unverified Cook operator command"),
+            return_value={"date":self.now.astimezone(engine.PARIS).date().isoformat(),"cycle":CYCLE,"plan_commit":S,"plan_sha256":PIN}), \
+             patch.object(engine,"verify_source_for",return_value=(self.here,self.source)), \
              patch.object(engine,"private_json",return_value=self.doc),patch.object(engine,"prepare_review",return_value=self.selection), \
              patch.object(engine,"validate_quote"):
             return engine.run(self.env,clock=lambda:self.now,storage=lambda _:self.store,transport=self.transport,
@@ -89,7 +91,7 @@ class Flow(TestCase):
         self.assertEqual((claim["planned_requests"],claim["reviewed_requests"]),(1,2))
 
     def test_disabled_gate_wrong_cycle_or_stale_content_holds_before_auth(self):
-        with self.assertRaisesRegex(ValueError,"not active"):
+        with self.assertRaisesRegex(ValueError,"unverified Cook operator"):
             self.call(False)
         self.now=NOW+timedelta(days=1)
         with self.assertRaisesRegex(ValueError,"Paris cycle"):
@@ -116,6 +118,8 @@ class Flow(TestCase):
         w=(Path(__file__).resolve().parents[2]/".github/workflows/cook-regular-reviewed-research.yml").read_text()
         test,paid=w.split("  private_research:",1)
         self.assertNotIn("secrets.",test)
-        self.assertIn("if: ${{ false }}",paid)
+        self.assertIn("github.event_name == 'issue_comment'",paid)
+        self.assertIn("/cook-seo research ",paid)
+        self.assertNotIn("workflow_run:",w)
         self.assertIn("environment: seo-opportunity-sandbox",paid)
         self.assertNotIn("schedule:",w)

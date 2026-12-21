@@ -177,7 +177,7 @@ def main(mode, checkpoint=lambda _: None):
     valid(mode!="live" or SEED_PLAN_LIVE_ALLOWED,"primary seed paid dispatch is not implemented")
     checkpoint("workflow_identity")
     now=datetime.now(PARIS)
-    ident=identity(os.environ,now.date())
+    ident=identity(os.environ,now.date(),operator="gsc" if mode=="select" else None)
     checkpoint("private_storage_open")
     store=Storage(os.environ.get("SEO_OPS_STORAGE_TOKEN"))
     dest=directory(ident)

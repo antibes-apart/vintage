@@ -53,11 +53,15 @@ def private_json(store,path,commit,digest):
 
 def source_event(run, jobs, source):
     valid(str(run.get("id"))==source["run_id"] and run.get("run_attempt")==1
-          and run.get("event")=="workflow_dispatch" and run.get("head_branch")=="main"
+          and run.get("event") in ("workflow_dispatch","issue_comment") and run.get("head_branch")=="main"
           and run.get("head_sha")==source["workflow_commit"] and run.get("path") in (WORKFLOW,WORKFLOW+"@main",WORKFLOW+"@refs/heads/main")
           and run.get("repository",{}).get("full_name")==REPO
           and run.get("actor",{}).get("login")=="antibes-apart"
           and run.get("status")=="completed" and run.get("conclusion")=="success","bad source run")
+    if run["event"]=="issue_comment":
+        from cook_operator_command import owner, REPO_ID
+        valid(owner(run.get("actor")) and owner(run.get("triggering_actor"))
+              and run["repository"].get("id")==REPO_ID,"unverified operator source")
     states={}
     for job in jobs:
         valid(isinstance(job,dict) and job.get("name") not in states,"bad source jobs")
