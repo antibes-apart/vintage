@@ -74,6 +74,7 @@ class VerifiedReviewedKeywordInputs:
     review_sha256: str
     private_owner_urls: tuple[str|None,...]=field(repr=False)
     offline: OfflineKeywordIdeaPlan=field(repr=False)
+    locales: tuple[tuple[str,str],...]=field(repr=False)
 
 PRIORITY_DISPOSITION="owner_priority_existing_target"
 # Recipe/instruction intent cannot become shopping just because a maker is named.
@@ -250,7 +251,7 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evi
     offline=(compile_reviewed_keyword_ideas(phrases,locales=tuple(locales)) if priority_locales
              else compile_reviewed_keyword_ideas(phrases))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
-    return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline)
+    return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline,tuple(locales))
 
 def read_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
     exact=prepare_review(store,source,cycle,proposal_pin,review_pin,today,evidence_root=evidence_root,website_commit=website_commit)
