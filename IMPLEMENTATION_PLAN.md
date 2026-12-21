@@ -34,7 +34,9 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-18
+Last updated: 2026-12-21
+
+✅ [Boxed fondue contents and archive comparison](docs/project-brain/execution-logs/2026-12-21-boxed-fondue.md) on the existing French and English product pages.
 
 **Live acceptance:** owner confirmed on 2026-11-16 that both "Enquire to Purchase"
 and "Make an Offer" work and their emails arrive. Website commit `5b345f1`,
