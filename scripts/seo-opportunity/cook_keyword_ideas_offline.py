@@ -12,7 +12,11 @@ LANGUAGE_CODE="fr"
 # Limit to the product/archive languages supported by current repository evidence.
 # Owner's study scope; eligibility additionally needs a provider-supported pair
 # and a verified product/archive route in the corresponding language.
-COOK_RESEARCH_MARKETS=frozenset("GB IE FR BE NL LU DE AT CH PL CZ SK HU RO".split())
+COOK_RESEARCH_COUNTRIES={
+    "GB":"gbr","IE":"irl","FR":"fra","BE":"bel","NL":"nld","LU":"lux","DE":"deu","AT":"aut","CH":"che",
+    "PL":"pol","CZ":"cze","SK":"svk","HU":"hun","RO":"rou","ES":"esp","PT":"prt","IT":"ita",
+}
+COOK_RESEARCH_MARKETS=frozenset(COOK_RESEARCH_COUNTRIES)
 OWNER_PRIORITY_LOCALES={("FR","fr"):("fra",2250),("BE","fr"):("bel",2056),("CH","fr"):("che",2756),
                         ("GB","en"):("gbr",2826),("IE","en"):("irl",2372)}
 MAX_SEEDS=4
