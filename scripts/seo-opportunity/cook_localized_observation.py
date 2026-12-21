@@ -5,7 +5,7 @@ import math
 from urllib.parse import urlsplit
 
 from cook_dynamic_discovery import DIMS, archive_evidence, catalog_evidence, landing, terms
-from cook_keyword_ideas_offline import OWNER_PRIORITY_LOCALES
+from cook_keyword_ideas_offline import COOK_RESEARCH_COUNTRIES, OWNER_PRIORITY_LOCALES
 from cook_reviewed_seed_handoff import priority_intent
 from cook_private_report import valid
 
@@ -100,5 +100,37 @@ def localized_observation(report, root, *, evidence=None):
             if len(unique)==4:
                 break
         markets.append({"market":market,"language":lang,"ranked_seeds":unique})
-    return {"schema":"cook-private-localized-observation/1","markets":markets,
+    coverage=[]
+    ranked={(m["market"],m["language"]):len(m["ranked_seeds"]) for m in markets}
+    observed={code:dict() for code in COOK_RESEARCH_COUNTRIES.values()}
+    for name,p in windows.items():
+        by_country={code:{"rows":0,"impressions":0,"clicks":0,"site_locale_prefix_rows":defaultdict(int),
+                          "at_row_limit":p["at_limit"]} for code in observed}
+        for row in p["rows"]:
+            _,url,country,_=row["keys"]
+            if country not in by_country:
+                continue
+            imp,clk=row["impressions"],row["clicks"]
+            valid(type(imp) in (float,int) and math.isfinite(imp) and type(clk) in (float,int) and math.isfinite(clk)
+                  and 0<=clk<=imp,"invalid localized coverage metrics")
+            agg=by_country[country]
+            agg["rows"]+=1
+            agg["impressions"]+=imp
+            agg["clicks"]+=clk
+            if isinstance(url,str) and url.startswith("https://cookandcollect.eu/"):
+                code=urlsplit(url).path.split("/")[1:2]
+                if code and code[0] in ("fr","en","nl","de","es","pt","it","ro","pl","cs","sk","hu"):
+                    agg["site_locale_prefix_rows"][code[0]]+=1
+        for country,facts in by_country.items():
+            facts["site_locale_prefix_rows"]=dict(facts["site_locale_prefix_rows"])
+            observed[country][name]=facts
+    for market,country in sorted(COOK_RESEARCH_COUNTRIES.items()):
+        supported=sorted(lang for index,lang in OWNER_PRIORITY_LOCALES if index==market)
+        pairs={lang:ranked[market,lang] for lang in supported if (market,lang) in ranked}
+        counts=observed[country]
+        row_status=("review_candidate_available" if pairs else "observed_without_eligible_target"
+                    if any(w["rows"] for w in counts.values()) else "not_observed_in_export")
+        coverage.append({"market":market,"gsc_country":country,"windows":counts,"status":row_status,
+                         "supported_exact_review_languages":supported,"eligible_candidates_by_language":pairs})
+    return {"schema":"cook-private-localized-observation/1","markets":markets,"market_coverage":coverage,
             "paid_dispatch_enabled":False,"publication_authorized":False}
