@@ -10,6 +10,8 @@ import re
 import tempfile
 import unicodedata
 
+import providers
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 PROJECT = "cook-and-collect"
@@ -193,6 +195,31 @@ def opportunities(seeds, fixture, repo):
                            provenance="synthetic_fixture", publish_eligible=False))
     return sorted(output, key=lambda x: (-x["score"], x["id"]))
 
+def discovery_candidates(body, repo):
+    """Preview only. Never admit unreviewed keywords to the mission queue."""
+    if body.get("provenance") != "synthetic_fixture":
+        raise ValueError("Synthetic discovery rows required")
+    approved = {(norm(q), page, country): norm(q) for q, page, country in
+                (row["keys"] for row in body["rows"])
+                if country == "fra" and page.startswith("https://cookandcollect.eu/fr/")}
+    metrics = providers.gsc_aggregates(body, approved, norm)
+    gsc = []
+    for query, row in sorted(metrics.items(), key=lambda item: -item[1]["impressions"]):
+        if query and 5 <= row["position"] <= 30 and row["impressions"] > 0:
+            gsc.append(dict(query=query, reason="position_5_to_30", origin="synthetic_gsc"))
+    objects = {}
+    for path in sorted((repo / "archive").glob("*/info.json")):
+        evidence = path.relative_to(repo).as_posix()
+        if path.is_symlink() or path.parent.is_symlink() or not public_evidence_exists(evidence, repo):
+            continue
+        title = read(path).get("fr", {}).get("title")
+        if isinstance(title, str) and 0 < len(norm(title)) <= 80:
+            objects.setdefault(norm(title), dict(query=norm(title), evidence=evidence,
+                               origin="public_archive", reason="documented_french_title"))
+    return dict(market="FR", language="fr", review_required=True,
+                gsc=gsc[:8], objects=list(objects.values())[:6])
+
+
 def collect(path, now, run_id, repo, fixture_path, seed_path):
     with opened_state(path) as state:
         old = next((r for r in state["runs"] if r["id"] == run_id), None)
@@ -208,6 +235,7 @@ def collect(path, now, run_id, repo, fixture_path, seed_path):
         save_atomic(path, state)
         try:
             rows = opportunities(read(seed_path), read(fixture_path), repo)
+            run["discovery"] = discovery_candidates(read(HERE / "fixtures/discovery.json"), repo)
             for row in rows:
                 ident = row["id"]
                 previous_row = state["queue"].get(ident)

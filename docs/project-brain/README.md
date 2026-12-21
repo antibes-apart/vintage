@@ -1,6 +1,7 @@
 # Cook & Collect Project Brain
 Start each session here, then read [current state](CURRENT-STATE.md), [decisions](DECISIONS.md) and the relevant feature plan. Compare the candidate branch, tests, and live output. Resume the next executable step and commit evidence with the change. Use [execution logs](execution-logs/) for session summaries, not a second tracker.
 
+- [Research account policy and fixture runbook](features/SEO-ACCOUNT-POLICY.md)
 - [Business and growth strategy](MASTER-STRATEGY.md)
 - [Cross-feature priorities and dependencies](ROADMAP.md)
 - [Verified metrics and measurement boundaries](METRICS.md)

@@ -1,4 +1,5 @@
 # SEO Opportunity Engine — Cook & Collect
+- [Offline research account safeguards and migration](SEO-ACCOUNT-POLICY.md)
 
 [Finalized GSC window and encrypted retrieval rehearsal](COOK-GSC-RESEARCH.md) — manual and PR fixtures only.
 
