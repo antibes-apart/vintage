@@ -8,6 +8,11 @@ from cook_dynamic_discovery import terms, valid_query
 ENDPOINT="https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
 LOCATION_CODE=2250
 LANGUAGE_CODE="fr"
+# Google Labs provider locale: reviewed against official supported locations CSV 2026-11-02.
+# Limit to the product/archive languages supported by current repository evidence.
+OWNER_PRIORITY_LOCALES={("FR","fr"):("fra",2250),("BE","fr"):("bel",2056),("CH","fr"):("che",2756),
+                        ("CA","en"):("can",2124),("CA","fr"):("can",2124),
+                        ("GB","en"):("gbr",2826),("US","en"):("usa",2840)}
 MAX_SEEDS=4
 RESULT_LIMIT=20
 BASE_MICRO_USD=12_000
@@ -22,24 +27,28 @@ class OfflineKeywordIdeaPlan:
     estimated_max_micro_usd: int
     provider_dispatch_enabled: bool=False
 
-def compile_reviewed_keyword_ideas(seeds):
+def compile_reviewed_keyword_ideas(seeds, *, locales=None):
     """Compile in memory after private receipt validation. Never authorizes I/O."""
     if type(seeds) is not tuple or not 1<=len(seeds)<=MAX_SEEDS:
         raise ValueError("reviewed keyword count out of bounds")
+    locales=(('FR','fr'),)*len(seeds) if locales is None else locales
+    if (type(locales) is not tuple or len(locales)!=len(seeds) or not all(type(k) is tuple and len(k)==2
+            and all(isinstance(v,str) for v in k) and k in OWNER_PRIORITY_LOCALES for k in locales)):
+        raise ValueError("unsupported reviewed keyword locale")
     bodies=[]
     seen=set()
-    for phrase in seeds:
+    for phrase,locale in zip(seeds,locales):
         if (not valid_query(phrase)
             or any(unicodedata.category(c).startswith("C") or not (c.isalnum() or c in " '-’") for c in phrase)
             or phrase!=" ".join(phrase.split())):
             raise ValueError("unsupported reviewed phrase shape")
         # No accent/case/spacing version of the same identity may be billed
         # twice; the actual request does not replace the reviewed phrase.
-        key=terms(phrase)
+        key=locale,terms(phrase)
         if key in seen:
             raise ValueError("duplicate reviewed keyword identity")
         seen.add(key)
-        body=[{"keywords":[phrase],"location_code":LOCATION_CODE,"language_code":LANGUAGE_CODE,
+        body=[{"keywords":[phrase],"location_code":OWNER_PRIORITY_LOCALES[locale][1],"language_code":locale[1],
                "limit":RESULT_LIMIT,"closely_variants":True,"include_serp_info":False,"include_clickstream_data":False}]
         bodies.append(json.dumps(body,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8"))
     max_estimate=len(bodies)*ESTIMATE_PER_SEED
