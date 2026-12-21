@@ -26,15 +26,42 @@ const copy={
  }
 };
 
+const fondueId='vintage-le-creuset-fondue-set-complete-cast-iron-o';
+const fondue={
+ en:{
+  heading:'What comes with this boxed fondue set?',
+  included:'The set includes the enamelled cast iron pot, metal stand, burner, six wooden-handled forks, original booklet and original box.',
+  pictured:'The photo with the forks laid out in front of the pot shows a separate wooden case. Please ask whether the case comes with the forks.',
+  link:'Compare three photographed fondue sets in the archive (for reference only)'
+ },
+ fr:{
+  heading:'Que comprend ce service à fondue en boîte ?',
+  included:'Le service comprend le poêlon en fonte émaillée, le support métallique, le brûleur, six fourchettes à manche en bois, la notice et la boîte d’origine.',
+  pictured:'Sur la photo où les fourchettes sont disposées devant le poêlon, on voit un coffret en bois distinct de la boîte. Sa présence dans le lot reste à confirmer.',
+  link:'Comparer trois services à fondue photographiés dans les archives (pour référence uniquement)'
+ }
+};
+
 function render(item,locale,escape){
- if(!item||item.sold!==false||item.directSale!==true||item.curated||!Object.hasOwn(exact,item.id)||
-    !Object.hasOwn(copy,locale)||item.category!=='Cocottes')return '';
+ if(!item||item.sold!==false||item.directSale!==true||item.curated||!Object.hasOwn(copy,locale))return '';
+ if(item.id===fondueId){
+  if(item.category!=='Fondues'||!item.images?.includes(`items/${fondueId}/15.jpg`)||
+     !item.description?.includes('Enameled cast iron fondue pot\nMetal stand\nBurner (fuel holder)\n6 original fondue forks with wooden handles\nOriginal booklet/manual\n✔️ Original box included')||
+     !item.fr?.description?.includes('Poêlon à fondue en fonte émaillée\nSupport en métal\nRéchaud (brûleur à combustible)\n6 fourchettes à fondue d’origine à manche en bois\nLivret / notice d’origine\n✔️ Boîte d’origine incluse'))return '';
+  const c=fondue[locale];
+  return checklist(c.heading,[c.included,c.pictured],'../archive/#cc-fondue-configuration-compare',c.link,escape);
+ }
+ if(!Object.hasOwn(exact,item.id)||item.category!=='Cocottes')return '';
  const p=exact[item.id], c=copy[locale];
  if(typeof item.description!=='string'||typeof item.fr?.description!=='string'||
    !p.en.test(item.description)||!p.fr.test(item.fr.description))return '';
- return `<details class="item-buyer-checks" id="cc-item-buyer-checks"><summary>${escape(c.heading)}</summary><ul>`+
-   [c[p.kind],c.included,c.shipping].map(s=>`<li>${escape(s)}</li>`).join('')+
-   `</ul><p><a href="#enquire">${escape(c.link)}</a></p></details>`;
+ return checklist(c.heading,[c[p.kind],c.included,c.shipping],'#enquire',c.link,escape);
+}
+
+function checklist(heading,points,href,link,escape){
+ return `<details class="item-buyer-checks" id="cc-item-buyer-checks"><summary>${escape(heading)}</summary><ul>`+
+   points.map(s=>`<li>${escape(s)}</li>`).join('')+
+   `</ul><p><a href="${escape(href)}">${escape(link)}</a></p></details>`;
 }
 
 module.exports={render};
