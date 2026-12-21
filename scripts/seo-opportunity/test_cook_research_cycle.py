@@ -248,6 +248,7 @@ class CycleTests(TestCase):
              patch("cook_research_cycle.Storage",return_value=store), \
              patch("cook_research_cycle.archive_evidence",return_value=[]), \
              patch("cook_research_cycle.catalog_evidence",return_value=[]), \
+             patch("cook_research_cycle.localized_observation",return_value={"markets":[]}) as localized, \
              patch("cook_research_cycle.shortlist",return_value={
                  "verified_public_archive_records":1,"dataforseo_proposals_not_sent":[],
                  "primary_seed_plan":{"ranked_seeds":[{"phrase":"private fixture"}]} }), \
@@ -257,6 +258,8 @@ class CycleTests(TestCase):
             clock.now.side_effect=lambda tz:now.astimezone(tz)
             cli("select")
         provider.assert_not_called()
+        localized.assert_called_once()
+        self.assertEqual(store.put.call_args_list[0].args[1]["selection"]["localized_automatic_observations"],{"markets":[]})
         self.assertEqual(len(store.put.call_args_list),2)
         self.assertTrue(store.put.call_args.args[0].endswith("/proposal-receipt.json"))
         self.assertEqual(store.put.call_args.args[1]["discovery_sha256"],"b"*64)
