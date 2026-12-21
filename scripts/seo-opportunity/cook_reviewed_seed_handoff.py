@@ -4,6 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -11,7 +12,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 from cook_private_report import Storage, directory, identity, valid
-from cook_dynamic_discovery import landing
+from cook_dynamic_discovery import DIMS, INTENT_WORDS, archive_evidence, catalog_evidence, landing, terms, valid_query
 from cook_research_cycles import cycle_day
 from cook_keyword_ideas_offline import OfflineKeywordIdeaPlan, compile_reviewed_keyword_ideas
 from smoke import NoRedirect, REPO
@@ -74,7 +75,74 @@ class VerifiedReviewedKeywordInputs:
     private_owner_urls: tuple[str|None,...]=field(repr=False)
     offline: OfflineKeywordIdeaPlan=field(repr=False)
 
-def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
+PRIORITY_DISPOSITION="owner_priority_existing_target"
+# Recipe/instruction intent cannot become shopping just because a maker is named.
+FOOD_INSTRUCTION=frozenset("recette recettes ingredient ingredients recette-etape cuisiner preparer preparation temps thermomix calories".split())
+# Broad descriptors do not by themselves establish product or maker identity.
+PRIORITY_GENERIC=frozenset("service services set appareil ensemble kit complet complete lot piece morceaux vintage fonte emaille emaillee".split())
+PRIORITY_MODIFIERS=frozenset().union(*INTENT_WORDS.values())
+
+def priority_identity(phrase):
+    return frozenset(terms(phrase))-PRIORITY_MODIFIERS
+
+def priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit):
+    """Independently verify one privately reviewed out-of-rank existing owner."""
+    url=entry["canonical"]
+    phrase=entry["phrase"]
+    record=entry["stock_or_archive_record"]
+    kind=entry["intent"]
+    valid(evidence_root is not None and SHA(website_commit) and entry["website_commit"]==website_commit
+          and today==service_day==date.fromisoformat(source["date_paris"])
+          and landing(url) and valid_query(phrase)
+          and phrase==" ".join(phrase.casefold().split()),"invalid owner-priority scope or checkout")
+    words=frozenset(terms(phrase))
+    classes={name for name,vocab in INTENT_WORDS.items() if words & vocab}
+    identifying=priority_identity(phrase)
+    valid(len(identifying-PRIORITY_GENERIC)>=2 and not words&FOOD_INSTRUCTION
+          and isinstance(record,str),"generic or unsupported owner-priority intent")
+    if kind=="buy":
+        valid(classes=={"buy"} and url.startswith("https://cookandcollect.eu/fr/collection/")
+              and record=="catalog:"+url.rsplit("/",1)[1].removesuffix(".html"),
+              "owner-priority purchase lacks exact catalogue scope")
+        facts=catalog_evidence(evidence_root)
+    elif kind in {"identify_date","fit","compare"}:
+        valid(classes=={kind} and url.startswith("https://cookandcollect.eu/fr/archive/")
+              and record=="archive/"+url.rsplit("/",1)[1].removesuffix(".html")+"/info.json",
+              "owner-priority research lacks exact archive scope")
+        facts=archive_evidence(evidence_root)
+    else:
+        raise ValueError("unsupported owner-priority intent")
+    matches=[f for f in facts if f.get("record")==record and f.get("reference_route")==url
+             and identifying<=set(terms(f["title"]))]
+    valid(len(matches)==1,"owner-priority catalog or archive evidence is absent or mismatched")
+
+    report=private_json(store,root+"/search-console.json",proposal["gsc_commit"],entry["gsc_sha256"])
+    valid(report.get("identity")==source and report.get("data_kind")=="live-finalized"
+          and report.get("provider")=="search-console" and report.get("property")=="sc-domain:cookandcollect.eu",
+          "owner-priority report is not this finalized Cook source")
+    captured=datetime.fromisoformat(report["captured_at_utc"])
+    valid(captured.utcoffset() is not None and captured.astimezone(PARIS).date()==today,
+          "owner-priority report is not freshly captured")
+    data=report["data"]
+    period_name=entry["gsc_period"]
+    valid(data["dimensions"]==DIMS and period_name in ("week","current"),"invalid owner-priority report scope")
+    period=data["periods"][period_name]
+    final=date.fromisoformat(data["final_through"])
+    valid(period["end"]==data["final_through"] and 0<=(today-final).days<=4
+          and (final-date.fromisoformat(period["start"])).days==(6 if period_name=="week" else 27)
+          and type(period["at_limit"]) is bool,"owner-priority finalized window is stale or malformed")
+    matching=[r for r in period["rows"] if isinstance(r,dict) and isinstance(r.get("keys"),list)
+              and len(r["keys"])==4 and isinstance(r["keys"][0],str)
+              and " ".join(r["keys"][0].casefold().split())==phrase
+              and r["keys"][1:3]==[url,"fra"] and r["keys"][3] in ("DESKTOP","MOBILE","TABLET")]
+    devices={r["keys"][3] for r in matching}
+    valid(matching and len(matching)==len(devices)
+          and all(type(r.get("impressions")) in (int,float) and math.isfinite(r["impressions"])
+                  and r["impressions"]>0 for r in matching),
+          "owner-priority term has no unique positive exact French query/page observation")
+    return url
+
+def prepare_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
     day=source["date_paris"]
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["attempt"]==1
           and source["source_repo"]==REPO and source["project"]=="cook-and-collect"
@@ -108,17 +176,31 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
           and reviewed.get("market")=="FR" and reviewed.get("language")=="fr"
           and reviewed.get("paid_dispatch_authorized") is False,"bad review binding")
     chosen=reviewed["approved_seeds"]
-    valid(isinstance(chosen,list) and 0<len(chosen)<=min(4,len(allowed)),"review seed count")
+    valid(isinstance(chosen,list) and 0<len(chosen)<=4,"review seed count")
     seen=set()
     owners=[]
-    for entry in chosen:
+    private_priority=0
+    for number,entry in enumerate(chosen):
+        valid(isinstance(entry,dict),"bad reviewed seed entry")
         fields={"phrase","review_reason"} | ({"disposition"} if "disposition" in entry else set())
         if entry.get("disposition")=="new_intent_research_only":
             fields|={"distinct_question","new_intent_evidence","overlap_review"}
-        valid(set(entry)==fields and entry["phrase"] in allowed
+        priority=entry.get("disposition")==PRIORITY_DISPOSITION
+        if priority:
+            fields|={"canonical","intent","stock_or_archive_record","website_commit","gsc_period","gsc_sha256"}
+        valid(set(entry)==fields and isinstance(entry["phrase"],str) and (priority or entry["phrase"] in allowed)
               and entry["phrase"] not in seen and isinstance(entry["review_reason"],str)
               and 10<=len(entry["review_reason"].strip())<=500,"unreviewed or duplicate seed")
         seen.add(entry["phrase"])
+        if priority:
+            valid(number==0 and all(priority_identity(p)!=priority_identity(entry["phrase"]) for p in allowed)
+                  and all(isinstance(other.get("phrase"),str)
+                          and priority_identity(other["phrase"])!=priority_identity(entry["phrase"])
+                          for other in chosen[1:] if isinstance(other,dict)),
+                  "owner-priority entry must be first and not duplicate the review")
+            owners.append(priority_owner(store,root,entry,source,today,service_day,proposal,evidence_root,website_commit))
+            private_priority=1
+            continue
         item=allowed[entry["phrase"]]
         disposition=entry.get("disposition","existing_target")
         valid(disposition in ("existing_target","new_intent_research_only"),"unreviewed target disposition")
@@ -137,12 +219,13 @@ def prepare_review(store, source, cycle, proposal_pin, review_pin, today):
             url=item.get("observed_landing_page")
             valid(landing(url),"review lacks an exact public canonical candidate")
             owners.append(url)
+    valid(len(chosen)-private_priority<=len(allowed),"ranked review seed count")
     offline=compile_reviewed_keyword_ideas(tuple(entry["phrase"] for entry in chosen))
     valid(offline.provider_dispatch_enabled is False and len(offline.request_bodies)==len(seen),"unexpected offline request count")
     return VerifiedReviewedKeywordInputs(source["run_id"],source["workflow_commit"],cycle,*review_pin,tuple(owners),offline)
 
-def read_review(store, source, cycle, proposal_pin, review_pin, today):
-    exact=prepare_review(store,source,cycle,proposal_pin,review_pin,today)
+def read_review(store, source, cycle, proposal_pin, review_pin, today, *, evidence_root=None, website_commit=None):
+    exact=prepare_review(store,source,cycle,proposal_pin,review_pin,today,evidence_root=evidence_root,website_commit=website_commit)
     return len(exact.offline.request_bodies) # no private bytes go to the observer
 
 def github_json(token,path):
@@ -171,9 +254,10 @@ def source_context(env,today):
 def main(env):
     today=datetime.now(PARIS).date()
     valid(env["REVIEW_ACK"]=="COOK_REVIEW_ONLY","review-only acknowledgement required")
-    _,source=source_context(env,today)
+    here,source=source_context(env,today)
     count=read_review(ReviewReadOnly(Storage(env.get("SEO_OPS_STORAGE_TOKEN"))),source,env["TARGET_CYCLE"],
-         (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today)
+         (env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),(env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today,
+         evidence_root=os.getcwd(),website_commit=here["workflow_commit"])
     print(f"PASS: privately validated {count} reviewed seed(s), paid_requests=0.")
 
 if __name__=="__main__":
