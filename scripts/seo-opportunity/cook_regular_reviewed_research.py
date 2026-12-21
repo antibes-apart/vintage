@@ -29,13 +29,13 @@ def slot(now,cycle):
     valid(210<=local.hour*60+local.minute<270,"closed regular research slot")
     return now.astimezone(timezone.utc)
 
-def plan(store,env,here,source,now,cycle,root):
+def plan(store,env,here,source,now,cycle,root,*,calendar=slot,allowed_site_commit=None):
     doc=private_json(store,root+"/plan.json",env["PLAN_COMMIT"],env["PLAN_SHA256"])
     fields={"schema","cycle","runtime_commit","source_identity","proposal_commit","proposal_sha256",
             "review_commit","review_sha256","website_commit","deployment_run","quote_commit","quote_sha256",
             "reviewed_at_utc","expires_utc","max_cost_micro_usd"}
     valid(set(doc)==fields and doc["schema"]=="cook-regular-reviewed-plan/1" and doc["cycle"]==cycle
-          and doc["runtime_commit"]==doc["website_commit"]==here["workflow_commit"] and doc["source_identity"]==source
+          and doc["runtime_commit"]==here["workflow_commit"] and doc["website_commit"]==(allowed_site_commit or here["workflow_commit"]) and doc["source_identity"]==source
           and all(doc[k]==env[k.upper()] for k in ("proposal_commit","proposal_sha256","review_commit","review_sha256"))
           and RUN(doc["deployment_run"]) and SHA(doc["quote_commit"]) and DIGEST(doc["quote_sha256"])
           and type(doc["max_cost_micro_usd"]) is int and ESTIMATE_PER_SEED<=doc["max_cost_micro_usd"]<=CAP_MICRO_USD,
@@ -44,7 +44,7 @@ def plan(store,env,here,source,now,cycle,root):
     end=datetime.fromisoformat(doc["expires_utc"])
     valid(start.utcoffset()==end.utcoffset()==timedelta(0) and start<=now<end
           and timedelta(0)<end-start<=timedelta(minutes=30),"stale research plan")
-    slot(start,cycle)
+    calendar(start,cycle)
     return doc,end
 
 def verify_content(doc,selection,token,*,deploy=current_deployment,artifact=named_artifact,download=download_zip):
@@ -65,23 +65,28 @@ def verify_content(doc,selection,token,*,deploy=current_deployment,artifact=name
 def run(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=provider_post,
         read_balance=available,authorize=auth,verify=verify_content,checkout_sha=None):
     valid(ENABLED is True,"regular paid research not active")
+    return execute(env,clock=clock,storage=storage,transport=transport,read_balance=read_balance,authorize=authorize,verify=verify,checkout_sha=checkout_sha)
+
+def execute(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=provider_post,
+        read_balance=available,authorize=auth,verify=verify_content,checkout_sha=None,
+        calendar=slot,known_context=None,workflow=WORKFLOW,site_commit=None,request_cap=None):
     cycle=env["TARGET_CYCLE"]
-    now=slot(clock(),cycle)
+    now=calendar(clock(),cycle)
     today=now.astimezone(PARIS).date()
-    here,source=source_context(env,today)
+    here,source=known_context or source_context(env,today)
     valid(source["date_paris"]==here["date_paris"]==today.isoformat()
-          and env.get("GITHUB_WORKFLOW_REF")==WORKFLOW and env.get("GITHUB_WORKFLOW_SHA")==here["workflow_commit"],
+          and env.get("GITHUB_WORKFLOW_REF")==workflow and env.get("GITHUB_WORKFLOW_SHA")==here["workflow_commit"],
           "wrong regular workflow or source")
     root="paid-research/cook/"+cycle
     store=storage(env.get("SEO_OPS_STORAGE_TOKEN"))
     readonly=ReviewReadOnly(store)
-    doc,expires=plan(readonly,env,here,source,now,cycle,root)
+    doc,expires=plan(readonly,env,here,source,now,cycle,root,calendar=calendar,allowed_site_commit=site_commit)
     checkout=Path(__file__).resolve().parents[2]
     if checkout_sha is None:
         checkout_sha=check_output(["git","-C",str(checkout),"rev-parse","HEAD"],text=True).strip()
-    valid(checkout_sha==doc["website_commit"],"current checkout revision required")
+    valid(checkout_sha==here["workflow_commit"],"current checkout revision required")
     inputs=prepare_review(readonly,source,cycle,(env["PROPOSAL_COMMIT"],env["PROPOSAL_SHA256"]),
-        (env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today,evidence_root=checkout,website_commit=checkout_sha)
+        (env["REVIEW_COMMIT"],env["REVIEW_SHA256"]),today,evidence_root=checkout,website_commit=doc["website_commit"])
     bodies=inputs.offline.request_bodies
     seeds=tuple(strict_json(body)[0]["keywords"][0] for body in bodies)
     valid(compile_reviewed_keyword_ideas(seeds,locales=inputs.locales)==inputs.offline
@@ -91,7 +96,7 @@ def run(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=
     evidence=verify(doc,inputs,env["GITHUB_TOKEN"])
 
     def fresh():
-        observed=slot(clock(),cycle)
+        observed=calendar(clock(),cycle)
         valid(observed<min(expires,now+MAX_AGE),"research evidence expired")
         return observed
 
@@ -102,6 +107,9 @@ def run(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=
     balance=read_balance(authorization)
     valid(type(balance) is int and balance>=ESTIMATE_PER_SEED,"insufficient available provider balance")
     count=min(len(bodies),balance//ESTIMATE_PER_SEED)
+    if request_cap is not None:
+        valid(type(request_cap) is int and 1<=request_cap<=2,"bad proof request cap")
+        count=min(count,request_cap)
     recorded_at=fresh()
     claim=store.put(root+"/claim.json",{"schema":"cook-regular-research-claim/1","cycle":cycle,"identity":here,
         "source_identity":source,"plan_sha256":env["PLAN_SHA256"],"quote_micro_usd":count*ESTIMATE_PER_SEED,

@@ -1,0 +1,11 @@
+name: Cook fondue proof request
+on:
+  push:
+    branches: [dot/cook-fondue-proof-dec21]
+    paths: [ops/cook-proof-dec21.json]
+permissions: {}
+jobs:
+  receive:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Request recorded; no credentials or provider access."

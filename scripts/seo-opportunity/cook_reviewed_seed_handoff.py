@@ -293,6 +293,9 @@ def github_json(token,path):
 
 def source_context(env,today):
     here=identity(env,today)
+    return verify_source_for(env,today,here)
+
+def verify_source_for(env,today,here):
     source={**here,"run_id":env["SOURCE_RUN"],"workflow_commit":env["SOURCE_SHA"],"date_paris":env["SOURCE_DAY"]}
     valid(RUN(source["run_id"]) and SHA(source["workflow_commit"]) and source["run_id"]!=here["run_id"],"bad separate run")
     token=env["GITHUB_TOKEN"]
