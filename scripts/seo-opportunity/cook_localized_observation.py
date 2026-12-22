@@ -5,7 +5,7 @@ import math
 from urllib.parse import urlsplit
 
 from cook_dynamic_discovery import DIMS, archive_evidence, catalog_evidence, landing, terms
-from cook_keyword_ideas_offline import COOK_RESEARCH_COUNTRIES, OWNER_PRIORITY_LOCALES
+from cook_keyword_ideas_offline import COOK_RESEARCH_COUNTRIES, OWNER_PRIORITY_LOCALES, RESEARCH_LOCALES
 from cook_reviewed_seed_handoff import priority_intent
 from cook_private_report import valid
 
@@ -131,6 +131,8 @@ def localized_observation(report, root, *, evidence=None):
         row_status=("review_candidate_available" if pairs else "observed_without_eligible_target"
                     if any(w["rows"] for w in counts.values()) else "not_observed_in_export")
         coverage.append({"market":market,"gsc_country":country,"windows":counts,"status":row_status,
-                         "supported_exact_review_languages":supported,"eligible_candidates_by_language":pairs})
+                         "supported_exact_review_languages":supported,
+                         "supported_research_languages":sorted(lang for index,lang in RESEARCH_LOCALES if index==market),
+                         "eligible_candidates_by_language":pairs})
     return {"schema":"cook-private-localized-observation/1","markets":markets,"market_coverage":coverage,
             "paid_dispatch_enabled":False,"publication_authorized":False}

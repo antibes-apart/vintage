@@ -19,6 +19,21 @@ COOK_RESEARCH_COUNTRIES={
 COOK_RESEARCH_MARKETS=frozenset(COOK_RESEARCH_COUNTRIES)
 OWNER_PRIORITY_LOCALES={("FR","fr"):("fra",2250),("BE","fr"):("bel",2056),("CH","fr"):("che",2756),
                         ("GB","en"):("gbr",2826),("IE","en"):("irl",2372)}
+# Official Google Labs locations/languages CSV (2026-11-02), verified
+# 2026-12-22: SHA256 4634f2437cca5cd8edb773114dfe6bc9e89864d9b8b5154f246901b09bf8a6b3.
+# https://docs.dataforseo.com/v3/dataforseo_labs/locations_and_languages/
+# Luxembourg remains in GSC coverage but is absent from the provider CSV.
+# Existing localized-owner evidence remains FR/EN; research queries may have
+# a different native locale after an explicitly reviewed discovery binding.
+RESEARCH_LOCALES={
+    ("AT","de"):("aut",2040),("BE","fr"):("bel",2056),("BE","nl"):("bel",2056),
+    ("BE","de"):("bel",2056),("CZ","cs"):("cze",2203),("FR","fr"):("fra",2250),
+    ("DE","de"):("deu",2276),("HU","hu"):("hun",2348),("IE","en"):("irl",2372),
+    ("IT","it"):("ita",2380),("NL","nl"):("nld",2528),("PL","pl"):("pol",2616),
+    ("PT","pt"):("prt",2620),("RO","ro"):("rou",2642),("SK","sk"):("svk",2703),
+    ("ES","es"):("esp",2724),("CH","de"):("che",2756),("CH","fr"):("che",2756),
+    ("CH","it"):("che",2756),("GB","en"):("gbr",2826),
+}
 MAX_SEEDS=4
 RESULT_LIMIT=20
 BASE_MICRO_USD=12_000
@@ -39,7 +54,7 @@ def compile_reviewed_keyword_ideas(seeds, *, locales=None):
         raise ValueError("reviewed keyword count out of bounds")
     locales=(('FR','fr'),)*len(seeds) if locales is None else locales
     if (type(locales) is not tuple or len(locales)!=len(seeds) or not all(type(k) is tuple and len(k)==2
-            and all(isinstance(v,str) for v in k) and k[0] in COOK_RESEARCH_MARKETS and k in OWNER_PRIORITY_LOCALES for k in locales)):
+            and all(isinstance(v,str) for v in k) and k[0] in COOK_RESEARCH_MARKETS and k in RESEARCH_LOCALES for k in locales)):
         raise ValueError("unsupported reviewed keyword locale")
     bodies=[]
     seen=set()
@@ -54,7 +69,7 @@ def compile_reviewed_keyword_ideas(seeds, *, locales=None):
         if key in seen:
             raise ValueError("duplicate reviewed keyword identity")
         seen.add(key)
-        body=[{"keywords":[phrase],"location_code":OWNER_PRIORITY_LOCALES[locale][1],"language_code":locale[1],
+        body=[{"keywords":[phrase],"location_code":RESEARCH_LOCALES[locale][1],"language_code":locale[1],
                "limit":RESULT_LIMIT,"closely_variants":True,"include_serp_info":False,"include_clickstream_data":False}]
         bodies.append(json.dumps(body,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8"))
     max_estimate=len(bodies)*ESTIMATE_PER_SEED

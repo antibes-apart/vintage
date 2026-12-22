@@ -48,16 +48,20 @@ def validate_pages_artifact(meta,run,attempt=1):
           and meta["digest"].startswith("sha256:") and DIGEST(meta["digest"][7:]),
           "exact Pages packaging identity required")
 
-def author_checks(index, owner_urls, *, locales=None):
+def author_checks(index, owner_urls, *, locales=None, owner_languages=None):
     if locales is None:
         locales=(("FR","fr"),)*len(owner_urls)
     valid(len(locales)==len(owner_urls),"missing localized content binding")
+    if owner_languages is None:
+        owner_languages=tuple(locale[1] for locale in locales)
+    valid(len(owner_languages)==len(owner_urls) and all(language in ("fr","en") for language in owner_languages),
+          "missing reviewed repository owner language")
     checks=[]
-    for wanted,locale in zip(owner_urls,locales):
+    for wanted,language in zip(owner_urls,owner_languages):
         if wanted is None:
             checks.append({"purpose":"new_intent_research_only","url":None,"publication_authorized":False})
             continue
-        valid(landing(wanted,language=locale[1]),"unsupported reviewed repository route")
+        valid(landing(wanted,language=language),"unsupported reviewed repository route")
         rel=urlsplit(wanted).path.removeprefix("/")
         row=index["rows"].get(rel)
         valid(isinstance(row,dict) and row.get("canonical")==wanted and row.get("markup_indexable") is True
@@ -94,7 +98,10 @@ def repository_evidence(store, control, prepared, source, now, token, *,
     valid(isinstance(rows,list) and len(rows)==len(prepared.private_owner_urls)==len(prepared.locales),
           "incomplete repository checklist")
     verified=set()
-    for wanted,row,locale in zip(prepared.private_owner_urls,rows,prepared.locales):
+    owner_languages=getattr(prepared,"owner_languages",()) or tuple(locale[1] for locale in prepared.locales)
+    valid(len(owner_languages)==len(rows) and all(language in ("fr","en") for language in owner_languages),
+          "missing reviewed repository owner language")
+    for wanted,row,language in zip(prepared.private_owner_urls,rows,owner_languages):
         if wanted is None:
             valid(row=={"purpose":"new_intent_research_only","url":None,"publication_authorized":False},
                   "new intent has no production target")
@@ -102,7 +109,7 @@ def repository_evidence(store, control, prepared, source, now, token, *,
             continue
         required={"purpose","url","staged_path","canonical","body_sha256","tracked_inputs","markup_indexable",
                   "public_host_verified","publication_authorized"}
-        valid(isinstance(row,dict) and set(row)==required and landing(wanted,language=locale[1]) and row["url"]==wanted
+        valid(isinstance(row,dict) and set(row)==required and landing(wanted,language=language) and row["url"]==wanted
               and row["purpose"]=="repository_content_only" and row["canonical"]==wanted
               and row["staged_path"]==urlsplit(wanted).path.removeprefix("/") and DIGEST(row["body_sha256"])
               and row["markup_indexable"] is True and row["public_host_verified"] is False
