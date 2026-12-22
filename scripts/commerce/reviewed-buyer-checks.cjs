@@ -42,8 +42,42 @@ const fondue={
  }
 };
 
+const orangeSaucepanId='vintage-le-creuset-cast-iron-saucepan-orange-new-n';
+const orangeCover='items/'+orangeSaucepanId+'/cover.jpg';
+const orangeCoverSha='2b1f69e516675099da1ae34316736da17fab58e1c5fde2f7db7b9cb898df364b';
+const orangeShapeCopy={
+ en:{
+  heading:'Orange saucepan or Dutch oven?',
+  shape:'This listing shows a small orange saucepan with one side handle, rather than a two-handled lidded Dutch oven.',
+  choose:'If you are looking for an orange cocotte with two side handles and a lid, compare the shape and included pieces on the current collection pages.',
+  link:'Browse the current vintage Le Creuset collection'
+ },fr:{
+  heading:'Casserole ou cocotte orange ?',
+  shape:'Cette fiche présente une petite casserole orange à un seul manche, et non une cocotte à deux anses avec couvercle.',
+  choose:'Si vous cherchez plutôt une cocotte orange à deux anses et avec couvercle, comparez la forme et les pièces comprises sur les fiches de la collection actuelle.',
+  link:'Voir la collection actuelle de Le Creuset vintage'
+ }
+};
+
+// An exact first-party photo and the matching bilingual listing support this
+// shape distinction. Keep it separate from descriptions, prices and feeds.
+// If the evidence changes, withhold this specific editorial buyer aid.
+function orangeShapeEvidence(item,readCover=()=>require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../..',orangeCover))){
+ if(!item||item.id!==orangeSaucepanId||item.category!=='Saucepans & Casseroles'||
+    item.cover!==orangeCover||!item.images?.includes(orangeCover)||
+    !item.description?.includes('Side handle for easy grip')||
+    !item.fr?.description?.includes('Manche pour une bonne prise en main'))return false;
+ try{return require('node:crypto').createHash('sha256').update(readCover()).digest('hex')===orangeCoverSha;}
+ catch{return false;}
+}
+
 function render(item,locale,escape){
  if(!item||item.sold!==false||item.directSale!==true||item.curated||!Object.hasOwn(copy,locale))return '';
+ if(item.id===orangeSaucepanId){
+  if(!orangeShapeEvidence(item))return '';
+  const c=orangeShapeCopy[locale];
+  return checklist(c.heading,[c.shape,c.choose],'../shop/vintage-le-creuset.html',c.link,escape);
+ }
  if(item.id===fondueId){
   if(item.category!=='Fondues'||!item.images?.includes(`items/${fondueId}/15.jpg`)||
      !item.description?.includes('Enameled cast iron fondue pot\nMetal stand\nBurner (fuel holder)\n6 original fondue forks with wooden handles\nOriginal booklet/manual\n✔️ Original box included')||
@@ -64,4 +98,4 @@ function checklist(heading,points,href,link,escape){
    `</ul><p><a href="${escape(href)}">${escape(link)}</a></p></details>`;
 }
 
-module.exports={render};
+module.exports={render,orangeShapeEvidence};
