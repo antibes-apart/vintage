@@ -336,6 +336,15 @@
               "captions": [
                 "Vue intérieure : reliefs et inscription"
               ]
+            },
+            {
+              "title": "Couvercle Doufeu à nervures radiales droites et mention de brevet",
+              "body": "Cet exemplaire gris d’archive présente un centre surélevé entouré d’un creux annulaire sur le dessus du couvercle. Au-dessous, les nervures radiales droites s’arrêtent avant le centre ; on lit INT. PATENT, 22 et MADE IN FRANCE. Le fond de la cuve porte séparément COUSANCES, 22 et MADE IN FRANCE. Les photos ne prouvent ni un appariement d’origine en usine ni une date de fabrication.",
+              "captions": [
+                "Dessus du couvercle : LA DOUFEU COUSANCES et creux annulaire",
+                "Dessous du couvercle : nervures radiales droites et inscriptions",
+                "Fond de la cuve : inscription moulée distincte"
+              ]
             }
           ]
         },
@@ -378,6 +387,15 @@
               "captions": [
                 "Inside view: ridges and marking"
               ]
+            },
+            {
+              "title": "Doufeu lid with straight radial ribs and patent mark",
+              "body": "This grey archive example has a raised centre surrounded by an annular recess on the lid top. The underside has straight radial ribs ending before the centre, with INT. PATENT, 22 and MADE IN FRANCE. The photographed body base separately reads COUSANCES, 22 and MADE IN FRANCE. These photographs do not establish original factory pairing or a manufacturing date.",
+              "captions": [
+                "Lid top: LA DOUFEU COUSANCES and annular recess",
+                "Lid underside: straight radial ribs and literal markings",
+                "Body base: separate cast inscription"
+              ]
             }
           ]
         }
@@ -410,6 +428,28 @@
               "sha256": "9dd7605e8ec03c2a1429118d5b75c8ab968464d82d624a0cda128ff8b2c28f93",
               "width": 620,
               "height": 465
+            }
+          ]
+        },
+        {
+          "views": [
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/doufeu-22-lid-top.webp",
+              "sha256": "3837ad16b27ecdae4e55ee5015de626f5bb068bf5501abd8980fd03e059a4ec9",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/doufeu-22-lid-underside.webp",
+              "sha256": "4ed6222bf2ef7a59e604e870df6c84dba3605eea579da36ddab7670916428d1c",
+              "width": 465,
+              "height": 620
+            },
+            {
+              "path": "/img/archive-comparisons/archive-cocottes/doufeu-22-body-base.webp",
+              "sha256": "47031ed14378b949e25b177ed9dca2ce71abca5145d8c921d0d39d21b1588a4e",
+              "width": 465,
+              "height": 620
             }
           ]
         }

@@ -714,6 +714,7 @@ const archiveAnatomy = require('./scripts/pseo/archive-release/archive-anatomy.c
 const assembledSets = require('./scripts/pseo/archive-release/assembled-set-evidence.cjs');
 const setInclusion = require('./scripts/pseo/archive-release/set-inclusion-evidence.cjs');
 const fondueShopping = require('./scripts/pseo/archive-release/fondue-component-shopping.cjs');
+const doufeuDocument = require('./scripts/pseo/archive-release/doufeu-document-context.cjs');
 const terrineNavigation = require('./scripts/pseo/archive-release/terrine-navigation.cjs');
 const bakingListed = require('./scripts/pseo/archive-release/baking-listed-views.cjs');
 const bakingMarks = require('./scripts/pseo/archive-release/baking-mark-cohorts.cjs');
@@ -986,6 +987,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     updateCatalogueShapeContext(outRoot, manifest, []);
     numbers.update({outRoot, records:[], pins:{}, linked, sourceDir}, manifest, esc);
     fondueShopping.updateLinks(outRoot,{},esc);
+    doufeuDocument.update(outRoot,new Map(),esc);
     updateRobots(outRoot, false);
     return {pages: 0, objects: 0, linked: 0};
   }
@@ -1065,6 +1067,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   updateArchiveGuideOwners(outRoot, themes);
   numbers.update({outRoot, records:withPage, pins:pinManifest.objects, linked, sourceDir}, manifest, esc);
   fondueShopping.updateLinks(outRoot,fondueChoices,esc);
+  doufeuDocument.update(outRoot,comparisons,esc);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes, shapes));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};

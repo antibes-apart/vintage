@@ -5,7 +5,7 @@ const root=path.join(__dirname,".."), host="https://cookandcollect.eu";
 const targets=[
  ["cc-grill-compare","reference-vintage-grill-plates-and-pans.html",3,4],
  ["cc-warmer-base-compare","reference-vintage-table-food-warmers.html",2,4],
- ["cc-cocotte-lid-compare","reference-archive-cocottes.html",3,3],
+ ["cc-cocotte-lid-compare","reference-archive-cocottes.html",4,6],
  ["cc-frying-pan-base-compare","reference-archive-frying-pans.html",5,7],
  ["cc-saucepan-marks-compare","index.html",5,6]
 ];
