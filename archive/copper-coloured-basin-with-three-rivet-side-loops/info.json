@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The broad open vessel has a copper-coloured interior and rounded sides.",
+      "fr": "Le récipient ouvert présente un intérieur cuivré et des parois arrondies."
+    },
+    {
+      "en": "Each photographed handle mounting shows a triangular loop and three rivets. The images do not establish lining composition or safe use.",
+      "fr": "La fixation photographiée présente une anse triangulaire et trois rivets. Les images n’établissent ni la composition du revêtement ni l’aptitude à l’usage."
+    }
+  ],
+  "brand": "copper",
+  "category": "Copper",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photographs of a broad basin with copper-coloured interior, triangular loops and three-rivet attachment.",
+    "title": "Copper-coloured basin with triangular side loops"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photographies d’archive d’une bassine large, à intérieur cuivré et anses triangulaires fixées par trois rivets.",
+    "title": "Bassine de couleur cuivre à anses triangulaires"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Broad basin with raised sides and loops",
+        "fr": "Bassine large à parois relevées et anses"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Copper-coloured interior and broad flat centre",
+        "fr": "Intérieur cuivré à fond central large"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Triangular loop attached by three rivets",
+        "fr": "Anse triangulaire fixée par trois rivets"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Three rivet heads visible behind the loop",
+        "fr": "Trois têtes de rivets visibles derrière l’anse"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "copper-coloured-basin-with-three-rivet-side-loops"
+}

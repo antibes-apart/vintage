@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval body has loop handles, a silvery interior and a photographed lid with a central loop. The images do not confirm original pairing or safe use.",
+      "fr": "Le corps ovale a des anses, un intérieur argenté et un couvercle photographié à poignée centrale. Les images ne confirment ni l’association d’origine ni l’aptitude à l’usage."
+    },
+    {
+      "en": "A worn circular stamp partly reads VES… and … DE CUISINE; MADE IN FRANCE is visible underneath. The incomplete mark is not expanded into a maker name.",
+      "fr": "Un poinçon circulaire usé laisse voir VES… et … DE CUISINE ; MADE IN FRANCE est visible en dessous. Le marquage incomplet n’est pas transformé en nom de fabricant."
+    }
+  ],
+  "brand": "copper",
+  "category": "Copper",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive example with oval body, loop handles, low lid and partly legible stamp.",
+    "title": "Oval copper-coloured lidded pot with partial stamp"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Exemplaire d’archive à corps ovale, anses boucles, couvercle bas et poinçon partiellement lisible.",
+    "title": "Récipient ovale cuivré avec couvercle et poinçon partiel"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval vessel with separate low lid in place",
+        "fr": "Récipient ovale avec couvercle bas posé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Silvery interior and detached lid",
+        "fr": "Intérieur argenté et couvercle séparé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Worn oval exterior base",
+        "fr": "Fond extérieur ovale patiné"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Partial circular stamp beside handle",
+        "fr": "Poinçon circulaire partiel près de l’anse"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "oval-copper-coloured-lidded-pot-with-partial-stamp"
+}
