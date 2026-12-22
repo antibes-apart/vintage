@@ -36,6 +36,8 @@ Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for externa
 
 Last updated: 2026-12-22
 
+🟡 [Doufeu 22 documentary comparison](docs/project-brain/execution-logs/2026-12-22-doufeu-22-documentary-comparison.md) expands the existing archive comparator and links dated primary evidence from both dating guides; candidate CI and production verification pending.
+
 🟡 [Fondue component choices](docs/project-brain/execution-logs/2026-12-22-fondue-component-choices.md) extend the existing archive and separate current set and vessel listings; candidate CI and production verification pending.
 
 ✅ [Cocotte number locations](docs/project-brain/execution-logs/2026-12-22-cocotte-number-locations.md) in the existing French and English makers guides.

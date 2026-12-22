@@ -3916,14 +3916,16 @@ html.enquiry-open {
 /* Keep the linked comparison and its return points below the sticky menu. */
 #cc-cocotte-number-locations,
 #cc-cocotte-recorded-measurements,
-#dating-step-3 {
+#dating-step-3,
+#dating-doufeu-patent {
   scroll-margin-top: 8rem;
 }
 
 @media (max-width: 760px) {
   #cc-cocotte-number-locations,
   #cc-cocotte-recorded-measurements,
-  #dating-step-3 {
+  #dating-step-3,
+  #dating-doufeu-patent {
     scroll-margin-top: 12rem;
   }
 }
