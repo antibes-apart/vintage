@@ -23,5 +23,18 @@ for(const javaScriptEnabled of [true,false]){
   await expect(page).toHaveURL(new URL(guide+'#'+m.anchor,baseURL).href);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  });
+ for(const l of ['en','fr'])test(l+' Dating Guide direct E answer links to the same pinned reference',async({page,baseURL})=>{
+  await page.goto('/'+l+'/guides/le-creuset-dating-guide.html');
+  const answer=page.locator('#cc-dating-letter-e');await expect(answer).toBeVisible();
+  await expect(answer).toContainText('LE CREUSET');
+  await expect(answer.locator('a[href$="view-2.webp"]')).toHaveCount(1);
+  await expect(answer.locator('a[href$="view-3.webp"]')).toHaveCount(1);
+  await expect(answer.locator('a[href$="view-4.webp"]')).toHaveCount(1);
+  await expect(answer.locator('a[href$="view-5.webp"]')).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await answer.locator('a[href="../archive/'+m.specimen+'.html"]').click();
+  await expect(page).toHaveURL(new URL('/'+l+'/archive/'+m.specimen+'.html',baseURL).href);
+  await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+ });
  });
 }
