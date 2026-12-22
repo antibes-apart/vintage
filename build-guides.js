@@ -47,6 +47,8 @@ const inspectionCopy = require('./scripts/pseo/cocotte-inspection-i18n.json');
 for (const locale of ['en','fr']) Object.assign(i18n[locale], inspectionCopy[locale]);
 const castoflonCopy = require('./scripts/pseo/castoflon-dating-i18n.json');
 for (const locale of ['en','fr']) Object.assign(i18n[locale], castoflonCopy[locale]);
+const lcUSPeriodCopy = require('./scripts/pseo/lc-us-period-i18n.json');
+for (const locale of ['en','fr']) Object.assign(i18n[locale], lcUSPeriodCopy[locale]);
 
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';

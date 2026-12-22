@@ -1,0 +1,6 @@
+# US period distribution timeline evidence
+- Source exact primary period locators: House & Garden May 1958 print p.159/PDF p.161 and depicted p.110; September 1958 print p.118/PDF p.120 and depicted p.108; April 1966 print p.206/PDF p.189.
+- Scope only existing bilingual vintage Le Creuset guide, new timeline anchor lc-us-period; one existing public archive owner linked, exact observed 26/maker/country mark, no new archive record/photo asset, no stock/price/feed/sitemap change.
+- The publications establish advertised distribution and construction comparisons, not individual surviving article manufacture or exact model. No claim about import exclusivity outside the 1966 issue, first date of trade, intended colour name or finish chemistry.
+- Source, locale, no-JavaScript and exact photo-pin tests; only publish upon exact CI and deployment/origin validation.
+- Exact source clarification to existing Mama section: Paul Schmitt, October 1974 lecture, indexed proceedings pp.75–81 (p.81 launch chronology), contemporary 1975 government print catalogue PDF p.116. Government digital record labels 1974 lectures; distinguish print date and lecture; no original PDF byte claim. Preserve existing source correction from #315 for T-shaped body side handles versus round lid knob; assert both languages on generated output.
