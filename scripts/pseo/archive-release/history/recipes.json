@@ -28,6 +28,15 @@
         "guidance": "Si votre recherche part d’un nom vu dans une annonce, commencez par le terme d’époque : recherchez « Gril Tostador », « Série Arlequin » ou « Dou Feu » dans la notice. Comparez ensuite le profil et les marques de votre pièce à l’illustration d’origine dans la fiche du musée."
       },
       {
+        "title": "Le Tostador dans les publications américaines, 1962–1964",
+        "claimIds": [
+          "tostador-gpn-1962-claim",
+          "tostador-gpn-1963-claim",
+          "tostador-hg-1964-claim"
+        ],
+        "guidance": "Ces sources, dont les textes d’époque sont indexés, documentent une offre commerciale aux États-Unis dès 1962 et une construction décrite en 1964. Elles complètent la publicité européenne de 1959 ; elles ne fixent ni le premier lancement mondial, ni la date d’un exemplaire conservé. La page imprimée et la figure de House & Garden n’ont pas été revérifiées sur le PDF original : utilisez les caractéristiques décrites comme pistes de comparaison, pas comme un dessin certifié."
+      },
+      {
         "title": "Ce que l’annonce ne permet pas de trancher",
         "guidance": "L’annonce atteste que les termes figurent dans ce document daté. Elle ne donne ni l’année de lancement de chaque modèle ni l’année de fabrication de votre exemplaire. Un fond lisse ne suffit pas à dater une cocotte ; un régulateur, une forme ou une couleur ne suffisent pas non plus à identifier une pièce sans autres indices."
       }

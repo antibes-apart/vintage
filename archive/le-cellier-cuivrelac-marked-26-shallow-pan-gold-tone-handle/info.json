@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The shallow body has a silvery interior and a long gold-tone handle secured by three visible rivets. The photographs cannot establish lining composition or condition for use.",
+      "fr": "Le corps peu profond présente un intérieur argenté et un long manche doré fixé par trois rivets visibles. Les photos n’établissent ni la composition du revêtement ni son état d’usage."
+    },
+    {
+      "en": "The exterior stamp reads LE CELLIER, CUIVRELAC, MODELE DEPOSE, MADE IN FRANCE and 26. The number is recorded literally, not as a confirmed diameter or manufacture date.",
+      "fr": "Le poinçon extérieur indique LE CELLIER, CUIVRELAC, MODELE DEPOSE, MADE IN FRANCE et 26. Le nombre est relevé littéralement, sans diamètre ni date de fabrication confirmés."
+    }
+  ],
+  "brand": "copper",
+  "category": "Copper",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photographs show a shallow copper-coloured pan, gold-tone handle and the stamped number 26.",
+    "title": "Le Cellier Cuivrelac marked 26 shallow pan"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photographies d’archive d’une poêle cuivrée à anse dorée et marquage 26.",
+    "title": "Poêle peu profonde marquée Le Cellier Cuivrelac 26"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Shallow pan with long gold-tone handle",
+        "fr": "Poêle peu profonde à manche long doré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Silvery interior from above",
+        "fr": "Intérieur argenté vu du dessus"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Stamp beside the handle with literal 26 and Made in France",
+        "fr": "Poinçon près du manche, 26 et Made in France"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Three rivets on gold-tone handle mounting",
+        "fr": "Trois rivets de la fixation dorée"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle"
+}

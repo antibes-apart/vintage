@@ -726,6 +726,43 @@
       ],
       "record_sha256": "02861030a69f294ae1345fd20ad4991657f755170056abf778607bc376579abc"
     },
+    "copper-coloured-basin-with-three-rivet-side-loops": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-1-small.webp",
+          "sha256": "999f63024c80ec083709b972779b677f24afbbfd4f3fcf6bfb8d4f5f70fc112e"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-1.webp",
+          "sha256": "3532c836dc841d2953c31a129c9e930666d0d7bbadb1049c72893b408b2028bd"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-2-small.webp",
+          "sha256": "8cd9f82b40c3fd2be677c6252de38ed733f8b71dad2f926d60995f0be6a32366"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-2.webp",
+          "sha256": "d37c722a650e9261b84789f0e67437b8850f1604e88a203e168c39405950a6f8"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-3-small.webp",
+          "sha256": "8c0b2222a1c9bf369e9946e9259216ad88540502b041cf7342a1392dd814ba3e"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-3.webp",
+          "sha256": "9a58c96f17018512d7f6455d71d25d67679fb9c471709166c476f394776b113e"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-4-small.webp",
+          "sha256": "f1239fa0db011a2601f227f84cf61e682c65a85a21eb55804df18b86cba31d35"
+        },
+        {
+          "path": "/img/archive-specimens/copper-coloured-basin-with-three-rivet-side-loops/view-4.webp",
+          "sha256": "4601f34f75b4abd2405506a572f99b64175133266b4786a3d5bb75e58549b391"
+        }
+      ],
+      "record_sha256": "a1366bdd580e05bd813337be220966e2e4ffde68b05f67d7d0ce4751b4abb13d"
+    },
     "copper-kettle-blue-white-grip-riveted-brackets": {
       "assets": [
         {
@@ -1973,6 +2010,43 @@
       "gallery_owner": "archive-baking-serving-dishes",
       "record_sha256": "e2e9da513228719656bbe45ed8f0f7ca8abd80439134c36596d2cd3240112c28"
     },
+    "gien-marked-carriage-illustrated-pitcher-and-cups": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-1-small.webp",
+          "sha256": "ad85d409d61c649c8642b6ca766f7e5bea079eb9cd9b326e512e6dc82b802fbc"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-1.webp",
+          "sha256": "603f0ffe7147c29e3a97ec9c8d074ab90dfae0e3ac84f321f79b7ffa5dabc2ef"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-2-small.webp",
+          "sha256": "92673f87af78769d304cda384c81a21db96f06a50e11bac27c8b87b189feaca2"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-2.webp",
+          "sha256": "666a31ad8b1308081af6cf1e8e028a5566a44e575e826caf2c1d89a1d8139ab1"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-3-small.webp",
+          "sha256": "d9145e5c23ea71e33d51de31da06680b3f0cfc9afa3d604c36064040de7154b2"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-3.webp",
+          "sha256": "4b8e3e420f8238a5d1f1ee3a5b07120e6ae614a984587a25ec7f651a239430d7"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-4-small.webp",
+          "sha256": "1bb5352eed0fc0e740eb257b8412fae7342d84c46a690216ff8e4a8c5f18b4d1"
+        },
+        {
+          "path": "/img/archive-specimens/gien-marked-carriage-illustrated-pitcher-and-cups/view-4.webp",
+          "sha256": "6da3dae829b0c520e816d27b564e2bcc8e3496aac4361e779cedd188d17e5532"
+        }
+      ],
+      "record_sha256": "694c39d49dadbc1fe67db0bc57ad017e362fad0e348fde912a8292aa5f83eb30"
+    },
     "gien-marked-floral-vase-curved-rim": {
       "assets": [
         {
@@ -2127,6 +2201,43 @@
         }
       ],
       "record_sha256": "92b597b473c70e3d2de418c43ee1315c59137ea5a453b0f6e8641e685664b9ef"
+    },
+    "le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-1-small.webp",
+          "sha256": "a11d2b206a55c3dbce741f1ebf4585821086b058a84a6996862a5af5ce1cd5a0"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-1.webp",
+          "sha256": "5c19471e6d55f5815a6e94bf760521279d2fa2033385a96e5cff57503905e5b6"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-2-small.webp",
+          "sha256": "c526be96d8aac8d735df79abaeaa625f349e9192f3bf2d34ffdedef99899a739"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-2.webp",
+          "sha256": "e25b758544490592715c406f751ea7fc4e83deff91a7a3a1c82adb2812c1e0c1"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-3-small.webp",
+          "sha256": "f1300a42da5558ccaa9d8d09a950828cbbf46df7bedfd27c7683d16359a75d5d"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-3.webp",
+          "sha256": "46b1815181e7a44e266df46f943e16677888efdec11566bcd01df9b4d34db597"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-4-small.webp",
+          "sha256": "fc038fb65fc7bed1bf43f4636b648e8c80ba843a078b1549a842b1a0ee9c9f1e"
+        },
+        {
+          "path": "/img/archive-specimens/le-cellier-cuivrelac-marked-26-shallow-pan-gold-tone-handle/view-4.webp",
+          "sha256": "20c2670a5a1cc937cf941bfd21c72cee47582e378e4125e933c5324aaf45650a"
+        }
+      ],
+      "record_sha256": "0ac9662f0e004691e41ec5e25a5ece486f1cc889823432396e63aaf20743029a"
     },
     "le-creuset-baking-dish-listed-ref-18-round-orange-concentric-u-469444550a": {
       "assets": [
@@ -3214,6 +3325,80 @@
       ],
       "record_sha256": "7df25112c44ec43bb537f51b875daa544272b1c3ae44768aa5f528ecd5cc8333"
     },
+    "moet-chandon-lettered-black-hat-shaped-cooler": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-1-small.webp",
+          "sha256": "d050055e827832c129b78792a66433b58f744122b00ba2f1950e2c9c82da94f4"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-1.webp",
+          "sha256": "7cdd6711457b8e364eb2b0cf38fa5501bae574c562d58e18c8c829cd0984440f"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-2-small.webp",
+          "sha256": "a013ce20d28a457f314c5b64501cc2388d57a6f97fddcacd7638479ee3c1718a"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-2.webp",
+          "sha256": "144773ed416563f03166efc63617f2445ad409a0fe9918be38997e61f9978acd"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-3-small.webp",
+          "sha256": "a3562d76b9d4721123e670629a6bc8267050c8bc599178cda35bb8b515277f0c"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-3.webp",
+          "sha256": "1c07a7c8d00dea714b294d993bd5a0f3fc6852518cfb6820b45e03b8b6c632f6"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-4-small.webp",
+          "sha256": "3671677e5c623ca78e4ca2287a97c9f02c7801fe269207a6b67194ce0f454c1e"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-4.webp",
+          "sha256": "255b1be3ddedfa4c2a6deda792327a93cbfb83556648475906c67db749466266"
+        }
+      ],
+      "record_sha256": "c48041a7745173011ec2463982650f70747770eebd5a936a469e1cbd8b7e4b28"
+    },
+    "moet-chandon-lettered-bucket-with-grapevine-relief": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-1-small.webp",
+          "sha256": "1634714d89bc885f180df2bf3bd3d7818367ca3cbcfabc7c1ce1765c11f0d3da"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-1.webp",
+          "sha256": "4f0c41f4f80012f0dde6d7a62c6f0a0ee5d3a8772843c362fca87658f803e7a0"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-2-small.webp",
+          "sha256": "5dbd41f78d67528bd99155064478fd30a92186659268df2b29a69d3105c9fe47"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-2.webp",
+          "sha256": "e4d5d5e1ea057c2f49d266c0357120a9c529cf77ffa08cbe4093fd42aa565672"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-3-small.webp",
+          "sha256": "c76d31f1d9983ba7d36b972d510ceb9410237d8144a4ebbb50de92fe96e3c504"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-3.webp",
+          "sha256": "098b7881b5d776e9d768814b3226ad873251389e6addd10e9da33cc9f552742f"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-4-small.webp",
+          "sha256": "4df248edfd3ee0198efbd4445778644c96b9f5ae704ab2edc898a8d6a6d7b677"
+        },
+        {
+          "path": "/img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-4.webp",
+          "sha256": "49f99b69900659121ee0961d9ef83f3b2315b4c3b8344f67f7f0b8ff1ba78097"
+        }
+      ],
+      "record_sha256": "580fa08856d7445ea19e96e4f358717d9e12f784dc8a3a55453d5cd7f6f14601"
+    },
     "narrow-rectangular-orange-brown-lidded-vessel-5372b42af1": {
       "assets": [
         {
@@ -3449,6 +3634,43 @@
         }
       ],
       "record_sha256": "bf3534c57507dc457bd35aba1d6dad0c0ad7c0832bdb3019b4e988c4abaad7a3"
+    },
+    "oval-copper-coloured-lidded-pot-with-partial-stamp": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-1-small.webp",
+          "sha256": "a9ff718cd1613bacca2c3360cd7033c724b9926c4ea59ca86742e2bf017b40af"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-1.webp",
+          "sha256": "571ef1ccb222a54f9ece30bfd792a6838f0cb16cc0f0c7e96eec23fc45af938a"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-2-small.webp",
+          "sha256": "5e05dde88c746385f8a5e8c2daae41a1ea54dca2b565da9b7faaf78a4bd431b8"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-2.webp",
+          "sha256": "f41610856f68b9b4a35cafe6a092b6ca203bc1744bd410c3e44f5eed20877782"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-3-small.webp",
+          "sha256": "060b0e4c0ba61f47374c5d559c689959787c7e216a4f1007b9214a1a478700ed"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-3.webp",
+          "sha256": "1a4cc9728b1565862d6c1a529c008ec1049b66c6b9588c4db15c2233523641a5"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-4-small.webp",
+          "sha256": "9491df5b64766287f5475d96f6b90abfec2c214a8b97a283f41ad63b3ab38bc5"
+        },
+        {
+          "path": "/img/archive-specimens/oval-copper-coloured-lidded-pot-with-partial-stamp/view-4.webp",
+          "sha256": "f3e2127ebb2a999fbc51f05e9e8e344dbb7871a536de6bbed91b0dcd822a8561"
+        }
+      ],
+      "record_sha256": "4c9c51b74c17f4c5ab8b98082ff940455087dd477c040ab138865ff8c3c0df29"
     },
     "oval-footed-warmer-with-radially-arranged-ribs-752e710664": {
       "assets": [
