@@ -3912,3 +3912,18 @@ html.enquiry-open {
 .shop-page .collection-related-links {
   margin: -0.5rem 0 2rem;
 }
+
+/* Keep the linked comparison and its return points below the sticky menu. */
+#cc-cocotte-number-locations,
+#cc-cocotte-recorded-measurements,
+#dating-step-3 {
+  scroll-margin-top: 8rem;
+}
+
+@media (max-width: 760px) {
+  #cc-cocotte-number-locations,
+  #cc-cocotte-recorded-measurements,
+  #dating-step-3 {
+    scroll-margin-top: 12rem;
+  }
+}

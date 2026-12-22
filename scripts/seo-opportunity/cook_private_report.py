@@ -85,10 +85,16 @@ class Storage:
         valid(len(body) == saved.get("size") and len(body) <= MAX_REPORT, "GitHub read-back size")
         return body
 
-def identity(env, today):
-    valid(env["GITHUB_REPOSITORY"] == REPO and env["GITHUB_REF"] == "refs/heads/main"
-          and env["GITHUB_ACTOR"] == "antibes-apart" and env["GITHUB_EVENT_NAME"] == "workflow_dispatch"
-          and env["GITHUB_RUN_ATTEMPT"] == "1", "protected first manual dispatch required")
+def identity(env, today, *, operator=None):
+    if env.get("GITHUB_EVENT_NAME")=="issue_comment":
+        from cook_operator_command import command
+        verified=command(env,operator)
+        valid(verified["date"]==today.isoformat() and env.get("REPORT_DATE",verified["date"])==verified["date"],
+              "Cook operator date mismatch")
+    else:
+        valid(env["GITHUB_REPOSITORY"] == REPO and env["GITHUB_REF"] == "refs/heads/main"
+              and env["GITHUB_ACTOR"] == "antibes-apart" and env["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+              and env["GITHUB_RUN_ATTEMPT"] == "1", "protected first manual dispatch required")
     run, sha = env["GITHUB_RUN_ID"], env["GITHUB_SHA"]
     valid(re.fullmatch(r"[1-9][0-9]{0,19}", run) and re.fullmatch(r"[a-f0-9]{40}", sha),
           "workflow identity")
@@ -170,11 +176,14 @@ def live_dataforseo(meta, store, env, now, transport=request):
 
 def main(mode):
     now = dt.datetime.now(dt.timezone.utc)
-    meta = identity(os.environ, now.astimezone(ZoneInfo("Europe/Paris")).date())
+    meta = identity(os.environ, now.astimezone(ZoneInfo("Europe/Paris")).date(), operator="gsc" if mode=="gsc" else None)
     dest = directory(meta)
     store = Storage(os.environ.get("SEO_OPS_STORAGE_TOKEN"))
     captured = now.isoformat()
     if mode == "gsc":
+        if os.environ.get("GITHUB_EVENT_NAME")=="issue_comment":
+            # One fresh collection per cycle, never another after an uncertain dispatch.
+            store.put("gsc-requests/cook/"+meta["date_paris"]+"/claim.json",{"identity":meta,"mode":"proposals"})
         report = {"identity": meta, "captured_at_utc": captured, "provider": "search-console",
                   "data_kind": "live-finalized", "property": PROPERTY,
                   "data": collect_for_anchor(now.astimezone(ZoneInfo("America/Los_Angeles")).date(),

@@ -68,6 +68,18 @@
                 "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-2-small.webp",
                 "sha256": "12010784de64440111458cf123ac4a64f4b3c926363c8f5455fb9d3e46f7eef2"
               }
+            },
+            {
+              "feature": "support-openings",
+              "full": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3.webp",
+                "sha256": "13b042827de581181947b41843197d7784a10a5f014a622a80080f4f2f8ea640"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/grey-fondue-pot-with-red-open-support-and-separate-forks/view-3-small.webp",
+                "sha256": "453baf98a6711c43ea23edac534806d9312462ae56509380d18219da575c5dc0"
+              }
             }
           ],
           "recordSha256": "f285b8cb8450f4fba142517bc29af94974bd832219322dd4f7fd1eaef45350db",
@@ -128,10 +140,70 @@
                 "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-2-small.webp",
                 "sha256": "ce4f85eee03ab442381edb9406e3b47e0848122ebb659e3c81b76e0638bfdbf6"
               }
+            },
+            {
+              "feature": "scalloped-ring-aperture",
+              "full": {
+                "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3.webp",
+                "sha256": "4205c03fe06d13decff2eb78d94035a70b06cabf824db0b88853f8a1cff8f05b"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/orange-fondue-pot-with-scalloped-ring-and-domed-cover/view-3-small.webp",
+                "sha256": "bbe4ab0c89ec65caed70ca88aa3cce734d16b1798ddab6889944e2df816233d1"
+              }
             }
           ],
           "recordSha256": "cba5e2e6376151c7d8961009efbe115505824258ca57fd9acb3e073ec5cec1b7",
           "specimen": "orange-fondue-pot-with-scalloped-ring-and-domed-cover"
+        },
+        {
+          "observations": [
+            {
+              "feature": "ribbed-plate-and-pot",
+              "full": {
+                "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2.webp",
+                "sha256": "b453bc8fc4a5c0bfd3cb36f301cc44f2bea091c0e021883d2688fb7a9664cbb9"
+              },
+              "relation": "shown-together",
+              "small": {
+                "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-2-small.webp",
+                "sha256": "166c7d09dd3d5e7994a7bd55ac284bd8d0325483062265366e5986fdee38c052"
+              }
+            },
+            {
+              "feature": "two-support-positions",
+              "full": {
+                "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3.webp",
+                "sha256": "4912ef8ae917be6f3d117660f1c014a1c3340fbda7ed6961c3a355e198729f47"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/blue-fondue-pot-and-ribbed-plate-on-shared-base/view-3-small.webp",
+                "sha256": "77ab7c6226b3d9d2d36a8f64e9fea87b0b67ad2bb0191c2c2e43eb2a46e6f355"
+              }
+            }
+          ],
+          "recordSha256": "f034f04f03039706ced41b5c05991045065406a98c3a27c7ed3ce4a094e11b0d",
+          "specimen": "blue-fondue-pot-and-ribbed-plate-on-shared-base"
+        },
+        {
+          "observations": [
+            {
+              "feature": "ring-stand-and-base-apart",
+              "full": {
+                "path": "/img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-2.webp",
+                "sha256": "f459179ee5c74cd57c0bcf4330a88451bc8338c3b4e03e99d40ceaf1ce77fb9f"
+              },
+              "relation": "shown-apart",
+              "small": {
+                "path": "/img/archive-specimens/red-long-handled-fondue-pot-with-separate-ring/view-2-small.webp",
+                "sha256": "d45d661edd846a2d52c83504ebf36a47536955abb5766391079e439180b6d081"
+              }
+            }
+          ],
+          "recordSha256": "b1f074e294bbc30ab40d9242853e962c25b60cbc37884938a890a6116fc5fcdb",
+          "specimen": "red-long-handled-fondue-pot-with-separate-ring"
         }
       ],
       "id": "fondue"

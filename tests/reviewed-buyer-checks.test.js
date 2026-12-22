@@ -72,3 +72,15 @@ test('existing recommendation selection offers matching regular items only, neve
   assert.equal(offer(archived),undefined);
  }
 });
+
+test('boxed fondue distinguishes the pictured case from listed contents in both languages',()=>{
+ const id='vintage-le-creuset-fondue-set-complete-cast-iron-o';
+ const item=require('../manifest.json').items.find(x=>x.id===id);
+ for(const lang of ['en','fr']){
+  const html=buyer.render(item,lang,esc);
+  assert.match(html,lang==='en'?/six wooden-handled forks.*ask whether the case/:/six fourchettes.*reste à confirmer/);
+  assert.ok(html.includes('href="../archive/#cc-fondue-configuration-compare"'));
+  for(const flags of [{sold:true},{directSale:false},{curated:true},{images:[]},{description:''},{fr:{}},{id:'other'}])
+   assert.equal(buyer.render({...item,...flags},lang,esc),'');
+ }
+});

@@ -713,6 +713,7 @@ const collectorPhoto = require('./scripts/pseo/archive-release/collector-photo-r
 const archiveAnatomy = require('./scripts/pseo/archive-release/archive-anatomy.cjs');
 const assembledSets = require('./scripts/pseo/archive-release/assembled-set-evidence.cjs');
 const setInclusion = require('./scripts/pseo/archive-release/set-inclusion-evidence.cjs');
+const fondueShopping = require('./scripts/pseo/archive-release/fondue-component-shopping.cjs');
 const terrineNavigation = require('./scripts/pseo/archive-release/terrine-navigation.cjs');
 const bakingListed = require('./scripts/pseo/archive-release/baking-listed-views.cjs');
 const bakingMarks = require('./scripts/pseo/archive-release/baking-mark-cohorts.cjs');
@@ -835,6 +836,7 @@ ${ctx.measuredViews.size ? '    '+measuredViews.shortcuts(ctx.measuredViews,lang
     </div>
     ${assembledSets.render(ctx.assembledSets, lang.code, esc)}
     ${setInclusion.render(ctx.setInclusion,null,lang.code,esc)}
+    ${fondueShopping.render(ctx.fondueChoices,lang.code,esc,shopCard)}
     ${collectorPhoto.render(ctx.collectorPhoto, lang.code, esc)}
     ${saucepanLidSeat.render(ctx.saucepanLidSeat, lang.code, esc)}${ctx.saucepanLidSeat.length ? archiveShopIntents.render('check-included-saucepan-lid',ctx.archiveShopIntents.select('check-included-saucepan-lid'),lang.code,esc,shopCard):''}
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
@@ -955,6 +957,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     throw new Error('imageBase must be an https:// address or a path starting with "/", ending with "/"');
   }
   const {updateCatalogueShapeContext} = require('./scripts/pseo/archive-release/catalogue-shape-context.cjs');
+  const numbers = require("./scripts/pseo/archive-release/cocotte-number-locations.cjs");
   const baseRecords = loadObjects(sourceDir);
   const pinPath = path.join(sourceDir, 'public-photo-release.json');
   const pinManifest = fs.existsSync(pinPath) ? JSON.parse(fs.readFileSync(pinPath, 'utf8')) : {objects:{}};
@@ -981,6 +984,8 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   if (!all.length) {
     updateShopArchiveLinks(outRoot, []);
     updateCatalogueShapeContext(outRoot, manifest, []);
+    numbers.update({outRoot, records:[], pins:{}, linked, sourceDir}, manifest, esc);
+    fondueShopping.updateLinks(outRoot,{},esc);
     updateRobots(outRoot, false);
     return {pages: 0, objects: 0, linked: 0};
   }
@@ -1009,6 +1014,8 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   const shapes = archiveShapes.selectShapes({sourceDir, outRoot, records: withPage, pinObjects: pinManifest.objects, occupied});
   const listedViews = bakingListed.select({records:withPage,pins:pinManifest.objects,themes,sourceDir,outRoot});
   const reviewedMarks = photoMarkProvenance.select({records:withPage, pins:pinManifest.objects, linked, sourceDir, outRoot});
+  const inclusionProfiles=setInclusion.pick({records:withPage, pins:pinManifest.objects,linked,sourceDir,outRoot,themes});
+  const fondueChoices=inclusionProfiles.has('fondue')?fondueShopping.prepare({root:outRoot,catalog:manifest}):{};
   const ctx = {
     duplicateSnippets: new Map([...duplicateSnippet.select({records:withPage,pins:pinManifest.objects,sourceDir,outRoot}), ...bakingListed.snippetLabels(listedViews, withPage)]),
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
@@ -1025,7 +1032,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     collectorPhoto: collectorPhoto.select({records: withPage,pins:pinManifest.objects,linked,sourceDir,outRoot}),
     anatomy: archiveAnatomy.select({records: withPage,pins:pinManifest.objects,linked,sourceDir,outRoot,themes}),
     assembledSets: assembledSets.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot}),
-    setInclusion: setInclusion.pick({records:withPage, pins:pinManifest.objects,linked,sourceDir,outRoot,themes}),
+    setInclusion: inclusionProfiles, fondueChoices,
     grillViewEvidence: grillViewEvidence.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
     terrineNavigation: terrineNavigation.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, comparisons}),
     bakingListed: listedViews,
@@ -1056,6 +1063,8 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateCatalogueShapeContext(outRoot, manifest, shapes);
   updateArchiveGuideOwners(outRoot, themes);
+  numbers.update({outRoot, records:withPage, pins:pinManifest.objects, linked, sourceDir}, manifest, esc);
+  fondueShopping.updateLinks(outRoot,fondueChoices,esc);
   fs.writeFileSync(path.join(outRoot, 'sitemap-archive.xml'), sitemap(withPage, imageBase, themes, shapes));
   updateRobots(outRoot, true);
   return {pages: withPage.length, objects: all.length, linked: linked.size};
