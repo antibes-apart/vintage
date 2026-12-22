@@ -91,7 +91,33 @@ function renderShop({code, category, items, isPurchasable, strings, guideExists,
   return [...content, ...guideLinks, ...renderVisual({code,category,items,isPurchasable,strings,root})].join('\n');
 }
 
-function productLinks({code, id, items, guideExists}) {
+const fontignacReference = Object.freeze({
+  id:'cocotte-fontignac-vintage-31-cm-fonte-maille', guide:'european-enamelled-cast-iron-makers', anchor:'maker-fontignac',
+  cover:'5b6758f477b2359c227da154b6295360c3d424ccb11191b1ab9e2a4257bd216d',
+  labels:{en:'Compare this photographed Fontignac cocotte with the maker guide',fr:'Comparer cette cocotte Fontignac photographiée avec le guide des fabricants'}
+});
+
+function fontignacReferenceLink({code,id,items,referenceGuideExists,root}) {
+  const ref=fontignacReference;
+  if (id!==ref.id || !languages.includes(code) || !referenceGuideExists(ref.guide)) return null;
+  const matching=items.filter(item=>item.id===id);
+  if (matching.length!==1) return null;
+  const item=matching[0];
+  if (item.sold!==true || item.hidden || item.curated || item.cover!=='items/'+id+'/cover.jpg' ||
+      !galleryPhoto(item,{file:'cover.jpg',sha256:ref.cover},root)) return null;
+  // The documented manufacturer-guide section already cites this exact page;
+  // do not add a one-way or stale reference when a locale's section changes.
+  if (!languages.every(locale=>{
+    try {
+      const guide=fs.readFileSync(path.join(root,locale,'guides',ref.guide+'.html'),'utf8');
+      return guide.split('id="'+ref.anchor+'"').length===2 &&
+        guide.includes('href="../collection/'+ref.id+'.html"');
+    } catch { return false; }
+  })) return null;
+  return {href:'../guides/'+ref.guide+'.html#'+ref.anchor,label:ref.labels[code]};
+}
+
+function productLinks({code, id, items, guideExists, referenceGuideExists=()=>false, root=path.join(__dirname,'../..')}) {
   const result = [];
   for (const row of comparisons.filter(row => row.locale === code && row.pieces.some(piece => piece.id === id))) {
     if (examples(row, items).length >= 2) result.push({href:'../shop/' + row.category + '.html#' + row.id, label:row.productLink});
@@ -99,6 +125,8 @@ function productLinks({code, id, items, guideExists}) {
   for (const row of guides.filter(row => row.locale === code && row.items.includes(id) && guideExists(row.guide))) {
     result.push({href:'../guides/' + row.guide + '.html', label:row.label});
   }
+  const referenceLink=fontignacReferenceLink({code,id,items,referenceGuideExists,root});
+  if(referenceLink) result.push(referenceLink);
   return result;
 }
 const locales = {
