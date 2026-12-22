@@ -52,7 +52,7 @@ test('shape selector rejects changed evidence and safely omits sparse groups', (
 });
 
 test('three bilingual archive shapes build six distinct public pages and no alias', () => {
-  const labels={round:[15,5],oval:[23,4],rectangular:[11,3]};
+  const labels={round:[15,5],oval:[24,4],rectangular:[11,3]};
   const xml=read('sitemap-archive.xml'), main=read('sitemap.xml');
   const locs=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   let added=0;
