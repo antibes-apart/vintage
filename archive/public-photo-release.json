@@ -3593,6 +3593,51 @@
       ],
       "record_sha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
     },
+    "orange-oval-cocotte-e-marked-lid-and-ribbed-base": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-1-small.webp",
+          "sha256": "8f93c4957ebd62b7dbc0aea73a9ff601789912cdadc281ca06a5c5d25ce338d9"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-1.webp",
+          "sha256": "1d67e4c84efd49775eb8957e8f98951e5af11bc9d0179e655f876d4b41727323"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-2-small.webp",
+          "sha256": "112546eb22c624db04879b5e8faf462a5e8a26a7dc2a2ea25c1f5a97796f39c0"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-2.webp",
+          "sha256": "d0c6497414f56ba38e1d40b1c75de168f0c2337cb396c8d6defec3d6d357df96"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-3-small.webp",
+          "sha256": "60f67bfa065dd917ee578836af2e3ee9c6280bcbb0b9dda49d2b27c6613340f4"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-3.webp",
+          "sha256": "9abe3de07389ad20d87a1fb1993edb9bb2edc272563003c484cc8d114940cbb7"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-4-small.webp",
+          "sha256": "7875a74a360a671c7699d03f6bbfd453cd251d6f2d21c8b13c4c4b1df9ef8b38"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-4.webp",
+          "sha256": "63bbaf9460aa395f49749d0976409eba5ae947c559c708c67e05a1e442485aa7"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-5-small.webp",
+          "sha256": "7c3fe4f1b6f5a609f8063afb33e76f982092ded3efe905ad823909e97efe7dfe"
+        },
+        {
+          "path": "/img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-5.webp",
+          "sha256": "accd1ab70917a440660dd6233381c971a0d001b22e73207601581d1d1dc2b2eb"
+        }
+      ],
+      "record_sha256": "441b55ae58d23dfb006fe76b9f4423d92857374c6c966f18300e77e6a738111f"
+    },
     "orange-oval-vessel-with-a-recessed-orange-lid-4d35443823": {
       "assets": [
         {

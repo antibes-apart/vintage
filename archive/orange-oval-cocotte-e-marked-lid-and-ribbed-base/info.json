@@ -1,0 +1,112 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval body has two loop handles. The detached orange lid underside shows E and LE CREUSET, with faint additional wording below. The photographs do not establish original factory pairing or manufacturing date.",
+      "fr": "Le corps ovale possède deux anses boucles. Le dessous du couvercle orange séparé porte E et LE CREUSET, avec une inscription supplémentaire peu lisible en dessous. Les photographies ne prouvent ni l’association d’origine ni la date de fabrication."
+    },
+    {
+      "en": "The separate exterior base has parallel ribs, a raised symbol or mark and a rectangular panel. The mark is not read as a confirmed letter or number in this photograph.",
+      "fr": "Le fond extérieur photographié séparément présente des nervures parallèles, un signe en relief et un cartouche rectangulaire. Le signe n’est pas relevé comme lettre ou nombre confirmé sur cette photo."
+    },
+    {
+      "en": "The tape photographs span both axes. Reading the photographed inner opening between rim edges gives approximately 28–29 cm along the long axis and about 23 cm along the short axis; these are photo-based approximations, not catalogue specifications. The letter E is not converted into a diameter or volume.",
+      "fr": "Deux vues montrent le mètre dans les deux axes. La lecture approximative entre les bords de l’ouverture photographiée donne environ 28 à 29 cm en longueur et environ 23 cm en largeur ; il s’agit d’estimations à partir des photos, non de caractéristiques constructeur. La lettre E n’est pas convertie en diamètre ni en volume."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photos of an oval Le Creuset-marked lid, parallel-ribbed base and separate longitudinal and transverse opening measurements.",
+    "title": "Orange oval cocotte with E-marked lid and ribbed base"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photos d’archive d’un couvercle ovale marqué Le Creuset, d’un fond à nervures parallèles et de mesures dans les deux axes de l’ouverture.",
+    "title": "Cocotte ovale orange à couvercle marqué E et fond strié"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Closed orange oval cocotte with two loop handles and dark knob",
+        "fr": "Cocotte ovale orange fermée à deux anses boucles et bouton sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Detached orange lid underside with E and LE CREUSET",
+        "fr": "Dessous du couvercle orange séparé, marqué E et LE CREUSET"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Parallel ribs and raised panel on the oval orange base",
+        "fr": "Nervures parallèles et cartouche sur le fond ovale orange"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Tape across long axis, between projecting handles",
+        "fr": "Mètre posé dans l’axe longitudinal, entre les anses"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Tape across short axis of the rim",
+        "fr": "Mètre posé dans l’axe transversal de l’ouverture"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-5.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/orange-oval-cocotte-e-marked-lid-and-ribbed-base/view-5-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "orange-oval-cocotte-e-marked-lid-and-ribbed-base"
+}
