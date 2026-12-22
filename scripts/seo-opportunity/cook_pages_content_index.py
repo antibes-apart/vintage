@@ -19,9 +19,15 @@ SAFE_REL=re.compile(r"(?:[a-zA-Z0-9][a-zA-Z0-9_-]*/)*[a-zA-Z0-9][a-zA-Z0-9_.-]*\
 SHA=re.compile(r"[a-f0-9]{40}")
 RUN=re.compile(r"[1-9][0-9]{0,19}")
 
-def require(value):
+class IndexFailure(ValueError):
+    """Fixed diagnostic codes only; never interpolate external values."""
+    pass
+
+METADATA_DELAYS=(2,4,8)
+
+def require(value, code="STAGED_INPUT_INVALID"):
     if not value:
-        raise ValueError("invalid or unverified staged Pages input")
+        raise IndexFailure(code)
 
 class ContentSignals(HeadSignals):
     def __init__(self):
@@ -59,22 +65,52 @@ def pin_source(path,tracked):
         paths.append(f"archive/{match[1]}/info.json")
     return [p for p in paths if p in tracked]
 
-def named_artifact(token, run, commit, name, *, api=github_json):
-    require(RUN.fullmatch(run) and SHA.fullmatch(commit) and re.fullmatch(r"[a-z0-9-]+",name))
+def named_artifact(token, run, commit, name, *, api=github_json, sleep=time.sleep):
+    require(RUN.fullmatch(run) and SHA.fullmatch(commit) and
+            re.fullmatch(r"[a-z0-9-]+",name),"ARTIFACT_REQUEST_INVALID")
     endpoint=f"/actions/runs/{run}/artifacts?name={name}&per_page=2"
-    result=api(token,endpoint)
-    if result.get("total_count")==0:
-        time.sleep(2) # official artifact metadata may appear shortly after upload
-        result=api(token,endpoint)
-    rows=result["artifacts"]
-    require(result["total_count"]==len(rows)==1)
-    item=rows[0]; run_meta=item["workflow_run"]
-    require(type(item["id"]) is int and item["id"]>0 and item["name"]==name and item["expired"] is False
-            and type(item["size_in_bytes"]) is int and item["size_in_bytes"]>0
-            and str(run_meta["id"])==run and run_meta["head_sha"]==commit and run_meta["head_branch"]=="main"
-            and run_meta["repository_id"]==1173898307 and run_meta["head_repository_id"]==1173898307
-            and item["digest"].startswith("sha256:") and DIGEST(item["digest"][7:]))
-    return {"id":item["id"],"name":name,"digest":item["digest"],"size_in_bytes":item["size_in_bytes"]}
+    for attempt in range(len(METADATA_DELAYS)+1):
+        try:
+            result=api(token,endpoint)
+        except Exception:
+            # A transport/auth/rate-limit error is not artifact readiness.
+            # Do not log the URL, token, body or exception message; no retry.
+            raise IndexFailure("ARTIFACT_METADATA_API") from None
+        require(isinstance(result,dict) and type(result.get("total_count")) is int
+                and isinstance(result.get("artifacts"),list)
+                and result["total_count"]==len(result["artifacts"]),
+                "ARTIFACT_METADATA_SHAPE")
+        rows=result["artifacts"]
+        if rows:
+            require(len(rows)==1 and isinstance(rows[0],dict),
+                    "ARTIFACT_METADATA_AMBIGUOUS")
+            item=rows[0]; run_meta=item.get("workflow_run")
+            # All identity checks remain mandatory before retrying incomplete
+            # upload metadata. Positive contradictions never trigger retries.
+            require(type(item.get("id")) is int and item["id"]>0
+                    and item.get("name")==name and item.get("expired") is False
+                    and isinstance(run_meta,dict)
+                    and str(run_meta.get("id"))==run
+                    and run_meta.get("head_sha")==commit
+                    and run_meta.get("head_branch")=="main"
+                    and run_meta.get("repository_id")==1173898307
+                    and run_meta.get("head_repository_id")==1173898307,
+                    "ARTIFACT_IDENTITY_MISMATCH")
+            size=item.get("size_in_bytes")
+            digest=item.get("digest")
+            require(size is None or type(size) is int and size>=0,
+                    "ARTIFACT_SIZE_INVALID")
+            require(digest is None or digest=="" or
+                    isinstance(digest,str) and digest.startswith("sha256:") and DIGEST(digest[7:]),
+                    "ARTIFACT_DIGEST_INVALID")
+            if size and digest:
+                return {"id":item["id"],"name":name,"digest":digest,"size_in_bytes":size}
+        # Only an absent exact named artifact, or an identity-verified artifact
+        # with absent digest/zero size, is considered metadata not ready.
+        if attempt==len(METADATA_DELAYS):
+            raise IndexFailure("ARTIFACT_METADATA_NOT_READY")
+        sleep(METADATA_DELAYS[attempt])
+
 
 def build_index(stage, repo, commit, run, attempt, tracked, pages_artifact):
     require(repo==REPO and SHA.fullmatch(commit) and RUN.fullmatch(run) and RUN.fullmatch(attempt))
@@ -113,16 +149,18 @@ def build_index(stage, repo, commit, run, attempt, tracked, pages_artifact):
             "publication_authorized":False,"rows":table}
 
 def main(argv,env):
-    require(len(argv)==2)
+    require(len(argv)==2,"INDEX_ARGUMENTS_INVALID")
     stage,output=map(Path,argv)
-    require(not output.resolve().is_relative_to(stage.resolve()) and not output.exists())
-    require(subprocess.run(["git","rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()==env["GITHUB_SHA"])
+    require(not output.resolve().is_relative_to(stage.resolve()) and not output.exists(),
+            "INDEX_OUTPUT_PATH_INVALID")
+    require(subprocess.run(["git","rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()==env["GITHUB_SHA"],
+            "INDEX_SOURCE_HEAD_MISMATCH")
     run,attempt,commit=env["GITHUB_RUN_ID"],env["GITHUB_RUN_ATTEMPT"],env["GITHUB_SHA"]
-    require(env["GITHUB_REF"]=="refs/heads/main")
+    require(env["GITHUB_REF"]=="refs/heads/main","INDEX_SOURCE_REF_MISMATCH")
     artifact=named_artifact(env["GITHUB_TOKEN"],run,commit,f"github-pages-{run}-{attempt}")
     index=build_index(stage,env["GITHUB_REPOSITORY"],commit,run,attempt,tracked_sources(),artifact)
     data=(json.dumps(index,ensure_ascii=False,sort_keys=True,allow_nan=False)+"\n").encode()
-    require(len(data)<=MAX_INDEX)
+    require(len(data)<=MAX_INDEX,"INDEX_SIZE_LIMIT")
     with output.open("xb") as f:
         f.write(data)
     print(f"PASS: built compact staging-only content index ({len(index['rows'])} public HTML entries). No origin claim.")
@@ -130,5 +168,7 @@ def main(argv,env):
 if __name__=="__main__":
     try:
         main(sys.argv[1:],os.environ)
+    except IndexFailure as exc:
+        sys.exit("Cook Pages content index not produced ["+str(exc)+"]; no private data logged.")
     except Exception:
-        sys.exit("Cook Pages content index not produced; no private data logged.")
+        sys.exit("Cook Pages content index not produced [INDEX_UNEXPECTED]; no private data logged.")
