@@ -89,9 +89,22 @@ const c={
   note:'Des photos distinctes montrent les dimensions approximatives de l’ouverture dans les deux axes. Cela ne fait pas du E un diamètre universel et ne prouve ni la compatibilité des couvercles, ni l’association d’origine, ni la date de fabrication.',
   alt:'Dessous du couvercle ovale orange photographié séparément, E au-dessus de LE CREUSET',archive:'Voir l’exemplaire d’archive et les deux mesures en photo (pour référence)',back:'Lire comment distinguer le E sous le couvercle d’une mesure de l’ouverture'}
 };
+
+// A direct answer in the Dating Guide, without duplicating the full maker-guide
+// comparison or loading more inline images. Each link points to a different
+// exact view within the same pinned, reference-only evidence owner.
+const datingCopy={
+ en:{heading:'What does E mean under a Le Creuset lid?',intro:'On this photographed orange oval example, E appears with LE CREUSET under the detached lid. Treat it as a mark on that lid, not a decoded date or universal size.',lid:'Read E on the lid',base:'Compare the separate ribbed exterior base',baseNote:'The raised symbol on the base is not clear enough to read as E or any other character.',measure:'Check the actual opening: approximately 28–29 cm long and 23 cm wide in these two photos, not a factory size chart or a lid-fit test.',long:'Long-axis tape photo',short:'Short-axis tape photo',limit:'Matching letters do not establish original pairing. If your own mark is not visible or not legible, record that limitation and compare the shape, handles and other visible construction instead.',archive:'Open this reference-only archive record'},
+ fr:{heading:'Que signifie le E sous un couvercle Le Creuset ?',intro:'Sur cet exemplaire ovale orange photographié, le E apparaît avec LE CREUSET sous le couvercle séparé. Relevez-le comme une inscription de ce couvercle, non comme une date décodée ou une taille universelle.',lid:'Lire le E sous le couvercle',base:'Comparer le fond extérieur strié photographié séparément',baseNote:'Le signe en relief sous le fond n’est pas assez lisible pour confirmer un E ni un autre caractère.',measure:'Vérifiez l’ouverture réelle : environ 28 à 29 cm en longueur et 23 cm en largeur sur ces deux photos, et non un tableau de tailles constructeur ou un test de compatibilité.',long:'Photo du mètre dans l’axe longitudinal',short:'Photo du mètre dans l’axe transversal',limit:'Des lettres identiques ne prouvent pas l’association d’origine. Si votre marquage n’est pas visible ou lisible, notez cette limite et comparez plutôt la forme, les anses et les autres éléments de construction visibles.',archive:'Voir cette fiche d’archive, pour référence uniquement'}
+};
+function renderDating(lang,esc){
+ const d=datingCopy[lang],view='../../img/archive-specimens/'+specimen+'/view-';
+ const photo=(number,label)=>'<a href="'+view+number+'.webp">'+esc(label)+'</a>';
+ return '<aside class="guide-note" id="cc-dating-letter-e" aria-labelledby="cc-dating-letter-e-heading"><h3 id="cc-dating-letter-e-heading">'+esc(d.heading)+'</h3><p>'+esc(d.intro)+'</p><ul><li>'+photo(2,d.lid)+'</li><li>'+photo(3,d.base)+': '+esc(d.baseNote)+'</li><li>'+esc(d.measure)+' '+photo(4,d.long)+' · '+photo(5,d.short)+'</li></ul><p>'+esc(d.limit)+'</p><p><a href="../archive/'+specimen+'.html">'+esc(d.archive)+'</a> · <a href="../'+guide+'#'+anchor+'">'+esc(c[lang].back)+'</a></p></aside>';
+}
 const targets=[
  {route:guide,mount:/<section class="guide-section" aria-labelledby="maker-le-creuset">[\s\S]*?<\/section>/,kind:'guide'},
- {route:'guides/le-creuset-dating-guide.html',mount:/<h2 id="dating-step-3-heading">[^<]+<\/h2>/,kind:'link'},
+ {route:'guides/le-creuset-dating-guide.html',mount:/<h2 id="dating-step-3-heading">[^<]+<\/h2>/,kind:'dating'},
  {route:'archive/'+specimen+'.html',mount:/<p class="archive-not-for-sale">[^<]+<\/p>/,kind:'link'}
 ];
 function render(lang,esc,paired=false){
@@ -112,7 +125,7 @@ function update(root,esc){
  for(const p of pages){
   let next=p.html;
   if(ready){
-   const block=p.kind==='guide'?render(p.lang,esc,paired):
+   const block=p.kind==='guide'?render(p.lang,esc,paired):p.kind==='dating'?renderDating(p.lang,esc):
     '<p class="collection-related-links"><a href="../'+guide+'#'+anchor+'">'+esc(c[p.lang].back)+'</a></p>';
    next=next.replace(p.mount,m=>m+'\n'+begin+block+end);
   }
@@ -120,4 +133,4 @@ function update(root,esc){
  }
  return ready;
 }
-module.exports={specimen,pin,guide,anchor,evidence,pairedEvidence,pairedOwner,pairedPins,render,update};
+module.exports={specimen,pin,guide,anchor,evidence,pairedEvidence,pairedOwner,pairedPins,render,renderDating,update};
