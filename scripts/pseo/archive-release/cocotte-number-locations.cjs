@@ -124,5 +124,8 @@ function update(inputs, manifest, esc) {
     }
     if (next !== original) fs.writeFileSync(path.join(outRoot,lang,route),next);
   }
+  require('./cocotte-29-shapes.cjs').update(outRoot,manifest,esc);
+  require('./cocotte-letter-e.cjs').update(outRoot,esc);
+  require('./cocotte-identify-without-mark.cjs').update(outRoot,esc);
 }
 module.exports = {select,update,eligible};
