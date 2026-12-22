@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const {select,eligible} = require('../scripts/pseo/archive-release/cocotte-number-locations.cjs');
 const evidence = require('../scripts/pseo/archive-release/cocotte-number-locations.json');
 const {objects:pins} = require('../archive/public-photo-release.json');
@@ -27,11 +28,25 @@ test('number views require released matching photos and independent archive reco
 });
 
 test('only available regular stock can link back from the number comparison',()=>{
-  const item = manifest.items.find(x => x.id === product);
-  assert.ok(eligible(process.cwd(),manifest));
+  // The actual product may be sold or removed later. Build a deliberately
+  // available synthetic catalogue row and let the existing evidence pins gate
+  // it; do not make a release test depend on historical stock staying available.
+  const shape = require('../scripts/commerce/shape-stock-evidence.json')[product];
+  const item = {id:product,title:'Test Cousances cocotte',description:shape.evidence,
+    category:'Cocottes',price:'110€',cover:'items/'+product+'/cover.jpg',
+    images:['items/'+product+'/cover.jpg'],sold:false,directSale:true};
+  const files = require('../scripts/pseo/size-guides-fr.json').flatMap(g=>g.specimens).find(x=>x.id===product);
+  const pinsMatch = [files.markPhoto,files.tapePhoto].every(([file,hash])=>{
+    const f = path.join('items',product,file);
+    return fs.existsSync(f) && createHash('sha256').update(fs.readFileSync(f)).digest('hex') === hash;
+  });
+  const fixture = {items:[item],selection:[]};
+  assert.equal(eligible(process.cwd(),fixture),pinsMatch);
   for (const change of [{sold:true},{curated:true},{directSale:false}]) {
-    assert.ok(!eligible(process.cwd(),{...manifest,items:[{...item,...change}]}));
+    assert.equal(eligible(process.cwd(),{...fixture,items:[{...item,...change}]}),false);
   }
+  assert.equal(eligible(process.cwd(),{...fixture,selection:[{id:product}]}),false);
+  assert.equal(eligible(process.cwd(),{...fixture,items:[]}),false);
 });
 
 for(const lang of ['en','fr']) test(lang+' existing owners link to one identification comparison',()=>{
@@ -39,9 +54,20 @@ for(const lang of ['en','fr']) test(lang+' existing owners link to one identific
   const guide = read('guides/european-enamelled-cast-iron-makers');
   const block = guide.split('<!--number-locations-->')[1].split('<!--/number-locations-->')[0];
   assert.equal((block.match(/<img /g)||[]).length,3);
-  assert.match(block,/24–25|24 à 25/);
-  assert.ok(block.includes('../collection/'+product+'.html'));
+  const itemPath = 'collection/'+product;
+  const itemPage = l => {
+    const f = l+'/'+itemPath+'.html';
+    return fs.existsSync(f) ? fs.readFileSync(f,'utf8') : '';
+  };
+  const stockLink = eligible(process.cwd(),manifest) && ['en','fr'].every(l=>{
+    const page = itemPage(l);
+    return page.includes('data-purchasable="true"') && page.includes('data-cc-shape-context');
+  });
+  assert.equal(/24–25|24 à 25/.test(block),stockLink);
+  assert.equal(block.includes('../'+itemPath+'.html'),stockLink);
   assert.doesNotMatch(block,/schema.org|data-enquiry|item-card/);
-  for(const route of ['archive/reference-archive-cocottes','guides/le-creuset-dating-guide','collection/'+product])
-    assert.equal(read(route).split('../guides/european-enamelled-cast-iron-makers.html#cc-cocotte-number-locations').length,2);
+  const target = '../guides/european-enamelled-cast-iron-makers.html#cc-cocotte-number-locations';
+  for(const route of ['archive/reference-archive-cocottes','guides/le-creuset-dating-guide'])
+    assert.equal(read(route).split(target).length,2);
+  assert.equal(itemPage(lang).split(target).length,stockLink ? 2 : 1);
 });
