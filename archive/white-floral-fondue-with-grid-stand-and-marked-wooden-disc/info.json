@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photographed white vessel has a short rounded matching handle and a large blue-grey floral decoration. The stand has an open side and a metal grid across its top.",
+      "fr": "Le récipient blanc photographié porte un manche court arrondi assorti et un grand décor floral gris-bleu. Le réchaud présente une ouverture latérale et une grille métallique sur le dessus."
+    },
+    {
+      "en": "The vessel underside has a recessed circular mark; the separate wooden disc reads LE CREUSET. The disc alone cannot establish the attribution of every component or original pairing.",
+      "fr": "Le dessous du récipient présente un marquage circulaire en creux ; le disque en bois distinct porte LE CREUSET. Le disque seul n’établit ni l’attribution de chaque élément ni leur appariement d’origine."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Fondues",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photos distinguish a rounded white grip, open stand, visible metal grid and LE CREUSET-marked wooden disc.",
+    "title": "White floral fondue pot with grid stand and marked wooden disc"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photos d’archive : manche blanc arrondi, réchaud ouvert, grille métallique visible et disque en bois marqué LE CREUSET.",
+    "title": "Caquelon blanc à fleurs avec réchaud à grille et disque en bois marqué"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "White floral pot on a black stand with wooden-handled forks",
+        "fr": "Caquelon blanc à fleurs sur réchaud noir avec fourchettes à manche en bois"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Short rounded pale handle, grid and open stand",
+        "fr": "Manche clair court et arrondi, grille et réchaud ouvert"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Circular textured base with central recessed mark",
+        "fr": "Fond texturé circulaire à marquage central en creux"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Separate wooden disc marked LE CREUSET",
+        "fr": "Disque en bois distinct marqué LE CREUSET"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "white-floral-fondue-with-grid-stand-and-marked-wooden-disc"
+}

@@ -4919,6 +4919,43 @@
       ],
       "record_sha256": "6a47c322b1b3a4cb8346b39fa156c609441c7b39480b7481d044ef352176a4ca"
     },
+    "white-floral-fondue-with-grid-stand-and-marked-wooden-disc": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-1-small.webp",
+          "sha256": "9fe77a0e98886378a457a0d6c6445232d5144789686e08ea960be1fe0b70e25f"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-1.webp",
+          "sha256": "de10b8fd1b2ee72bf5f835f506f1287f042b97b0b02f2a5a57a049efc7a748fb"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-2-small.webp",
+          "sha256": "47c8dce7e73e55b116d086724354e924359de00815a74c1f03d0fb0a395b105d"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-2.webp",
+          "sha256": "300321773125eddc64453d3469b39691451bac4f350791058ecc0f7cf99f1372"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-3-small.webp",
+          "sha256": "fbedcc1952b6dd4a86f06f80dcf2b224b0db0a36ff79ed97b795c3904046cda0"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-3.webp",
+          "sha256": "f46fc626c4ba9d6c7a2d29c725061051acd41d4ea535b6273862b5b55929bc65"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-4-small.webp",
+          "sha256": "732dd8de64dda3801c5d6b8010ade55ad2549f3e225db52c5a0d7ad476aeb6ae"
+        },
+        {
+          "path": "/img/archive-specimens/white-floral-fondue-with-grid-stand-and-marked-wooden-disc/view-4.webp",
+          "sha256": "fef20102a5526b0f3bb7dbe8e32b17390237dbc4f914db93c48a518fb0e34cbd"
+        }
+      ],
+      "record_sha256": "c1bb773482de401eefbf601a0e80ecfdb3d37162ffab4b9a544f921123f6f6d4"
+    },
     "white-kettle-with-black-upright-handle-and-separate-lid-86ded97061": {
       "assets": [
         {
