@@ -18,9 +18,14 @@ const change=fn=>{const b=structuredClone(bundle);fn(b.shelves);return b;};
 test('set inclusion is pinned to exact archive-only records and a complete reviewed profile',()=>{
  const all=get();
  assert.equal(all.size,3);
- assert.equal([...all.values()].flatMap(p=>p.rows).length,8);
- assert.equal([...all.values()].flatMap(p=>p.rows.flatMap(r=>r.photos)).length,12);
+ assert.equal([...all.values()].flatMap(p=>p.rows).length,10);
+ assert.equal([...all.values()].flatMap(p=>p.rows.flatMap(r=>r.photos)).length,17);
  assert.deepEqual([...get({...context,themes:[]}).keys()],['coffee-tea','fondue']);
+ const fondue=all.get('fondue');
+ assert.equal(fondue.rows.length,5);
+ assert.equal(fondue.rows.flatMap(r=>r.photos).length,11);
+ assert.deepEqual(fondue.rows.filter(r=>r.specimen.startsWith('blue-fondue-pot-and-ribbed')).flatMap(r=>r.photos.map(p=>p.feature)),['ribbed-plate-and-pot','two-support-positions']);
+ assert.equal(get(context,change(g=>{g.find(p=>p.id==='fondue').cards.at(-1).observations[0].full.sha256='f'.repeat(64);})).has('fondue'),false);
  for(const ctx of [{...context,linked:new Set(bundle.shelves[0].cards.map(r=>r.specimen))},
    {...context,records:records.map(r=>({...r,shop_item:'unconfirmed'}))}])assert.equal(get(ctx).has('coffee-tea'),false);
  assert.equal(get(context,change(g=>{g[0].cards[0].recordSha256='f'.repeat(64);})).has('coffee-tea'),false);
@@ -42,7 +47,7 @@ test('all sections link to existing bilingual owners, not commercial product or 
   assert.match(rootHtml,/id="cc-set-include-fondue"/);
   assert.match(categoryHtml,/id="cc-set-include-accessories"/);
   assert.doesNotMatch(rootHtml+categoryHtml,/\/collection\/|buy now|stock disponible|gel fuel/i);
-  assert.equal((rootHtml.match(/<figure /g)||[]).length+(categoryHtml.match(/<figure /g)||[]).length,12);
+  assert.equal((rootHtml.match(/<figure /g)||[]).length+(categoryHtml.match(/<figure /g)||[]).length,17);
   for(const s of slugs){
    assert.match(view.back(get(),s,lang,esc),/#cc-set-include-/);
    assert.ok(fs.existsSync(path.join(root,lang,'archive',s+'.html')));
