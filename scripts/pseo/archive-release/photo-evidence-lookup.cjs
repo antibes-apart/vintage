@@ -61,7 +61,7 @@ const copy = {
     lid:['Lid profile', 'Ask for a side view at rim height and a separate view of the lid underside.'],
     marks:['Lettering or marks', 'Photograph the underside of the body and both sides of the lid separately. Note where each mark appears.'],
     flat:'Short handle with a flat end', loop:'Rounded loop handle', recessed:'Recessed lid',
-    'lid-only':'Lettering on the lid', 'base-no-text':'Base photographed, no mark verified',
+    'lid-only':'Lettering on the lid', 'base-no-text':'Circular mark on the base',
     ambiguous:'Both examples show the same feature. It cannot identify a model or maker on its own.',
     none:'Missing or unreadable photo? Ask for a sharp close-up in angled light. No verified reading is not proof that the piece is unmarked.',
     example:'Open archive specimen'
@@ -73,7 +73,7 @@ const copy = {
     lid:['Profil du couvercle', 'Demandez une vue de profil à hauteur du rebord et une photo séparée du dessous du couvercle.'],
     marks:['Inscriptions ou marquages', 'Photographiez séparément le dessous de la cuve et les deux faces du couvercle. Notez l’emplacement de chaque marque.'],
     flat:'Anse courte à extrémité plate', loop:'Anse arrondie et ajourée', recessed:'Couvercle en creux',
-    'lid-only':'Inscription sur le couvercle', 'base-no-text':'Fond photographié, sans marquage vérifié',
+    'lid-only':'Inscription sur le couvercle', 'base-no-text':'Marque circulaire sur le fond',
     ambiguous:'Les deux exemples montrent le même détail. Ce seul indice ne permet pas de reconnaître le modèle ou le fabricant.',
     none:'Photo manquante ou illisible ? Demandez un gros plan net en lumière rasante. L’absence de lecture vérifiée ne prouve pas l’absence de marquage.',
     example:'Voir la fiche d’archive'

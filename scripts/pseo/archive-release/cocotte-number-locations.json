@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "observations": [
+    {
+      "specimen": "cocotte-listed-ref-28-ad46b90abd",
+      "recordSha256": "40358716168b7caa4f8cdda5bd5e726353776bd87c99b9d83c16f3daeede4f31",
+      "id": "lid-28",
+      "part": "lid",
+      "text": "28",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/cocotte-listed-ref-28-ad46b90abd/view-1.webp",
+          "sha256": "b70481e338780de8005f801eb7a7375d6d065b1c9d2202de5d85beb3068b956b"
+        },
+        {
+          "path": "/img/archive-specimens/cocotte-listed-ref-28-ad46b90abd/view-1-small.webp",
+          "sha256": "12c773a1c59b92ee6b2077a2a255c71d4c08a95273e51112fa9cf7dad4252a68"
+        }
+      ]
+    },
+    {
+      "specimen": "pale-green-round-cocotte-with-dark-arched-lid-grip",
+      "recordSha256": "6afb2b7b538bfb9737f72a0d69646226618b533093ddf8c2f8005fee834037f4",
+      "id": "underside-28",
+      "part": "underside",
+      "text": "28",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3.webp",
+          "sha256": "cbf3d38450e4c230dc98f9da743b9225646888eb2f634f893edd4c63c0df4c43"
+        },
+        {
+          "path": "/img/archive-specimens/pale-green-round-cocotte-with-dark-arched-lid-grip/view-3-small.webp",
+          "sha256": "2f34dd59b594cb12afbad97e372458e1724ca625d7d975673fe4aafcb2c83445"
+        }
+      ]
+    },
+    {
+      "specimen": "round-chartreuse-cocotte-flat-ended-handles",
+      "recordSha256": "b6d1e293908dde289deed0984fe55f627d688bc8d93485d1e08421c66a526c85",
+      "id": "underside-20",
+      "part": "underside",
+      "text": "20",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-3.webp",
+          "sha256": "2496165444351dee3433bf13d6be4e584cae3d9d1830ddb3eefaf86eef872a93"
+        },
+        {
+          "path": "/img/archive-specimens/round-chartreuse-cocotte-flat-ended-handles/view-3-small.webp",
+          "sha256": "e6b4e530dd6d1623c8b97d08a6d0fcc7b36c05dfcd858b2a7f42d1062d1f1baf"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "specimen": "cocotte-listed-ref-24-cdcbf67374",
+      "recordSha256": "0b6aa97a31ee71a1fd128afc08e6843b546a58fc22e1ea782a473a88d50404bf",
+      "group": "listing",
+      "feature": "ref-24",
+      "asset": {
+        "path": "/img/archive-specimens/cocotte-listed-ref-24-cdcbf67374/view-1-small.webp",
+        "sha256": "cb8b1be55f9b760439458b5ac09e4b7421e7ab0bec41414ea5d1f43dadf7b0a2"
+      }
+    },
+    {
+      "specimen": "le-creuset-cocotte-listed-ref-20-55b7438755",
+      "recordSha256": "e8d360242a2ab133f1fdb82e271b176d5266ab63b27519625318c7c1e1658770",
+      "group": "listing",
+      "feature": "ref-20",
+      "asset": {
+        "path": "/img/archive-specimens/le-creuset-cocotte-listed-ref-20-55b7438755/view-1-small.webp",
+        "sha256": "68a528a91cf684d708124ff6eda51df27c029da3dd79867a7f92e8445a76cf80"
+      }
+    }
+  ]
+}
