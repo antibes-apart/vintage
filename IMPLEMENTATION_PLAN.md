@@ -34,7 +34,9 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
+
+✅ [Cocotte number locations](docs/project-brain/execution-logs/2026-12-22-cocotte-number-locations.md) in the existing French and English makers guides.
 
 ✅ [Boxed fondue contents and archive comparison](docs/project-brain/execution-logs/2026-12-21-boxed-fondue.md) on the existing French and English product pages.
 

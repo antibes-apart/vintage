@@ -64,7 +64,7 @@ for (const locale of ['en','fr']) {
     assert.deepEqual([...panel.matchAll(/data-cc-photo-view="([^"]+)"/g)].map(([,s])=>s),['handles','lid','marks']);
     assert.equal((panel.match(/<img /g)||[]).length,6);
     assert.equal((panel.match(/data-cc-evidence-state="ambiguous"/g)||[]).length,1);
-    assert.match(panel,locale==='en'?/Base photographed, no mark verified/:/Fond photographié, sans marquage vérifié/);
+    assert.match(panel,locale==='en'?/Circular mark on the base/:/Marque circulaire sur le fond/);
     assert.match(panel,/data-cc-photo-no-source/);
     assert.doesNotMatch(panel,/https?:|enquir|add to cart|€/i);
     for (const r of rows) {
