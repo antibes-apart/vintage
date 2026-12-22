@@ -180,6 +180,60 @@
         }
       ],
       "recordSha256": "3837b381a169d165afa0f25bfe55368d775ce3f15f102bcebefbbb215c046323"
+    },
+    {
+      "id": "nomar-20-number",
+      "specimen": "rounded-amber-cocotte-with-brown-transition-and-pale-interior",
+      "text": "20",
+      "part": "underside",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4.webp",
+          "sha256": "1c6e708e0e5525965d5885f2361bd251d0ae837432245cae1687ff33dd56282a"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4-small.webp",
+          "sha256": "0e1296eccff6478d14836b90e8e0f47df979406ad0f4a88933d463457643f3b7"
+        }
+      ],
+      "recordSha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae"
+    },
+    {
+      "id": "nomar-20-name",
+      "specimen": "rounded-amber-cocotte-with-brown-transition-and-pale-interior",
+      "text": "nomar",
+      "part": "underside",
+      "role": "part-name",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4.webp",
+          "sha256": "1c6e708e0e5525965d5885f2361bd251d0ae837432245cae1687ff33dd56282a"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4-small.webp",
+          "sha256": "0e1296eccff6478d14836b90e8e0f47df979406ad0f4a88933d463457643f3b7"
+        }
+      ],
+      "recordSha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae"
+    },
+    {
+      "id": "nomar-20-country",
+      "specimen": "rounded-amber-cocotte-with-brown-transition-and-pale-interior",
+      "text": "FRANCE",
+      "part": "underside",
+      "role": "country-word",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4.webp",
+          "sha256": "1c6e708e0e5525965d5885f2361bd251d0ae837432245cae1687ff33dd56282a"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4-small.webp",
+          "sha256": "0e1296eccff6478d14836b90e8e0f47df979406ad0f4a88933d463457643f3b7"
+        }
+      ],
+      "recordSha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae"
     }
   ]
 }

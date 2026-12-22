@@ -20,6 +20,10 @@
       {
         "title": "Que peut-on conclure du marquage ?",
         "body": "Notez mot pour mot l’inscription et son emplacement : dessous du couvercle, fond de la cuve ou accessoire. Dans la fiche de la cocotte ovale, seul le 31 du couvercle est relevé. Ce chiffre ne permet pas de confirmer une signature, une date ou une contenance. Une ressemblance de décor, à elle seule, ne suffit pas non plus à identifier le fabricant."
+      },
+      {
+        "title": "Un nom lisible sous la cuve : un autre exemple",
+        "body": "Une cocotte arrondie ambrée photographiée dans nos archives porte 20 / nomar / FRANCE en relief sous la cuve. Le revers clair du couvercle photographié avec cette pièce est lisse, sans picots ni nervures visibles. Le nom lu directement sur la cuve est un indice plus précis que la seule ressemblance de forme avec la cocotte ovale au couvercle marqué 31. Il ne confirme cependant ni la date, ni l’atelier qui a coulé la pièce ; le nombre 20 ne constitue pas une mesure vérifiée. Le couvercle photographié n’est pas certifié comme celui d’origine."
       }
     ],
     "links": [
@@ -34,6 +38,10 @@
       {
         "label": "Comparer les autres fabricants de cocottes en fonte émaillée",
         "path": "/fr/guides/european-enamelled-cast-iron-makers.html"
+      },
+      {
+        "label": "Voir le marquage nomar / 20 et le dessous du couvercle",
+        "path": "/fr/archive/rounded-amber-cocotte-with-brown-transition-and-pale-interior.html"
       }
     ],
     "evidence": [
@@ -45,6 +53,11 @@
       {
         "kind": "first-party",
         "source": "https://cookandcollect.eu/fr/archive/nomar-cast-iron-fondue-set-with-floral-motif-c719f0.html",
+        "reviewed": true
+      },
+      {
+        "kind": "first-party",
+        "source": "https://cookandcollect.eu/fr/archive/rounded-amber-cocotte-with-brown-transition-and-pale-interior.html",
         "reviewed": true
       }
     ],

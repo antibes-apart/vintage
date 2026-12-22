@@ -11,11 +11,19 @@
     {
       "en": "The open body and the domed lid are shown separately in the same frame.",
       "fr": "La cuve ouverte et le couvercle bombé sont photographiés côte à côte."
+    },
+    {
+      "en": "The body underside bears the cast inscription 20 / nomar / FRANCE, within a circular outline. A smaller separate emblem is visible but is not interpreted.",
+      "fr": "Le dessous de la cuve porte les inscriptions en relief 20 / nomar / FRANCE, dans un contour circulaire. Un emblème distinct plus petit est visible mais n’est pas interprété."
+    },
+    {
+      "en": "The pale underside of the lid photographed with this body is smooth, with no visible condensation ribs or studs. The photographs do not establish original pairing, a manufacturing date, a particular workshop or what the number 20 denotes.",
+      "fr": "Le dessous clair du couvercle photographié avec cette cuve est lisse, sans nervures ni picots de condensation visibles. Les photos ne permettent d’établir ni un appariement d’origine, ni une date de fabrication, ni un atelier précis, ni la signification du nombre 20."
     }
   ],
   "brand": "other",
   "category": "Cocottes",
-  "date_modified": "2026-12-19",
+  "date_modified": "2026-12-22",
   "date_published": "2026-12-19",
   "dimensions": [],
   "en": {
@@ -23,18 +31,40 @@
     "intro": [
       "Cook & Collect archive reference. Not available for purchase."
     ],
-    "meta_description": "The outside of the body appears amber near the bottom and darker brown toward the rim.",
-    "title": "Rounded amber cocotte with brown transition and pale interior"
+    "meta_description": "Amber archive cocotte with 20, nomar and FRANCE cast under the body, and a photographed smooth pale lid underside. Reference only, not for sale.",
+    "title": "Rounded amber cocotte marked nomar and 20"
   },
   "fr": {
     "condition": "Ces photographies documentent l’aspect des surfaces, pas leur état actuel, un coloris de fabricant ou l’aptitude à l’usage.",
     "intro": [
       "Exemplaire des archives Cook & Collect, non proposé à la vente."
     ],
-    "meta_description": "L’extérieur de la cuve paraît ambré vers le bas et brun plus sombre vers le rebord.",
-    "title": "Cocotte arrondie ambrée à dégradé brun et intérieur clair"
+    "meta_description": "Cocotte d’archive ambrée, portant 20, nomar et FRANCE sous la cuve, avec un revers de couvercle clair et lisse. Référence, non disponible à la vente.",
+    "title": "Cocotte arrondie ambrée marquée nomar et 20"
   },
-  "markings": [],
+  "markings": [
+    {
+      "text": "20",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "nomar",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    },
+    {
+      "text": "FRANCE",
+      "where": {
+        "en": "Underside",
+        "fr": "Dessous"
+      }
+    }
+  ],
   "photos": [
     {
       "alt": {
@@ -74,6 +104,34 @@
       "small": {
         "height": 420,
         "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "Underside of the amber cocotte showing the cast 20, nomar and FRANCE markings.",
+        "fr": "Dessous de la cocotte ambrée montrant les marquages en relief 20, nomar et FRANCE."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4-small.webp",
+        "width": 315
+      },
+      "width": 675
+    },
+    {
+      "alt": {
+        "en": "Pale smooth lid underside and amber body behind it; no condensation ribs or studs visible.",
+        "fr": "Dessous lisse et clair du couvercle, cuve ambrée derrière ; aucune nervure ni aucun picot de condensation visible."
+      },
+      "height": 900,
+      "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-5.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-5-small.webp",
         "width": 315
       },
       "width": 675

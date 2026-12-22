@@ -11,9 +11,9 @@ const current=()=>({
  sourceDir:path.resolve('archive'),outRoot:path.resolve('.')
 });
 const read=f=>fs.readFileSync(f,'utf8');
-test('ten literals from six public specimens are searchable apart from their roles and part labels',()=>{
+test('thirteen literals from seven public specimens are searchable apart from their roles and part labels',()=>{
  const i=current(), rows=marks.select(i);
- assert.equal(rows.length,10);assert.equal(new Set(rows.map(r=>r.image)).size,6);
+ assert.equal(rows.length,13);assert.equal(new Set(rows.map(r=>r.image)).size,7);
  assert.deepEqual(rows.find(r=>r.text==='LE CREUSET').part,{en:'Lid',fr:'Couvercle'});
  assert.equal(rows.find(r=>r.text==='FONTIGNAC').role,'unknown-role');
  assert.equal(rows.find(r=>r.text==='FRANCE').role,'country-word');
@@ -22,8 +22,8 @@ test('ten literals from six public specimens are searchable apart from their rol
  assert.equal(rows.find(r=>r.text==='22').part.en,'Underside');
  assert.equal(rows.find(r=>r.text==='MADE IN FRANCE').role,'country-word');
  const model=register.derive(i.sourceDir,i.records,{photoEvidence:rows});
- assert.equal(model.slugs.size,6);
- assert.equal(model.groups.inscriptions.length,7);
+ assert.equal(model.slugs.size,7);
+ assert.equal(model.groups.inscriptions.length,8);
  for(const l of ['en','fr']){
   const dir=l+'/archive/',hub=read(dir+'index.html');
   for(const r of rows){
@@ -42,9 +42,9 @@ test('photo, documentary or object provenance is not inferred when original evid
  const i=current(), g=data.observations[0], stale=i.pins[g.specimen];
  stale.assets.find(a=>!a.path.endsWith('-small.webp')&&a.path.includes('/view-2.')).sha256='0'.repeat(64);
  const valid=marks.select(i);
- assert.equal(valid.length,8);assert.ok(valid.every(o=>o.specimen!==g.specimen));
+ assert.equal(valid.length,11);assert.ok(valid.every(o=>o.specimen!==g.specimen));
  const j=current();j.linked.add(g.specimen);
- assert.equal(marks.select(j).length,8);
+ assert.equal(marks.select(j).length,11);
  const book=structuredClone(require('../scripts/pseo/archive-release/history/evidence.json'));
  book.claims.find(a=>a.id==='ad-kind-date').reviewed=false;
  book.claims.find(a=>a.id==='cgt-marks').reviewed=false;
