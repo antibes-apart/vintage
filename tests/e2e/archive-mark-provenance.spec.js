@@ -33,6 +33,12 @@ for(const l of ['fr','en']){
   await expect(blue).toBeVisible();
   await f.locator('#cc-archive-mark-part').selectOption('body');
   await expect(blue).toHaveCount(0);
+  await f.locator('#cc-archive-query').fill('nomar');
+  await f.locator('#cc-archive-mark-part').selectOption('underside');
+  const amber=f.locator('li a[href$="rounded-amber-cocotte-with-brown-transition-and-pale-interior.html#cc-archive-recorded-markings"]');
+  await expect(amber).toBeVisible();
+  await f.locator('#cc-archive-mark-part').selectOption('lid');
+  await expect(amber).toHaveCount(0);
   await f.locator('#cc-archive-query').fill('31?');
   await f.locator('#cc-archive-mark-part').selectOption('lid');
   await expect(f.locator('li')).toHaveCount(0);
