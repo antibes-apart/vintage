@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "polon-le-creuset",
+      "category": "Saucepans & Casseroles",
+      "kind": "vessel",
+      "photo": {
+        "path": "items/polon-le-creuset/cover.jpg",
+        "sha256": "9b81f64d015ac48a5e1ff7f20b242695b0bc2683421abb124761c1260abcb46b"
+      },
+      "copySha256": "3d83c6d5d45af6f5cdd1cfbfd889242f344408e5aea7caa3d09b39a8207829e4",
+      "evidence": {
+        "en": "The listing documents a fondue pot. The cover shows a lid; it does not establish a complete service or a fit with a separately sold stand.",
+        "fr": "La fiche documente un poêlon à fondue. La photo montre un couvercle, sans établir un service complet ni l’adaptation à un support vendu séparément."
+      },
+      "returnLink": true
+    },
+    {
+      "id": "vintage-le-creuset-fondue-bourguignonne-set-6420-c",
+      "category": "Fondues",
+      "kind": "set",
+      "photo": {
+        "path": "items/vintage-le-creuset-fondue-bourguignonne-set-6420-c/cover.jpg",
+        "sha256": "587c32bd42f786ea507f02d38923d2e5866b942881c0991f36a0a0755d4e67b7"
+      },
+      "copySha256": "576222489a710e4fbd940735e428d8337695c1d7f51f4b9e7b2c18fe4e30c24a",
+      "evidence": {
+        "en": "The listing names a pot with lid, stand, metal grille, six forks, tray, booklet and box.",
+        "fr": "La fiche décrit un caquelon avec couvercle, support, grille métallique, six fourchettes, plateau, livret et boîte."
+      },
+      "returnLink": true
+    },
+    {
+      "id": "vintage-le-creuset-fondue-set-complete-cast-iron-o",
+      "category": "Fondues",
+      "kind": "set",
+      "photo": {
+        "path": "items/vintage-le-creuset-fondue-set-complete-cast-iron-o/cover.jpg",
+        "sha256": "5276e642cdcc076c3cb7f6a700d6df40351cf7b3e98a6ca8ee3d5c59e8a57e08"
+      },
+      "copySha256": "2556835eea32c83e0d1a3e97a5087ccd4854170813c4c77e84a2713c0ff71810",
+      "evidence": {
+        "en": "The listing names the pot, stand, burner, six forks, booklet and box. Ask whether the separately photographed fork case is included.",
+        "fr": "La fiche décrit le caquelon, le support, le brûleur, six fourchettes, la notice et la boîte. Faites confirmer le coffret de fourchettes photographié à part."
+      },
+      "returnLink": false
+    },
+    {
+      "id": "vintage-le-creuset-paon-fondue-set-made-in-france",
+      "category": "Fondues",
+      "kind": "set",
+      "photo": {
+        "path": "items/vintage-le-creuset-paon-fondue-set-made-in-france/cover.jpg",
+        "sha256": "5a48e3c9f9812b67625ec9e742969f9bcc794df3dbd71495d3dd913d6431fe56"
+      },
+      "copySha256": "5c98dcf948671fe7e016935885c974a4fe975aa9f6d1fd2080d00fef73666567",
+      "evidence": {
+        "en": "The group photo shows a lidded pot, stand, loose forks and divided plates. Confirm the exact contents and counts.",
+        "fr": "La photo d’ensemble montre un caquelon avec couvercle, un support, des fourchettes et des assiettes compartimentées. Faites confirmer les pièces et leur nombre."
+      },
+      "returnLink": true
+    }
+  ]
+}

@@ -15,7 +15,7 @@ const shelves={
  'coffee-tea':{owner:null,route:'./',id:'cc-set-include-coffee-tea',categories:['Other'],
   title:['Coffee and tea groups: which serving pieces are shown?', 'Services à café et à thé : quelles pièces de service voit-on ?']},
  'fondue':{owner:null,route:'./',id:'cc-set-include-fondue',categories:['Fondues'],
-  title:['Fondue groups: a support, a separate cover or a fork box?', 'Services à fondue : support, couvercle séparé ou coffret de fourchettes ?']},
+  title:['Fondue groups: pot, ring, stand and separate pieces', 'Services à fondue : caquelon, anneau, support et accessoires distincts']},
  'table-accessories':{owner:'vintage-grill-plates-and-pans',route:'reference-vintage-grill-plates-and-pans.html',id:'cc-set-include-accessories',categories:['Grill Pans','Tea Light Holders'],
   title:['Table accessories: distinguish the insert from its base','Accessoires de table : distinguer la grille ou le panneau de son support']}
 };
@@ -26,6 +26,11 @@ const labels={
  'separate-forks':['Forks in a separate tray','Fourchettes dans un plateau séparé'],
  'cover-beside-vessel':['Cover and ring shown separately','Couvercle et anneau photographiés à part'],
  'ring-and-support-apart':['Ring and stand visible separately','Anneau et support visibles séparément'],
+ 'support-openings':['Three open spaces around the central ring of the support','Trois ouvertures autour de l’anneau central du support'],
+ 'scalloped-ring-aperture':['Scalloped inner edge of the separate ring','Bord intérieur festonné de l’anneau séparé'],
+ 'ribbed-plate-and-pot':['Separate ribbed plate and open pot side by side','Plaque striée distincte et caquelon ouvert côte à côte'],
+ 'two-support-positions':['Two exposed support positions on a shared base','Deux emplacements de support dégagés sur le même socle'],
+ 'ring-stand-and-base-apart':['Separate ring and stand beside the underside of the pot','Anneau et support séparés à côté du fond du caquelon'],
  'separate-panel':['Panel lifted off and shown alongside the base','Panneau retiré et posé à côté du socle'],
  'grid-over-tray':['Slotted grid above a recessed tray','Grille ajourée au-dessus d’un bac creux'],
  'open-tray':['Tray with the grid taken away','Bac photographié sans sa grille'],
