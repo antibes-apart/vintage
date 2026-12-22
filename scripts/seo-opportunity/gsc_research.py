@@ -59,6 +59,23 @@ def collect(cycle, credentials, transport):
     return collect_for_anchor(anchor, credentials, transport)
 
 
+def clean_rows(rows, width):
+    clean = []
+    seen = set()
+    for row in rows:
+        keys = row["keys"]
+        check(isinstance(keys, list) and len(keys) == width and
+              all(isinstance(v, str) and 0 < len(v) <= 4096 for v in keys))
+        check(tuple(keys) not in seen)
+        seen.add(tuple(keys))
+        metrics = {k: row[k] for k in ("impressions", "clicks", "ctr", "position")}
+        check(all(type(v) in (int, float) and math.isfinite(v) and v >= 0
+                  for v in metrics.values()) and metrics["clicks"] <= metrics["impressions"]
+              and metrics["ctr"] <= 1)
+        clean.append(dict(keys=keys, **metrics))
+    return clean
+
+
 def collect_for_anchor(anchor, credentials, transport):
     form = urlencode(dict(grant_type="refresh_token", scope=READONLY_SCOPE,
                           client_id=credentials["GSC_OAUTH_CLIENT_ID"],
@@ -88,21 +105,25 @@ def collect_for_anchor(anchor, credentials, transport):
     periods = {}
     for name, (start, stop) in windows(end).items():
         rows = query(start, stop, DIMENSIONS, LIMIT)
-        clean = []
-        seen = set()
-        for row in rows:
-            keys = row["keys"]
-            check(isinstance(keys, list) and len(keys) == 4 and
-                  all(isinstance(v, str) and 0 < len(v) <= 4096 for v in keys))
-            check(tuple(keys) not in seen)
-            seen.add(tuple(keys))
-            metrics = {k: row[k] for k in ("impressions", "clicks", "ctr", "position")}
-            check(all(type(v) in (int, float) and math.isfinite(v) and v >= 0
-                      for v in metrics.values()) and metrics["clicks"] <= metrics["impressions"]
-                  and metrics["ctr"] <= 1)
-            clean.append(dict(keys=keys, **metrics))
+        clean = clean_rows(rows, 4)
         periods[name] = dict(start=start, end=stop, at_limit=len(rows) == LIMIT, rows=clean)
-    return dict(final_through=end.isoformat(), dimensions=DIMENSIONS, periods=periods)
+    # Page totals are separately aggregated, not sums of query rows.
+    # A missing optional window must not prevent use of the primary 4D report.
+    page_periods = {}
+    for name in ("current", "previous"):
+        start, stop = windows(end)[name]
+        try:
+            rows = query(start, stop, ["page"], LIMIT)
+            clean = clean_rows(rows, 1)
+            page_periods[name] = dict(start=start, end=stop, status="available",
+                                      at_limit=len(rows) == LIMIT, rows=clean)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+            page_periods[name] = dict(start=start, end=stop, status="unavailable",
+                                      at_limit=None, rows=[])
+    page_report = dict(schema="cook-gsc-page-periods/1", dimensions=["page"],
+                       final_through=end.isoformat(), row_limit=LIMIT, page_periods=page_periods)
+    return dict(final_through=end.isoformat(), dimensions=DIMENSIONS, periods=periods,
+                page_report=page_report)
 
 
 def synthetic(url, data, headers):
@@ -112,6 +133,9 @@ def synthetic(url, data, headers):
     if payload["dimensions"] == ["date"]:
         date = dt.date.fromisoformat(payload["endDate"]) - 2*DAY
         return {"rows": [{"keys": [date.isoformat()]}]}
+    if payload["dimensions"] == ["page"]:
+        return {"rows": [dict(keys=["https://example.invalid/private"], impressions=120,
+                              clicks=3, ctr=.025, position=11)]}
     return {"rows": [dict(keys=["synthetic-private-term", "https://example.invalid/private",
                                 "fra", "MOBILE"], impressions=100, clicks=2, ctr=.02, position=12)]}
 
