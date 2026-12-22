@@ -69,6 +69,24 @@ test('bilingual return links require exact currently generated archive and produ
  assert.ok(['en','fr'].flatMap(l=>catalog.items.map(i=>read(l+'/collection/'+i.id+'.html'))).every(x=>!x.includes(expected)));
  for(const l of ['en','fr']) assert.equal(shop.render({set:[],vessel:[]},l,esc,card),'');
 });
+test('all unchanged reviewed regular offers independently eligible for purchase survive the full generated catalogue',()=>{
+ const {archiveAlternatives}=require('../scripts/pseo/archive-release/commerce.cjs');
+ const groups=shop.prepare({root:process.cwd(),catalog:manifest});
+ // Expected offers come from ordinary stock/category eligibility, not from the very
+ // proof gate under test. A sold/hidden/Curated/missing item must still disappear.
+ for(const kind of ['set','vessel']){
+  const proofs=configured.products.filter(p=>p.kind===kind);
+  const proofIds=new Set(proofs.map(p=>p.id));
+  const category=proofs[0].category;
+  const eligible=archiveAlternatives({category,brand:'other'},manifest,()=>false,12,r=>proofIds.has(r.id));
+  for(const item of eligible){
+   const proof=proofs.find(p=>p.id===item.id);
+   assert.equal(hash(JSON.stringify([item.title,item.description,item.fr.title,item.fr.description])),proof.copySha256,'Reviewed copy drift: '+item.id);
+   assert.equal(hash(fs.readFileSync(proof.photo.path)),proof.photo.sha256,'Reviewed cover drift: '+item.id);
+  }
+  assert.deepEqual(groups[kind].map(r=>r.item.id).sort(),eligible.map(r=>r.id).sort());
+ }
+});
 test('real built pages keep the two shop intents separate from the archive comparison',()=>{
  const groups=shop.prepare({root:process.cwd(),catalog:manifest});
  const expected=new Map(configured.products.map(x=>[x.id,x]));
