@@ -4,8 +4,8 @@ const path = require("node:path");
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ROUTE = /^\/(fr|en|nl)\/guides\/[a-z0-9-]+\.html$/;
 const KINDS = new Set(["institution", "manufacturer", "first-party"]);
-const PAGE_TYPES = new Set(["museum-object", "period-advertisement", "trade-catalogue", "manufacturer-document", "first-party-specimen"]);
-const SCOPES = {"document-date":"document-only","document-inscription":"document-only","specimen-inscription":"specimen-only","specimen-measurement":"specimen-only"};
+const PAGE_TYPES = new Set(["museum-object", "period-advertisement", "period-editorial", "trade-catalogue", "manufacturer-document", "first-party-specimen"]);
+const SCOPES = {"document-date":"document-only","document-inscription":"document-only","document-description":"document-only","specimen-inscription":"specimen-only","specimen-measurement":"specimen-only"};
 const CONFIDENCE = new Set(["high","moderate"]);
 const isPlain = o=>!!o && typeof o==="object"&&!Array.isArray(o);
 const string = x=>typeof x==="string"&&x.trim()===x&&x.length>0;
@@ -43,6 +43,7 @@ function load(bundle){
     const page=pages.get(c.pageId);
     if(!page||!Object.hasOwn(SCOPES,c.type)||SCOPES[c.type]!==c.scope||!CONFIDENCE.has(c.confidence)||
        typeof c.reviewed!=="boolean"||!string(c.text))reject("invalid claim provenance");
+    if(c.type==="document-description"&&!["period-advertisement","period-editorial"].includes(page.type))reject("description claim requires period source");
     if(c.scope==="specimen-only"&&!["museum-object","first-party-specimen"].includes(page.type))reject("specimen claim requires specimen document");
   });
   return {sources,pages,claims};

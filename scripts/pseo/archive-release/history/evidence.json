@@ -5,14 +5,20 @@
     {"id":"mad-cgt","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/seau-a-champagne/627a8bed3edd95462248292e"},
     {"id":"mad-tetard","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/seau-a-champagne/627a8bda3edd95462246a1a6"},
     {"id":"mad-coquelle","kind":"institution","publisher":"Musée des Arts Décoratifs","url":"https://collections.madparis.fr/fr/document/collections/627a8b8a3edd95462240bb07"},
-    {"id":"pompidou-coquelle","kind":"institution","publisher":"Centre Pompidou","url":"https://www.centrepompidou.fr/fr/ressources/oeuvre/cAbqA7"}
+    {"id":"pompidou-coquelle","kind":"institution","publisher":"Centre Pompidou","url":"https://www.centrepompidou.fr/fr/ressources/oeuvre/cAbqA7"},
+    {"id":"tostador-gpn-1962","kind":"institution","publisher":"Grosse Pointe News (Grosse Pointe Public Library archive)","url":"https://digitize.gp.lib.mi.us/history/newspapers/grossepointenews/year_ranges/1960s/1962/pdf/1962-11-15.pdf#page=24"},
+    {"id":"tostador-gpn-1963","kind":"institution","publisher":"Grosse Pointe News (Grosse Pointe Public Library archive)","url":"https://digitize.gp.lib.mi.us/history/newspapers/grossePointeNews/year_ranges/1960s/1963/pdf/1963-08-08.pdf#page=16"},
+    {"id":"tostador-hg-1964","kind":"institution","publisher":"House & Garden (USModernist archive)","url":"https://www.usmodernist.org/HG/HG-1964-04.pdf#page=28"}
   ],
   "pages": [
     {"id":"re00001","sourceId":"industriemuseum","type":"period-advertisement","locator":"RE00001 : datum, objectnaam et description"},
     {"id":"mad-47152","sourceId":"mad-cgt","type":"museum-object","locator":"Inv. 47152 : Création, Utilisation/destination, Inscriptions"},
     {"id":"mad-25027","sourceId":"mad-tetard","type":"museum-object","locator":"Inv. 25027 : Création et Inscriptions"},
     {"id":"mad-987-619","sourceId":"mad-coquelle","type":"museum-object","locator":"Inv. 987.619 : Inscriptions et Mesures"},
-    {"id":"am-2002-1-23","sourceId":"pompidou-coquelle","type":"museum-object","locator":"Inv. AM 2002-1-23 : Informations détaillées"}
+    {"id":"am-2002-1-23","sourceId":"pompidou-coquelle","type":"museum-object","locator":"Inv. AM 2002-1-23 : Informations détaillées"},
+    {"id":"tostador-gpn-1962-page","sourceId":"tostador-gpn-1962","type":"period-editorial","locator":"15 novembre 1962, p. 24"},
+    {"id":"tostador-gpn-1963-page","sourceId":"tostador-gpn-1963","type":"period-advertisement","locator":"8 août 1963, p. 16"},
+    {"id":"tostador-hg-1964-page","sourceId":"tostador-hg-1964","type":"period-editorial","locator":"Avril 1964, page physique 28 du PDF"}
   ],
   "claims": [
     {"id":"ad-kind-date","pageId":"re00001","type":"document-date","scope":"document-only","confidence":"high","reviewed":true,"text":"L’Industriemuseum de Gand date la publicité Le Creuset RE00001 de 1959. C’est une annonce publicitaire, pas un catalogue complet."},
@@ -20,6 +26,9 @@
     {"id":"cgt-marks","pageId":"mad-47152","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Sur le seau du service du Normandie (inv. 47152), le musée distingue le sigle CGT, gravé pour la compagnie commanditaire, de CHRISTOFLE sous le seau et du poinçon d’orfèvre carré aux initiales CC et à la balance."},
     {"id":"tetard-marks","pageId":"mad-25027","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Sur le seau dessiné par Valéry Bizouard (inv. 25027), la notice distingue le poinçon argent à tête de Minerve sur la panse et le pied du losange TFres sous la pièce, poinçon d’orfèvre de Tétard Frères."},
     {"id":"coquelle-mad-mark","pageId":"mad-987-619","type":"specimen-inscription","scope":"specimen-only","confidence":"high","reviewed":true,"text":"Pour sa Coquelle inv. 987.619, le Musée des Arts Décoratifs relève l’inscription « Le Creuset made in France » et des dimensions de 32 cm de longueur, 21 cm de largeur et 15 cm de profondeur."},
-    {"id":"coquelle-pompidou-measure","pageId":"am-2002-1-23","type":"specimen-measurement","scope":"specimen-only","confidence":"high","reviewed":true,"text":"La notice d’une autre Coquelle, inv. AM 2002-1-23 au Centre Pompidou, donne 16 × 32 × 22 cm et 3,5 litres. Ce sont les données de cette notice, pas des dimensions ou une contenance de référence pour toute Coquelle."}
+    {"id":"coquelle-pompidou-measure","pageId":"am-2002-1-23","type":"specimen-measurement","scope":"specimen-only","confidence":"high","reviewed":true,"text":"La notice d’une autre Coquelle, inv. AM 2002-1-23 au Centre Pompidou, donne 16 × 32 × 22 cm et 3,5 litres. Ce sont les données de cette notice, pas des dimensions ou une contenance de référence pour toute Coquelle."},
+    {"id":"tostador-gpn-1962-claim","pageId":"tostador-gpn-1962-page","type":"document-description","scope":"document-only","confidence":"moderate","reviewed":true,"text":"Le Grosse Pointe News du 15 novembre 1962 (p. 24) présente le Tostador Le Creuset en fonte émaillée comme un article de cuisson et de service à table, proposé dans un commerce local."},
+    {"id":"tostador-gpn-1963-claim","pageId":"tostador-gpn-1963-page","type":"document-description","scope":"document-only","confidence":"moderate","reviewed":true,"text":"Une publicité du Grosse Pointe News du 8 août 1963 (p. 16) propose le Tostador Le Creuset pour griller sur le feu et servir à table, avec plusieurs finitions de couleur."},
+    {"id":"tostador-hg-1964-claim","pageId":"tostador-hg-1964-page","type":"document-description","scope":"document-only","confidence":"moderate","reviewed":true,"text":"House & Garden d’avril 1964 (page physique 28 du PDF) décrit un modèle de plaque en fonte émaillée à stries profondes avec un creux de récupération des graisses à une extrémité, deux poignées en plastique résistant à la chaleur et un format nominal de 11 × 9 pouces (environ 27,9 × 22,9 cm). Le texte indique les finitions flame, jaune et turquoise."}
   ]
 }
