@@ -353,7 +353,7 @@ const en = {
   guideDehillerinSpecNote: 'Measured and weighed by Cook & Collect. These are observations, not a date: none of these figures assigns a year of manufacture.',
 
   guideDehillerinObj1Title: 'E. Dehillerin, Paris \u2014 29 cm tinned copper saut\u00e9 pan, 4.685 kg',
-  guideDehillerinObj1MarkCaption: 'E. Dehillerin Paris maker\u2019s mark on a heavy-gauge tinned copper saut\u00e9 pan.',
+  guideDehillerinObj1MarkCaption: "E. Dehillerin Paris house stamp on a heavy-gauge tinned copper sauté pan.",
   // The photograph behind this caption records the diameter measurement only.
   // The approximately 3 mm wall is a separate measurement and must not be
   // presented as something the tape in the picture shows.
@@ -365,7 +365,7 @@ const en = {
   // Alt text for the object photography. Describes what is visible in each
   // frame; no dates or condition claims beyond what the page already states.
   guideDehillerinObj1Alt: 'E. Dehillerin Paris 29 cm tinned copper saut\u00e9 pan with long iron handle',
-  guideDehillerinObj1MarkAlt: 'E. Dehillerin Paris oval maker\u2019s stamp on vintage French copper saut\u00e9 pan',
+  guideDehillerinObj1MarkAlt: "Oval E. Dehillerin Paris house stamp on a vintage French copper sauté pan",
   guideDehillerinObj1DimensionsAlt: 'Measuring the approximately 29 cm diameter of an E. Dehillerin copper saut\u00e9 pan',
   guideDehillerinObj1HandleAlt: 'Long iron handle on a 29 cm E. Dehillerin copper saut\u00e9 pan',
   guideDehillerinObj1RivetsAlt: 'Three stamped rivet heads inside an E. Dehillerin copper saut\u00e9 pan',
@@ -389,7 +389,7 @@ const en = {
   guideCopperDehillerinIntroCta: 'Explore our guide to E. Dehillerin copper cookware',
   guideCopperDehillerinFigureAlt: 'E. Dehillerin Paris 29 cm tinned copper saut\u00e9 pan with iron handle and three rivets',
   guideCopperMauvielIntroHeading: 'Mauviel \u2014 the Villedieu manufacturer',
-  guideCopperMauvielIntroText: 'Mauviel is the best-documented of the Villedieu-les-Po\u00eales workshops, and a Mauviel mark is about as clear an identification as French copper offers: it names a manufacturer. What it does not name is a date, a gauge or a lining. The Mauviel pieces that have passed through our hands \u2014 including a confiturier that carries both Mauviel and E. Dehillerin references \u2014 are the ones we use to separate maker from supplier, and mark from conclusion.',
+  guideCopperMauvielIntroText: "A Mauviel mark is useful evidence of manufacturer identity; it does not establish a date, thickness or lining. The Mauviel pieces that passed through our hands include a preserving pan with one readable Mauviel / Made in France stamp and a second fainter stamp whose precise wording remains to be verified.",
   guideCopperMauvielIntroCta: 'Explore our guide to vintage Mauviel copper cookware',
   guideCopperLecellierIntroHeading: 'L. Lecellier and Cuivralec \u2014 when the label outlives the metal',
   guideCopperLecellierIntroText: 'L. Lecellier also worked at Villedieu-les-Po\u00eales and sold under the registered \u201cCuivralec\u201d name. The graduated set of five saucepans in our archive is unusual because several pieces still carry their original paper labels \u2014 and those labels state something the metal cannot, including the words \u201csans \u00e9tamage\u201d, without tinning. It is the clearest example we own of documentary evidence surviving on the object itself.',
@@ -444,9 +444,9 @@ const en = {
   guideMauvielS8P1: 'French copper marks reward careful reading because the names on an object can play different roles. A name may belong to the workshop that raised and finished the piece, to the house that commissioned or supplied it, to a trademark, or to a retailer whose clientele it was made for. These roles overlap in practice \u2014 E. Dehillerin\u2019s own history describes a house that supplied professional kitchens and also ran its own boilermaking and tinning workshops \u2014 so \u201cmaker\u201d and \u201cretailer\u201d cannot be treated as interchangeable labels, nor as mutually exclusive ones.',
   guideMauvielS8P2: 'The practical consequence is a discipline about wording. We record which name appears, where it appears, and how it is applied \u2014 stamped, engraved, printed on a label \u2014 and we describe the relationship between those names only when documentation supports it. Two names on one object are a research question, not a conclusion.',
   guideMauvielObj3Title: 'Copper confiturier with brass handles and riveted construction \u2014 Cook & Collect research photograph.',
-  guideMauvielObj3MarkCaption: 'Both markings in one frame: the Mauviel / Made in France stamp at left and the E. Dehillerin stamp at right, the latter less clearly legible.',
-  guideMauvielObj3Heading: 'Reading two names on one object',
-  guideMauvielObj3Text: 'A copper confiturier \u2014 a wide, shallow preserving pan \u2014 sourced by Cook & Collect is reserved for this section because it raises the maker-and-retailer question directly. The photographs here are our own record of the piece: the vessel with its brass handles and riveted construction, and a close view of its markings. Both names appear on the same face of the vessel, below the rim and either side of a brass handle: the Mauviel / Made in France stamp to one side and the E. Dehillerin stamp to the other, the Dehillerin stamp the less clearly legible of the two. We record that arrangement as an observation; how the two came to be there is a separate question. Its measurements and the precise form of the marks are still being recorded.',
+  guideMauvielObj3MarkCaption: "Mauviel / Made in France at left, a less legible second stamp at right: its complete wording is still to be verified.",
+  guideMauvielObj3Heading: "Reading the visible construction and stamps",
+  guideMauvielObj3Text: "The photographs show a broad basin with a rolled rim, a copper-coloured inner face, two loop handles and three round rivets at the visible attachment. The readable Mauviel / Made in France inscription is immediately to the left of the handle. The second stamp to the right is fainter. We have not established its full wording or the exact thickness, dimensions or catalogue reference of the pan.",
 
   // ── L. Lecellier and Cuivralec ──
   guideLecellierS9Heading: 'L. Lecellier and Cuivralec',
@@ -525,7 +525,7 @@ const en = {
   guideLecellierRefLecellierLabel: 'L. Lecellier / Cuivralec',
   guideLecellierRefLecellierText: 'Research in progress. Our evidence at this stage is entirely physical: the L. Lecellier / Cuivralec / Villedieu mark on the largest saucepan, the size markings on the others, and the surviving original labels with their \u201cmarque d\u00e9pos\u00e9e\u201d and \u201csans \u00e9tamage\u201d wording. We have not consulted a manufacturer, archival or museum source for the firm\u2019s history or production period, and we have not verified the trademark registration; the INPI historical trademark archives are the avenue we intend to pursue. We deliberately list no source here rather than cite marketplace listings.',
   guideMauvielRefConfiturierLabel: 'The confiturier',
-  guideMauvielRefConfiturierText: 'Research in progress. Its markings, measurements and construction are still being recorded, and no documentary source has been consulted for it. No relationship between the names it carries is asserted in this guide.',
+  guideMauvielRefConfiturierText: "The owner’s photographs establish the visible construction and the readable Mauviel inscription. The 2013 catalogue describes a related family; there is no documentary match to this individual preserving pan or confirmed relation between two houses.",
 
   // ── Closing ──
   guideCopperS14Heading: 'Collecting Vintage French Copper Today',
@@ -556,7 +556,7 @@ const en = {
   // Retailer / maker caution — specific to reading the Dehillerin name.
   guideDehillerinRetailerHeading: 'Retailed by, or made by?',
   guideDehillerinRetailerP1: 'Because the house both supplied and produced, the safest description of a marked piece is that it was retailed by E. Dehillerin. That wording is accurate in every case: the object reached a kitchen through the house. Saying it was manufactured by E. Dehillerin is a stronger claim, and it needs support \u2014 a documented workshop attribution, a period catalogue entry, an invoice \u2014 rather than the mark alone.',
-  guideDehillerinRetailerP2: 'This distinction is not pedantry. Professional suppliers in Paris sold cookware from a range of workshops, and a supplier\u2019s name applied to an object tells us who stood behind it commercially. Our own archive contains an object that makes the point physically: a confiturier carrying both Mauviel and E. Dehillerin references, which we examine in the <a href="mauviel-vintage-copper-cookware.html">guide to vintage Mauviel copper cookware</a>.',
+  guideDehillerinRetailerP2: "Professional suppliers in Paris offered cookware from different workshops. A house name is useful evidence of commercial identity but not proof that its own workshop made the piece. Our <a href=\"mauviel-vintage-copper-cookware.html\">Mauviel guide</a> illustrates the problem using a preserving pan: one stamp is legible, a second fainter stamp requires further examination.",
   guideDehillerinRetailerNote: 'We describe pieces bearing this mark as \u201cretailed by E. Dehillerin\u201d unless documentation supports a manufacturing attribution. Where a piece was demonstrably made in the firm\u2019s own workshops, we say so and cite the evidence.',
 
   // Object section headings for the saut\u00e9 pan case study.
@@ -569,6 +569,10 @@ const en = {
   guideDehillerinDatingLimitsP1: 'The house has traded since the nineteenth century, moved to rue Coquilli\u00e8re in 1890 and ran its own workshops into the 1960s. That frames a long period, and almost every physical feature of a heavy professional pan \u2014 thick copper, an iron handle, large rivets, a tinned interior \u2014 was produced across most of it. None of those features narrows the period on its own, and combining several of them does not make the reasoning stronger if each is individually uninformative.',
   guideDehillerinDatingLimitsP2: 'What would narrow it is documentary: a dated catalogue showing the pattern and gauge, an advertisement, an invoice, an institutional record, or a piece with a documented commission. Until such a source is located for a given object, we describe the object by its marks and measurements and leave the date open.',
   guideDehillerinDatingStatus: 'Date of manufacture: not established for this pan. It is described by its mark and its measurements until a documentary source is located.',
+  guideDehillerinPeriodSource: "Read the 1984 price list (PDF, p. 2)",
+  guideDehillerinPeriodP2: "Our photographed 29 cm heavy-gauge tinned sauté pan is a contrasting example, not a match to this nickel-lined range. The repeated number 18 on its interior rivet heads is a literal observation; neither its workshop meaning, a diameter, nor a year has been established from that numeral. Record the lining separately from the wall thickness and handle construction before comparing references.",
+  guideDehillerinPeriodP1: "A price list dated 1 July 1984 records a different commercial offering: nickel-lined copper sold as CUPRONIL. It distinguishes table-service vessels with bronze fittings (references 301 and 304) from extra-heavy professional straight-sided, side-handled or splayed vessels (402, 406 and 403). This is evidence of Dehillerin’s commercial range by that date, not the name of the workshop that cast or raised any individual vessel.",
+  guideDehillerinPeriodHeading: "What the 1984 price list establishes",
   guideDehillerinBackHeading: 'Where this fits in our French copper research',
   guideDehillerinBackP1: 'Reading the Dehillerin mark is one part of a wider method \u2014 marks, dimensions, weight, gauge, handles, rivets, lining, base, wear and restoration, examined in that order and kept separate from interpretation. That method, and the general history of French copper, are set out in our pillar guide.',
   guideDehillerinBackCta: 'Read the main guide to vintage French copper cookware',
@@ -589,7 +593,7 @@ const en = {
   guideMauvielDocTitle: 'Mauviel Vintage Copper Cookware: Marks, Construction & Identification | Cook & Collect',
   guideMauvielMetaDesc: 'Read vintage Mauviel copper stamps on two sold archive pans. See what “Made in France” establishes and how to distinguish a maker’s mark from a retailer’s name.',
   guideMauvielOgTitle: 'Mauviel Vintage Copper Cookware: Marks, Construction & Identification',
-  guideMauvielOgDesc: 'A collector\u2019s guide to vintage Mauviel copper, from Villedieu-les-Po\u00eales history to reading marks \u2014 including a confiturier carrying both Mauviel and E. Dehillerin references.',
+  guideMauvielOgDesc: "A collector’s guide to vintage Mauviel copper: maker markings, construction, period catalogue comparisons and an archive preserving pan with a second faint stamp.",
   guideMauvielBreadcrumbGuides: 'Guides',
   guideMauvielBreadcrumbCurrent: 'Mauviel Vintage Copper Cookware',
   guideMauvielEyebrow: 'Mauviel \u00b7 Collector\u2019s Guide',
@@ -615,11 +619,15 @@ const en = {
   guideMauvielDatingHeading: 'Dating vintage Mauviel copper',
   guideMauvielDatingP1: 'There is no shortcut. The company\u2019s documented history gives firm anchors for certain constructions and for the manufacture continuing at Villedieu-les-Po\u00eales, but a simplified \u201cmark chronology\u201d of the kind often circulated for collectable cookware would require primary evidence we have not seen: dated catalogues, dated advertisements, or archival records tying specific mark forms to specific years.',
   guideMauvielDatingP2: 'Our practice is to describe a Mauviel piece by its maker, its physical evidence and, where the evidence supports it, a broad period \u2014 and otherwise to record the date as not established. A date attached to another surviving example is a starting point, not a conclusion.',
+  guideMauvielPeriodSource: "Read the 2013 catalogue (PDF: pp. 4, 13, 16, 19; date on p. 21)",
+  guideMauvielPeriodP2: "A separate M’passion range lists preserving pans with bronze handles and wall thicknesses of 1.2–2 mm. This is a useful family comparator for the wide basin in our photographs, not a verified exact reference or measurement. These are specifications published in February 2013, not manufacturing dates for surviving objects. Photograph each stamp, handle attachment, inside surface and rim; measure the bare wall independently rather than inferring it from a rolled edge.",
+  guideMauvielPeriodP1: "Mauviel’s February 2013 catalogue describes M’tradition tinned copper with copper rivets and a hammered exterior. For M’heritage, it separately documents 2.5 mm and 1.5 mm variants with cast-iron handles. The handle alone therefore cannot establish wall thickness. The photographed sauté pan shows a straight rim, a lustrous interior and three silver-coloured rivets with a dark long handle; its exact thickness and lining are not established.",
+  guideMauvielPeriodHeading: "How the February 2013 catalogue helps distinguish construction families",
   // Confiturier case study (primary location).
-  guideMauvielConfituHeading: 'Case study: a confiturier carrying Mauviel and E. Dehillerin references',
-  guideMauvielConfituP1: 'A confiturier \u2014 the wide, shallow preserving pan used for jam \u2014 sourced by Cook & Collect carries references to both Mauviel and E. Dehillerin. Two names on one object is the most interesting situation in French copper, and also the one most often resolved too quickly.',
-  guideMauvielConfituP2: 'The possibilities are not equivalent, and the object alone does not choose between them: a piece made by one house and sold by the other; a piece made for a supplier\u2019s own range; a later addition of a retailer\u2019s mark; or an arrangement we have no record of. Establishing which applies needs documentation \u2014 a catalogue, an invoice, a trade record \u2014 and we have not located one.',
-  guideMauvielConfituResearchText: 'No conclusion has been drawn about this object. We are not asserting a manufacturing, supply, licensing or exclusivity arrangement between the two houses, and we are not treating the two marks as establishing a production date or a provenance. Its markings, measurements and construction are still being recorded, and this section will be revised only when documentation supports a statement. It is deliberately empty of history rather than filled with a plausible account.',
+  guideMauvielConfituHeading: "Case study: a Mauviel-marked preserving pan with a second stamp",
+  guideMauvielConfituP1: "This wide, shallow preserving pan has a readable Mauviel / Made in France stamp and a second fainter stamp on the same face. A previous attribution associated the second with E. Dehillerin, but its complete wording is not independently verified from the photograph reviewed.",
+  guideMauvielConfituP2: "Even if a future close-up confirms a second house name, the marks alone cannot distinguish work made for a supplier, resale by another house, later stamping, or another commercial arrangement. A dated catalogue, invoice or trade record tied to this particular object would be needed.",
+  guideMauvielConfituResearchText: "The 2013 catalogue provides a family-level comparison for preserving pans, not this object’s identity. No workshop relationship, exact reference or manufacture date is established. The second stamp needs a better photograph or independent documentation.",
   guideMauvielConfituP3: 'For how the Dehillerin name itself should be read \u2014 supplier, producer, or both \u2014 see <a href="e-dehillerin-copper-cookware.html">our guide to E. Dehillerin copper cookware</a>.',
   // Back-link section.
   guideMauvielBackHeading: 'Where this fits in our French copper research',
@@ -1936,7 +1944,7 @@ const fr = {
   guideDehillerinSpecNote: 'Mesures et pesée effectuées par Cook & Collect. Ce sont des observations, non une datation : aucun de ces chiffres n’attribue une année de fabrication.',
 
   guideDehillerinObj1Title: 'E. Dehillerin, Paris — sauteuse en cuivre étamé de 29 cm, 4,685 kg',
-  guideDehillerinObj1MarkCaption: 'Marque de la maison E. Dehillerin Paris sur une sauteuse en cuivre étamé de forte épaisseur.',
+  guideDehillerinObj1MarkCaption: "Marque de la maison E. Dehillerin Paris sur une sauteuse en cuivre étamé de forte épaisseur.",
   // La photographie associée à cette légende documente uniquement la mesure du
   // diamètre. La paroi d’environ 3 mm est une mesure distincte et ne doit pas
   // être présentée comme ce que montre le mètre ruban.
@@ -1948,7 +1956,7 @@ const fr = {
   // Textes alternatifs de la photographie de l’objet. Ils décrivent ce qui est
   // visible dans chaque cadre, sans date ni affirmation d’état supplémentaire.
   guideDehillerinObj1Alt: 'Sauteuse en cuivre étamé E. Dehillerin Paris de 29 cm à longue queue en fer',
-  guideDehillerinObj1MarkAlt: 'Marque ovale de la maison E. Dehillerin Paris frappée sur une sauteuse en cuivre français ancienne',
+  guideDehillerinObj1MarkAlt: "Marque ovale de la maison E. Dehillerin Paris frappée sur une sauteuse en cuivre français ancienne",
   guideDehillerinObj1DimensionsAlt: 'Mesure du diamètre d’environ 29 cm d’une sauteuse en cuivre E. Dehillerin',
   guideDehillerinObj1HandleAlt: 'Longue queue en fer sur une sauteuse en cuivre E. Dehillerin de 29 cm',
   guideDehillerinObj1RivetsAlt: 'Trois têtes de rivet frappées à l’intérieur d’une sauteuse en cuivre E. Dehillerin',
@@ -1972,7 +1980,7 @@ const fr = {
   guideCopperDehillerinIntroCta: 'Découvrir notre guide du cuivre E. Dehillerin',
   guideCopperDehillerinFigureAlt: 'Sauteuse en cuivre étamé E. Dehillerin Paris de 29 cm, queue en fer et trois rivets',
   guideCopperMauvielIntroHeading: 'Mauviel — le fabricant de Villedieu',
-  guideCopperMauvielIntroText: 'Mauviel est le mieux documenté des ateliers de Villedieu-les-Poêles, et une marque Mauviel constitue à peu près l’identification la plus claire que le cuivre français puisse offrir : elle nomme un fabricant. Ce qu’elle ne nomme pas, c’est une date, une épaisseur ou un revêtement. Les pièces Mauviel passées entre nos mains — dont un confiturier portant à la fois des références Mauviel et E. Dehillerin — sont celles qui nous servent à distinguer le fabricant de la maison, et la marque de la conclusion.',
+  guideCopperMauvielIntroText: "Une marque Mauviel constitue un indice utile d’identité du fabricant ; elle n’établit ni une date, ni une épaisseur, ni un revêtement. Parmi les pièces Mauviel passées entre nos mains figure un confiturier portant une frappe lisible Mauviel / Made in France et une seconde frappe, plus discrète, dont le libellé précis reste à vérifier.",
   guideCopperMauvielIntroCta: 'Découvrir notre guide du cuivre Mauviel vintage',
   guideCopperLecellierIntroHeading: 'L. Lecellier et Cuivralec — quand l’étiquette survit au métal',
   guideCopperLecellierIntroText: 'L. Lecellier travaillait également à Villedieu-les-Poêles et vendait sous la marque déposée « Cuivralec ». La série graduée de cinq casseroles de nos archives est remarquable parce que plusieurs pièces conservent leurs étiquettes de papier d’origine — et ces étiquettes énoncent ce que le métal ne dit pas, notamment la mention « sans étamage ». C’est le plus clair exemple que nous possédions d’une preuve documentaire conservée sur l’objet lui-même.',
@@ -2027,9 +2035,9 @@ const fr = {
   guideMauvielS8P1: 'Les marques du cuivre français méritent une lecture attentive, car les noms portés par un objet peuvent jouer des rôles différents. Un nom peut être celui de l’atelier qui a formé et fini la pièce, de la maison qui l’a commandée ou fournie, d’une marque déposée, ou d’un détaillant pour la clientèle duquel elle a été réalisée. Ces rôles se recouvrent en pratique — l’histoire d’E. Dehillerin décrit une maison qui approvisionnait les cuisines professionnelles tout en exploitant ses propres ateliers de chaudronnerie et d’étamage — de sorte que « fabricant » et « détaillant » ne peuvent être traités ni comme des étiquettes interchangeables, ni comme des catégories exclusives.',
   guideMauvielS8P2: 'La conséquence pratique est une discipline d’écriture. Nous relevons quel nom apparaît, où il apparaît et comment il est apposé — frappé, gravé, imprimé sur une étiquette — et nous ne décrivons la relation entre ces noms que lorsque la documentation l’établit. Deux noms sur un même objet constituent une question de recherche, non une conclusion.',
   guideMauvielObj3Title: 'Confiturier en cuivre à anses de laiton et construction rivetée — photographie de recherche Cook & Collect.',
-  guideMauvielObj3MarkCaption: 'Les deux marques dans un même cadrage : la frappe Mauviel / Made in France à gauche et la frappe E. Dehillerin à droite, cette dernière moins lisible.',
-  guideMauvielObj3Heading: 'Lire deux noms sur un même objet',
-  guideMauvielObj3Text: 'Un confiturier en cuivre — large bassine à confiture peu profonde — sélectionné par Cook & Collect occupe cette section parce qu’il pose directement la question du fabricant et de la maison de vente. Les photographies présentées ici constituent notre propre relevé de la pièce : le récipient avec ses anses en laiton et sa construction rivetée, ainsi qu’une vue rapprochée de ses marques. Les deux noms figurent sur la même face du récipient, sous le bord et de part et d’autre d’une anse en laiton : la frappe Mauviel / Made in France d’un côté et la frappe E. Dehillerin de l’autre, celle de Dehillerin étant la moins lisible des deux. Nous consignons cette disposition comme une observation ; la manière dont les deux se sont retrouvées là est une question distincte. Ses mesures et la forme exacte des marques sont encore en cours de relevé.',
+  guideMauvielObj3MarkCaption: "Mauviel / Made in France à gauche, seconde frappe moins lisible à droite : son libellé complet reste à vérifier.",
+  guideMauvielObj3Heading: "Lire la construction et les frappes visibles",
+  guideMauvielObj3Text: "Les photographies montrent une large bassine avec un bord roulé, une face intérieure de couleur cuivre, deux anses en boucle et trois rivets ronds à la fixation visible. L’inscription lisible Mauviel / Made in France se trouve immédiatement à gauche de l’anse. La seconde frappe, à droite, est moins nette. Nous n’avons établi ni son libellé complet, ni l’épaisseur, les dimensions ou la référence de catalogue exactes de la bassine.",
 
   // ── L. Lecellier et Cuivralec ──
   guideLecellierS9Heading: 'L. Lecellier et Cuivralec',
@@ -2109,7 +2117,7 @@ const fr = {
   guideLecellierRefLecellierLabel: 'L. Lecellier / Cuivralec',
   guideLecellierRefLecellierText: 'Recherche en cours. Nos indices à ce stade sont entièrement matériels : la marque L. Lecellier / Cuivralec / Villedieu sur la plus grande casserole, les indications de taille sur les autres, et les étiquettes d’origine conservées avec leurs mentions « marque déposée » et « sans étamage ». Nous n’avons consulté aucune source de fabricant, d’archives ou de musée sur l’histoire de la maison ni sur sa période de production, et nous n’avons pas vérifié l’enregistrement de la marque ; les archives historiques des marques de l’INPI constituent la piste que nous entendons suivre. Nous préférons ne citer ici aucune source plutôt que de renvoyer à des annonces de places de marché.',
   guideMauvielRefConfiturierLabel: 'Le confiturier',
-  guideMauvielRefConfiturierText: 'Recherche en cours. Ses marques, ses mesures et sa fabrication sont encore en cours de relevé, et aucune source documentaire n’a été consultée à son sujet. Aucune relation entre les noms qu’il porte n’est affirmée dans ce guide.',
+  guideMauvielRefConfiturierText: "Les photographies du propriétaire établissent la construction visible et l’inscription Mauviel lisible. Le catalogue de 2013 décrit une famille apparentée ; aucun document ne rattache précisément cette bassine à ce catalogue ni ne confirme un lien entre deux maisons.",
 
   // ── Clôture ──
   guideCopperS14Heading: 'Collectionner le cuivre français vintage aujourd’hui',
@@ -2138,7 +2146,7 @@ const fr = {
 
   guideDehillerinRetailerHeading: 'Vendue par, ou fabriquée par ?',
   guideDehillerinRetailerP1: 'Parce que la maison a à la fois approvisionné et produit, la description la plus sûre d’une pièce marquée est qu’elle a été vendue par E. Dehillerin. Cette formulation est exacte dans tous les cas : l’objet est parvenu à une cuisine par l’intermédiaire de la maison. Affirmer qu’elle a été fabriquée par E. Dehillerin est une affirmation plus forte, qui exige un appui — une attribution d’atelier documentée, une entrée de catalogue d’époque, une facture — et non la seule marque.',
-  guideDehillerinRetailerP2: 'Cette distinction n’est pas un excès de prudence. Les fournisseurs professionnels parisiens vendaient des ustensiles provenant de plusieurs ateliers, et le nom d’une maison apposé sur un objet nous indique qui en répondait commercialement. Nos archives contiennent un objet qui l’illustre matériellement : un confiturier portant à la fois des références Mauviel et E. Dehillerin, que nous examinons dans le <a href="mauviel-vintage-copper-cookware.html">guide du cuivre Mauviel vintage</a>.',
+  guideDehillerinRetailerP2: "Les fournisseurs professionnels parisiens proposaient des ustensiles provenant de plusieurs ateliers. Le nom d’une maison constitue un indice d’identité commerciale, mais ne prouve pas une fabrication dans son propre atelier. Notre <a href=\"mauviel-vintage-copper-cookware.html\">guide du cuivre Mauviel</a> illustre ce problème avec un confiturier : une frappe est lisible, une seconde, plus discrète, nécessite un examen complémentaire.",
   guideDehillerinRetailerNote: 'Nous décrivons les pièces portant cette marque comme « vendues par E. Dehillerin » tant que la documentation n’étaye pas une attribution de fabrication. Lorsqu’une pièce a manifestement été réalisée dans les ateliers de la maison, nous le disons et citons la preuve.',
 
   guideDehillerinObjectHeading: 'Étude de cas : une sauteuse en cuivre étamé de 29 cm',
@@ -2150,6 +2158,10 @@ const fr = {
   guideDehillerinDatingLimitsP1: 'La maison exerce depuis le XIXe siècle, s’est installée rue Coquillière en 1890 et a exploité ses propres ateliers jusque dans les années 1960. Cela délimite une longue période, et presque toutes les caractéristiques matérielles d’une lourde pièce professionnelle — cuivre épais, queue en fer, gros rivets, intérieur étamé — ont été produites sur l’essentiel de cette durée. Aucune d’elles ne resserre la période à elle seule, et en combiner plusieurs ne renforce pas le raisonnement si chacune est individuellement peu informative.',
   guideDehillerinDatingLimitsP2: 'Ce qui la resserrerait est documentaire : un catalogue daté montrant le modèle et l’épaisseur, une publicité, une facture, un document institutionnel, ou une pièce dont la commande est documentée. Tant qu’une telle source n’est pas localisée pour un objet donné, nous le décrivons par ses marques et ses mesures et laissons la date ouverte.',
   guideDehillerinDatingStatus: 'Date de fabrication : non établie pour cette sauteuse. Elle est décrite par sa marque et ses mesures tant qu’une source documentaire n’a pas été localisée.',
+  guideDehillerinPeriodSource: "Consulter le tarif de 1984 (PDF, p. 2)",
+  guideDehillerinPeriodP2: "Notre sauteuse photographiée de 29 cm, en cuivre étamé de forte épaisseur, constitue un contre-exemple et non une correspondance avec cette gamme à revêtement nickelé. Le nombre 18 répété sur ses têtes de rivet intérieures est une observation littérale ; ni son sens en atelier, ni un diamètre, ni une année ne sont établis par ce chiffre. Relevez séparément le revêtement, l’épaisseur de paroi et la construction de la queue avant de comparer les références.",
+  guideDehillerinPeriodP1: "Un tarif daté du 1er juillet 1984 présente une offre commerciale différente : du cuivre revêtu de nickel sous le nom CUPRONIL. Il distingue les récipients de service à table à garnitures en bronze (références 301 et 304) des récipients professionnels très épais à parois droites, anses latérales ou forme évasée (402, 406 et 403). Ce document atteste de la gamme commerciale Dehillerin à cette date, pas du nom de l’atelier qui a fabriqué un récipient particulier.",
+  guideDehillerinPeriodHeading: "Ce que le tarif de 1984 établit",
   guideDehillerinBackHeading: 'Où cela s’inscrit dans nos recherches sur le cuivre français',
   guideDehillerinBackP1: 'Lire la marque Dehillerin n’est qu’une partie d’une méthode plus large — marques, dimensions, poids, épaisseur, queues, rivets, revêtement, fond, usure et restauration, examinés dans cet ordre et maintenus distincts de l’interprétation. Cette méthode, ainsi que l’histoire générale du cuivre français, sont exposées dans notre guide pilier.',
   guideDehillerinBackCta: 'Lire le guide principal du cuivre culinaire français vintage',
@@ -2169,7 +2181,7 @@ const fr = {
   guideMauvielDocTitle: 'Cuivre Mauviel vintage : marques, fabrication et identification | Cook & Collect',
   guideMauvielMetaDesc: 'Identifier le cuivre Mauviel vintage : marques Mauviel et Made in France, histoire de Villedieu-les-Poêles, fabrication et question du fabricant face à la maison de vente, à travers des pièces des archives Cook & Collect.',
   guideMauvielOgTitle: 'Cuivre Mauviel vintage : marques, fabrication et identification',
-  guideMauvielOgDesc: 'Un guide du collectionneur consacré au cuivre Mauviel vintage, de l’histoire de Villedieu-les-Poêles à la lecture des marques — dont un confiturier portant aussi des références E. Dehillerin.',
+  guideMauvielOgDesc: "Un guide du cuivre Mauviel vintage : marquages, fabrication, comparaison avec un catalogue et confiturier d’archive portant une seconde frappe peu lisible.",
   guideMauvielBreadcrumbGuides: 'Guides',
   guideMauvielBreadcrumbCurrent: 'Cuivre Mauviel vintage',
   guideMauvielEyebrow: 'Mauviel · Guide du collectionneur',
@@ -2191,10 +2203,14 @@ const fr = {
   guideMauvielDatingHeading: 'Datation du cuivre Mauviel vintage',
   guideMauvielDatingP1: 'Il n’existe pas de raccourci. L’histoire documentée de l’entreprise fournit des points d’ancrage solides pour certaines constructions et pour la poursuite de la fabrication à Villedieu-les-Poêles, mais une « chronologie des marques » simplifiée, du genre souvent diffusé pour les ustensiles de collection, exigerait des preuves primaires que nous n’avons pas vues : catalogues datés, publicités datées, ou documents d’archives liant des formes de marques précises à des années précises.',
   guideMauvielDatingP2: 'Notre pratique consiste à décrire une pièce Mauviel par son fabricant, ses indices matériels et, lorsque les indices le permettent, une période large — et sinon à consigner la date comme non établie. Une date attachée à un autre exemplaire conservé est un point de départ, non une conclusion.',
-  guideMauvielConfituHeading: 'Étude de cas : un confiturier portant des références Mauviel et E. Dehillerin',
-  guideMauvielConfituP1: 'Un confiturier — la large bassine peu profonde utilisée pour les confitures — sélectionné par Cook & Collect porte des références à la fois à Mauviel et à E. Dehillerin. Deux noms sur un même objet constituent la situation la plus intéressante du cuivre français, et aussi celle que l’on tranche le plus vite.',
-  guideMauvielConfituP2: 'Les hypothèses ne sont pas équivalentes, et l’objet seul ne choisit pas entre elles : une pièce fabriquée par une maison et vendue par l’autre ; une pièce réalisée pour la gamme propre d’un fournisseur ; l’ajout tardif d’une marque de maison ; ou un arrangement dont nous n’avons aucune trace. Établir laquelle s’applique exige une documentation — catalogue, facture, document commercial — et nous n’en avons localisé aucune.',
-  guideMauvielConfituResearchText: 'Aucune conclusion n’est tirée au sujet de cet objet. Nous n’affirmons aucun arrangement de fabrication, de fourniture, de licence ou d’exclusivité entre les deux maisons, et nous ne considérons pas que les deux marques établissent une date de production ou une provenance. Ses marques, ses mesures et sa fabrication sont encore en cours de relevé, et cette section ne sera révisée que lorsqu’un document étayera un énoncé. Elle est volontairement vide d’histoire plutôt que remplie d’un récit vraisemblable.',
+  guideMauvielPeriodSource: "Consulter le catalogue de 2013 (PDF : p. 4, 13, 16, 19 ; date p. 21)",
+  guideMauvielPeriodP2: "Une gamme distincte, M’passion, présente des bassines à confiture avec anses en bronze et des épaisseurs de paroi de 1,2 à 2 mm. C’est un élément de comparaison pour la famille de la bassine photographiée, et non une référence ou une mesure exacte vérifiée. Ces caractéristiques ont été publiées en février 2013 ; ce ne sont pas des dates de fabrication des objets conservés. Photographiez chaque frappe, fixation d’anse, surface intérieure et bord ; mesurez la paroi indépendamment plutôt que de déduire son épaisseur d’un bord roulé.",
+  guideMauvielPeriodP1: "Le catalogue Mauviel de février 2013 décrit le cuivre étamé M’tradition, avec des rivets en cuivre et un extérieur martelé. Pour M’heritage, il documente séparément des variantes de 2,5 mm et 1,5 mm avec queue en fonte. La queue seule ne permet donc pas d’établir l’épaisseur de paroi. La sauteuse photographiée présente un bord droit, un intérieur brillant, trois rivets de couleur argentée et une longue queue sombre ; son épaisseur et son revêtement exacts ne sont pas établis.",
+  guideMauvielPeriodHeading: "Distinguer les familles de fabrication grâce au catalogue de février 2013",
+  guideMauvielConfituHeading: "Étude de cas : un confiturier marqué Mauviel avec une seconde frappe",
+  guideMauvielConfituP1: "Cette bassine à confiture large et peu profonde porte une frappe lisible Mauviel / Made in France et une seconde frappe plus discrète sur la même face. Une attribution antérieure associait cette dernière à E. Dehillerin, mais son libellé complet n’est pas vérifié indépendamment à partir de la photo examinée.",
+  guideMauvielConfituP2: "Même si un futur gros plan confirme le nom d’une seconde maison, les marques seules ne distinguent pas une fabrication pour un fournisseur, une revente par une autre maison, une frappe ultérieure ou un autre arrangement commercial. Il faudrait un catalogue daté, une facture ou un document commercial lié à cet objet précis.",
+  guideMauvielConfituResearchText: "Le catalogue de 2013 fournit un élément de comparaison pour la famille des bassines à confiture, pas l’identité de cet objet. Aucun lien entre ateliers, aucune référence exacte et aucune date de fabrication ne sont établis. La seconde frappe exige une meilleure photographie ou une documentation indépendante.",
   guideMauvielConfituP3: 'Sur la manière de lire le nom Dehillerin lui-même — maison de vente, producteur, ou les deux — voir <a href="e-dehillerin-copper-cookware.html">notre guide du cuivre E. Dehillerin</a>.',
   guideMauvielBackHeading: 'Où cela s’inscrit dans nos recherches sur le cuivre français',
   guideMauvielBackP1: 'Les marques ne sont qu’une couche d’indices. Épaisseur, poids, queues, rivets, revêtement, usure et restauration y contribuent tous, et l’ordre dans lequel on les lit est ce qui garde une identification honnête. Cette méthode, ainsi que l’histoire du commerce du cuivre français et de Villedieu-les-Poêles, sont exposées dans notre guide pilier.',
