@@ -16,8 +16,10 @@ for(const lang of ['en','fr'])for(const device of ['mobile','desktop']){
     await checklist.locator('a[href$="#cc-set-include-fondue"]').click();
     const fundue=page.locator('#cc-set-include-fondue');
     await expect(fundue).toBeVisible();
-    await expect(fundue.locator('figure')).toHaveCount(6);
-    await expect(fundue.locator('figure img[alt][width][height]')).toHaveCount(6);
+    const expected=source.shelves.find(s=>s.id==='fondue').cards.flatMap(c=>c.observations);
+    expect(expected).toHaveLength(11);
+    await expect(fundue.locator('figure')).toHaveCount(expected.length);
+    await expect(fundue.locator('figure img[alt][width][height]')).toHaveCount(expected.length);
     const first=source.shelves.find(s=>s.id==='fondue').cards[0];
     await fundue.locator(`[href="${first.specimen}.html"]`).click();
     await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+archive+first.specimen+'.html');
