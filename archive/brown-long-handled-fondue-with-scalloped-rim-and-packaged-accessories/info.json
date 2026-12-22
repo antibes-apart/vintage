@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The long-handled vessel has a short opposing grip. A removable ring with rounded scallops surrounds the opening; the ring is not a closed lid.",
+      "fr": "Le récipient à long manche possède une prise courte opposée. Un anneau amovible à festons arrondis entoure l’ouverture ; ce n’est pas un couvercle fermé."
+    },
+    {
+      "en": "The pale interior, black support and burner are photographed separately. The historical printed label and packaging do not establish current safety, fuel compatibility or an original factory pairing.",
+      "fr": "L’intérieur clair, le support noir et le brûleur sont photographiés séparément. L’ancienne étiquette et l’emballage ne certifient ni la sécurité actuelle, ni la compatibilité du combustible, ni un appariement d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A distinct archive fondue arrangement shows a removable scalloped ring, pale interior and packaged burner and forks.",
+    "title": "Brown long-handled fondue pot with scalloped ring and packaged accessories"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Un ensemble d’archive distinct présente un anneau festonné amovible, un intérieur clair, un brûleur et des fourchettes emballés.",
+    "title": "Caquelon brun à long manche avec anneau festonné et accessoires emballés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Brown fondue vessel with long handle, scalloped ring and packaged accessories",
+        "fr": "Caquelon brun à long manche, anneau festonné et accessoires emballés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale interior with historical printed maximum-fill label",
+        "fr": "Intérieur clair avec ancienne étiquette de niveau maximal"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Separate brown ring with multiple rounded scallops",
+        "fr": "Anneau brun séparé à plusieurs festons arrondis"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Open support with burner package visible in the centre",
+        "fr": "Support ouvert laissant voir le brûleur emballé au centre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories"
+}

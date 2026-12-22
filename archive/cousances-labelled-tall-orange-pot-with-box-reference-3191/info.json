@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The pot bears a COUSANCES enamelled cast-iron label. Its deep profile has two loop handles and a separate lid with a black round knob.",
+      "fr": "Le pot porte une étiquette COUSANCES fonte émaillée. Son profil profond comporte deux anses et un couvercle distinct à bouton noir arrondi."
+    },
+    {
+      "en": "The box photographed alongside reads Réf: 3191 and has multilingual enamelled cast-iron wording. The box is useful documentary context, not independent proof of this pot’s original packaging or manufacture date.",
+      "fr": "La boîte photographiée à côté porte Réf : 3191 et une mention multilingue de fonte émaillée. Elle apporte un contexte documentaire, sans prouver l’emballage d’origine ni la date de fabrication du pot."
+    },
+    {
+      "en": "The underside shows a dark circular central area surrounded by the orange finish; it supplies a separate comparison angle from the label and box.",
+      "fr": "Le dessous présente une zone circulaire centrale sombre entourée de la finition orange ; il permet une comparaison distincte de l’étiquette et de la boîte."
+    }
+  ],
+  "brand": "cousances",
+  "category": "Cocottes",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive reference with a Cousances label, two loop handles and black lid knob; the photographed box carries reference 3191.",
+    "title": "Cousances-labelled tall orange pot photographed with box reference 3191"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Exemplaire d’archive à étiquette Cousances, deux anses et bouton noir ; la boîte photographiée porte la référence 3191.",
+    "title": "Pot haut orange étiqueté Cousances avec boîte portant la référence 3191"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Tall orange pot with Cousances label, closed lid and reference box",
+        "fr": "Pot haut orange avec étiquette Cousances, couvercle fermé et boîte de référence"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale deep interior of the orange pot",
+        "fr": "Intérieur clair et profond du pot orange"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark circular base surrounded by orange enamel",
+        "fr": "Fond circulaire sombre bordé d’émail orange"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Separate box with multilingual enamelled cast-iron wording",
+        "fr": "Boîte distincte portant la mention multilingue de fonte émaillée"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "cousances-labelled-tall-orange-pot-with-box-reference-3191"
+}
