@@ -183,7 +183,8 @@ for (const locale of ['en', 'fr']) {
   test(`${locale} cast iron maker photos load from the existing item covers`, async ({ page }) => {
     await page.goto(`/${locale}/guides/european-enamelled-cast-iron-makers.html`);
     for (const maker of ['cousances', 'staub', 'invicta', 'fontignac']) {
-      const image = page.locator(`[aria-labelledby="maker-${maker}"] img`);
+      const image = page.locator(`[aria-labelledby="maker-${maker}"] > .guide-split > .guide-split-figure img`);
+      await expect(image).toHaveCount(1);
       await image.scrollIntoViewIfNeeded();
       await loadedImage(image);
       await expect(image).toHaveAttribute('src', /^\.\.\/\.\.\/items\/[^/]+\/cover\.jpg$/);
@@ -306,3 +307,55 @@ test('permanent item content and breadcrumb navigation work without JavaScript',
     await context.close();
   }
 });
+
+
+// The maker overview still tests exactly one original cover for each maker.
+// Archive comparison photographs have their own route and image contract.
+for(const javaScriptEnabled of [true,false]) {
+  test.describe(`cocotte number evidence (JavaScript ${javaScriptEnabled ? 'on' : 'off'})`, () => {
+    test.use({javaScriptEnabled});
+    for(const locale of ['en','fr']) {
+      test(`${locale} three archive views load and comparison links resolve`, async ({page}) => {
+        const guide = `/${locale}/guides/european-enamelled-cast-iron-makers.html`;
+        const anchor = '#cc-cocotte-number-locations';
+        const records = [
+          ['cocotte-listed-ref-28-ad46b90abd',1],
+          ['pale-green-round-cocotte-with-dark-arched-lid-grip',3],
+          ['round-chartreuse-cocotte-flat-ended-handles',3]
+        ];
+        await page.goto(guide);
+        const origin = new URL(page.url()).origin;
+        const block = page.locator(anchor);
+        await expect(block.locator('figure')).toHaveCount(records.length);
+        for(let i=0;i<records.length;i++) {
+          const [id,view] = records[i];
+          const figure = block.locator('figure').nth(i);
+          const image = figure.locator('img');
+          const asset = `../../img/archive-specimens/${id}/view-${view}`;
+          await image.scrollIntoViewIfNeeded();
+          await loadedImage(image);
+          await expect(image).toHaveAttribute('src',asset+'-small.webp');
+          await expect(figure.locator('a').first()).toHaveAttribute('href',asset+'.webp');
+          const record = figure.locator('figcaption a');
+          await expect(record).toHaveAttribute('href',`../archive/${id}.html`);
+          await record.click();
+          await expect(page).toHaveURL(new RegExp(`/${locale}/archive/${id}\\.html$`));
+          await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+          await page.goto(guide);
+        }
+        for(const [route,target] of [
+          ['archive/reference-archive-cocottes.html','#cc-cocotte-recorded-measurements'],
+          ['guides/le-creuset-dating-guide.html','#dating-step-3']
+        ]) {
+          await block.locator(`a[href="../${route}${target}"]`).click();
+          await expect(page).toHaveURL(origin+'/'+locale+'/'+route+target);
+          const reciprocal = page.locator(`a[href="../guides/european-enamelled-cast-iron-makers.html${anchor}"]`);
+          await expect(reciprocal).toHaveCount(1);
+          await reciprocal.click();
+          await expect(page).toHaveURL(new RegExp(`/${locale}/guides/european-enamelled-cast-iron-makers\\.html${anchor}$`));
+          await expect(block).toBeVisible();
+        }
+      });
+    }
+  });
+}
