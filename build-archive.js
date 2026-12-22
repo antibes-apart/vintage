@@ -602,6 +602,7 @@ ${head({lang, title:`${title} | Cook & Collect`, description, canonical, enUrl, 
       <p>${esc(compare)}</p>
     </section>
     ${cocotteShapeComparison(group.shape, code, ctx.shapes)}
+    ${['round','oval'].includes(group.shape) ? require('./scripts/pseo/archive-release/cocotte-shape-handle-context.cjs').render(__dirname, ctx.shapes, code, esc) : ''}
     ${group.groups.map(g=>`<section class="archive-group" data-shape-group>
       <h2>${esc(g.label[code])}</h2>
       <div class="items-grid archive-grid">${g.objects.map(o=>archiveCard(o,code,ctx.imageBase,`${o.slug}.html`)).join('')}</div>
