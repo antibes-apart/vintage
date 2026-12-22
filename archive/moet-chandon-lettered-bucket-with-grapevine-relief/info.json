@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The silver-tone cylindrical body carries a raised grapevine band and a framed inscription CHAMPAGNE MOËT & CHANDON. Short handles project from either side.",
+      "fr": "Le corps cylindrique argenté porte une frise de vigne en relief et l’inscription encadrée CHAMPAGNE MOËT & CHANDON. De petites anses dépassent des côtés."
+    },
+    {
+      "en": "The interior and underside are separately visible. No alloy, manufacturer or manufacture date is assigned from the photographs and champagne branding alone.",
+      "fr": "L’intérieur et le dessous sont visibles séparément. Ni alliage, ni fabricant, ni date de fabrication ne sont attribués à partir des seules photographies et de la marque de champagne."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Silver-tone cylindrical bucket with raised grapes and leaves, literal champagne label and short projecting handles.",
+    "title": "Moët & Chandon lettered bucket with grapevine relief"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Seau cylindrique argenté à raisins et feuilles en relief, inscription champagne et petites anses saillantes.",
+    "title": "Seau marqué Moët & Chandon à relief de vigne"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Cylindrical silver-tone bucket and projecting handles",
+        "fr": "Seau cylindrique argenté et anses saillantes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-1-small.webp",
+        "width": 350
+      },
+      "width": 699
+    },
+    {
+      "alt": {
+        "en": "CHAMPAGNE MOËT & CHANDON and raised grape decoration",
+        "fr": "CHAMPAGNE MOËT & CHANDON et décor de raisins en relief"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-2-small.webp",
+        "width": 348
+      },
+      "width": 695
+    },
+    {
+      "alt": {
+        "en": "Open interior from above",
+        "fr": "Intérieur ouvert vu du dessus"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-3-small.webp",
+        "width": 344
+      },
+      "width": 688
+    },
+    {
+      "alt": {
+        "en": "Concentric circles on underside",
+        "fr": "Cercles concentriques sous la base"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-bucket-with-grapevine-relief/view-4-small.webp",
+        "width": 357
+      },
+      "width": 715
+    }
+  ],
+  "schema_version": "1",
+  "slug": "moet-chandon-lettered-bucket-with-grapevine-relief"
+}

@@ -1,0 +1,94 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photographed cooler has a wide hat-like brim, deep central opening and a pale band reading MOËT & CHANDON inside the rim.",
+      "fr": "Le rafraîchissoir photographié a un large bord évoquant un chapeau, une ouverture centrale profonde et un bandeau clair portant MOËT & CHANDON."
+    },
+    {
+      "en": "A corkscrew is shown separately beside the vessel, including when it is inverted. The photographs do not establish original pairing, material or manufacture date.",
+      "fr": "Un tire-bouchon est montré séparément à côté du récipient, notamment lorsqu’il est retourné. Les photographies n’établissent ni l’association d’origine, ni la matière, ni la date de fabrication."
+    }
+  ],
+  "brand": "other",
+  "category": "Ice Buckets",
+  "date_modified": "2026-12-22",
+  "date_published": "2026-12-22",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "An archive example with a wide black brim, pale brand band and a separately photographed corkscrew.",
+    "title": "Moët & Chandon lettered black hat-shaped cooler"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Exemplaire d’archive à large bord noir, bandeau clair marqué et tire-bouchon photographié à part.",
+    "title": "Rafraîchissoir noir en forme de chapeau marqué Moët & Chandon"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Hat-shaped black cooler and separate corkscrew",
+        "fr": "Rafraîchissoir noir en forme de chapeau et tire-bouchon séparé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "MOËT & CHANDON printed on the inner rim band",
+        "fr": "MOËT & CHANDON sur le bandeau intérieur"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Inside of the deep central opening",
+        "fr": "Intérieur de l’ouverture centrale profonde"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Inverted cylindrical body and broad brim",
+        "fr": "Corps cylindrique retourné et large bord"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/moet-chandon-lettered-black-hat-shaped-cooler/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "moet-chandon-lettered-black-hat-shaped-cooler"
+}
