@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "specimen": "grill-plate-with-curved-ribs-and-end-channel",
+      "recordSha256": "71de9d60fdde638bd2b858e805198697932331ca82b89c2df0a2fb6d0ae89f3f",
+      "assets": [
+        {
+          "index": 1,
+          "full": {
+            "path": "/img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-1.webp",
+            "sha256": "0326d51096158a40db93e5e16a89eff555760496e2ac9990074d6fa66f94a3d4"
+          },
+          "small": {
+            "path": "/img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-1-small.webp",
+            "sha256": "3956606fa9756a53b43f71e4b6ece3408aa088a6a8731220d7c8e5b9a722866e"
+          },
+          "reviewedGitBlob": "c6ce7fbc885ba2963ec3f2bbdd0fb66acbaf9983"
+        },
+        {
+          "index": 2,
+          "full": {
+            "path": "/img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-2.webp",
+            "sha256": "299ccd716a9f5fb9ce083197c8c24a86f77d4be387908f86dfd863288242155f"
+          },
+          "small": {
+            "path": "/img/archive-specimens/grill-plate-with-curved-ribs-and-end-channel/view-2-small.webp",
+            "sha256": "ece997511a399bb64c30f4adecdfb8cc5ff5728b705728445a4adb7cda1316a4"
+          },
+          "reviewedGitBlob": "39c4028c08269af8113cb8ba13a3ca13116ffdf6"
+        }
+      ]
+    },
+    {
+      "specimen": "le-creuset-grill-plate-rectangular-black-5c15ff62ef",
+      "recordSha256": "d2a0823ff5b4e91629ba876709893ff1a976bb818d1890585d44da27b796d99d",
+      "assets": [
+        {
+          "index": 1,
+          "full": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-1.webp",
+            "sha256": "984cfdfcc621178ad2700e8d8b3b16f29f4570049a06bd72864cc04fe371e186"
+          },
+          "small": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-1-small.webp",
+            "sha256": "e63743339469ceb83471b8a8a560d1609cb92b030da348156a96beddd978b7c0"
+          },
+          "reviewedGitBlob": "ad4a3b4df721b605398934220088035e3d8314ab"
+        },
+        {
+          "index": 2,
+          "full": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-2.webp",
+            "sha256": "5d4ccec740d2148774ad5e3e4375185dc0b8d2f72efa21dd3cb7f76d62b91f29"
+          },
+          "small": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-rectangular-black-5c15ff62ef/view-2-small.webp",
+            "sha256": "d65870ae2cb36463c3e77c6fcb1bb432366313d2840ab47aa9431d66214801b6"
+          },
+          "reviewedGitBlob": "fe4740426fab7467ecd94ef5d2d23f6f4ff6fb0b"
+        }
+      ]
+    },
+    {
+      "specimen": "le-creuset-grill-plate-listed-ref-33-0026e9feb7",
+      "recordSha256": "33cb25924d71cdef81ec039a05ea7563173c8c2a95765dac731a14705edf29e8",
+      "assets": [
+        {
+          "index": 1,
+          "full": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-listed-ref-33-0026e9feb7/view-1.webp",
+            "sha256": "26324d184083e569f1f806afa7f64147771b467a7f8096a8b2e1a396c18b85f0"
+          },
+          "small": {
+            "path": "/img/archive-specimens/le-creuset-grill-plate-listed-ref-33-0026e9feb7/view-1-small.webp",
+            "sha256": "f38b0c9b472ceca6703cf5e9d969529d44f898a5a43ee5798d8601f0df54d4e2"
+          },
+          "reviewedGitBlob": "bcc6b8d43842288cdf1d537ebb64b7b27fbba004"
+        }
+      ]
+    },
+    {
+      "specimen": "boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29",
+      "recordSha256": "d9d31d814921907371180682c195aef79a73c958dcea01cc23fae0f4ea2601d6",
+      "assets": [
+        {
+          "index": 1,
+          "full": {
+            "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1.webp",
+            "sha256": "7a195bfa4e27a3919e7f64b1b2bfddd52caaa95ff27c6f426064f3f0100486dd"
+          },
+          "small": {
+            "path": "/img/archive-specimens/boxed-tabletop-grill-with-a-wire-cooking-rack-a6be75fb29/view-1-small.webp",
+            "sha256": "c107933435cc092582d33971603dfb27c5d82f9970a290ca70d2c34367e11413"
+          },
+          "reviewedGitBlob": "3e1518621910c6fdeb976a7aec2c2db429505f5e"
+        }
+      ]
+    }
+  ]
+}
