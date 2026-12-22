@@ -1,7 +1,7 @@
 """Private, immutable evidence for the optional numbered Cook route."""
 from datetime import datetime, timedelta
 from cook_dynamic_discovery import terms
-from cook_keyword_ideas_offline import ESTIMATE_PER_SEED, OWNER_PRIORITY_LOCALES, compile_reviewed_keyword_ideas
+from cook_keyword_ideas_offline import ESTIMATE_PER_SEED, RESEARCH_LOCALES, compile_reviewed_keyword_ideas
 from cook_private_report import directory, valid
 from cook_reviewed_seed_handoff import RUN, private_json, prepare_review
 from cook_operator_command import REPO_ID, owner
@@ -110,9 +110,14 @@ def history(store, base, doc, here, token, api, seeds, locales, checkout, snapsh
         register(seen,old["questions"],claim["seeds"],[tuple(x) for x in claim["locales"]])
         for i,row in enumerate(rows):
             locale = (row["market"],row["language"])
+            discovery=bool(selection.discovery_flags and selection.discovery_flags[i])
+            valid((row.get("research_only") is True and row.get("evidence_owner")==selection.private_owner_urls[i]
+                   and row["canonical"] is None) if discovery else
+                  (row["canonical"]==selection.private_owner_urls[i] and "research_only" not in row
+                   and "evidence_owner" not in row),"wrong prior discovery evidence scope")
             valid(type(row["cost_micro_usd"]) is int and 0 <= row["cost_micro_usd"] <= ESTIMATE_PER_SEED
-                  and row["canonical"] == selection.private_owner_urls[i] and row["seed"] == claim["seeds"][i] and list(locale) == claim["locales"][i]
-                  and row["location_code"] == OWNER_PRIORITY_LOCALES[locale][1] and type(row["rows"]) is list,
+                  and row["seed"] == claim["seeds"][i] and list(locale) == claim["locales"][i]
+                  and row["location_code"] == RESEARCH_LOCALES[locale][1] and type(row["rows"]) is list,
                   "wrong paid task")
         actual = sum(row["cost_micro_usd"] for row in rows)
         total += actual

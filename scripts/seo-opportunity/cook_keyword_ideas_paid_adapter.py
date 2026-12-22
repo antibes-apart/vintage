@@ -107,6 +107,7 @@ def execute_reviewed_keyword_ideas(inputs, here, store, clock, budget_identity, 
                     evidence_mode="live_origin"):
     # No production workflow passes this switch or any vendor credentials.
     valid(runtime_authorized is True and isinstance(inputs,VerifiedReviewedKeywordInputs),"paid execution not activated")
+    valid(not any(inputs.discovery_flags),"native discovery requires regular reviewed route")
     valid(evidence_mode in ("live_origin","repository_content"),"unrecognized research evidence mode")
     valid(here.get("source_repo")=="antibes-apart/vintage" and here.get("project")=="cook-and-collect"
           and here.get("attempt")==1 and isinstance(here.get("run_id"),str)

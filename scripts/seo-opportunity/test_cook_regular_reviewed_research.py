@@ -154,8 +154,12 @@ class Numbered(TestCase):
                   location_code=2250,mode="review_only_no_spend",paid_dispatch_enabled=False,ranked_seeds=ranked)
         disc=self.put(self.root+"/discovery.json",dict(identity=self.source,selection=dict(
             paid_requests=0,primary_seed_plan=plan)))
+        self.gsc=self.put(self.root+"/search-console.json",dict(identity=self.source,
+            captured_at_utc=NOW.isoformat(),provider="search-console",data_kind="live-finalized",property="sc-domain:cookandcollect.eu",
+            data=dict(dimensions=["query","page","country","device"],final_through="2026-12-22",
+                      periods={"week":dict(start="2026-12-16",end="2026-12-22",at_limit=False,rows=[])})))
         prop=self.put(self.root+"/proposal-receipt.json",dict(schema="cook-private-proposal-receipt/1",
-            identity=self.source,paid_requests=0,gsc_commit=S,discovery_commit=disc["storage_commit"],
+            identity=self.source,paid_requests=0,gsc_commit=self.gsc["storage_commit"],discovery_commit=disc["storage_commit"],
             discovery_sha256=disc["sha256"]))
         quote=self.put(QUOTE_FILE,dict(schema="cook-keyword-ideas-price/1",currency="USD",base_micro_usd=12000,
             endpoint=ENDPOINT,per_result_micro_usd=120,observed_at_utc=NOW.isoformat()))
@@ -186,7 +190,7 @@ class Numbered(TestCase):
             path=WORKFLOW if gsc else ".github/workflows/cook-regular-reviewed-research.yml",head_sha=S,
             repository=self.event["repository"],status="completed",conclusion="success" if gsc else self.conclusion)
 
-    def launch(self,n,seed=None,intent=None):
+    def launch(self,n,seed=None,intent=None,approved_seed=None):
         from copy import deepcopy
         idx=(n or 1)-1
         suffix=f"-r{n}" if n else ""
@@ -194,7 +198,7 @@ class Numbered(TestCase):
         review=self.put(self.root+"/reviews/"+CYCLE+suffix+".json",dict(schema="cook-private-reviewed-seeds/1",
             purpose="dot_review_no_spend",source_identity=self.source,cycle=CYCLE,market="FR",language="fr",
             proposal_commit=self.doc["proposal_commit"],proposal_sha256=self.doc["proposal_sha256"],
-            paid_dispatch_authorized=False,round=n,approved_seeds=[dict(phrase=seed or self.phrases[idx],
+            paid_dispatch_authorized=False,round=n,approved_seeds=[approved_seed or dict(phrase=seed or self.phrases[idx],
             review_reason="Current evidence supports the proposed question")]))
         doc=dict(self.doc,review_commit=review["storage_commit"],review_sha256=review["sha256"])
         if n:
@@ -226,6 +230,33 @@ class Numbered(TestCase):
             self.assertEqual(self.items[self.base+f"/round-{n}/outcome.json"]["cycle_micro_usd"],QUOTE*n)
         with self.assertRaisesRegex(ValueError,"duplicate"): self.execute()
         with self.assertRaisesRegex(ValueError,"operator"): self.launch(4)
+        self.assertEqual(self.fixture.transport.call_count,3)
+
+    def test_native_discovery_rounds_keep_receipt_scope_and_cumulative_budget(self):
+        from cook_reviewed_seed_handoff import DISCOVERY_DISPOSITION
+        url="https://cookandcollect.eu/en/archive/fictional-oval-cocotte.html"
+        record="archive/fictional-oval-cocotte/info.json"
+        fact={"title":"Fictional oval cocotte","record":record,"reference_route":url}
+        def seed(market,language,phrase,anchor):
+            return dict(phrase=phrase,disposition=DISCOVERY_DISPOSITION,
+                review_reason="Review a materially distinct native-market identification question.",
+                canonical=url,stock_or_archive_record=record,website_commit=S,intent="identify_date",gsc_period="week",
+                gsc_sha256=self.gsc["sha256"],market=market,language=language,evidence_language="en",
+                evidence_phrase="identify fictional oval cocotte",native_review="agent_reviewed_native_intent",
+                distinct_question="Native identification question for "+market,
+                semantic_anchors=[dict(native=anchor,evidence="fictional cocotte")],
+                market_observation="not_observed_in_returned_market_rows")
+        examples=(seed("DE","de","fictional bräter erkennen","fictional bräter"),
+                  seed("NL","nl","fictional braadpan herkennen","fictional braadpan"),
+                  seed("RO","ro","fictional oală identificare","fictional oală"))
+        with patch("cook_reviewed_seed_handoff.archive_evidence",return_value=[fact]):
+            for n,entry in enumerate(examples,1):
+                self.assertEqual(self.launch(n,approved_seed=entry)["actual_cost_micro_usd"],QUOTE)
+                self.assertEqual(self.items[self.base+f"/round-{n}/outcome.json"]["cycle_micro_usd"],n*QUOTE)
+        reports=[v for k,v in self.items.items() if k.endswith("/reviewed-keyword-ideas.json")]
+        self.assertEqual([x["research"][0]["market"] for x in reports],["DE","NL","RO"])
+        self.assertTrue(all(x["research"][0]["research_only"] and x["research"][0]["canonical"] is None
+                            and x["research"][0]["evidence_owner"]==url for x in reports))
         self.assertEqual(self.fixture.transport.call_count,3)
 
     def test_no_gap(self):

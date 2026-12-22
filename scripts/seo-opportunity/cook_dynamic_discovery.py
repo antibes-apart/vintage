@@ -46,6 +46,7 @@ def catalog_evidence(root, *, language="fr"):
         route=ORIGIN+f"/{language}/collection/"+key+".html"
         if (m.get("sold") is not False or j.get("sold") is not False
             or m.get("directSale") is not True or j.get("directSale") is not True
+            or any(row.get("curated") is True or row.get("hidden") is True for row in (m,j))
             or not isinstance(title,str) or len(terms(title))<2 or projected!=title or (language=="en" and (m.get("language")=="fr" or j.get("language")=="fr"))
             or not isinstance(cover,str) or cover!=j.get("cover")
             or not re.fullmatch(r"items/"+re.escape(key)+r"/[a-zA-Z0-9._-]+",cover)

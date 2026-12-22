@@ -87,7 +87,8 @@ def verify_content(doc,selection,token,*,deploy=current_deployment,artifact=name
         tmp.flush()
         index,digest=validate_snapshot_index(tmp.name,compact,commit,run,attempt)
     valid(index["pages_artifact"]==full,"mismatched deployment packages")
-    checks=author_checks(index,selection.private_owner_urls,locales=selection.locales)
+    checks=author_checks(index,selection.private_owner_urls,locales=selection.locales,
+                         owner_languages=selection.owner_languages or None)
     return {"deployment_attempt":attempt,"deployment_run":run,"website_commit":commit,
             "compact":compact,"pages":full,"index_content_sha256":digest,"checks":checks,
             "public_host_verified":False,"publication_authorized":False}
@@ -127,6 +128,9 @@ def run(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=
     seeds=tuple(strict_json(body)[0]["keywords"][0] for body in bodies)
     valid(compile_reviewed_keyword_ideas(seeds,locales=inputs.locales)==inputs.offline
           and len(inputs.private_owner_urls)==len(inputs.locales)==len(bodies)
+          and (not inputs.owner_languages or len(inputs.owner_languages)==len(bodies))
+          and (not inputs.discovery_flags or (len(inputs.discovery_flags)==len(bodies) and
+               all(type(flag) is bool for flag in inputs.discovery_flags)))
           and inputs.offline.estimated_max_micro_usd<=doc["max_cost_micro_usd"],"unverified reviewed batch")
     prior=history(readonly,base,doc,here,env["GITHUB_TOKEN"],github_json,seeds,inputs.locales,checkout,env["PLAN_COMMIT"]) if number else 0
     valid(prior+inputs.offline.estimated_max_micro_usd<=CAP_MICRO_USD,"cycle budget exhausted")
@@ -172,6 +176,8 @@ def run(env,*,clock=lambda:datetime.now(timezone.utc),storage=Storage,transport=
             market,language=inputs.locales[i]
             row.update(market=market,language=language,location_code=strict_json(b)[0]["location_code"],
                        canonical=inputs.private_owner_urls[i])
+            if inputs.discovery_flags and inputs.discovery_flags[i]:
+                row.update(canonical=None,evidence_owner=inputs.private_owner_urls[i],research_only=True)
             results.append(row)
             if row["cost_micro_usd"]>ESTIMATE_PER_SEED:
                 break
