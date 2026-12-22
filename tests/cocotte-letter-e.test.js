@@ -28,7 +28,27 @@ test('E specimen uses exactly pinned archive-only image evidence and reciprocal 
   assert.ok(page.includes('rel="canonical" href="'+canon+'"')&&page.includes('hreflang="'+other+'" href="https://cookandcollect.eu/'+other+'/archive/'+m.specimen+'.html"'));
   assert.match(page,/archive-not-for-sale/);assert.doesNotMatch(page,/"@type"\s*:\s*"Offer"/);
   assert.equal(page.split('../'+m.guide+'#'+m.anchor).length,2);
-  assert.equal(read(l+'/guides/le-creuset-dating-guide.html').split('../'+m.guide+'#'+m.anchor).length,2);
+  const dating=read(l+'/guides/le-creuset-dating-guide.html');
+  assert.equal(dating.split('../'+m.guide+'#'+m.anchor).length,2);
+  assert.equal(dating.split('id="cc-dating-letter-e"').length,2);
+  const answer=dating.split('id="cc-dating-letter-e"')[1].split('</aside>')[0];
+  assert.ok(answer.includes('../archive/'+m.specimen+'.html'));
+  for(const n of [2,3,4,5])assert.equal(answer.split('../../img/archive-specimens/'+m.specimen+'/view-'+n+'.webp').length,2);
+  assert.match(answer,l==='en'?/28–29 cm long and 23 cm wide/:/28 à 29 cm en longueur et 23 cm en largeur/);
+  assert.match(answer,l==='en'?/not a factory size chart or a lid-fit test/:/non un tableau de tailles constructeur ou un test de compatibilité/);
+  assert.doesNotMatch(answer,/<img|<script|Offer/);
   assert.equal(sitemap.split('<loc>'+canon+'</loc>').length,2);assert.ok(!main.includes(canon));
+ }
+});
+
+test('direct Dating Guide E answer preserves component boundaries and adds no image or script load',()=>{
+ for(const l of ['en','fr']){
+  const html=m.renderDating(l,x=>x);
+  assert.equal((html.match(/<h3 /g)||[]).length,1);
+  assert.match(html,l==='en'?/E appears with LE CREUSET under the detached lid/:/le E apparaît avec LE CREUSET sous le couvercle séparé/);
+  assert.match(html,l==='en'?/not clear enough to read as E/:/pas assez lisible pour confirmer un E/);
+  assert.match(html,l==='en'?/do not establish original pairing/:/ne prouvent pas l’association d’origine/);
+  assert.equal((html.match(/view-[2345]\.webp/g)||[]).length,4);
+  assert.doesNotMatch(html,/<img|<script|Offer/);
  }
 });
