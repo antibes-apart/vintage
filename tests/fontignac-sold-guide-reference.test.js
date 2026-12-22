@@ -11,7 +11,8 @@ const item={...require('../items/'+id+'/info.json'),id,cover:'items/'+id+'/cover
   images:['items/'+id+'/cover.jpg']};
 const slug='european-enamelled-cast-iron-makers';
 const href='../guides/'+slug+'.html#maker-fontignac';
-const links=(code,items=[item],fixture=root,guideExists=name=>name===slug)=>productLinks({code,id,items,guideExists,root:fixture}).filter(x=>x.href===href);
+const links=(code,items=[item],fixture=root,referenceGuideExists=name=>name===slug,guideExists=()=>false)=>
+  productLinks({code,id,items,guideExists,referenceGuideExists,root:fixture}).filter(x=>x.href===href);
 
 test('current exact sold Fontignac photo points back to existing bilingual identification section',()=>{
   assert.equal(item.sold,true);
@@ -24,6 +25,9 @@ test('current exact sold Fontignac photo points back to existing bilingual ident
     assert.equal(links(code,[{...item,curated:true}]).length,0);
     assert.equal(links(code,[{...item,cover:'invalid.jpg'}]).length,0);
     assert.equal(links(code,[item],root,()=>false).length,0);
+    // Commercial activation never authorizes a documentary reference.
+    assert.equal(links(code,[item],root,()=>false,()=>true).length,0);
+    assert.equal(productLinks({code,id,items:[item],guideExists:()=>true,root}).filter(x=>x.href===href).length,0);
   }
 });
 

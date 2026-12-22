@@ -97,9 +97,9 @@ const fontignacReference = Object.freeze({
   labels:{en:'Compare this photographed Fontignac cocotte with the maker guide',fr:'Comparer cette cocotte Fontignac photographiée avec le guide des fabricants'}
 });
 
-function fontignacReferenceLink({code,id,items,guideExists,root}) {
+function fontignacReferenceLink({code,id,items,referenceGuideExists,root}) {
   const ref=fontignacReference;
-  if (id!==ref.id || !languages.includes(code) || !guideExists(ref.guide)) return null;
+  if (id!==ref.id || !languages.includes(code) || !referenceGuideExists(ref.guide)) return null;
   const matching=items.filter(item=>item.id===id);
   if (matching.length!==1) return null;
   const item=matching[0];
@@ -117,7 +117,7 @@ function fontignacReferenceLink({code,id,items,guideExists,root}) {
   return {href:'../guides/'+ref.guide+'.html#'+ref.anchor,label:ref.labels[code]};
 }
 
-function productLinks({code, id, items, guideExists, root=path.join(__dirname,'../..')}) {
+function productLinks({code, id, items, guideExists, referenceGuideExists=()=>false, root=path.join(__dirname,'../..')}) {
   const result = [];
   for (const row of comparisons.filter(row => row.locale === code && row.pieces.some(piece => piece.id === id))) {
     if (examples(row, items).length >= 2) result.push({href:'../shop/' + row.category + '.html#' + row.id, label:row.productLink});
@@ -125,7 +125,7 @@ function productLinks({code, id, items, guideExists, root=path.join(__dirname,'.
   for (const row of guides.filter(row => row.locale === code && row.items.includes(id) && guideExists(row.guide))) {
     result.push({href:'../guides/' + row.guide + '.html', label:row.label});
   }
-  const referenceLink=fontignacReferenceLink({code,id,items,guideExists,root});
+  const referenceLink=fontignacReferenceLink({code,id,items,referenceGuideExists,root});
   if(referenceLink) result.push(referenceLink);
   return result;
 }

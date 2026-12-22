@@ -1170,7 +1170,12 @@ function renderCollectionPage(item, code, guideHrefs) {
     ...(contextShopCat ? [{href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
     ...itemGuideLinks(item, guideHrefs, strings).map(l => ({href: `../${l.href}`, label: l.label})),
     ...(shopComparisons?.productLinks({
-      code, id:item.id, items, guideExists: slug => commercialGuideExists(code, slug)
+      code, id:item.id, items, guideExists: slug => commercialGuideExists(code, slug),
+      // Documentary references are distinct from the French commercial size-guide
+      // allowlist. The comparison module also checks both exact guide anchors,
+      // reciprocal links and the sold specimen's source photo.
+      referenceGuideExists: slug => ['en','fr'].every(locale =>
+        fs.existsSync(path.join(__dirname,locale,'guides',slug+'.html')))
     }) ?? [])
   ];
   const contextLinksHTML = contextLinks.length ? `
