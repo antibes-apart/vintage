@@ -449,6 +449,43 @@
       ],
       "record_sha256": "52486aec43a2b3a4d7e97344a2b01c924d6f4e27a5e607310de0dde08e765a22"
     },
+    "brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-1-small.webp",
+          "sha256": "2ee4be15ab49504790cd6c4b2a9f83a21760f19f21acd63dfc2d6405febb82f9"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-1.webp",
+          "sha256": "b50d0e9be3ffd7c60281a5e26ced646ea3b8f676c4eeb993fbcda67909d699b7"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-2-small.webp",
+          "sha256": "e1ba805b47b8409eb99d55510adf23f2f937c67294d018f02c9d32b3534a7b0f"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-2.webp",
+          "sha256": "3bbc880834ff5c57b23d98c40874cdd5b6f70fc2f5ea7d04c585d5ea646a0cdb"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-3-small.webp",
+          "sha256": "08654bfb0a0d42f0d459eb2cdf0ad766728318e102a8e43b530d1929bdab7d5b"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-3.webp",
+          "sha256": "86166a8e0e1e8e8d7840eaad10f119255f26e47d0112ee59f31b224e29ae930f"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-4-small.webp",
+          "sha256": "b0f512399fe7a2a2670802345d1ca264a96c585579978ca421a7b21cc3710fe2"
+        },
+        {
+          "path": "/img/archive-specimens/brown-long-handled-fondue-with-scalloped-rim-and-packaged-accessories/view-4.webp",
+          "sha256": "036ba3290020ab02251edd5c24706b5c5afbb75154b195210383eafc7afc0d3e"
+        }
+      ],
+      "record_sha256": "d4b32317b968019c1853b5c6d2d235c8a5f188fecad9be89f22c29df36ab30b7"
+    },
     "brown-mottled-lidded-cocotte-71881843b4": {
       "assets": [
         {
@@ -717,6 +754,43 @@
         }
       ],
       "record_sha256": "4021d99fc7d6d4e20c5c354ef95b4ae2aef5acab6bc58581b4a6bd97c4a8b3e6"
+    },
+    "cousances-labelled-tall-orange-pot-with-box-reference-3191": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-1-small.webp",
+          "sha256": "745b642b6879d6ada6c5d78dc33ec64d632ccd03a75cda2ff624144e576b4735"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-1.webp",
+          "sha256": "352b9ccdb1a6f63409a1d6bdab3fb1e1eccdb9f2b2c67a38e24bf4fb0fd9e783"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-2-small.webp",
+          "sha256": "7b85134b154abe9ff4b3140f8251e8ea9a940f641fa9dafb86954190f5c64d3a"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-2.webp",
+          "sha256": "463d89d0d755649fc63be906399819a956dd06839792ece43198f271fcb6dd68"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-3-small.webp",
+          "sha256": "fb21ca7747159c10efafef48a6da1535f9bd173bf47e9fe1d0b9c13502e64e15"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-3.webp",
+          "sha256": "aff000dbe3347250f2269d54d6e2ebccc55cafc52052d4c94c4e885310de60ef"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-4-small.webp",
+          "sha256": "5130899e5190e73d98ebfa8aa6a8ad6485ac18ab6a8b8b5d620645c97a993910"
+        },
+        {
+          "path": "/img/archive-specimens/cousances-labelled-tall-orange-pot-with-box-reference-3191/view-4.webp",
+          "sha256": "882e5c5c87ba0451e2f70b2924ed4eb15ddd7cdfe9759d55050d41461bfd3b4a"
+        }
+      ],
+      "record_sha256": "15e55e43012146267f85e4028c61fde674e569c4e6ec2e9a7428bd44b2670c3c"
     },
     "cream-oval-warmer-with-a-scrollwork-top-6b7842b1b0": {
       "assets": [
@@ -3755,6 +3829,35 @@
         }
       ],
       "record_sha256": "0766f7b7742517d222f8b533a40e8ceae11c7e37d4924552b6a0283fa3d041b7"
+    },
+    "pommery-lettered-flared-metal-tone-bucket-with-ring-handles": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-1-small.webp",
+          "sha256": "354a1ebcd146aa61a28c902ec737c39abedebd0a1e66cba7051ffe3caa2b3d4f"
+        },
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-1.webp",
+          "sha256": "6c987a0c00339bd10ae4efe8e3929896de3dbc94d091806de0bb1e3d1f5ec61d"
+        },
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-2-small.webp",
+          "sha256": "dfdcd00d20f9c66cde854847be2a6863bfc11e75bcd639d6549fabf164e99cb2"
+        },
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-2.webp",
+          "sha256": "97701c6b7262e82ebf5b45a6f6c05ca76848fcc354f913bac2bd2bdb2a6d9011"
+        },
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-3-small.webp",
+          "sha256": "66b67f0495e39c0eece46507a291b21f756c3864b3afb1551bd6033fbdd2e495"
+        },
+        {
+          "path": "/img/archive-specimens/pommery-lettered-flared-metal-tone-bucket-with-ring-handles/view-3.webp",
+          "sha256": "09ff72647e6850aef1dc92f1b21ac6e6c2b3ebc94d09fa5c207ab26721717fa3"
+        }
+      ],
+      "record_sha256": "7b0829b5e387aa1d989f6cb339b0b409d651f653dfd3ac94d39b9e1e674fa3ce"
     },
     "rectangular-blue-warmer-with-parallel-open-ribs-08e630087c": {
       "assets": [
