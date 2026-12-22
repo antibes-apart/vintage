@@ -45,15 +45,40 @@ class ResearchTests(unittest.TestCase):
                 return g.synthetic(url, data, headers)
 
             report = g.collect(cycle, FAKE, transport)
-            self.assertEqual(len(calls), 5)
+            self.assertEqual(len(calls), 7)
             self.assertEqual(calls[0]["endDate"], last)
             self.assertEqual(calls[0]["dimensions"], ["date"])
             self.assertEqual(report["final_through"], (dt.date.fromisoformat(last)-2*g.DAY).isoformat())
             for call in calls:
                 self.assertEqual(call["dataState"], "final")
                 self.assertLessEqual(call["rowLimit"], 1000)
-            for call in calls[1:]:
+            for call in calls[1:5]:
                 self.assertEqual(call["dimensions"], ["query", "page", "country", "device"])
+
+            for name, call in zip(("current", "previous"), calls[5:]):
+                self.assertEqual(call["dimensions"], ["page"])
+                period = report["page_report"]["page_periods"][name]
+                self.assertEqual((period["start"],period["end"]), (call["startDate"],call["endDate"]))
+                self.assertEqual(period["status"],"available")
+                self.assertEqual(period["rows"][0]["clicks"],3)
+
+    def test_optional_page_errors_and_limit(self):
+        def transport(url, data, headers):
+            if url != g.TOKEN_URL:
+                payload=json.loads(data)
+                if payload["dimensions"]==["page"]:
+                    if payload["endDate"] == "2026-12-17":
+                        raise OSError("private provider error")
+                    return {"rows":[dict(keys=[f"https://example.invalid/{i}"], clicks=0,
+                                         impressions=1, ctr=0, position=12) for i in range(g.LIMIT)]}
+            return g.synthetic(url,data,headers)
+        report=g.collect(CYCLE, FAKE, transport)
+        self.assertEqual(len(report["periods"]),4)
+        statuses=[p["status"] for p in report["page_report"]["page_periods"].values()]
+        self.assertIn("available",statuses)
+        self.assertIn("unavailable",statuses)
+        for period in report["page_report"]["page_periods"].values():
+            self.assertEqual(period["at_limit"],True if period["status"]=="available" else None)
 
     def test_reject_scope_or_data_errors(self):
         for bad in ("broad", "empty", "future", "overflow", "nan"):

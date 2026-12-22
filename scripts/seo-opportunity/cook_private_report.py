@@ -174,6 +174,24 @@ def live_dataforseo(meta, store, env, now, transport=request):
             "language": "fr", "currency": "USD", "cost_micro_usd": charge,
             "cap_micro_usd": CAP, "returned_row_count": len(rows), "rows": rows}
 
+def store_gsc_reports(store, dest, meta, captured, collection):
+    raw = {k: v for k, v in collection.items() if k != "page_report"}
+    base = {"identity": meta, "captured_at_utc": captured, "provider": "search-console",
+            "property": PROPERTY}
+    report = {**base, "data_kind": "live-finalized", "data": raw}
+    supplemental = collection.get("page_report")
+    if supplemental is not None:
+        try:
+            valid(supplemental.get("final_through") == raw["final_through"], "page report date")
+            saved = store.put(dest + "/search-console-pages.json",
+                              {**base, "data_kind": "live-finalized-page-periods", "data": supplemental})
+            report["page_report"] = {"status": "stored", **saved}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # No retry after an uncertain optional write. Never expose provider bodies or secrets.
+            report["page_report"] = {"status": "unavailable"}
+    return store.put(dest + "/" + FILES[0], report)
+
+
 def main(mode):
     now = dt.datetime.now(dt.timezone.utc)
     meta = identity(os.environ, now.astimezone(ZoneInfo("Europe/Paris")).date(), operator="gsc" if mode=="gsc" else None)
@@ -184,11 +202,9 @@ def main(mode):
         if os.environ.get("GITHUB_EVENT_NAME")=="issue_comment":
             # One fresh collection per cycle, never another after an uncertain dispatch.
             store.put("gsc-requests/cook/"+meta["date_paris"]+"/claim.json",{"identity":meta,"mode":"proposals"})
-        report = {"identity": meta, "captured_at_utc": captured, "provider": "search-console",
-                  "data_kind": "live-finalized", "property": PROPERTY,
-                  "data": collect_for_anchor(now.astimezone(ZoneInfo("America/Los_Angeles")).date(),
-                                              os.environ, request)}
-        result = store.put(dest + "/" + FILES[0], report)
+        collection = collect_for_anchor(now.astimezone(ZoneInfo("America/Los_Angeles")).date(),
+                                        os.environ, request)
+        result = store_gsc_reports(store, dest, meta, captured, collection)
         output(date=meta["date_paris"], commit=result["storage_commit"])
     elif mode == "live":
         saved_gsc = json.loads(store.read(dest + "/" + FILES[0], os.environ["GSC_COMMIT"]))
