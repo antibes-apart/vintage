@@ -4520,9 +4520,25 @@
         {
           "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-3.webp",
           "sha256": "980ce979b9d570f79dd47fc9ecc21c2ea04684c91e2320462b3b05d24d0b92b4"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4-small.webp",
+          "sha256": "0e1296eccff6478d14836b90e8e0f47df979406ad0f4a88933d463457643f3b7"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-4.webp",
+          "sha256": "1c6e708e0e5525965d5885f2361bd251d0ae837432245cae1687ff33dd56282a"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-5-small.webp",
+          "sha256": "e94e95e599bfe8521c84f0a53d87db0c061bc7aa0c85b967ed9b453247fd98c3"
+        },
+        {
+          "path": "/img/archive-specimens/rounded-amber-cocotte-with-brown-transition-and-pale-interior/view-5.webp",
+          "sha256": "4e68ffdd1e93e2bec26ebf8b8836184d1e5bfb976b25058489166820e3e43f42"
         }
       ],
-      "record_sha256": "c4b80a6ae78741557e0a3957f94d21408097b457ed1ded577ebcd4ac5be5a374"
+      "record_sha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae"
     },
     "rounded-pale-vessel-with-red-brown-decoration-and-base-mark": {
       "assets": [
