@@ -45,6 +45,8 @@ const i18n = require('./i18n.js');
 const {renderBusinessAgentNavItem} = require('./scripts/commerce/business-agent-nav.cjs');
 const inspectionCopy = require('./scripts/pseo/cocotte-inspection-i18n.json');
 for (const locale of ['en','fr']) Object.assign(i18n[locale], inspectionCopy[locale]);
+const castoflonCopy = require('./scripts/pseo/castoflon-dating-i18n.json');
+for (const locale of ['en','fr']) Object.assign(i18n[locale], castoflonCopy[locale]);
 
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const SITE_URL = 'https://cookandcollect.eu';
