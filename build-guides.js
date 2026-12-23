@@ -118,7 +118,7 @@ const GUIDES = [
     ogImage: 'img/guides/le-creuset/archive/vintage-le-creuset-collection-cook-collect.jpeg',
     card: {image: 'img/guides/le-creuset/archive/vintage-le-creuset-collection-cook-collect.jpeg'},
     datePublished: '2026-09-22',
-    dateModified: '2026-09-25'
+    dateModified: '2026-12-23'
   },
   {
     // First specialist child under the Le Creuset pillar. The parent field
