@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The red round vessel has two open side grips, a domed lid with a dark knob and a pale interior. A separated view records the interior surface variation without establishing condition for use.",
+      "fr": "Le récipient rond rouge présente deux prises ouvertes, un couvercle bombé à bouton sombre et un intérieur clair. Une vue séparée documente les variations de surface intérieure sans établir l’état d’usage."
+    },
+    {
+      "en": "The underside shows a circular ring and central mark reading COUSANCES, 26 and MADE IN FRANCE. The pale lid reverse also reads 26, COUSANCES and MADE IN FRANCE around the central knob fastener.",
+      "fr": "Le dessous présente un anneau circulaire et un marquage central COUSANCES, 26 et MADE IN FRANCE. Le revers clair du couvercle porte aussi 26, COUSANCES et MADE IN FRANCE autour de la fixation centrale du bouton."
+    },
+    {
+      "en": "The matching literal marks and ring geometry are useful for comparing photographed Cousances parts, but establish neither measured size, date of manufacture, original pairing nor compatibility with another lid.",
+      "fr": "Les marquages littéraux concordants et la géométrie annulaire sont utiles pour comparer les éléments Cousances photographiés, sans établir ni les dimensions mesurées, ni la date de fabrication, ni l’appariement d’origine, ni la compatibilité avec un autre couvercle."
+    }
+  ],
+  "brand": "cousances",
+  "category": "Cocottes",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographs show a red round vessel with open side grips, circular ring base and literal Cousances 26 markings on both body and lid.",
+    "title": "Red round Cousances cocotte with ring base and 26 lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos montrent un récipient rond rouge à prises ouvertes, fond à anneau circulaire et marquages littéraux Cousances 26 sur le corps et le couvercle.",
+    "title": "Cocotte ronde rouge Cousances à fond annulaire et couvercle 26"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round red Cousances cocotte with open side grips and dark lid knob",
+        "fr": "Cocotte ronde rouge Cousances à prises ouvertes et bouton sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Ring-shaped base feature and circular COUSANCES 26 MADE IN FRANCE mark",
+        "fr": "Anneau sous le fond et marquage circulaire COUSANCES 26 MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale lid reverse with 26 COUSANCES and MADE IN FRANCE",
+        "fr": "Revers clair du couvercle marqué 26 COUSANCES et MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale interior with visible surface variation and both side grips",
+        "fr": "Intérieur clair avec variations de surface visibles et deux prises latérales"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-round-cousances-cocotte-with-ring-base-and-26-lid"
+}

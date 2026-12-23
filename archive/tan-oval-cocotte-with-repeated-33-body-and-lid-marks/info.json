@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The tan oval vessel has a rounded body, short flared opposed side grips and a domed lid with a central dark knob. A separated photograph shows the pale interior and the lid.",
+      "fr": "Le récipient ovale beige présente une cuve arrondie, deux prises courtes évasées opposées et un couvercle bombé à bouton central sombre. Une vue séparée montre l’intérieur clair et le couvercle."
+    },
+    {
+      "en": "The number 33 is visible in the worn circular underside marking. The underside of the photographed lid also displays 33 above the central knob fastener. The worn surrounding lettering is not transcribed as a confirmed maker here.",
+      "fr": "Le numéro 33 est visible dans le marquage circulaire usé sous le fond. Le revers du couvercle photographié présente aussi 33 au-dessus de la fixation centrale du bouton. L’inscription périphérique usée n’est pas transcrite ici comme un fabricant confirmé."
+    },
+    {
+      "en": "The repeated number is a comparison clue on this photographed pair, not proof of measured diameter, exact model, original pairing, fit with another lid or manufacture date.",
+      "fr": "Le numéro répété constitue un indice de comparaison sur cette paire photographiée, et non une preuve du diamètre mesuré, du modèle exact, de l’appariement d’origine, de l’ajustement d’un autre couvercle ou de la date de fabrication."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "A tan oval vessel with flared side grips, a worn circular base mark and a separate lid underside both displaying the literal number 33.",
+    "title": "Tan oval cocotte with repeated 33 body and lid marks"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Récipient ovale beige à prises évasées, marquage circulaire usé sous le fond et revers de couvercle portant tous deux le numéro littéral 33.",
+    "title": "Cocotte ovale beige avec marquages 33 sur le corps et le couvercle"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Tan oval cocotte with short flared side grips and domed lid",
+        "fr": "Cocotte ovale beige à prises courtes évasées et couvercle bombé"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Worn circular base stamp with visible number 33",
+        "fr": "Marquage circulaire usé sous le fond avec numéro 33 visible"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Literal 33 above the central lid knob fastener",
+        "fr": "Numéro littéral 33 au-dessus de la fixation centrale du bouton"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Separated tan lid and pale vessel interior",
+        "fr": "Couvercle beige séparé et intérieur clair du récipient"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "tan-oval-cocotte-with-repeated-33-body-and-lid-marks"
+}
