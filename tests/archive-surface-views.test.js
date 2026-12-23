@@ -39,7 +39,7 @@ test('archive owner links exact responsive media and localized buyer-photo guida
   const html=surfaces.render(pick(),'archive-cocottes',locale,esc);
   assert.equal((html.match(/data-surface-view="outside"/g)||[]).length,3);
   assert.equal((html.match(/data-surface-view="inside"/g)||[]).length,3);
-  assert.doesNotMatch(html,/\/collection\/|https?:|data-cc-stock=|buy now/i);
+  assert.doesNotMatch(html.replace(surfaces.enamelSource,''),/\/collection\/|https?:|data-cc-stock=|buy now/i);
   assert.match(html,/vintage-cocotte-photo-checklist.html#cc-surface-photo-request/);
   assert.match(guide.render(locale),/id="cc-surface-photo-request"/);
   assert.match(guide.dating(locale),/vintage-cocotte-photo-checklist.html#cc-surface-photo-request/);
@@ -51,4 +51,30 @@ test('archive owner links exact responsive media and localized buyer-photo guida
   assert.equal(surfaces.render(pick(),'other',locale,esc),'');
  }
  assert.equal(guide.render('de'),'');
+});
+
+test('enamel-process context is bound to the exact three-view Nomar-marked reference and contrasting photo pair',()=>{
+ const full='/img/archive-specimens/'+slugs[0]+'/view-4.webp';
+ const small=full.replace('.webp','-small.webp');
+ for(const locale of ['en','fr']){
+  const html=surfaces.render(pick(),'archive-cocottes',locale,esc);
+  assert.equal((html.match(/id="cc-enamel-process-context"/g)||[]).length,1);
+  assert.ok(html.includes('href="'+surfaces.enamelSource+'"'));
+  assert.ok(html.includes('href="'+full+'"'));
+  assert.ok(html.includes('src="'+small+'"'));
+  assert.match(html,/nomar/);
+  assert.match(html,locale==='en'?/do not infer a 1990s manufacture date/:/n’en déduisez ni une fabrication dans les années 1990/);
+  for(const slug of slugs.slice(0,2))assert.match(surfaces.link(pick(),locale,esc,slug),/#cc-enamel-process-context/);
+  assert.doesNotMatch(surfaces.link(pick(),locale,esc,slugs[2]),/#cc-enamel-process-context/);
+  assert.doesNotMatch(surfaces.link(pick(),locale,esc),/#cc-enamel-process-context/);
+  const stale=structuredClone(pins);
+  stale[slugs[0]].assets.find(a=>a.path===full).sha256='f'.repeat(64);
+  const selected=pick({...context,pins:stale});
+  assert.equal(selected.length,3);
+  assert.doesNotMatch(surfaces.render(selected,'archive-cocottes',locale,esc),/cc-enamel-process-context|FR2718754A1|data-enamel-base/);
+  assert.doesNotMatch(surfaces.link(selected,locale,esc,slugs[0]),/#cc-enamel-process-context/);
+  const withoutContrast=pick(context,mutate(rows=>rows.splice(1,1)));
+  assert.equal(withoutContrast.length,2);
+  assert.doesNotMatch(surfaces.render(withoutContrast,'archive-cocottes',locale,esc),/cc-enamel-process-context/);
+ }
 });

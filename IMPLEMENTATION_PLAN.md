@@ -171,3 +171,8 @@ CC-N100-055–057 adds a documented outside-and-inside handle comparison within 
 CC-N100-041/042 adds two groups for recess and basin photographs within the existing bilingual baking and serving archive owner. See the [permanent tracker](docs/project-brain/COOK-NEXT-100-TRACKER.md).
 
 - **2026-12-17, CC-N100-086:** [Archive alternative-enquiry pilot](docs/project-brain/execution-logs/2026-12-17-archive-alternative-enquiries.md): four strictly pinned references in FR and EN, no purchase or stock claims. Exact CI and post-deploy verification required; no account, stock, archive assets or feed changes.
+
+
+## CC-HIST-ENAMEL-01 — documentary process and observed finish
+
+- 🟡 Draft candidate: exact FR2718754A1 title-leaf/claim evidence adds a practical three-surface comparison to the existing cocotte colour owner and two archive-only reciprocal links. [Execution log](docs/project-brain/execution-logs/2026-12-23-enamel-process-context.md). Pending PR CI, Pages deployment and origin verification; no new canonical or NEXT-60 count change.
