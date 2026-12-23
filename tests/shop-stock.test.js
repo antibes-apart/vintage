@@ -17,6 +17,8 @@ test('permanent bilingual shop routes survive stock cycles while unflagged facet
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'business-agent-nav.cjs'), path.join(fixture, 'scripts', 'commerce', 'business-agent-nav.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-product-condition.cjs'), path.join(fixture, 'scripts', 'commerce', 'reviewed-product-condition.cjs'));
   fs.cpSync(path.join(root, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'), path.join(fixture, 'scripts', 'commerce', 'reviewed-buyer-checks.cjs'));
+  fs.mkdirSync(path.join(fixture, 'scripts', 'pseo'), {recursive: true});
+  fs.copyFileSync(path.join(root, 'scripts', 'pseo', 'inpi-design-context.cjs'), path.join(fixture, 'scripts', 'pseo', 'inpi-design-context.cjs'));
   const generator = fs.readFileSync(path.join(root, 'build.js'), 'utf8');
   fs.writeFileSync(path.join(fixture, 'build.js'), generator.replace('const SHOP_CATEGORIES = [',
     "const SHOP_CATEGORIES = [{slug: 'fixture-facet', key: 'shopCousances', match: i => /Cousances|Facette/.test(i.title), guides: []},"));
