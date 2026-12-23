@@ -23,6 +23,10 @@ for (const locale of locales) {
   test(`${locale}: all evidence links and the reciprocal dating link resolve`, () => {
     const panel = renderModelGuide(locale);
     for (const [, href] of panel.matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith('https://')) {
+        assert.equal(href, 'https://digitize.gp.lib.mi.us/history/newspapers/grossePointeNews/year_ranges/1960s/1963/pdf/1963-03-14.pdf#page=17');
+        continue;
+      }
       const [target, fragment] = href.split('#');
       const file = target ? path.join(path.dirname(pillar), target) : pillar;
       const html = read(file);

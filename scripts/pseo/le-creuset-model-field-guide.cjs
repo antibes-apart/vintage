@@ -18,7 +18,15 @@ const rows = [
     name: 'Coquelle',
     en: 'Start with the angular, oblong body in the turquoise reference. Compare the body and lid separately. A number cast into a base is a mark to record, not a measured length or proof that the lid belongs to that body.',
     fr: 'Partez de la silhouette oblongue et anguleuse de l’exemplaire turquoise. Comparez séparément le corps et le couvercle. Un numéro moulé sous le fond est un marquage à relever, pas une longueur mesurée ni la preuve que le couvercle correspond.',
-    links: [['#cc-coquelle-photo', 'Turquoise Coquelle archive photo', 'Photo d’archive de la Coquelle turquoise']]
+    periodEvidence: {
+      en: 'A Village Wine Shop advertisement dated 14 March 1963 offered the Coquelle and Sauteuse with an interchangeable lid and fryer basket. Our sold pale-yellow reference shows two similarly outlined vessels side by side; the photographs reviewed do not establish that the shallow piece is the advertised Sauteuse, that the lid fits both, or that a basket belonged to this set. Measure and photograph each rim and the lid underside before selecting a replacement. The advertisement dates that retail offer, not the pictured objects.',
+      fr: 'Une publicité du Village Wine Shop datée du 14 mars 1963 proposait la Coquelle et la Sauteuse avec un couvercle interchangeable et un panier à friture. Notre référence jaune pâle vendue montre deux récipients aux contours proches, côte à côte ; les photos examinées ne démontrent ni que le récipient bas est cette Sauteuse, ni que le couvercle s’adapte aux deux, ni que le panier appartenait à cet ensemble. Mesurez et photographiez séparément chaque rebord et le dessous du couvercle avant de choisir une pièce de remplacement. La publicité date cette offre commerciale, non les objets photographiés.'
+    },
+    links: [
+      ['#cc-coquelle-photo', 'Turquoise Coquelle archive photo', 'Photo d’archive de la Coquelle turquoise'],
+      ['../collection/rare-vintage-le-creuset-raymond-loewy-coquelle-n45.html', 'Compare the sold pale-yellow reference', 'Comparer la référence jaune pâle vendue'],
+      ['https://digitize.gp.lib.mi.us/history/newspapers/grossePointeNews/year_ranges/1960s/1963/pdf/1963-03-14.pdf#page=17', 'Grosse Pointe News, 14 March 1963, p. 17 (retail advertisement)', 'Grosse Pointe News, 14 mars 1963, p. 17 (publicité commerciale)']
+    ]
   }, {
     id: 'doufeu',
     name: 'Doufeu / Cousances',
@@ -57,7 +65,7 @@ function renderModelGuide(locale) {
   const c = copy[locale];
   const cards = rows.map(r => `<article class="guide-preview-card" data-cc-model="${escape(r.id)}">
           <h3>${escape(r.name)}</h3>
-          <p>${escape(r[locale])}</p>
+          <p>${escape(r[locale])}</p>${r.periodEvidence ? `\n          <p id="cc-coquelle-1963-retail">${escape(r.periodEvidence[locale])}</p>` : ''}
           <ul>${r.links.map(([href, en, fr]) => `<li><a href="${escape(href)}">${escape(locale === 'fr' ? fr : en)}</a></li>`).join('')}</ul>
         </article>`).join('\n        ');
   return `<section class="guide-section" id="${section}" aria-labelledby="${section}-title">

@@ -12,7 +12,12 @@
     "guideLeCreusetRefCanadaTitle": "Paul Schmitt — Survival through Design, in Design for Business Survival: Canadian Design Lectures, 1974, pp. 75–81.",
     "guideLeCreusetRefCanadaText": "Schmitt’s October 1974 lecture records the September 1972 European press preview, January 1973 European introduction and July 1974 United States launch. The contemporary government catalogue dates the printed proceedings to 1975; the digital catalogue identifies the 1974 lectures. These are publication, presentation and market chronology points, not manufacturing dates for surviving Mama objects.",
     "guideLeCreusetRefCanadaPageLink": "Read Schmitt’s account, p. 81",
-    "guideLeCreusetRefCanadaCatalogueLink": "Contemporary 1975 publication catalogue, PDF p. 116"
+    "guideLeCreusetRefCanadaCatalogueLink": "Contemporary 1975 publication catalogue, PDF p. 116",
+    "guideLeCreuset1955RetailText": "A 9 March 1955 Wiggs advertisement in The Pontiac Press offered Le Creuset cookware from France, including a nine-inch skillet, a long-handled fryer listed as 8½ and a two-quart saucepan. The skillet was described as enamel over cast iron; the saucepan was advertised with a red exterior, grey interior and pouring spout. This is a dated retail offer, not a first-import date or a manufacturing date for your pan.",
+    "guideLeCreuset1955RetailCompare": "Our archived frying pan listed as reference 20 has opposing pouring lips and a yellow loop-ended grip. A separate pair of dark pans has wood-tone grips with metal-colour hanging ends. Compare the full profile, grip and pouring lips rather than assigning the same model or period from one feature.",
+    "guideLeCreuset1955RetailSource": "The Pontiac Press, 9 March 1955, p. 17 (Wiggs advertisement)",
+    "guideLeCreuset1955RetailPanLink": "Compare the archived frying pan",
+    "guideLeCreuset1955RetailPairLink": "Examine the separate dark-pan pair"
   },
   "fr": {
     "guideLeCreusetTimelineUSPeriodTitle": "Distribution aux États-Unis, 1958–1966",
@@ -27,6 +32,11 @@
     "guideLeCreusetRefCanadaTitle": "Paul Schmitt — Le design : processus stratégique ou sociologique ?, dans Design et survie commerciale : Conférence canadienne sur le design, 1974, p. 75–81.",
     "guideLeCreusetRefCanadaText": "La conférence de Paul Schmitt en octobre 1974 consigne la présentation à la presse européenne en septembre 1972, la commercialisation européenne en janvier 1973 et le lancement américain en juillet 1974. Le catalogue gouvernemental contemporain date les actes imprimés de 1975 ; la notice numérique identifie les conférences de 1974. Ce sont des repères de publication, de présentation et de commercialisation, non des dates de fabrication des Mama conservées.",
     "guideLeCreusetRefCanadaPageLink": "Lire le témoignage de Paul Schmitt, p. 81",
-    "guideLeCreusetRefCanadaCatalogueLink": "Catalogue de publications de 1975, p. 116 du PDF"
+    "guideLeCreusetRefCanadaCatalogueLink": "Catalogue de publications de 1975, p. 116 du PDF",
+    "guideLeCreuset1955RetailText": "Une publicité Wiggs parue le 9 mars 1955 dans The Pontiac Press proposait des ustensiles Le Creuset venus de France : une poêle de neuf pouces, une poêle à long manche indiquée 8½ et une casserole de deux quarts américains. La poêle était décrite comme de la fonte émaillée ; la casserole était présentée avec un extérieur rouge, un intérieur gris et un bec verseur. Il s’agit d’une offre commerciale datée, non de la première importation ni d’une date de fabrication pour votre pièce.",
+    "guideLeCreuset1955RetailCompare": "Notre poêle d’archive portant la référence indiquée 20 présente deux becs opposés et une prise jaune terminée par une boucle. Une autre paire de poêles foncées possède des prises d’aspect bois terminées par des attaches de teinte métallique. Comparez le profil complet, la prise et les becs plutôt que d’attribuer un même modèle ou une même période à partir d’un seul indice.",
+    "guideLeCreuset1955RetailSource": "The Pontiac Press, 9 mars 1955, p. 17 (publicité Wiggs)",
+    "guideLeCreuset1955RetailPanLink": "Comparer la poêle d’archive",
+    "guideLeCreuset1955RetailPairLink": "Examiner l’autre paire de poêles foncées"
   }
 }
