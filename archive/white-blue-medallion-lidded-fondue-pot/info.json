@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The white vessel has a blue floral medallion, a long pale side handle and a separate lid with a top grip. The lidded view shows a dark circular stand below the pot.",
+      "fr": "Le récipient blanc comporte un médaillon floral bleu, un long manche latéral clair et un couvercle séparé avec prise supérieure. La vue avec couvercle montre un réchaud circulaire sombre sous le récipient."
+    },
+    {
+      "en": "A separated photograph shows the pale interior and the reverse of the lid. Another view shows a worn circular base mark with part of the wording visible; the exact mark and manufacturer attribution are not asserted here.",
+      "fr": "Une vue séparée montre l’intérieur clair et le dessous du couvercle. Une autre montre un marquage circulaire usé sous le fond, avec une partie de l’inscription visible ; la lecture exacte et l’attribution au fabricant ne sont pas affirmées ici."
+    },
+    {
+      "en": "Six separate forks with pastel-coloured handles are pictured beside the vessel. Compare the decoration, handle, lid and support as distinct features; no factory pairing, manufacture date, size or suitability for use is established.",
+      "fr": "Six fourchettes séparées à manches pastel sont photographiées à côté du récipient. Comparez le décor, le manche, le couvercle et le réchaud comme des caractéristiques distinctes ; ni leur appariement d’origine, ni la date de fabrication, ni les dimensions, ni l’aptitude à l’usage ne sont établis."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographs show a white lidded vessel with blue floral medallion, long handle, dark ring-shaped stand and a worn circular base mark.",
+    "title": "White fondue pot with blue floral medallion and fitted lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photos d’un récipient blanc à couvercle, médaillon floral bleu, manche long, réchaud à anneau sombre et marquage circulaire usé.",
+    "title": "Caquelon blanc à médaillon floral bleu et couvercle"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "White lidded pot with blue floral medallion on dark circular stand",
+        "fr": "Caquelon blanc à couvercle et médaillon floral bleu sur réchaud circulaire sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Separated pale interior and underside of lid",
+        "fr": "Intérieur clair et dessous du couvercle séparé"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Worn central circular mark on the underside",
+        "fr": "Marquage circulaire central usé sous le fond"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Separate pastel-handle forks beside the lidded vessel",
+        "fr": "Fourchettes séparées à manches pastel à côté du récipient"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-blue-medallion-lidded-fondue-pot/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "white-blue-medallion-lidded-fondue-pot"
+}

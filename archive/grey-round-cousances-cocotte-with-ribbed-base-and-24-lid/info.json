@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round vessel has a grey exterior, two open side grips and a dark central lid knob. The underside has long parallel ribs surrounding a circular mark.",
+      "fr": "Le récipient rond a un extérieur gris, deux prises latérales ouvertes et un bouton sombre au centre du couvercle. Le dessous présente de longues nervures parallèles autour d’un marquage circulaire."
+    },
+    {
+      "en": "The circular body mark reads COUSANCES, 24 and MADE IN FRANCE. The underside of the separate lid also reads 24, COUSANCES and MADE IN FRANCE around the central knob fastener.",
+      "fr": "Le marquage circulaire du corps indique COUSANCES, 24 et MADE IN FRANCE. Le dessous du couvercle séparé porte également 24, COUSANCES et MADE IN FRANCE autour de la fixation centrale du bouton."
+    },
+    {
+      "en": "The repeated number is a useful comparison clue on this photographed pair. It does not establish measured diameter, manufacture year, compatibility with another lid or original factory pairing. The pale interior photograph records visible surface variation only.",
+      "fr": "Le numéro répété constitue un indice de comparaison utile pour cette paire photographiée. Il ne confirme ni le diamètre mesuré, ni l’année de fabrication, ni la compatibilité avec un autre couvercle, ni leur appariement d’origine. La photo de l’intérieur clair documente seulement les variations de surface visibles."
+    }
+  ],
+  "brand": "cousances",
+  "category": "Cocottes",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photographs show the grey round vessel with parallel underside ribs and matching literal 24 markings on body and lid.",
+    "title": "Grey round Cousances cocotte with ribbed base and 24 lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos d’archive montrent le récipient rond gris à fond strié et les deux marquages littéraux 24 sur le corps et le couvercle.",
+    "title": "Cocotte ronde grise Cousances, fond strié et couvercle 24"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round grey Cousances cocotte with side grips and central lid knob",
+        "fr": "Cocotte ronde grise Cousances, prises latérales et bouton central du couvercle"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Parallel underside ribs and central COUSANCES, 24, MADE IN FRANCE mark",
+        "fr": "Nervures parallèles sous le fond et marquage central COUSANCES, 24, MADE IN FRANCE"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Inside lid with 24, COUSANCES and MADE IN FRANCE around the central fastener",
+        "fr": "Dessous du couvercle marqué 24, COUSANCES et MADE IN FRANCE autour de la fixation centrale"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-3-small.webp",
+        "width": 407
+      },
+      "width": 815
+    },
+    {
+      "alt": {
+        "en": "Pale interior with visible surface variation",
+        "fr": "Intérieur clair avec variations de surface visibles"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/grey-round-cousances-cocotte-with-ribbed-base-and-24-lid/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "grey-round-cousances-cocotte-with-ribbed-base-and-24-lid"
+}
