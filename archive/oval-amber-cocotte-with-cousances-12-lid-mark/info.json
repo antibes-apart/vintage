@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The amber and brown oval vessel has open side grips, a smooth curved lid outline and dark central knob. The side view records the depth and profile, without a measured size.",
+      "fr": "Le récipient ovale ambré et brun présente des prises ouvertes, un couvercle lisse au contour bombé et un bouton sombre. La vue latérale documente la profondeur et le profil, sans dimension mesurée."
+    },
+    {
+      "en": "A photograph of the separated pale lid reverse reads 12, COUSANCES and MADE IN FRANCE around its central fastener. The body underside is not documented in this selected set, so that lid mark is not asserted as a body mark.",
+      "fr": "Une photo du revers clair du couvercle séparé indique 12, COUSANCES et MADE IN FRANCE autour de sa fixation centrale. Le dessous du corps n’est pas documenté dans cette sélection ; le marquage du couvercle n’est donc pas affirmé comme un marquage du corps."
+    },
+    {
+      "en": "The marked lid and open grips support a practical visual comparison. The number 12 is recorded as visible wording, not a capacity, dimensions, model, date or verified factory pairing.",
+      "fr": "Le couvercle marqué et les prises ouvertes permettent une comparaison visuelle pratique. Le numéro 12 est relevé tel qu’il apparaît, sans l’interpréter comme une capacité, des dimensions, un modèle, une date ou un appariement d’origine vérifié."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "An amber and brown oval vessel with open grips and a photographed lid reverse marked 12, COUSANCES and MADE IN FRANCE.",
+    "title": "Amber oval cocotte with Cousances 12 lid mark"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Récipient ovale ambré et brun à prises ouvertes, revers de couvercle photographié marqué 12, COUSANCES et MADE IN FRANCE.",
+    "title": "Cocotte ovale ambrée avec couvercle marqué Cousances 12"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Amber oval vessel with open grips and smooth curved lid",
+        "fr": "Récipient ovale ambré à prises ouvertes et couvercle lisse bombé"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Separated lid with literal 12 COUSANCES and MADE IN FRANCE",
+        "fr": "Couvercle séparé marqué 12 COUSANCES et MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Open pale oval interior and two opposing loop grips",
+        "fr": "Intérieur ovale clair ouvert et deux prises opposées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side profile of the lidded amber oval vessel",
+        "fr": "Profil latéral du récipient ovale ambré avec couvercle"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "oval-amber-cocotte-with-cousances-12-lid-mark"
+}

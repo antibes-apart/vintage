@@ -976,6 +976,43 @@
       ],
       "record_sha256": "efd477cbb43ed9519721c4b6c2f3090279e190c11e455def6c06bd732fd9bdde"
     },
+    "four-orange-long-handled-pans-with-repeated-16-marks": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-1-small.webp",
+          "sha256": "f25ce09255a8deabb0c5501ff9a6b8c3fc9b975b99ad28f4017e5f9a0f4c9ffa"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-1.webp",
+          "sha256": "b747f6f7adb62104e99668d0dd8582eaf4b62b98456705265688419808189f5e"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-2-small.webp",
+          "sha256": "388f65dad6c6307a6e338c82ed520a819b229e96e32e006262e14f1e6f3c4437"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-2.webp",
+          "sha256": "b5c91f0497d71805ae81aa644ff811c231206fb540fda6b79a593b3542e45f23"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-3-small.webp",
+          "sha256": "9ff83d9379eb06e5059b12e887ebb23d63c76105a4519e12799c54ecce6a3441"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-3.webp",
+          "sha256": "d1f4766cfdace29e5ba90de4c11642fed7c6f05480f6ab21f9cf799b5518f4f7"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-4-small.webp",
+          "sha256": "a822eeb8e818e1d4ed964fa2f8140191f68ad10bfa806933d6304e1892622df7"
+        },
+        {
+          "path": "/img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-4.webp",
+          "sha256": "783a8032c11682145befafc23be7c1fe28c6fd304ec10962fd2ce8f9a0601b26"
+        }
+      ],
+      "record_sha256": "5b8f14c58fa87f4f1f0a1aa6fdcd4cd7411946cd00c0415b19d120a75eb84411"
+    },
     "four-shallow-pans-with-pale-interiors-and-dark-grips-6c2a8ec66b": {
       "assets": [
         {
@@ -3754,6 +3791,43 @@
       ],
       "record_sha256": "bf3534c57507dc457bd35aba1d6dad0c0ad7c0832bdb3019b4e988c4abaad7a3"
     },
+    "oval-amber-cocotte-with-cousances-12-lid-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-1-small.webp",
+          "sha256": "3eed766b1295044b19a51cbf8cf92a785b65d2dec44eefc20d7c79ae71c1436d"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-1.webp",
+          "sha256": "cecb5af5884334969452d58dc057e618d047a981c75c8b1083cee0da8b6e9da7"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2-small.webp",
+          "sha256": "42eee789e77dc2ce216dd530b2cedb4e44224ea1045af116a40d962b10a2a975"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2.webp",
+          "sha256": "8b7c0d14ef20e23a0489fae6793b7dacbcc0f072af5211e1d5192d43715f875e"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-3-small.webp",
+          "sha256": "8991bde220406367e5b22bc331de97b8d6bd760d8095d4d91ef5c9911b851a4c"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-3.webp",
+          "sha256": "59438f69d371eaeda8d9396ec448d8f52c973e4f5e796997ae4d97b2883c451d"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-4-small.webp",
+          "sha256": "63bab88df17f7cd358d3c49bbd56a241827cbfad02216eec29aec5277f901343"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-4.webp",
+          "sha256": "58701b39dcf5c38b5d9190519c315f6b88c51aa4489bb4dd4c0a49a0102e1119"
+        }
+      ],
+      "record_sha256": "b47de0be260570eccd1d445c4e47475309eeb502fc94497d2b7092fd23f4a95e"
+    },
     "oval-copper-coloured-lidded-pot-with-partial-stamp": {
       "assets": [
         {
@@ -4550,6 +4624,43 @@
       ],
       "record_sha256": "846d305bb84aff53b5556827cc7632c5a5657dea41629093e9332e888f36b702"
     },
+    "red-round-cousances-cocotte-with-ring-base-and-26-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-1-small.webp",
+          "sha256": "6d4d1804ae30102382c727c385b7bc03cbd8b52fa8f809699555204db1a08c4a"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-1.webp",
+          "sha256": "f6a214f8c6423c5947f1582f244f804863b0ee37609e96b6ff7891d6c70c9efc"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2-small.webp",
+          "sha256": "5c3aadc6b392a5eb6aa363ff0e02060232685d7763329107d261a3dd25cee0f6"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2.webp",
+          "sha256": "8a518a2932846e14eda68a274f71dfcc546e5d4bd15ce944564b263713f3a18e"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3-small.webp",
+          "sha256": "7621c9195f261e777de7d71958ee912689320832f715bc48d24db3aafcaa3df1"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3.webp",
+          "sha256": "4daa0906dc6e4c9a3293a9d0772b018a6e64ea83ed017cf45f113394b732dab8"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-4-small.webp",
+          "sha256": "ac6ab28273f88218ed0929ab49cbce39d4abc39290f7a795a346b6d919a80995"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-4.webp",
+          "sha256": "d5c941116adf3cc25b46a39f5b00b14932d15dec694a7f79de5ee49a4d5dc641"
+        }
+      ],
+      "record_sha256": "fae95d14ff53c16a64f8e188a81af92d81f667869385587f09d8072f36616831"
+    },
     "red-round-frying-pan-wooden-handle": {
       "assets": [
         {
@@ -5105,6 +5216,43 @@
         }
       ],
       "record_sha256": "34fe015fd7f65b7bfd112114a5822bbdf14ad947497fa97c865dc545f20f0198"
+    },
+    "tan-oval-cocotte-with-repeated-33-body-and-lid-marks": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-1-small.webp",
+          "sha256": "d54dbb3b7b54a3a89bcb506eaa0e09a7acf03547bd967f1c343cd83628198517"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-1.webp",
+          "sha256": "98a0ed921ada533ef9ad90797e5172f8e13ec16b6408c17350f7ad3f5198642c"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-2-small.webp",
+          "sha256": "58d06276e0d4d82af8ff96b5c89aa8ff8c5553fc82ab1e9b1dd593f473c586de"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-2.webp",
+          "sha256": "cc47c210e8d62ff953a5d588448a30be6fb7cb4d32beacc3867adf20226bf89d"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-3-small.webp",
+          "sha256": "1dc7aa97032490131ed7492b685918a37292bf077fe3ddd0fb6be00dd184aa73"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-3.webp",
+          "sha256": "b1e616d9ad864818c32836f74e05739dd833c9d8e3e0f66cb570eaea467b918b"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-4-small.webp",
+          "sha256": "c2e62e41d00606eeb7f34cc2ffa54a20e3dfb8441567ada2c8f1cbb7fe28035d"
+        },
+        {
+          "path": "/img/archive-specimens/tan-oval-cocotte-with-repeated-33-body-and-lid-marks/view-4.webp",
+          "sha256": "be67e67335c93819ecf7e1098e236b92332d12dd9fba70c42d7fc99c073a9723"
+        }
+      ],
+      "record_sha256": "fca394472306fd018bde3446171bd06d8f41990987721da410e81befd4eb5076"
     },
     "tea-or-coffee-service-7fadf8f5ee": {
       "assets": [

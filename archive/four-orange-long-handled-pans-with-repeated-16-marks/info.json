@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photographed group contains four shallow orange pans with long pierced handles, pale interiors and opposed pouring lips. The nesting view records their photographed arrangement, not a confirmed factory set.",
+      "fr": "Le groupe photographié comprend quatre poêles orange peu profondes à manches longs ajourés, intérieurs clairs et becs verseurs opposés. La vue des pièces empilées documente leur disposition photographiée, et non un service d’origine confirmé."
+    },
+    {
+      "en": "The co-present underside views show repeated circular marks. A closer underside photograph reads LE CREUSET, 16 and MADE IN FRANCE; the group view shows the number 16 on more than one pictured pan.",
+      "fr": "Les vues des dessous réunis montrent des marquages circulaires répétés. Un gros plan indique LE CREUSET, 16 et MADE IN FRANCE ; la vue de groupe montre le numéro 16 sur plusieurs poêles photographiées."
+    },
+    {
+      "en": "The pans are documented as one archive group. A repeated number does not establish a measured diameter, exact model, manufacture date or the same manufacturer for every component.",
+      "fr": "Les poêles sont documentées comme un seul groupe d’archives. Un numéro répété ne confirme ni un diamètre mesuré, ni un modèle exact, ni une date de fabrication, ni un fabricant unique pour tous les éléments."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Four shallow orange pans photographed together, with long pierced handles, pale interiors and repeated literal 16 marks beneath the bases.",
+    "title": "Four orange long-handled pans with repeated 16 marks"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Quatre poêles orange peu profondes photographiées ensemble, manches longs ajourés, intérieurs clairs et marquages littéraux 16 répétés sous les fonds.",
+    "title": "Quatre poêles orange à long manche avec marquages 16 répétés"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Four shallow orange pans with pale interiors and long pierced handles",
+        "fr": "Quatre poêles orange peu profondes à intérieurs clairs et manches longs ajourés"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Four co-present pan bases with circular markings",
+        "fr": "Quatre fonds de poêles réunis avec marquages circulaires"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Close underside view with literal LE CREUSET, 16 and MADE IN FRANCE",
+        "fr": "Gros plan du dessous marqué LE CREUSET, 16 et MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side view of the four nested pan bodies and handles",
+        "fr": "Vue latérale des quatre poêles empilées et de leurs manches"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/four-orange-long-handled-pans-with-repeated-16-marks/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "four-orange-long-handled-pans-with-repeated-16-marks"
+}
