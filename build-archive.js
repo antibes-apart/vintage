@@ -488,7 +488,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         ${t.intro.map(p => `<p class="archive-intro">${esc(p)}</p>`).join('\n        ')}
         <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${setInclusion.back(ctx.setInclusion,object.slug,lang.code,esc)}${collectorPhoto.backLinks(ctx.collectorPhoto,object.slug,lang.code,esc)}${archiveAnatomy.backLinks(ctx.anatomy,object.slug,lang.code,esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${bakingListed.link(ctx.bakingListed,object.slug,lang.code)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}${grillTostadorPeriod.link(ctx.grillTostadorPeriod, object.slug, lang.code, esc)}${saucepanLidSeat.link(ctx.saucepanLidSeat, object.slug, lang.code, esc)}
       </div>
-    </div>${identification}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
+    </div>${identification}${require("./scripts/pseo/inpi-design-context.cjs").renderArchive(object,lang.code,esc)}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
     ${setPurchaseCheck.render(ctx.setPurchaseCheck, object.slug, lang.code, esc)}<section class="archive-section">
       <h2>${s.archiveConditionTitle}</h2>
       <p>${esc(t.condition)}</p>
