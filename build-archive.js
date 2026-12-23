@@ -417,7 +417,7 @@ function objectPage(object, lang, ctx) {
         </ul>` : '';
   const identification = markings || findings ? `
       <section class="archive-section"${ctx.markRegister.slugs.has(object.slug) ? ` id="${markRegister.fragment}"` : ""}>
-        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}${photoMarkProvenance.link(ctx.photoMarkProvenance,object.slug,lang.code,esc)}${measuredViews.backLinks(ctx.measuredViews,object.slug,lang.code,esc)}${surfaceViews.link(ctx.surfaceViews,lang.code,esc,object.slug)}
+        <h2>${s.archiveIdentificationTitle}</h2>${markings}${findings}${markRegister.link(ctx.markRegister, object.slug, lang.code, esc)}${photoMarkProvenance.link(ctx.photoMarkProvenance,object.slug,lang.code,esc)}${measuredViews.backLinks(ctx.measuredViews,object.slug,lang.code,esc)}${surfaceViews.link(ctx.surfaceViews,lang.code,esc,object.slug)}${require("./scripts/pseo/copper-stamp-comparison.cjs").back(ctx.copperStampComparison,object,lang.code,esc)}
       </section>` : '';
   const dimensions = object.dimensions.length ? `
       <section class="archive-section"${ctx.cocotteFacts.bySlug.has(object.slug) ? ` id="${cocotteFacts.fragment}"` : ""}>
@@ -1025,6 +1025,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     cocotteFacts: cocotteFacts.admit(sourceDir, withPage, themes),
     measuredViews:measuredViews.select({records:withPage, pins:pinManifest.objects, linked, sourceDir, outRoot,themes}),
     markRegister: markRegister.derive(sourceDir,withPage,{photoEvidence:reviewedMarks}),
+    copperStampComparison: require('./scripts/pseo/copper-stamp-comparison.cjs').prepare({sourceDir,outRoot,records:withPage,linked}),
     photoMarkProvenance:reviewedMarks,
     surfaceViews:surfaceViews.pick({records:withPage,pins:pinManifest.objects,linked,sourceDir,outRoot,themes}),
     setPurchaseCheck: setPurchaseCheck.select(sourceDir, withPage, linked),
