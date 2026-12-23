@@ -826,6 +826,7 @@ GUIDES.forEach(guide => {
       html = html.replace('{{copperJunctionEvidence}}', () => renderCopperJunctionEvidence(__dirname, locale.code));
       const {renderKettleLidEvidence} = require('./scripts/pseo/kettle-lid-evidence.cjs');
       html = html.replace('{{copperKettleEvidence}}', () => renderKettleLidEvidence(__dirname, locale.code));
+      html = html.replace('{{copperStampComparison}}', () => require('./scripts/pseo/copper-stamp-comparison.cjs').render(__dirname, locale.code));
       const showSelector = locale.code === 'en';
       html = html
         .replace('{{copperSelectorHead}}', () => showSelector
