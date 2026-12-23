@@ -175,4 +175,4 @@ CC-N100-041/042 adds two groups for recess and basin photographs within the exis
 
 ## CC-HIST-ENAMEL-01 — documentary process and observed finish
 
-- 🟡 Draft candidate: exact FR2718754A1 title-leaf/claim evidence adds a practical three-surface comparison to the existing cocotte colour owner and two archive-only reciprocal links. [Execution log](docs/project-brain/execution-logs/2026-12-23-enamel-process-context.md). Pending PR CI, Pages deployment and origin verification; no new canonical or NEXT-60 count change.
+- 🟡 Merged and deployed-artifact verified; direct origin verification not confirmed. Exact [PR #335](https://github.com/antibes-apart/vintage/pull/335) and [Pages 51344029241](https://github.com/antibes-apart/vintage/actions/runs/51344029241) succeeded; all 3,126 paths reconciled, only six intended EN/FR archive pages changed, stock/feeds/sitemaps identical. Four origin HTTP403 and two timeouts; no outage or indexation claim. [Exact execution receipt](docs/project-brain/execution-logs/2026-12-23-enamel-process-context.md). No new canonical or NEXT-60 count change.
