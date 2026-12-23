@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group photograph shows five shallow round handled dishes in different sizes and exterior colours: brown, orange, tan and yellow. The pale interiors and profiles are photographed together, not as five separate archive lots.",
+      "fr": "La vue de groupe montre cinq plats ronds peu profonds à prises latérales, de tailles et de couleurs extérieures différentes : brun, orange, beige et jaune. Les intérieurs clairs et les profils sont photographiés ensemble, et non comme cinq lots d’archives distincts."
+    },
+    {
+      "en": "A tan dish underside reads LE CREUSET, 18 and MADE IN FRANCE; a separate orange dish underside reads LE CREUSET, 22 and MADE IN FRANCE. These are literal marks on two different photographed pieces, not confirmed measurements or manufacture dates.",
+      "fr": "Le dessous d’un plat beige porte LE CREUSET, 18 et MADE IN FRANCE ; celui d’un autre plat orange porte LE CREUSET, 22 et MADE IN FRANCE. Ce sont des marquages littéraux sur deux pièces photographiées distinctes, et non des dimensions ou dates de fabrication confirmées."
+    },
+    {
+      "en": "The five dishes have differing base finishes and grip outlines. This record documents the photographed group only; it does not establish one manufacturer or original factory set for all five pieces.",
+      "fr": "Les cinq plats présentent des finitions de fond et des formes de prises différentes. Cette fiche documente seulement le groupe photographié ; elle n’établit ni un fabricant unique ni un service d’origine commun aux cinq pièces."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-23",
+  "date_published": "2026-12-23",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Five round dishes photographed together with mixed exterior colours, pale interiors and two distinct LE CREUSET base marks.",
+    "title": "Five round handled dishes with 18 and 22 base marks"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Cinq plats ronds photographiés ensemble, à extérieurs de couleurs variées, intérieurs clairs et deux marquages LE CREUSET distincts.",
+    "title": "Cinq plats ronds à prises latérales avec marquages 18 et 22"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Five round handled dishes with pale interiors photographed together",
+        "fr": "Cinq plats ronds à prises latérales et intérieurs clairs photographiés ensemble"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Five separate undersides with different colours and finishes",
+        "fr": "Cinq dessous distincts de couleurs et de finitions différentes"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Tan dish with LE CREUSET, 18 and MADE IN FRANCE circular stamp",
+        "fr": "Plat beige au marquage circulaire LE CREUSET, 18 et MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Orange dish with LE CREUSET, 22 and MADE IN FRANCE base mark",
+        "fr": "Plat orange marqué LE CREUSET, 22 et MADE IN FRANCE sous le fond"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/five-round-handled-dishes-with-18-and-22-base-marks/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "five-round-handled-dishes-with-18-and-22-base-marks"
+}
