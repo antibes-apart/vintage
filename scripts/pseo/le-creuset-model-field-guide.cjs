@@ -30,9 +30,12 @@ const rows = [
   }, {
     id: 'doufeu',
     name: 'Doufeu / Cousances',
-    en: 'Look for a recessed lid designed to hold water or ice, then check the underside of that lid and the maker’s marks on the body. The lid construction is a stronger clue to function than enamel colour; it does not identify the maker by itself.',
-    fr: 'Repérez un couvercle creux conçu pour recevoir de l’eau ou de la glace, puis examinez son dessous et les marques sur le corps. La construction du couvercle renseigne mieux sur l’usage que la couleur de l’émail, mais elle ne suffit pas à identifier le fabricant.',
-    links: [['../shop/vintage-cousances.html#compare-doufeu-lids-and-marks', 'Compare documented Doufeu lids and marks', 'Comparer les couvercles et marquages Doufeu documentés']]
+    en: 'The water well is the hollow on top of a Doufeu lid. Check the underside separately for raised dots. A listing may mention Le Creuset because of its connection with Cousances. Read the lettering on the lid and body separately before recording a maker.',
+    fr: 'La réserve d’eau est le creux sur le dessus du couvercle Doufeu. Cherchez les picots au revers. Une annonce peut mentionner Le Creuset en raison de ses liens avec Cousances. Relevez séparément les inscriptions sur la cuve et le couvercle avant d’attribuer la pièce.',
+    links: [
+      ['../shop/vintage-cousances.html#compare-doufeu-lids-and-marks', 'Compare documented Doufeu lids and marks', 'Comparer les couvercles et marquages Doufeu documentés'],
+      ['european-enamelled-cast-iron-makers.html#cc-cousances-brand-context', 'Why Cousances and Le Creuset appear together', 'Pourquoi Cousances et Le Creuset sont associés']
+    ]
   }, {
     id: 'futura',
     name: 'Futura',
@@ -63,7 +66,7 @@ const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt
 function renderModelGuide(locale) {
   if (!languages.has(locale)) throw new Error('Unsupported Le Creuset model field guide locale');
   const c = copy[locale];
-  const cards = rows.map(r => `<article class="guide-preview-card" data-cc-model="${escape(r.id)}">
+  const cards = rows.map(r => `<article class="guide-preview-card" data-cc-model="${escape(r.id)}"${r.id === 'doufeu' ? ' id="doufeu-water-lid"' : ''}>
           <h3>${escape(r.name)}</h3>
           <p>${escape(r[locale])}</p>${r.periodEvidence ? `\n          <p id="cc-coquelle-1963-retail">${escape(r.periodEvidence[locale])}</p>` : ''}
           <ul>${r.links.map(([href, en, fr]) => `<li><a href="${escape(href)}">${escape(locale === 'fr' ? fr : en)}</a></li>`).join('')}</ul>

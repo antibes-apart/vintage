@@ -24,7 +24,8 @@ for (const row of visualComparisons) {
       !Array.isArray(row.items) || row.items.length < 2 || row.items.length > 6 ||
       !languages.every(code => ['title','intro','limit'].every(key => typeof row.copy?.[code]?.[key] === 'string' && row.copy[code][key].trim())) ||
       new Set(row.items.map(piece=>piece.id)).size !== row.items.length ||
-      row.items.some(piece => !slug.test(piece.id) || !languages.every(code => typeof piece.label?.[code] === 'string' && piece.label[code].trim()) || !Array.isArray(piece.views) || !piece.views.length ||
+      row.items.some(piece => (piece.inspection && !languages.every(code => piece.inspection[code]?.trim())) ||
+        !slug.test(piece.id) || !languages.every(code => typeof piece.label?.[code] === 'string' && piece.label[code].trim()) || !Array.isArray(piece.views) || !piece.views.length ||
         piece.views.length > 3 || new Set(piece.views.map(view=>view.file)).size !== piece.views.length ||
         piece.views.some(view => !/^(?:cover|[1-9]\d{0,2})\.jpg$/.test(view.file) || !/^[a-f0-9]{64}$/.test(view.sha256) ||
           !['lid-top','lid-under','base','side','opening'].includes(view.surface) ||
@@ -54,16 +55,42 @@ function statusFor(code, item, strings, isPurchasable) {
     : isPurchasable(item) ? strings.collectionStatusAvailable : strings.collectionStatusNotForSale;
 }
 
+// The product panel and the shop comparison must refer to the same gallery.
+function reviewedViews(item,row,root) {
+  if (!item || item.hidden || item.id !== row.id) return [];
+  if (row.inspection) {
+    const regular = item.sold === false && item.directSale === true && !item.reserved;
+    if (item.curated || (!regular && item.sold !== true)) return [];
+  }
+  const views = row.views.map(view => ({view,href:galleryPhoto(item,view,root)}));
+  return views.every(entry => entry.href) ? views : [];
+}
+
+function lidInspection({item,code,root}) {
+  const group = visualComparisons.find(row => row.id === 'compare-doufeu-lids-and-marks');
+  const row = group?.items.find(piece => piece.id === item.id);
+  if (!row?.inspection?.[code]) return '';
+  const views = reviewedViews(item,row,root).filter(({view}) => view.surface !== 'base');
+  if (views.length !== 2) return '';
+  const title = code === 'fr' ? 'Où se trouve la réserve d’eau du couvercle Doufeu ?'
+    : 'Where is the water well on this Doufeu lid?';
+  const photos = views.map(({view,href}) =>
+    '<figure class="guide-figure guide-figure-full"><a href="'+h(href)+'"><img width="1200" height="1600" loading="lazy" decoding="async" src="'+
+    h(href)+'" alt="'+h(view.text[code])+'"></a><figcaption>'+h(view.text[code])+'</figcaption></figure>');
+  return '<section class="guide-note-box" id="doufeu-lid-views"><h2 class="guide-note-label">'+
+    title+'</h2><p>'+h(row.inspection[code])+'</p><div class="guide-figure-pair">'+photos.join('')+'</div></section>';
+}
+
 function renderVisual({code, category, items, isPurchasable, strings, root}) {
   const available = new Map(items.filter(item=>!item.hidden).map(item=>[item.id,item]));
   return visualComparisons.filter(group=>group.category===category && group.copy[code]).flatMap(group=>{
     const cards = group.items.flatMap(row=>{
       const item=available.get(row.id);
-      if(!item) return [];
-      const views=row.views.map(view=>({view,href:galleryPhoto(item,view,root)}));
-      if(views.some(x=>!x.href)) return [];
+      const views=reviewedViews(item,row,root);
+      if(!views.length) return [];
       const label=row.label[code];
-      return '<li><a href="../collection/'+h(item.id)+'.html">'+h(label)+'</a> <span>('+
+      const anchor = row.inspection ? '#doufeu-lid-views' : '';
+      return '<li><a href="../collection/'+h(item.id)+'.html'+anchor+'">'+h(label)+'</a> <span>('+
         h(statusFor(code,item,strings,isPurchasable))+')</span><ul>'+
         views.map(({view,href})=>'<li><a href="'+h(href)+'">'+h(view.text[code])+'</a></li>').join('')+'</ul></li>';
     });
@@ -169,4 +196,4 @@ function productReference({item,code,root}) {
   }).join('');
   return '<details class="guide-note-box" data-product-reference><summary>'+h(c.heading)+'</summary>'+name+measures+(measures?'<p>'+h(c.caution)+'</p>':'')+'</details>';
 }
-module.exports = {renderShop, productLinks, productReference};
+module.exports = {lidInspection, renderShop, productLinks, productReference};
