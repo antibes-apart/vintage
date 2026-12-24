@@ -607,3 +607,7 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 ## Recurring Cook research operations
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
+
+## December 24 — classic SEO and localization
+
+[Sold-reference navigation and native locale dispositions](execution-logs/2026-12-24-sold-reference-navigation.md). C37/C40/C41 candidate uses two existing bilingual archive category owners and preserves stock/CTA boundaries; I44–I50 preserve existing DE/NL pair and hold unqualified markets. Exact candidate CI and release remain pending.
