@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round vessel has a fine speckled surface, two open side handles and a low red central lid knob.",
+      "fr": "Le récipient rond présente une surface finement mouchetée, deux anses ouvertes et un bouton rouge bas au centre du couvercle."
+    },
+    {
+      "en": "The underside of the lid reads 24, COUSANCES and MADE IN FRANCE; the literal number is not a measured diameter.",
+      "fr": "Le dessous du couvercle porte 24, COUSANCES et MADE IN FRANCE ; ce numéro littéral n’est pas un diamètre mesuré."
+    },
+    {
+      "en": "The body underside shows a concentric ring and a small circular central relief, not long parallel ribs. The lid inscription does not establish a body attribution or factory pairing.",
+      "fr": "Le fond présente un anneau concentrique et un petit relief circulaire central, sans longues nervures parallèles. L’inscription du couvercle ne confirme ni l’attribution du corps ni l’appariement d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Compare the literal Cousances 24 lid with the concentric body base on this grey speckled archive specimen.",
+    "title": "Speckled grey cocotte with red knob and Cousances 24 lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Comparez le couvercle marqué Cousances 24 et le fond à cercle concentrique de cet exemplaire gris moucheté.",
+    "title": "Cocotte grise mouchetée à bouton rouge et couvercle Cousances 24"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Grey speckled cocotte with red knob",
+        "fr": "Cocotte grise mouchetée à bouton rouge"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Lid underside with COUSANCES and 24 inscriptions",
+        "fr": "Dessous du couvercle marqué COUSANCES et 24"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Speckled grey inner bowl",
+        "fr": "Intérieur gris moucheté"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Circular body base with concentric ring",
+        "fr": "Fond circulaire à anneau concentrique"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "speckled-grey-cocotte-with-red-knob-and-cousances-24-lid"
+}

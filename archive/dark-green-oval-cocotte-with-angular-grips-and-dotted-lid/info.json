@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The glossy dark-green oval vessel has opposed solid angular side grips, each with a recessed outline.",
+      "fr": "Le récipient ovale vert foncé brillant possède deux prises angulaires pleines opposées, chacune avec un contour en retrait."
+    },
+    {
+      "en": "The inside of the photographed lid bears dispersed raised dots around the central knob fastener, rather than a continuous rib pattern.",
+      "fr": "Le dessous du couvercle photographié présente des picots dispersés autour de la fixation centrale, plutôt que des nervures continues."
+    },
+    {
+      "en": "The body underside is flat and dark with a green perimeter. These observations distinguish form and lid construction; they do not confirm a maker or manufacturing date.",
+      "fr": "Le fond est plat et sombre, bordé de vert. Ces observations distinguent la forme et la construction du couvercle ; elles ne confirment ni fabricant ni date de fabrication."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive views document angular side grips, a flat underside and discrete raised dots inside the lid.",
+    "title": "Dark green oval cocotte with angular grips and dotted lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les vues d’archive documentent des prises latérales angulaires, un fond plat et des picots sous le couvercle.",
+    "title": "Cocotte ovale vert foncé à prises angulaires et couvercle à picots"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Dark green oval cocotte with angular side grips",
+        "fr": "Cocotte ovale vert foncé et prises angulaires"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Underside of lid with raised dots",
+        "fr": "Dessous du couvercle à picots"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark oval interior and angular side tabs",
+        "fr": "Intérieur ovale sombre et prises angulaires"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Flat dark oval underside",
+        "fr": "Fond ovale plat et sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "dark-green-oval-cocotte-with-angular-grips-and-dotted-lid"
+}

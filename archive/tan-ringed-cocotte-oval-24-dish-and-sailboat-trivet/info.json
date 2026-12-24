@@ -1,0 +1,112 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photographed group includes a tan round vessel with open side handles and a high-rimmed, ringed lid, an orange oval dish and an openwork circular trivet.",
+      "fr": "Le groupe photographié comprend un récipient rond beige à anses ouvertes et couvercle à anneaux à bord haut, un plat ovale orange et un dessous-de-plat circulaire ajouré."
+    },
+    {
+      "en": "The oval dish underside shows 24 inside a diamond and the inscription LE CREUSET; this is a literal mark on that dish only.",
+      "fr": "Le dessous du plat ovale présente 24 dans un losange et l’inscription LE CREUSET ; ce marquage littéral concerne uniquement ce plat."
+    },
+    {
+      "en": "The trivet has an open sailboat motif, while the separate lid underside shows concentric rings. Co-photography does not establish a common manufacturer, manufacturing period or original set.",
+      "fr": "Le dessous-de-plat présente un motif ajouré de voilier, tandis que le dessous du couvercle séparé montre des anneaux concentriques. La présence sur les mêmes photos ne confirme ni fabricant commun, ni période de fabrication, ni ensemble d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Three co-photographed archive pieces include an oval dish with diamond 24 mark and a sailboat-shaped openwork trivet.",
+    "title": "Tan ringed cocotte, oval 24 dish and sailboat-shaped trivet"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Trois pièces photographiées ensemble comprennent un plat ovale marqué 24 en losange et un dessous-de-plat ajouré en voilier.",
+    "title": "Cocotte beige à anneaux, plat ovale 24 et dessous-de-plat voilier"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Tan lidded pot, orange oval dish and openwork trivet",
+        "fr": "Cocotte beige, plat ovale orange et dessous-de-plat ajouré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Sailboat motif inside round openwork trivet",
+        "fr": "Motif de voilier dans le dessous-de-plat rond ajouré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Oval dish marked 24 in diamond and LE CREUSET",
+        "fr": "Plat ovale marqué 24 en losange et LE CREUSET"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Dark underside of circular lid with concentric rings",
+        "fr": "Dessous sombre du couvercle rond à anneaux concentriques"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-4-small.webp",
+        "width": 337
+      },
+      "width": 674
+    },
+    {
+      "alt": {
+        "en": "Tan vessel with raised lid rim and open side handles",
+        "fr": "Récipient beige à rebord de couvercle surélevé et anses ouvertes"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-5.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-5-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet"
+}

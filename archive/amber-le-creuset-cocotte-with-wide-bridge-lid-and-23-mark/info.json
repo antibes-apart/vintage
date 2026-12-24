@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The lid carries a wide amber bridge with ribbed ends and a rectangular central opening crossed by a dark-toned grip.",
+      "fr": "Le couvercle porte un large pont ambré aux extrémités striées, ouvert au centre par un rectangle traversé par une prise sombre."
+    },
+    {
+      "en": "The round body has a pale interior with a dark rim and short opposed ribbed tabs. The visible construction differs from a plain domed lid with a central round knob.",
+      "fr": "Le corps rond présente un intérieur clair à bord sombre et de courtes prises opposées striées. La construction visible diffère d’un couvercle bombé simple à bouton central rond."
+    },
+    {
+      "en": "The circular base mark reads LE CREUSET, 23 and MADE IN FRANCE on a broad dark underside. This records a literal mark without proving dimensions, designer, manufacture date or factory lid pairing.",
+      "fr": "Le marquage circulaire du large fond sombre indique LE CREUSET, 23 et MADE IN FRANCE. Il s’agit d’un relevé littéral qui ne prouve ni dimensions, ni designer, ni date de fabrication, ni appariement d’origine du couvercle."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Cocottes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographs show an amber vessel with a broad ribbed bridge lid and a literal Le Creuset 23 underside mark.",
+    "title": "Amber Le Creuset cocotte with wide bridge lid and 23 mark"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos montrent un récipient ambré, un large pont strié sur le couvercle et un marquage littéral Le Creuset 23 au fond.",
+    "title": "Cocotte ambrée Le Creuset à large pont de couvercle et marquage 23"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Amber cocotte with wide bridge lid",
+        "fr": "Cocotte ambrée à large pont de couvercle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Broad ribbed lid bridge and rectangular grip recess",
+        "fr": "Large pont strié et prise rectangulaire en retrait"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Light interior with opposed ribbed tabs",
+        "fr": "Intérieur clair à prises opposées striées"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Circular LE CREUSET 23 MADE IN FRANCE mark",
+        "fr": "Marquage circulaire LE CREUSET 23 MADE IN FRANCE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark"
+}
