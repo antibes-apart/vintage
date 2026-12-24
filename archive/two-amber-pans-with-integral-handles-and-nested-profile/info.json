@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "Two differently sized pans have pale interiors, amber exteriors and long integral handles with holes at their ends. Their dark bases show different visible surface details.",
+      "fr": "Deux poêlons de tailles différentes présentent des intérieurs clairs, des extérieurs ambrés et de longs manches intégrés percés à leur extrémité. Leurs fonds sombres présentent des détails visibles différents."
+    },
+    {
+      "en": "One photographed handle carries the literal raised LE CREUSET inscription. That does not independently attribute every component of the group.",
+      "fr": "Un manche photographié porte l’inscription LE CREUSET en relief. Cela ne permet pas d’attribuer indépendamment tous les éléments du groupe."
+    },
+    {
+      "en": "A side view shows the smaller pan placed over the larger with handles aligned. This records the photographed arrangement, not an original set or verified lid fit.",
+      "fr": "Une vue de profil montre le petit poêlon placé sur le grand, manches alignés. Elle documente la disposition photographiée, pas un ensemble d’origine ni une compatibilité vérifiée."
+    }
+  ],
+  "brand": "other",
+  "category": "Skillets & Pans",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive pair showing two pale-lined pans, dark bases, LE CREUSET handle lettering on one piece and photographed nesting.",
+    "title": "Two amber pans with integral handles and a nested profile"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Paire d’archive montrant deux poêlons à intérieur clair, fonds sombres, inscription LE CREUSET sur un manche et emboîtement photographié.",
+    "title": "Deux poêlons ambrés à manches intégrés et profil emboîté"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two amber pans with pale interiors and long handles",
+        "fr": "Deux poêlons ambrés à intérieur clair et longs manches"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-1-small.webp",
+        "width": 304
+      },
+      "width": 608
+    },
+    {
+      "alt": {
+        "en": "Two dark bases with differing visible markings",
+        "fr": "Deux fonds sombres portant des marquages visibles différents"
+      },
+      "height": 624,
+      "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-2.webp",
+      "small": {
+        "height": 312,
+        "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "LE CREUSET lettering in relief on one integral handle",
+        "fr": "Inscription LE CREUSET en relief sur un manche intégré"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-3.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Two pans photographed nested with handles aligned",
+        "fr": "Deux poêlons photographiés emboîtés avec manches alignés"
+      },
+      "height": 473,
+      "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-4.webp",
+      "small": {
+        "height": 236,
+        "key": "img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "two-amber-pans-with-integral-handles-and-nested-profile"
+}

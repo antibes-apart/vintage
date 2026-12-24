@@ -302,6 +302,43 @@
       ],
       "record_sha256": "3da2cd095c2f19fa3741b45050cf62772abd720b65b160298a4746f271aa35eb"
     },
+    "blue-cousances-fondue-with-flared-tab-grips-and-marked-base": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-1-small.webp",
+          "sha256": "e2ba4359f563156ce69198338241216637d037a45fd55210654d820fb2c1b665"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-1.webp",
+          "sha256": "6a487947d2c90715b7bbf9373a512a14d66b3777793a85452e1addaca592769f"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-2-small.webp",
+          "sha256": "932a92ce8d0fe1a468bde80c9867f13d612a76e2363bc2de17546b9c9f19fb23"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-2.webp",
+          "sha256": "b2939443993a016770d13d3fb5d28b9b7e1542b778eba430f03ef411949bcaa1"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-3-small.webp",
+          "sha256": "2df081967aea8bb885f057c0d09c92e5ad78825943b7dc9df5bf12549b3ba60e"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-3.webp",
+          "sha256": "1ca6abd696f9e1e0830c2bd35c243f0d8accf82325afd28d43146b49b5b06d49"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-4-small.webp",
+          "sha256": "f1ca4e60d6e4e7136a900885414269e5913be11530525c1ebc017879978db9ad"
+        },
+        {
+          "path": "/img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-4.webp",
+          "sha256": "7e1355b4299f13759133868e3db2a92deb4b5a3eba9ff0e9036c193028c32c2a"
+        }
+      ],
+      "record_sha256": "fe381c36e036e0d9cc0efd06d813c1a618a670d47eab644e837d864bd7f89755"
+    },
     "blue-fondue-pot-and-ribbed-plate-on-shared-base": {
       "assets": [
         {
@@ -356,6 +393,43 @@
         }
       ],
       "record_sha256": "81af94e715978a96ebc31f82ff12f6f501bb2d0db4aaf09b2b5653c46b5c6171"
+    },
+    "blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-1-small.webp",
+          "sha256": "34d57783b5b7b1712ca277009e5906d6d3cd25b0cd8ec16f10f07f8d49049bb1"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-1.webp",
+          "sha256": "74ee890623f44a367ab411c59cd468f47e0a6df8e81ead29ae62264febc3e742"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-2-small.webp",
+          "sha256": "ed436353c29bff7b9f9cabb397466c15696adf576d6cc5f2b8d59af8eaefc8d1"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-2.webp",
+          "sha256": "ee0979071d25c8594e3d55fb946a36761148a1ac9fd6dda55207bedef44bb0f4"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-3-small.webp",
+          "sha256": "3aa7bce4faa6872e1623fb1b808dd13709e5cbe47f94025f56e6d1a42d910c8d"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-3.webp",
+          "sha256": "860ae85273321780405c1ef2dccf2ea7f82c5b44cfbb91ae4ec0daf61b6528b3"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-4-small.webp",
+          "sha256": "a808957992f57c44ec96f8767b91c51cb967a4d5110677f8b31072962d2f1ec9"
+        },
+        {
+          "path": "/img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-4.webp",
+          "sha256": "355f686c5b7be7c8c107b2940f82ef8e859c43bb72a42f5e68b2bc98b5f5b55f"
+        }
+      ],
+      "record_sha256": "7a435f503aff6356bbeb819966a436cd31822a20ef44f47759c059eb0fa33b6f"
     },
     "blue-oval-and-rectangular-dishes-with-pale-interiors": {
       "assets": [
@@ -498,6 +572,35 @@
         }
       ],
       "record_sha256": "db9fdcd2ef2dd153dc7d6ebbbcc7e8b85c4a35437eff3652b42071304c7cdfe0"
+    },
+    "brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-1-small.webp",
+          "sha256": "226160d04aeea9571b7718fafa0639caf7b5fd84a0756adb161d588377d2b3fe"
+        },
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-1.webp",
+          "sha256": "6e0b8f4854c37cc52469ea94ba6fd4276e8e2901dfaa6753a4ce16309f88c669"
+        },
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-2-small.webp",
+          "sha256": "ad7d047b2a3c82392d6ca4714bcb7273d5276b4843f93fa07479b1bfab4fbc60"
+        },
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-2.webp",
+          "sha256": "75aa65a97c243819b1f3c6023848fb2629d7dec9686c556891996276482d4450"
+        },
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-3-small.webp",
+          "sha256": "18841e72626103748e1f106ee954ff55223abe7c2e3ddb751703be78121d06ff"
+        },
+        {
+          "path": "/img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-3.webp",
+          "sha256": "e48f0d2f7fe9e52557b8b4c133515830db194bbbb341edb06275010b06094c81"
+        }
+      ],
+      "record_sha256": "37fdfecdf33387df3259c470bde1bd50d9293584b09aeded678b56080296d922"
     },
     "brown-rectangular-baking-dish-loop-handles": {
       "assets": [
@@ -2179,6 +2282,43 @@
       ],
       "record_sha256": "5d7a148bbd2206f8b62d9c7547b813991a90f9d4844c6c5d2dcf6f96cc608e80"
     },
+    "green-yellow-le-creuset-oval-dish-with-25-base-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-1-small.webp",
+          "sha256": "99ce5a0d451ae16bc463ae45a46be7d81e3919edc6e016b5c72ee5cb68b9ec31"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-1.webp",
+          "sha256": "2fa76b6d45728ae04956c3a3ca6441465a2b8788bd2815f8db431e15c6173aff"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-2-small.webp",
+          "sha256": "d8bfb6899ff89b67807b41202703cbb64cc1872f9964dc9482b25eb1d203a5c4"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-2.webp",
+          "sha256": "1f23e3a72459cd4e141d6824f021cbc6a25e00a8bffdee1e80d9d23ea1917d54"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-3-small.webp",
+          "sha256": "81311032f452ceee1d3ebb50bcb28b19a46424882bf73799eb6212c91bbd1485"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-3.webp",
+          "sha256": "c4c15e0f5892e83a0ecf73a071fa8254fb8807c20fe6961a72e75013f9bd70be"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-4-small.webp",
+          "sha256": "c1d25d468905baf7cfd1256a6137b12987bccec6819741c63b3eafc3185939fe"
+        },
+        {
+          "path": "/img/archive-specimens/green-yellow-le-creuset-oval-dish-with-25-base-mark/view-4.webp",
+          "sha256": "5a67eff8ec6bc9ebf57d7913cc0623c7d3898e3b283fe46d587b70e6470150a4"
+        }
+      ],
+      "record_sha256": "0e3975c3e37e2b1f40a48ab50ef837a5d96b8f2b6e78ab613e6ceab9b85a81b1"
+    },
     "grey-fondue-pot-with-red-open-support-and-separate-forks": {
       "assets": [
         {
@@ -3365,6 +3505,80 @@
       ],
       "record_sha256": "6bbdcc990ee0dd1461cb62290406dc88e7b254268343bb00e20be6f8c5709bb7"
     },
+    "long-narrow-yellow-dish-with-tapered-ends": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-1-small.webp",
+          "sha256": "ee1bb81f57c15c04f15bc5b0fd2f14ade3d28924ec1f17a8f99ce6695fa5f559"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-1.webp",
+          "sha256": "e3a87199c4dc9580141d7a02cb36615f527f6c9bb48b34ce585d7f542a3e9d4e"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-2-small.webp",
+          "sha256": "9771497084d078b6f962d7196f6febab78d1b9a4d113eeb2b0d23907d4b3ab34"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-2.webp",
+          "sha256": "b8d055bb5eea41419d0ee738ae5c03a6b1b659188ea146da96aa07366c4619d0"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-3-small.webp",
+          "sha256": "de54e7fc4c54dbbad02e71a5f820c9f482638b636a4cecb34cefff428063e0f0"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-3.webp",
+          "sha256": "8e360dfe574f4215f9818865d734a5f59bab2bd28f21330fd8a1803cff3911f0"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-4-small.webp",
+          "sha256": "9380bf93c916f184a4ff9213446f6f1f90a62c858414439dc1b78f74baacc40e"
+        },
+        {
+          "path": "/img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-4.webp",
+          "sha256": "d0aafc790975d3a0d323f9aa87d5030b221ac2dce8214d336fa0248f49d805a0"
+        }
+      ],
+      "record_sha256": "44ebab7570a881e2a13f603aa43089960e7d2ae4d22920b76c5e4f2fab9959cc"
+    },
+    "long-yellow-rectangular-terrine-with-arched-lid-grip": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-1-small.webp",
+          "sha256": "3072fc46be3da8915582b6fddabec6814c2d5035206b57b0130410143badd789"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-1.webp",
+          "sha256": "76829e575c4e303368f7d302da22ab2f97f61031c2f2c506443dc32927246b58"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-2-small.webp",
+          "sha256": "4175503408b38f5bccde73b889be0546255bb4a72642fe86742c12143e3e63b6"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-2.webp",
+          "sha256": "3b95c02ee5d4c5fa35cab83dcce7e670e42c6a74926d728287d2687f1e924015"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-3-small.webp",
+          "sha256": "6c093e6ab4d3e7b477998d843663d46d9f2526199c60e1a587bb95ab8dbfb1a4"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-3.webp",
+          "sha256": "6df00131d5479deafe054871fb3dc606c9d7db1177fcee98ec4c678ef9da0a55"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-4-small.webp",
+          "sha256": "325fc647eb3a44ea4327688b3814c0bd8f782a662420d62b1b461c58d5855d32"
+        },
+        {
+          "path": "/img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-4.webp",
+          "sha256": "e34eef4dfbc018c8b80cb03ac40be76177019ee099db36bc1978b0d60ed6fac1"
+        }
+      ],
+      "record_sha256": "15162d0c27287287dc9693130840f66c8f59591ae3a8b4ae007cf0d0460d9a4b"
+    },
     "low-orange-oven-dish-with-flared-pale-grips-db60867cbe": {
       "assets": [
         {
@@ -3998,6 +4212,43 @@
       ],
       "record_sha256": "a4dae03c0b8824f698ae274d402b49cb866a3cabd0c2cf2dd05d53533a7b1cb5"
     },
+    "pair-of-yellow-and-green-vegetable-shaped-lidded-pots": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-1-small.webp",
+          "sha256": "e7e2a776572fae89914f499f64f5366f158832d98de07611272a952afecf95d9"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-1.webp",
+          "sha256": "42517fa8940a3b76227602492566a6ec05cd7642510aaf5717bc7a01cd619559"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-2-small.webp",
+          "sha256": "76de74d475f4c0bc117812c9c938300e82e3c389503c72579f18eac1bbb7a661"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-2.webp",
+          "sha256": "72a80f8515ada6e13ff5fa501bf3cd13dc2dd05cf33cec89d3197ab67723edcd"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-3-small.webp",
+          "sha256": "755bb0eee327854fb92d08a8ec4f277482807f8fcdc34b8e2789602a5a6cb7f5"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-3.webp",
+          "sha256": "b4c9e569e1aabb07f9220915d5858814ee91dcbc9e5365b2318a81f72b8beb5b"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-4-small.webp",
+          "sha256": "98ed791d054e8e73802efa8563ecf00d3b11b3fd5f2248a04a9244f54e065554"
+        },
+        {
+          "path": "/img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-4.webp",
+          "sha256": "18735f439c2681b066eaee428239cbd8e8b6c90f5c5d51f5c93e31a3ba5b9ea7"
+        }
+      ],
+      "record_sha256": "397c0be28c591c798fca0acd3fc5d514d1e7d84ee4cff951435d692eb4c5a0c7"
+    },
     "pale-dotted-bowl-with-an-open-ended-handle": {
       "assets": [
         {
@@ -4416,6 +4667,43 @@
       ],
       "record_sha256": "5bdbf4362f5c6fb5d62d73503e3741242c710bf8050c5c7414157ffd46a8d4f0"
     },
+    "rectangular-table-grill-with-six-red-ended-pans": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-1-small.webp",
+          "sha256": "0586fd0f759a06730ff49025e29b252dc1449e4f5699a5f060ee468fa2375804"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-1.webp",
+          "sha256": "a058174246b1b84f33032e3f177f05aaa1f694841944a1b44605088fc3a2d637"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-2-small.webp",
+          "sha256": "c7797eaa9ee1f8f5155a65324321bc960f7dd92c7345a35e720e2bbea3abe9e9"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-2.webp",
+          "sha256": "2eefc7b0761c5b8aaaedb1a78eee4aec0a4bab50a681795735eb63bc766bf7ef"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-3-small.webp",
+          "sha256": "2a89601ef0965e7e67be34b7cc50ef2ce456738ea119eef2afd9b23878616b48"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-3.webp",
+          "sha256": "2e1afb0f4cda6ca6712367e4975a95bc10feea8286e68a8a5ffecb18c4a5afbd"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-4-small.webp",
+          "sha256": "b30ce00c6a94810a33f7b896abf97e444a6a155970ad814235473711a9390fe8"
+        },
+        {
+          "path": "/img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-4.webp",
+          "sha256": "0f0afd2f046e170a7d628711014d02e1a4e45cfe05f266d337ebf818a304388d"
+        }
+      ],
+      "record_sha256": "f99ca3b31f3451599cdcdf079c9ae3cbb5f92f561b99d1717614b784e3a9408b"
+    },
     "red-flared-frying-pan-with-grey-interior-and-long-grip": {
       "assets": [
         {
@@ -4697,6 +4985,35 @@
         }
       ],
       "record_sha256": "ad5f1e632ff58e004b734b79398b6932b6b8c5e493bc0068e10a4b91745b5f72"
+    },
+    "red-round-grill-with-parallel-ribs-and-lettered-channel": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-1-small.webp",
+          "sha256": "3852324eefe483b32686158f0f80e13258cff749b549446365d399205fb12609"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-1.webp",
+          "sha256": "bf175eff054dff1d832685f03a4ccc2b542887aa6dba5f42118b082140e64eb3"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-2-small.webp",
+          "sha256": "da3c6d335d089c30133d129db0ed234f3b9a781b42c8e280ea1c8fd8d7292a5f"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-2.webp",
+          "sha256": "4223e765be6040d8a8514c7b96322aab735154f72a1225ff0c89504f7b77b019"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-3-small.webp",
+          "sha256": "0dced917fb1a81541bb54a9bb4ba67deb3f3491649c4b9208f1ab3f30b026333"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-3.webp",
+          "sha256": "4fe7859cba7147e14a4ec2a463cdd2faf835eeb81c346546999f3850bf2f5415"
+        }
+      ],
+      "record_sha256": "89e9abd159ff031ca92a925d3e681fae1c94166d6dcb3f80aedbd50a739c12d9"
     },
     "red-sided-frying-pan-with-dark-interior-c3fdf8f684": {
       "assets": [
@@ -5364,6 +5681,43 @@
       ],
       "record_sha256": "e141937d1f33e0ff244446b4658f9c0546a6930cae786f7eb25bdcc7cad6ebb6"
     },
+    "two-amber-pans-with-integral-handles-and-nested-profile": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-1-small.webp",
+          "sha256": "e1a4c050653edb2b82b9fe22e1e561fd5f8bbf17d16d748e385ee52ef601132b"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-1.webp",
+          "sha256": "c61c8ca0b0f465f7a41d6e13c165f157ae956d53069cc09f1a91574ef3798663"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-2-small.webp",
+          "sha256": "1312100371c625593de7a7e0a9dc7d8645969983145f8dd9848c37e3f2339a06"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-2.webp",
+          "sha256": "1667db002bea5b58772d97b06aabc30bf2fdb2a34e7c77a3ada849226e53dbc3"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-3-small.webp",
+          "sha256": "52443023df65c0960585d46071773fd8178dccd11bb9e2ebbafff3bc7fbf7476"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-3.webp",
+          "sha256": "e8d7937d75ede6b10c034d0a8653af3ca33e7aa759004cb4bef87091ad29d8b0"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-4-small.webp",
+          "sha256": "38afdea5dfed63470014e8482b2ee7482a717832e4fe4174232d7c46276bc119"
+        },
+        {
+          "path": "/img/archive-specimens/two-amber-pans-with-integral-handles-and-nested-profile/view-4.webp",
+          "sha256": "3ef4041456baa959bd7e3d05ba2c1e6773d0ed2ce95e61654218d30f0076f48a"
+        }
+      ],
+      "record_sha256": "a70c0eb11b7bc7b145b22ade0b97e1140fa9715438ebeea3ad727225d4e69d19"
+    },
     "two-dark-buckets-with-contrasting-interiors": {
       "assets": [
         {
@@ -5668,6 +6022,43 @@
         }
       ],
       "record_sha256": "8d370636ac92f68d2e0491b1cbb72fd04692ccb67c5b601284d7a0ef25cad8ba"
+    },
+    "yellow-lidded-saucepan-with-ribbed-20-base": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-1-small.webp",
+          "sha256": "d7e7e5818872af05d204094d6e6f3943d355804081627dd83096b89c29df7a3e"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-1.webp",
+          "sha256": "ebf84055eadb1a9591279af84f7d92f87a5a04c0177ea3c269dde565e6b2a645"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-2-small.webp",
+          "sha256": "7377b4c8b748b5d469fd08d54f134ac5b31b73ea4c52bd542dc80184b10bd185"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-2.webp",
+          "sha256": "7657a793f0e2e83545f7f6376400fc6d29cab82d84d9ac73c191cc2938f80044"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-3-small.webp",
+          "sha256": "6cba2572509562abd677dd2a90100db6c9ce9898ee0267b09e21e09a114ac807"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-3.webp",
+          "sha256": "0089e99981d322c5187b4c6dd42de3c69a28f32ebbf81631e3b3c608003823fd"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-4-small.webp",
+          "sha256": "6b32f82f9e2252169d8cb5237739a706c5f60eaedc181fdc6301acc3c6777493"
+        },
+        {
+          "path": "/img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-4.webp",
+          "sha256": "c100c25fead1e1ca44ccb7371e028135136146f20dd7cc18c3680eb6fb30162c"
+        }
+      ],
+      "record_sha256": "515e90ed24257b2eb4a43c1b8cff2f18ab9dd76d58a863cdb932567ba6c979e8"
     },
     "yellow-oval-cocotte-with-ribbed-base-and-arched-grip": {
       "assets": [

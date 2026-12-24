@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The shallow oval body has two opposed ribbed tab grips and a pale interior against the brown exterior.",
+      "fr": "Le corps ovale peu profond présente deux prises opposées striées et un intérieur clair contrastant avec l’extérieur brun."
+    },
+    {
+      "en": "A raised diamond outline and worn characters are visible on the underside. The photograph does not establish an exact reference, maker or date.",
+      "fr": "Un contour en losange en relief et des caractères usés apparaissent au-dessous. La photo ne permet pas d’établir une référence exacte, un fabricant ou une date."
+    },
+    {
+      "en": "For comparison, inspect the grip profile and underside mark separately rather than relying on colour alone.",
+      "fr": "Pour comparer, examinez séparément le profil des prises et la marque du dessous plutôt que la seule couleur."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive views of a brown oval dish, its pale interior, ribbed tab grips and worn underside mark.",
+    "title": "Brown oval baking dish with ribbed grips and a diamond-shaped mark"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Vues d’archive d’un plat ovale brun, de son intérieur clair, de ses prises striées et de sa marque usée au-dessous.",
+    "title": "Plat ovale brun à prises striées et marque en losange"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Oval dish with light interior and ribbed end grips",
+        "fr": "Plat ovale à intérieur clair et prises striées aux extrémités"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Side profile of brown dish with pale interior",
+        "fr": "Profil du plat brun à intérieur clair"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Brown underside with raised diamond outline and worn lettering",
+        "fr": "Dessous brun au losange en relief et lettres usées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark"
+}

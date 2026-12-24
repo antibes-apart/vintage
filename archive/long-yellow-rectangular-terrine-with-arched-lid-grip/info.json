@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The long rectangular vessel has opposed ribbed end grips and a deep, pale rectangular interior.",
+      "fr": "Le récipient rectangulaire allongé présente deux prises opposées striées et un intérieur rectangulaire clair et profond."
+    },
+    {
+      "en": "The yellow lid has an arched grip; the underside view shows a dark rectangular line near the base perimeter.",
+      "fr": "Le couvercle jaune comporte une poignée arquée ; la vue du dessous montre une ligne sombre près du pourtour rectangulaire de la base."
+    },
+    {
+      "en": "The photograph with the tape shows the measurement angle. It does not establish exact capacity, original lid fit or a manufacture date.",
+      "fr": "La photo avec le mètre montre l’angle de mesure. Elle ne permet pas d’établir une capacité exacte, la compatibilité d’origine du couvercle ou une date de fabrication."
+    }
+  ],
+  "brand": "other",
+  "category": "Terrines",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographed long rectangular vessel with ribbed end grips, white interior and yellow lid with arched grip.",
+    "title": "Long yellow rectangular terrine with arched lid grip"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Récipient rectangulaire allongé photographié avec prises striées, intérieur blanc et couvercle jaune à poignée arquée.",
+    "title": "Terrine rectangulaire jaune à poignée de couvercle arquée"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Long yellow rectangular lidded vessel",
+        "fr": "Long récipient rectangulaire jaune avec couvercle"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale rectangular interior with ribbed end grips",
+        "fr": "Intérieur rectangulaire clair à prises striées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Vessel turned over alongside yellow lid",
+        "fr": "Récipient retourné à côté du couvercle jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Tape placed along the vessel with lid separate",
+        "fr": "Mètre placé le long du récipient, couvercle séparé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/long-yellow-rectangular-terrine-with-arched-lid-grip/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "long-yellow-rectangular-terrine-with-arched-lid-grip"
+}
