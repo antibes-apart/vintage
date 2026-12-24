@@ -22,7 +22,7 @@ test('nineteen released archive groups are connected to eleven existing exact ev
  for(const [q,html] of rendered){assert.equal(html,read(q));assert.equal(bridge.strip(html),clean(q));}
  for(const g of groups)for(const l of locale){
   const q=owner(l,g),h=rendered.get(q),a=block(h,g,'anchor'),b=block(h,g,'owner');
-  assert.ok(a&&b&&h.indexOf('id="'+g.anchor+'"')<h.indexOf(a));
+  assert.ok(a&&b&&b.includes('<details class="archive-section cc-compare"')&&!b.match(/<details[^>]*\sopen(?:[=>\s])/) && h.indexOf('id="'+g.anchor+'"')<h.indexOf(a));
   assert.equal(h.split('id="'+id(g)+'"').length,2);
   assert.match(a,new RegExp('href="#'+id(g)+'"'));
   assert.doesNotMatch(b,/<script\b|<form\b|"@type":\s*"Offer"/);

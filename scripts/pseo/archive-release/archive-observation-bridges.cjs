@@ -128,7 +128,7 @@ function apply(root,{read,isOwner,esc,config=configured}){
     p.findings.map(f=>'<p>'+esc(f[lang])+'</p>').join('')+
     p.views.map(v=>'<figure><a href="'+esc(v.full)+'" aria-label="'+esc(c.zoom+' : '+v.alt[lang])+'"><img src="'+esc(v.image)+'" width="'+v.width+'" height="'+v.height+'" loading="lazy" decoding="async" alt="'+esc(v.alt[lang])+'"></a><figcaption>'+esc(v.alt[lang])+'</figcaption></figure>').join('')+
     '<p><a href="'+esc(specimen(lang,p.slug))+'">'+esc(c.open)+'</a></p></article>').join('');
-   const ownerBlock=block(g.id,'owner','<section class="archive-section cc-compare" id="'+id+'" aria-labelledby="'+id+'-title"><h2 id="'+id+'-title">'+esc(g.title[lang])+'</h2><p>'+esc(c.intro)+'</p><div class="cc-cards">'+cards+'</div></section>');
+   const ownerBlock=block(g.id,'owner','<details class="archive-section cc-compare" id="'+id+'" aria-labelledby="'+id+'-title"><summary id="'+id+'-title">'+esc(g.title[lang])+'</summary><p>'+esc(c.intro)+'</p><div class="cc-cards">'+cards+'</div></details>');
    put(owner,appendOwner(ownerHtml.slice(0,mount)+bridge+ownerHtml.slice(mount),ownerBlock));
    for(const {proof:p} of accepted){
     const q=specimen(lang,p.slug),h=load(q);

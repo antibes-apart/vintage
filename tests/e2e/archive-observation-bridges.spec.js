@@ -11,8 +11,12 @@ for(const javaScriptEnabled of [true,false]){
     const id='cc-observation-bridge-'+g.id;
     await page.goto(owner+'#'+g.anchor);
     const anchor=page.locator('#'+g.anchor+' a[href="#'+id+'"]');
-    await expect(anchor).toHaveCount(1);await anchor.click();
-    await expect(page.locator('#'+id)).toBeVisible();
+    await expect(anchor).toHaveCount(1);
+    const detail=page.locator('#'+id);await expect(detail).toBeVisible();
+    await expect(detail).not.toHaveAttribute('open','');
+    await anchor.click();await expect(detail).toBeVisible();
+    if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
+    await expect(detail).toHaveAttribute('open','');
     for(const s of g.members){
      const target='/'+lang+'/archive/'+s.slug+'.html';
      const card=page.locator('#'+id+' article').filter({has:page.locator('h3 a[href="'+target+'"]')});
@@ -27,7 +31,9 @@ for(const javaScriptEnabled of [true,false]){
      const back=page.locator('#'+id+'-back a');
      await expect(back).toHaveAttribute('href',canonical+'#'+id);
      await back.click();
-     await expect(page.locator('#'+id)).toBeVisible();
+     await expect(detail).toBeVisible();
+     if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
+     await expect(detail).toHaveAttribute('open','');
      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+canonical);
     }
    }
