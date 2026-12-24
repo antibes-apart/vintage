@@ -607,3 +607,16 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 ## Recurring Cook research operations
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
+
+## Cousances 24 rim comparison
+
+24 December 2026 · Additional work based on main `2eacb13`. Prior numbered steps retain their status. Pending review and release.
+
+- **P07 implemented.** The yellow regular listing (issue 43) shows the underside of the lid in 2.jpg and the rim span in 7.jpg. Both languages now link those exact gallery views beside the measurement. The existing maker comparison stays in place.
+- **P08 implemented.** The cream regular listing (issue 46) shows the base in 6.jpg and the tape in 3.jpg. Both listings were available for direct sale at build time. Their photographed spans are approximately 24–25 cm across the rim, excluding handles. Neither establishes capacity or lid fit.
+- **P09 implemented.** The French size guide links once to the grey ribbed archive example as a reference only. Its mark is repeated on the pot and lid. The link depends on the reviewed source digest. No archive edits.
+- **P10 implemented.** The sitemap has one dedicated size owner, `fr/guides/cocotte-cousances-24-dimensions.html`. It distinguishes the number from the measurement and explains how to compare 22 or 32. The existing English shop owns the English comparison.
+- **P11 covered without a new archive comparison.** Draft #341 concerns repeated 16, amber 12, red 26 and tan 33. The French guide already pairs all four reviewed photos. The product panels and English comparison reuse their typed records. No second photo gallery or new route.
+- **P12 implemented for English, existing French navigation retained.** Both English products now point their contextual shop link to the comparison. Both regular listings and their reviewed images must qualify for the comparison. The French shop and both French products already linked to the size guide.
+
+Local verification changed six of 3,196 staged files. The four product pages retained exact structured data, alternate and canonical links and purchase actions. Both feeds, both sitemaps, the manifest and archive pages matched main. Eight desktop/mobile Chromium journeys passed in English and French with JavaScript enabled and disabled. The browser test uses local pages and images and blocks external requests.

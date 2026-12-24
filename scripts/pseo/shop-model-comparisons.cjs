@@ -5,14 +5,17 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {validate, asComparable} = require('./measurement-contract.cjs');
 const productReferences = new Map();
-for (const raw of require('./product-references.json')) {
+const reviewed = require('./reviewed-comparisons.cjs').loadReviewedComparisons();
+const sizes = require('./measurement-adapter.cjs').adaptExisting(reviewed)
+  .find(group => group.owner === 'fr/guides/cocotte-cousances-24-dimensions.html').records;
+for (const raw of [...require('./product-references.json'), ...sizes]) {
   const record=validate(raw);
   if (!record.reference || record.reference.kind!=='observed-mark' || record.measurements.length>1 ||
       record.measurements.some(m=>!asComparable(m)||m.unit!=='cm') || productReferences.has(record.specimenId))
     throw Error('Invalid product photo references');
   productReferences.set(record.specimenId, record);
 }
-const {comparisons, guides} = require('./reviewed-comparisons.cjs').loadReviewedComparisons().shop;
+const {comparisons, guides} = reviewed.shop;
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*-?$/;
 const h = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -74,6 +77,37 @@ function renderVisual({code, category, items, isPurchasable, strings, root}) {
   });
 }
 
+// Only expose a shop comparison when both regular listings still supply both views.
+function sizePair({code,category,items,root=path.join(__dirname,'../..')}) {
+  if (code !== 'en' || category !== 'vintage-cousances' || sizes.length !== 2) return [];
+  return sizes.every(record => {
+    const matches = items.filter(item => item.id === record.specimenId);
+    const [item] = matches;
+    return matches.length === 1 && !item.hidden && !item.curated && item.sold === false &&
+      item.directSale === true && !item.reserved && galleryPhoto(item,record.reference.source,root) &&
+      galleryPhoto(item,record.measurements[0].source,root);
+  }) ? sizes : [];
+}
+
+function sizeShopLink(args) {
+  if (!sizePair(args).some(record => record.specimenId === args.id)) return null;
+  return {href:'../shop/vintage-cousances.html#compare-cousances-24',label:'Compare the two Cousances No. 24 rim measurements'};
+}
+
+function renderSizePair(args) {
+  const pair = sizePair(args);
+  if (!pair.length) return '';
+  const rows = pair.map(record => {
+    const color = record.specimenId === 'cousances-cast-iron-dutch-oven-no-24-made-in-franc' ? 'Yellow' : 'Cream';
+    const label = color + ' pot · 24 ' + locales.en[record.reference.surface];
+    return '<li><a href="../collection/'+h(record.specimenId)+'.html#mark-and-measurement">'+label+
+      '</a> — about '+record.measurements[0].range.join('–')+' cm across the rim.</li>';
+  });
+  return '<section class="shop-intro" id="compare-cousances-24"><h2>Does No. 24 mean 24 cm?</h2>' +
+    '<p>No. 24 is the size mark. For the width of each pot, read the tape across the rim without the handles.</p><ul>'+
+    rows.join('')+'</ul><p>Similar spans do not establish a shared lid size. Compare the ledge inside each pot with the lip under the lid.</p></section>';
+}
+
 function renderShop({code, category, items, isPurchasable, strings, guideExists, root=path.join(__dirname,'../..')}) {
   const content = comparisons.filter(row => row.locale === code && row.category === category).map(row => {
     const matched = examples(row, items);
@@ -88,6 +122,8 @@ function renderShop({code, category, items, isPurchasable, strings, guideExists,
   });
   const guideLinks = guides.filter(row => row.locale === code && row.category === category && guideExists(row.guide))
     .map(row => '<p class="shop-intro"><a href="../guides/' + h(row.guide) + '.html">' + h(row.label) + '</a></p>');
+  const pair = renderSizePair({code,category,items,root});
+  if (pair) content.push(pair);
   return [...content, ...guideLinks, ...renderVisual({code,category,items,isPurchasable,strings,root})].join('\n');
 }
 
@@ -167,6 +203,8 @@ function productReference({item,code,root}) {
     const value=m.range[0]===m.range[1]?f.format(m.range[0]):m.range.map(n=>f.format(n)).join('–');
     return '<p>'+h(m.axis==='opening-rim-span'?c.span:c.handles)+': '+h(c.about)+' '+h(value)+' cm. '+image+'.</p>';
   }).join('');
-  return '<details class="guide-note-box" data-product-reference><summary>'+h(c.heading)+'</summary>'+name+measures+(measures?'<p>'+h(c.caution)+'</p>':'')+'</details>';
+  const size = sizes.some(row => row.specimenId === item.id);
+  const target = size ? ' id="mark-and-measurement" open' : '';
+  return '<details class="guide-note-box" data-product-reference'+target+'><summary>'+h(c.heading)+'</summary>'+name+measures+(measures?'<p>'+h(c.caution)+'</p>':'')+'</details>';
 }
-module.exports = {renderShop, productLinks, productReference};
+module.exports = {sizeShopLink, renderShop, productLinks, productReference};
