@@ -34,7 +34,9 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
+
+🟡 [La Mama museum specimen comparison](docs/project-brain/execution-logs/2026-12-23-la-mama-smithsonian-comparator.md): clarify overall dimensions and dating boundaries in the existing bilingual model field guide; candidate checks and owner release approval pending.
 
 🟡 [Doufeu 22 documentary comparison](docs/project-brain/execution-logs/2026-12-22-doufeu-22-documentary-comparison.md) expands the existing archive comparator and links dated primary evidence from both dating guides; candidate CI and production verification pending.
 
