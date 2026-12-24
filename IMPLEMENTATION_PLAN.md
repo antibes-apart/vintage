@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 [Cocotte mark positions](docs/project-brain/COOK-NEXT-100-TRACKER.md#cocotte-mark-positions) in the existing bilingual archive finder with a link from each Dating Guide. Pending review and release.
+
 - 🟡 [Doufeu lid photographs](docs/project-brain/COOK-NEXT-100-TRACKER.md#doufeu-lid-photographs) on three existing bilingual listings, the model guide and the Cousances comparison. Pending review and release.
 
 - 🟡 [Cousances 24](docs/project-brain/COOK-NEXT-100-TRACKER.md#cousances-24-rim-comparison) photo evidence on both product pairs, French size guide and English shop. Pending review and release.
