@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The group is photographed with both a ribbed rectangular surface and a smooth rectangular surface. The raised frame is visible beneath the latter.",
+      "fr": "Le groupe est photographié avec une surface rectangulaire striée et une surface rectangulaire lisse. Le support surélevé apparaît sous cette dernière."
+    },
+    {
+      "en": "Six individual square pans with red-ended grips are visible in two rows. The number describes the photographed group, not its original retail contents.",
+      "fr": "Six poêlons carrés individuels à manches rouges apparaissent en deux rangées. Ce nombre décrit le groupe photographié, pas son contenu commercial d’origine."
+    },
+    {
+      "en": "Two round metal components appear below the raised frame. No fuel, compatibility or functional condition is asserted.",
+      "fr": "Deux éléments métalliques ronds apparaissent sous le support surélevé. Aucune affirmation n’est faite sur le combustible, la compatibilité ou l’état de fonctionnement."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive component views showing a ribbed plate, six small red-ended pans and a raised frame with separate metal pieces.",
+    "title": "Rectangular tabletop grill with six red-ended pans"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Vues des éléments d’archive : plaque striée, six petits poêlons à manches rouges et support surélevé avec pièces métalliques séparées.",
+    "title": "Gril de table rectangulaire avec six poêlons à manches rouges"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Rectangular ribbed plate with small red-ended pans beneath",
+        "fr": "Plaque rectangulaire striée avec petits poêlons à manches rouges en dessous"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Six small square pans arranged in two rows",
+        "fr": "Six petits poêlons carrés disposés en deux rangées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Raised frame with two round metal components visible below the plate",
+        "fr": "Support surélevé avec deux éléments métalliques ronds visibles sous la plaque"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Rectangular smooth dark surface on the raised frame",
+        "fr": "Surface rectangulaire sombre lisse sur le support surélevé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/rectangular-table-grill-with-six-red-ended-pans/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "rectangular-table-grill-with-six-red-ended-pans"
+}

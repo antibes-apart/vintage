@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The blue saucepan has a long matching-colour handle, a light interior and a domed blue lid with dark knob.",
+      "fr": "La casserole bleue comporte un long manche de même couleur, un intérieur clair et un couvercle bleu bombé à bouton sombre."
+    },
+    {
+      "en": "The circular body-base stamp reads LE CREUSET MADE IN FRANCE with 16 in its centre.",
+      "fr": "La marque circulaire au-dessous indique LE CREUSET MADE IN FRANCE avec 16 au centre."
+    },
+    {
+      "en": "The lid underside separately bears LE CREUSET, FRANCE and 16. The repeated number is a useful comparison clue but does not independently prove a measured diameter, original pairing, fit or date.",
+      "fr": "Le dessous du couvercle porte séparément LE CREUSET, FRANCE et 16. La répétition du nombre constitue un indice de comparaison mais ne prouve pas indépendamment un diamètre mesuré, une association d’origine, une compatibilité ou une date."
+    }
+  ],
+  "brand": "le-creuset",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive photos show the literal 16 on the circular LE CREUSET MADE IN FRANCE base and inside the blue lid.",
+    "title": "Blue Le Creuset saucepan with repeated 16 body and lid marks"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Photos d’archive du nombre 16 sur la marque circulaire LE CREUSET MADE IN FRANCE au-dessous et à l’intérieur du couvercle bleu.",
+    "title": "Casserole bleue Le Creuset avec marques 16 sur fond et couvercle"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue long-handled saucepan with dark lid knob",
+        "fr": "Casserole bleue à long manche et bouton sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale interior of the blue saucepan",
+        "fr": "Intérieur clair de la casserole bleue"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Circular LE CREUSET MADE IN FRANCE 16 mark on dark base",
+        "fr": "Marque circulaire LE CREUSET MADE IN FRANCE 16 sur fond sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Blue lid underside with LE CREUSET FRANCE and 16 lettering",
+        "fr": "Dessous bleu du couvercle inscrit LE CREUSET FRANCE et 16"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark"
+}

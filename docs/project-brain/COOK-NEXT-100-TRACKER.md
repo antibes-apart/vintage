@@ -672,3 +672,7 @@ Local build, 483 unit tests and 16 FR/EN Chromium journeys passed across mobile 
 ## December 24 — classic SEO and localization
 
 [Sold-reference navigation and native locale dispositions](execution-logs/2026-12-24-sold-reference-navigation.md). C37/C40/C41 candidate uses two existing bilingual archive category owners and preserves stock/CTA boundaries; I44–I50 preserve existing DE/NL pair and hold unqualified markets. Exact candidate CI and release remain pending.
+
+## December 24 — Eleven new archive groups
+
+[Eleven reviewed archive groups](execution-logs/2026-12-24-eleven-reviewed-archive-groups.md): eleven qualified source groups, 42 first-party observations selected as photographs, 84 responsive derivatives and 22 FR/EN archive-only canonical candidates. The 66-position source screen and exact private 1,150-hash/119-derivative held-image safeguards were re-run. Main sitemap 263, archive sitemap 518 → 540 (candidate only), stock and both feeds unchanged. Exact reviewed-cohort compiler used. No public release, no new historical date claims, no indexing claim. Full unit suite 503/503 passed; exact-head hosted checks and owner publication approval pending.

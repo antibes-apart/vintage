@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The vessel has a rounded long handle, a pale interior and a yellow lid topped by a contrasting dark knob.",
+      "fr": "Le récipient comporte un long manche arrondi, un intérieur clair et un couvercle jaune surmonté d’un bouton sombre."
+    },
+    {
+      "en": "Parallel raised ribs run across the yellow underside, interrupted by a raised 20 and a second worn feature. No maker or precise dimension is established by this view.",
+      "fr": "Des stries parallèles en relief traversent le dessous jaune, interrompues par le nombre 20 et un second motif usé. Cette vue n’établit ni fabricant ni dimension précise."
+    },
+    {
+      "en": "The side measurement photograph shows why the wall height should be distinguished from the base marking. It does not establish capacity or lid compatibility.",
+      "fr": "La photo de mesure de profil montre pourquoi il faut distinguer la hauteur de paroi du marquage au-dessous. Elle n’établit ni capacité ni compatibilité du couvercle."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Photographed yellow saucepan with pale interior, dark knob and a ribbed underside carrying a literal 20.",
+    "title": "Yellow lidded saucepan with ribbed 20-marked base"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Casserole jaune photographiée avec intérieur clair, bouton sombre et dessous strié portant le nombre 20.",
+    "title": "Casserole jaune à couvercle et fond strié marqué 20"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow saucepan with covered body and dark knob",
+        "fr": "Casserole jaune avec couvercle et bouton sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Pale saucepan interior alongside yellow lid",
+        "fr": "Intérieur clair de la casserole à côté du couvercle jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Parallel ribs and raised 20 on yellow base",
+        "fr": "Stries parallèles et nombre 20 en relief sur le fond jaune"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Tape placed vertically beside the saucepan wall",
+        "fr": "Mètre placé verticalement à côté de la paroi de la casserole"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/yellow-lidded-saucepan-with-ribbed-20-base/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "yellow-lidded-saucepan-with-ribbed-20-base"
+}

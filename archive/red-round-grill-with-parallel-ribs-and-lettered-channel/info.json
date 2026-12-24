@@ -1,0 +1,84 @@
+{
+  "archive_findings": [
+    {
+      "en": "The round body has two open side grips and parallel ribs on the dark face and the opposite grey face.",
+      "fr": "Le corps rond présente deux poignées latérales ajourées et des stries parallèles sur la face sombre et sur la face grise opposée."
+    },
+    {
+      "en": "A widened red end feature carries raised lettering, including the readable words GRIL and SAUCE. The full inscription and manufacturer are not asserted.",
+      "fr": "Une extrémité rouge élargie porte une inscription en relief, dont les mots lisibles GRIL et SAUCE. L’inscription complète et le fabricant ne sont pas affirmés."
+    },
+    {
+      "en": "The two photographed faces and end profile distinguish this layout from square or smooth-backed grills without establishing cooking performance or appliance compatibility.",
+      "fr": "Les deux faces photographiées et le profil d’extrémité distinguent cette disposition des grils carrés ou à dessous lisse, sans établir de performance de cuisson ni de compatibilité avec un appareil."
+    }
+  ],
+  "brand": "other",
+  "category": "Grill Pans",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive detail of a round red grill with two open side grips, a widened lettered channel and parallel ribs on both faces.",
+    "title": "Red round grill with parallel ribs and lettered end channel"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Détail d’archive d’un gril rond rouge à deux poignées ajourées, canal élargi marqué et stries parallèles sur les deux faces.",
+    "title": "Gril rond rouge à stries parallèles et canal marqué"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Round dark ribbed grill face with red side loops and channel",
+        "fr": "Face ronde sombre striée du gril avec anses rouges et canal"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Opposite grey ribbed face with red side loops",
+        "fr": "Face opposée grise striée avec anses rouges"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Partial raised lettering on the widened red end channel",
+        "fr": "Inscription partielle en relief sur le canal rouge élargi"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/red-round-grill-with-parallel-ribs-and-lettered-channel/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "red-round-grill-with-parallel-ribs-and-lettered-channel"
+}

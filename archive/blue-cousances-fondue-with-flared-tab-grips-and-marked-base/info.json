@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The blue pot flares outward, with two broad side tabs and a dark interior. Separate wood-tone-handled forks appear beside its black support.",
+      "fr": "Le caquelon bleu s’évase vers le haut, avec deux larges prises latérales et un intérieur sombre. Des fourchettes à manches couleur bois sont photographiées à côté du support noir."
+    },
+    {
+      "en": "The circular base inscription reads COUSANCES MADE IN FRANCE, around a central ring. No manufacturing period follows from that mark alone.",
+      "fr": "L’inscription circulaire au-dessous indique COUSANCES MADE IN FRANCE autour d’un anneau central. Cette seule marque ne permet pas de dater la fabrication."
+    },
+    {
+      "en": "The separate support has curved upright sides and a central metal component. The photos record the visible arrangement, not the original contents, fuel or suitability for use.",
+      "fr": "Le support séparé comporte des montants incurvés et un élément métallique central. Les photos documentent la disposition visible, pas le contenu d’origine, le combustible ni l’aptitude à l’usage."
+    }
+  ],
+  "brand": "cousances",
+  "category": "Fondues",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive fondue group showing a flared blue pot, black support, separate forks and circular COUSANCES MADE IN FRANCE marking.",
+    "title": "Blue Cousances fondue pot with flared tabs and marked base"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Service à fondue d’archive : caquelon bleu évasé, support noir, fourchettes séparées et marque circulaire COUSANCES MADE IN FRANCE.",
+    "title": "Caquelon bleu Cousances à prises évasées et fond marqué"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue flared pot on black support and separate forks",
+        "fr": "Caquelon bleu évasé sur support noir et fourchettes séparées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark interior of the flared pot",
+        "fr": "Intérieur sombre du caquelon évasé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Circular COUSANCES MADE IN FRANCE inscription on blue base",
+        "fr": "Inscription circulaire COUSANCES MADE IN FRANCE sur le fond bleu"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Black support with curved uprights and a separate central metal piece",
+        "fr": "Support noir à montants incurvés et élément métallique central séparé"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-cousances-fondue-with-flared-tab-grips-and-marked-base/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-cousances-fondue-with-flared-tab-grips-and-marked-base"
+}
