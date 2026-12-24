@@ -608,6 +608,55 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
 
+## Copper lining evidence
+
+24 December 2026 · Additional work on existing pages, pending review. Previous numbered steps retain their status.
+
+- P01–P03 and P05. Both copper guides answer the lining question at `#guide-s6`. The existing figure pair reuses the published Cook & Collect photographs with localized captions and alt text. The 29 cm E. Dehillerin record identifies tin. The Cuivralec label reads “sans étamage” and leaves the surface material open. The photo test pins the reviewed images. No third-party illustration or additional product route.
+- P04 and C39. The Dehillerin object section, Lecellier transcription and Mauviel construction section now link to the answer. The Mauviel page previously discussed the limits of its mark without a route to the inspection steps. Its lining remains unspecified. Compare the French page and question separately over the first 15 complete days after confirmed release against the preceding 15 days.
+- P06. Local Chromium at 390 and 1440 px passed both languages with JavaScript enabled and disabled. Only eight guide outputs changed in the staged comparison. The manifest, both sitemaps and both hosted feeds matched byte for byte. Both available copper specimens are Curated. Copper guide cards now require regular stock and the empty state links to the collection.
+- C36. At `2eacb13f1945bae6391ccd485cfc25f5bb160aaf`, the tracked French collection page for `vintage-copper-pan-made-in-france-brass-handle-pro` retained InStock and Disponible. Running `npm run build` and `node scripts/pseo/archive-release/stage-pages.cjs /tmp/cc-pages` produced SoldOut and Sold/Vendu in both locales and omitted the piece from both feeds. [Pages run 51406206506](https://github.com/antibes-apart/vintage/actions/runs/51406206506) succeeded on that SHA. Download of artifact 17692763679 returned Forbidden. Deployed bytes and public responses remain unverified. No stock mutation or production defect inferred.
+- Next independent work is P07. Revalidate regular stock and exact measurements for the Cousances No. 24 specimen before editing its existing FR/EN pages.
+
+## Cousances 24 rim comparison
+
+24 December 2026 · Additional work based on main `2eacb13`. Prior numbered steps retain their status. Pending review and release.
+
+- **P07 implemented.** The yellow regular listing (issue 43) shows the underside of the lid in 2.jpg and the rim span in 7.jpg. Both languages now link those exact gallery views beside the measurement. The existing maker comparison stays in place.
+- **P08 implemented.** The cream regular listing (issue 46) shows the base in 6.jpg and the tape in 3.jpg. Both listings were available for direct sale at build time. Their photographed spans are approximately 24–25 cm across the rim, excluding handles. Neither establishes capacity or lid fit.
+- **P09 implemented.** The French size guide links once to the grey ribbed archive example as a reference only. Its mark is repeated on the pot and lid. The link depends on the reviewed source digest. No archive edits.
+- **P10 implemented.** The sitemap has one dedicated size owner, `fr/guides/cocotte-cousances-24-dimensions.html`. It distinguishes the number from the measurement and explains how to compare 22 or 32. The existing English shop owns the English comparison.
+- **P11 covered without a new archive comparison.** Draft #341 concerns repeated 16, amber 12, red 26 and tan 33. The French guide already pairs all four reviewed photos. The product panels and English comparison reuse their typed records. No second photo gallery or new route.
+- **P12 implemented for English, existing French navigation retained.** Both English products now point their contextual shop link to the comparison. Both regular listings and their reviewed images must qualify for the comparison. The French shop and both French products already linked to the size guide.
+
+Local verification changed six of 3,196 staged files. The four product pages retained exact structured data, alternate and canonical links and purchase actions. Both feeds, both sitemaps, the manifest and archive pages matched main. Eight desktop/mobile Chromium journeys passed in English and French with JavaScript enabled and disabled. The browser test uses local pages and images and blocks external requests.
+
+## Doufeu lid photographs
+
+24 December 2026 · Additional work on main baseline `2eacb13`. Existing numbered statuses remain unchanged. Draft review and release pending.
+
+- **P13 implemented.** Both brown listing pages pair 6.jpg (oval well) and 14.jpg (cream underside with dots). The shop comparison preserves 11.jpg for the ribbed pot base marked 12. Regular direct sale at build time.
+- **P14 implemented with an evidence limit.** Both orange listing pages show the DOUFEU COUSANCES lettering in 3.jpg and the lid beside the pot in 4.jpg. Both views face up. No underside, separate insert or original fit inferred. Regular direct sale at build time.
+- **P15 reference only.** Blue is sold. “Le Creuset Group” describes corporate context. The gallery documents one pot and lid. The top in 2.jpg and underside in 15.jpg locate 16 on the lid. No measured opening inferred. The sold status remains visible in the comparison and the item stays outside available stock.
+- **P16 implemented.** The existing FR/EN model owner is `guides/vintage-le-creuset.html#doufeu-water-lid`. Its Doufeu card now distinguishes the recess and underside and links to the existing Cousances corporate history. The dedicated Dutch route remains separate.
+- **P17 implemented.** Follow each product to the model card and its existing shop comparison. The shop now links back to each exact pair of views. The rendering checks the reviewed gallery hashes and regular or sold status. No additional route.
+- **P18 carried.** Preserve #267 buyer checks, Model 16 context and historical Doufeu 22 references. The new panels describe physical evidence only. No fit, shipping or purchase accordion added.
+
+Local verification passed 485 unit tests and eight desktop/mobile Chromium journeys with JavaScript on and off in both languages. Ten of 3,196 staged files changed. All six product pages retained exact structured data, canonical and alternate links, purchase actions and buyer checks. Feeds, manifest, sitemaps and archive pages matched the baseline. Production remains unverified.
+
+## Cocotte mark positions
+
+24 December 2026 · Additional work based on main `2eacb13`. Original numbered statuses remain unchanged. Draft review and release pending.
+
+- **P25 implemented narrowly.** One contextual link at the end of step two in each existing Dating Guide points to the four photographs. The existing letter E answer from #332, dating steps and opening content remain intact. The links disappear together if any required observation loses its evidence.
+- **P26 reused.** The existing LE CREUSET reading on the ribbed red-orange base is shown once. Its location near the edge helps readers inspect a whole base. No production date follows from the name.
+- **P27 implemented.** The archive finder indexes 26 separately on the red round pot underside and the lid. The register combines both locations in one specimen result. Two labelled return links distinguish the photographs. Neither measurement nor original pairing follows from the repeated reading.
+- **P28 implemented.** Index 12 on the amber oval lid only. The vessel underside is absent from this record. Leave its maker unresolved.
+- **P29 reconciled.** #337 was merged and concerns copper stamps. Draft #341 connects the 12 and 26 records to a lid comparison. It does not index the readings. No changes to that draft or its link configuration.
+- **P30 implemented.** Three additional observations use the existing public mark selector, archive register and photo cards. All 22 repository media files and three records matched their release hashes. Only four reviewed views appear in the comparison. No new number route, translation market or nonpublic source.
+
+Local verification passed 483 unit tests and eight Chromium journeys across English and French, mobile and desktop, with and without JavaScript. Eight staged HTML files differ from main. Both guides match byte for byte after removing the new link. Sitemaps and feeds are unchanged. Production verification is pending.
+
 ## December 24 · P31–P35 · Fondue component recognition
 
 Independent draft from main `2eacb13`. Earlier numbered statuses are unchanged.
