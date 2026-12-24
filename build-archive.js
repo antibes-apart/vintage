@@ -985,6 +985,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   for (const lang of LANGS) fs.rmSync(path.join(outRoot, lang.code, 'archive'), {recursive: true, force: true});
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
   if (!all.length) {
+    photoMarkProvenance.updateDatingLinks(outRoot,[]);
     updateShopArchiveLinks(outRoot, []);
     updateCatalogueShapeContext(outRoot, manifest, []);
     numbers.update({outRoot, records:[], pins:{}, linked, sourceDir}, manifest, esc);
@@ -1066,6 +1067,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     for (const shape of shapes) fs.writeFileSync(path.join(dir, shape.route), shapePage(shape, lang, langCtx));
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
+  photoMarkProvenance.updateDatingLinks(outRoot,reviewedMarks);
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateCatalogueShapeContext(outRoot, manifest, shapes);
   updateArchiveGuideOwners(outRoot, themes);

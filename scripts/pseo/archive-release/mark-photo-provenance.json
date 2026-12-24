@@ -234,6 +234,60 @@
         }
       ],
       "recordSha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae"
+    },
+    {
+      "id": "ring-base-26",
+      "specimen": "red-round-cousances-cocotte-with-ring-base-and-26-lid",
+      "text": "26",
+      "part": "underside",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2-small.webp",
+          "sha256": "5c3aadc6b392a5eb6aa363ff0e02060232685d7763329107d261a3dd25cee0f6"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-2.webp",
+          "sha256": "8a518a2932846e14eda68a274f71dfcc546e5d4bd15ce944564b263713f3a18e"
+        }
+      ],
+      "recordSha256": "fae95d14ff53c16a64f8e188a81af92d81f667869385587f09d8072f36616831"
+    },
+    {
+      "id": "red-lid-26",
+      "specimen": "red-round-cousances-cocotte-with-ring-base-and-26-lid",
+      "text": "26",
+      "part": "lid",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3-small.webp",
+          "sha256": "7621c9195f261e777de7d71958ee912689320832f715bc48d24db3aafcaa3df1"
+        },
+        {
+          "path": "/img/archive-specimens/red-round-cousances-cocotte-with-ring-base-and-26-lid/view-3.webp",
+          "sha256": "4daa0906dc6e4c9a3293a9d0772b018a6e64ea83ed017cf45f113394b732dab8"
+        }
+      ],
+      "recordSha256": "fae95d14ff53c16a64f8e188a81af92d81f667869385587f09d8072f36616831"
+    },
+    {
+      "id": "amber-lid-12",
+      "specimen": "oval-amber-cocotte-with-cousances-12-lid-mark",
+      "text": "12",
+      "part": "lid",
+      "role": "literal-number",
+      "assets": [
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2-small.webp",
+          "sha256": "42eee789e77dc2ce216dd530b2cedb4e44224ea1045af116a40d962b10a2a975"
+        },
+        {
+          "path": "/img/archive-specimens/oval-amber-cocotte-with-cousances-12-lid-mark/view-2.webp",
+          "sha256": "8b7c0d14ef20e23a0489fae6793b7dacbcc0f072af5211e1d5192d43715f875e"
+        }
+      ],
+      "recordSha256": "b47de0be260570eccd1d445c4e47475309eeb502fc94497d2b7092fd23f4a95e"
     }
   ]
 }

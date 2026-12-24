@@ -607,3 +607,16 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 ## Recurring Cook research operations
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
+
+## Cocotte mark positions
+
+24 December 2026 · Additional work based on main `2eacb13`. Original numbered statuses remain unchanged. Draft review and release pending.
+
+- **P25 implemented narrowly.** One contextual link at the end of step two in each existing Dating Guide points to the four photographs. The existing letter E answer from #332, dating steps and opening content remain intact. The links disappear together if any required observation loses its evidence.
+- **P26 reused.** The existing LE CREUSET reading on the ribbed red-orange base is shown once. Its location near the edge helps readers inspect a whole base. No production date follows from the name.
+- **P27 implemented.** The archive finder indexes 26 separately on the red round pot underside and the lid. The register combines both locations in one specimen result. Two labelled return links distinguish the photographs. Neither measurement nor original pairing follows from the repeated reading.
+- **P28 implemented.** Index 12 on the amber oval lid only. The vessel underside is absent from this record. Leave its maker unresolved.
+- **P29 reconciled.** #337 was merged and concerns copper stamps. Draft #341 connects the 12 and 26 records to a lid comparison. It does not index the readings. No changes to that draft or its link configuration.
+- **P30 implemented.** Three additional observations use the existing public mark selector, archive register and photo cards. All 22 repository media files and three records matched their release hashes. Only four reviewed views appear in the comparison. No new number route, translation market or nonpublic source.
+
+Local verification passed 483 unit tests and eight Chromium journeys across English and French, mobile and desktop, with and without JavaScript. Eight staged HTML files differ from main. Both guides match byte for byte after removing the new link. Sitemaps and feeds are unchanged. Production verification is pending.
