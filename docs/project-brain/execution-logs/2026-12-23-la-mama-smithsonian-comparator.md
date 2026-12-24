@@ -1,0 +1,10 @@
+# La Mama: museum specimen comparison
+
+- Date: 2026-12-23.
+- Base: `2eacb13f1945bae6391ccd485cfc25f5bb160aaf` (PR #339).
+- Scope: existing bilingual Le Creuset pillar/model field guide only. This is separate from the pending archive cohort and does not complete another numbered archive step. No new URL, specimen, photograph, inventory, price, feed, or purchasing claim.
+- Canonical owners: `/en/guides/vintage-le-creuset.html` and `/fr/guides/vintage-le-creuset.html`. Existing museum and 1974 Canadian references are already present, and dating-guide navigation remains unchanged.
+- Public source: [Smithsonian NMAH object nmah_1001137, catalogue 2001.0253.0709](https://americanhistory.si.edu/collections/object/nmah_1001137). The record's title gives circa 1976; gift credit names Julia Child, description gives six-quart La Mama and Mari attribution, measurements field gives overall dimensions 22 × 33 × 26.5 cm. The object record is a museum attribution, not an original manufacturing or launch document. No source image, restricted media, or private repository material is copied.
+- Improvement: surface the exact museum object in the existing La Mama comparison alongside the independent Cook & Collect archive photograph and shallow dish. Overall dimensions cannot establish rim diameter, lid fit, dimensions of another specimen, or transfer the approximate museum date to either local object. Preserve the existing four model cards, 1963 Coquelle advertisement and both internal references; do not make a new search owner for the same intent.
+- Measurement status: in-memory renderer checks passed for both languages; exact hosted build/unit/browser checks, including JS-disabled navigation, pending. Publication requires scoped owner approval and post-deploy origin/sitemap verification, not just an artifact.
+- Expected sitemap membership: main 263 and archive 518 unchanged from PR #339; guide Article modification date updated. No indexation, impression, click, enquiry or conversion metric claimed.
