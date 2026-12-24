@@ -630,3 +630,16 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 - **P12 implemented for English, existing French navigation retained.** Both English products now point their contextual shop link to the comparison. Both regular listings and their reviewed images must qualify for the comparison. The French shop and both French products already linked to the size guide.
 
 Local verification changed six of 3,196 staged files. The four product pages retained exact structured data, alternate and canonical links and purchase actions. Both feeds, both sitemaps, the manifest and archive pages matched main. Eight desktop/mobile Chromium journeys passed in English and French with JavaScript enabled and disabled. The browser test uses local pages and images and blocks external requests.
+
+## Doufeu lid photographs
+
+24 December 2026 · Additional work on main baseline `2eacb13`. Existing numbered statuses remain unchanged. Draft review and release pending.
+
+- **P13 implemented.** Both brown listing pages pair 6.jpg (oval well) and 14.jpg (cream underside with dots). The shop comparison preserves 11.jpg for the ribbed pot base marked 12. Regular direct sale at build time.
+- **P14 implemented with an evidence limit.** Both orange listing pages show the DOUFEU COUSANCES lettering in 3.jpg and the lid beside the pot in 4.jpg. Both views face up. No underside, separate insert or original fit inferred. Regular direct sale at build time.
+- **P15 reference only.** Blue is sold. “Le Creuset Group” describes corporate context. The gallery documents one pot and lid. The top in 2.jpg and underside in 15.jpg locate 16 on the lid. No measured opening inferred. The sold status remains visible in the comparison and the item stays outside available stock.
+- **P16 implemented.** The existing FR/EN model owner is `guides/vintage-le-creuset.html#doufeu-water-lid`. Its Doufeu card now distinguishes the recess and underside and links to the existing Cousances corporate history. The dedicated Dutch route remains separate.
+- **P17 implemented.** Follow each product to the model card and its existing shop comparison. The shop now links back to each exact pair of views. The rendering checks the reviewed gallery hashes and regular or sold status. No additional route.
+- **P18 carried.** Preserve #267 buyer checks, Model 16 context and historical Doufeu 22 references. The new panels describe physical evidence only. No fit, shipping or purchase accordion added.
+
+Local verification passed 485 unit tests and eight desktop/mobile Chromium journeys with JavaScript on and off in both languages. Ten of 3,196 staged files changed. All six product pages retained exact structured data, canonical and alternate links, purchase actions and buyer checks. Feeds, manifest, sitemaps and archive pages matched the baseline. Production remains unverified.

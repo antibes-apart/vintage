@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 [Doufeu lid photographs](docs/project-brain/COOK-NEXT-100-TRACKER.md#doufeu-lid-photographs) on three existing bilingual listings, the model guide and the Cousances comparison. Pending review and release.
+
 - 🟡 [Cousances 24](docs/project-brain/COOK-NEXT-100-TRACKER.md#cousances-24-rim-comparison) photo evidence on both product pairs, French size guide and English shop. Pending review and release.
 
 - ⬜ Recheck both regular Cousances 24 listings before comparing marked sizes with recorded measurements.

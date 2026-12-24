@@ -842,7 +842,7 @@ function renderShopLinks(strings, shopBase) {
 // permanent item page. Deliberately narrow: only maps categories/entities the
 // guides actually cover, so unrelated items (e.g. Terrines, Baking Dishes)
 // get no forced link rather than an irrelevant one.
-function itemGuideLinks(item, guideHrefs, strings) {
+function itemGuideLinks(item, guideHrefs, strings, hasLidViews) {
   const links = [];
   const text = itemHaystack(item);
   if (/dehillerin/.test(text)) {
@@ -857,7 +857,9 @@ function itemGuideLinks(item, guideHrefs, strings) {
   if (isCousances(item)) {
     links.push({href: guideHrefs.guideCastIronHref, label: strings.guideLinkCastIron});
   }
-  if (isLeCreuset(item)) {
+  if (hasLidViews) {
+    links.push({href: guideHrefs.guideLeCreusetHref + '#doufeu-water-lid', label: strings.guideLinkDoufeu});
+  } else if (isLeCreuset(item)) {
     links.push({href: guideHrefs.guideLeCreusetHref, label: isDesignerPiece(item) ? strings.guideLinkDesigners : strings.guideLinkLeCreuset});
     if (isCocotte(item)) {
       links.push({href: guideHrefs.guideDatingHref, label: strings.guideLinkDating});
@@ -1165,12 +1167,13 @@ function renderCollectionPage(item, code, guideHrefs) {
     {name: title, url: canonicalUrl}
   ];
 
-  const productReferenceHTML = shopComparisons?.productReference({item, code, root:__dirname}) ?? '';
+  const lidViews = shopComparisons?.lidInspection({item, code, root:__dirname}) ?? '';
+  const productReferenceHTML = lidViews || shopComparisons?.productReference({item, code, root:__dirname}) || '';
   const contextShopCat = shopCategoryFor(item);
   const sizeLink = shopComparisons?.sizeShopLink({code, category:contextShopCat?.slug, items, id:item.id});
   const contextLinks = [
     ...(contextShopCat ? [sizeLink ?? {href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
-    ...itemGuideLinks(item, guideHrefs, strings).map(l => ({href: `../${l.href}`, label: l.label})),
+    ...itemGuideLinks(item, guideHrefs, strings, Boolean(lidViews)).map(l => ({href: `../${l.href}`, label: l.label})),
     ...(shopComparisons?.productLinks({
       code, id:item.id, items, guideExists: slug => commercialGuideExists(code, slug),
       // Documentary references are distinct from the French commercial size-guide
