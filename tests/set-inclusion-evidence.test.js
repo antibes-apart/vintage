@@ -55,3 +55,27 @@ test('all sections link to existing bilingual owners, not commercial product or 
   assert.equal(view.back(get(),'unknown',lang,esc),'');
  }
 });
+
+test('Nomar links out only as a reference and the four detail links require their exact views',()=>{
+ const slug='nomar-cast-iron-fondue-set-with-floral-motif-c719f0';
+ const ctx={...context,records:[...records,require('../archive/'+slug+'/info.json')]};
+ const all=get(ctx);
+ for(const lang of ['en','fr']){
+  const html=view.render(all,null,lang,esc);
+  assert.match(view.back(all,slug,lang,esc),/#cc-set-include-fondue/);
+  assert.ok(!html.includes(slug));
+  for(const part of ['stand','ring','dark','floral']){
+   assert.equal(html.split('href="#cc-fondue-detail-'+part+'"').length,2);
+   assert.equal(html.split('id="cc-fondue-detail-'+part+'"').length,2);
+  }
+  assert.equal(view.back(get({...ctx,linked:new Set([slug])}),slug,lang,esc),'');
+  assert.equal(view.back(get(),slug,lang,esc),'');
+ }
+ const altered=get(ctx,change(groups=>{
+  const card=groups.find(g=>g.id==='fondue').cards[0];
+  card.observations=card.observations.filter(o=>o.feature!=='separate-forks');
+ }));
+ assert.ok(altered.has('fondue'));
+ assert.doesNotMatch(view.render(altered,null,'en',esc),/cc-fondue-detail/);
+ assert.equal(view.back(altered,slug,'en',esc),'');
+});
