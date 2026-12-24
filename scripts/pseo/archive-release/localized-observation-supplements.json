@@ -1,0 +1,91 @@
+{
+  "schema": "cc.localized-observation-supplements/1",
+  "groups": [
+    {
+      "id": "nl-cousances-24-mark-contrast",
+      "locale": "nl",
+      "owner": "/nl/guides/vintage-le-creuset-braadpan-markeringen.html",
+      "anchor": "archive-examples",
+      "before": "measurement",
+      "copy": {
+        "title": "Een 24 op het deksel: kijk ook onder de braadpan",
+        "intro": "Twee grijze archiefpannen dragen dezelfde cijfers en woorden onder het deksel. De foto’s van de buitenbodem laten juist een verschil in uitvoering zien.",
+        "note": "Deze twee archiefstukken zijn hier niet te koop. De 24 op het deksel is een afgelezen markering, geen gemeten diameter. Twee gelijke cijfers bewijzen geen gelijk model, inhoud, bouwjaar of passend vervangend deksel. Meet de opening en de rand van het deksel apart en vermeld waar je hebt gemeten.",
+        "anchor": "Vergelijk twee deksels met de markering 24 en hun verschillende bodems",
+        "open": "Bekijk de archieffiche (Engels)",
+        "zoom": "Open de foto op groot formaat",
+        "back": {
+          "en": "Compare two 24-marked lids and their different bases (Dutch guide)",
+          "fr": "Comparer deux couvercles marqués 24 et leurs fonds différents (guide en néerlandais)"
+        }
+      },
+      "examples": [
+        {
+          "source": {
+            "slug": "grey-round-cousances-cocotte-with-ribbed-base-and-24-lid",
+            "category": "Cocottes",
+            "recordSha256": "8441807abf787cd24927e7e7cfbc3a5bd1a12358c0ef2b876303147a5bc5d83e",
+            "observations": [
+              {
+                "finding": 1,
+                "views": [
+                  {
+                    "number": 2,
+                    "fullSha256": "47180f29b3301fda1fda7b2d9b7188bc1ce24904a309eabb9a3206a75849dcba",
+                    "smallSha256": "a59cfd5564d8584e29f30e8228df80f51fdf24a3f1698dba65cf12dbcb7c3db8"
+                  },
+                  {
+                    "number": 3,
+                    "fullSha256": "0c40a34e42f60dd2b1e7a2d1c85d8c9bf191eaed6a4afac7350c9a3a9ac08187",
+                    "smallSha256": "3f972af1fade847b6ddc73231043b4d18b618a46b65bfa58a274a5e20be5cf29"
+                  }
+                ]
+              }
+            ]
+          },
+          "title": "Geribbelde buitenbodem: 24 op twee onderdelen",
+          "text": "Op de geribbelde buitenbodem staan COUSANCES, 24 en MADE IN FRANCE in een cirkel. Dezelfde woorden en het cijfer 24 staan aan de binnenkant van het afzonderlijk gefotografeerde deksel. Noteer de markeringen voor beide onderdelen.",
+          "alt": [
+            "Geribbelde buitenbodem met het ronde COUSANCES 24 MADE IN FRANCE-merkteken",
+            "Binnenkant van het grijze deksel met 24, COUSANCES en MADE IN FRANCE"
+          ]
+        },
+        {
+          "source": {
+            "slug": "speckled-grey-cocotte-with-red-knob-and-cousances-24-lid",
+            "category": "Cocottes",
+            "recordSha256": "41f2fa195c0a14734b94e1ee9a61c0aeefab16aa19dfa9475cafeb1cf279cc54",
+            "observations": [
+              {
+                "finding": 1,
+                "views": [
+                  {
+                    "number": 2,
+                    "fullSha256": "320c5be19f59fc036c841bc5681ef15a8828fe97146ab2d0bc154e543e61318d",
+                    "smallSha256": "2eed1c259d21e99848c63b51b37c9a362094cab3c9976bd21eada9d659ad0d0b"
+                  }
+                ]
+              },
+              {
+                "finding": 2,
+                "views": [
+                  {
+                    "number": 4,
+                    "fullSha256": "39a3be4fd6bb9e1687654e6adaab7bb1b6b163cf7de3b50b7fb2714cac227a75",
+                    "smallSha256": "d2adaaef5014681c125c7170ea6e140cfa213611bc289c129b10c7e86762d31c"
+                  }
+                ]
+              }
+            ]
+          },
+          "title": "Gespikkelde braadpan: 24 onder het deksel",
+          "text": "Ook dit deksel draagt 24, COUSANCES en MADE IN FRANCE. Onder de pan zie je een concentrische ring en een kleine ronde markering, geen lange evenwijdige ribbels. De tekst onder het deksel bevestigt niet de maker van de pan zelf of dat de twee onderdelen oorspronkelijk bij elkaar hoorden.",
+          "alt": [
+            "Binnenkant van het gespikkelde deksel met 24 en COUSANCES MADE IN FRANCE",
+            "Buitenbodem met een concentrische ring en ronde markering in het midden"
+          ]
+        }
+      ]
+    }
+  ]
+}
