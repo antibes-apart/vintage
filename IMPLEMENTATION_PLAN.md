@@ -10,6 +10,14 @@
 
 - 🟡 [Cocotte mark positions](docs/project-brain/COOK-NEXT-100-TRACKER.md#cocotte-mark-positions) in the existing bilingual archive finder with a link from each Dating Guide. Pending review and release.
 
+- 🟡 [Doufeu lid photographs](docs/project-brain/COOK-NEXT-100-TRACKER.md#doufeu-lid-photographs) on three existing bilingual listings, the model guide and the Cousances comparison. Pending review and release.
+
+- 🟡 [Cousances 24](docs/project-brain/COOK-NEXT-100-TRACKER.md#cousances-24-rim-comparison) photo evidence on both product pairs, French size guide and English shop. Pending review and release.
+
+- ⬜ Recheck both regular Cousances 24 listings before comparing marked sizes with recorded measurements.
+
+- 🟡 Copper lining identification on the existing FR/EN guides. [Evidence and release gates](docs/project-brain/COOK-NEXT-100-TRACKER.md#copper-lining-evidence).
+
 - Bring the cocotte archive comparison and the Le Creuset stock status to the opening of both dating guides. Add an archive route from both guide indexes and Le Creuset shop pages; only show appropriately documented, purchasable cocottes in the dating guide.
 - Build the reusable Cousances Model 16 comparison on the existing English shop; connect both product pages to it. Connect the existing French 24 guide to both products and the shop without changing its factual evidence.
 - Keep existing titles, URL structure, archive placement, and sitemap membership. No new standalone identification page and no change to analytics collection. Measure organic cohorts separately after release.
@@ -37,6 +45,8 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
 Last updated: 2026-12-24
+
+🟡 [La Mama museum specimen comparison](docs/project-brain/execution-logs/2026-12-23-la-mama-smithsonian-comparator.md): clarify overall dimensions and dating boundaries in the existing bilingual model field guide; candidate checks and owner release approval pending.
 
 🟡 [Doufeu 22 documentary comparison](docs/project-brain/execution-logs/2026-12-22-doufeu-22-documentary-comparison.md) expands the existing archive comparator and links dated primary evidence from both dating guides; candidate CI and production verification pending.
 
