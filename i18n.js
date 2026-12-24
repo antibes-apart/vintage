@@ -424,10 +424,16 @@ const en = {
   guideCopperS5P3: 'Read together, handle material, handle form, rivet pattern and the way a body has been raised can place an object within a recognisable family of French copper production and can support or undermine a proposed attribution. Read individually, they prove very little \u2014 and in particular an iron handle is not evidence of age, since iron was used across a very long period and for straightforwardly practical reasons.',
 
   // ── Tin lining, wear and restoration ──
-  guideCopperS6Heading: 'Tin Lining, Wear and Restoration',
-  guideCopperS6P1: 'Traditional French copper cookware is lined with tin. The interior is coated with a thin layer of tin over the copper, which is why \u00e9tamage was a specialist trade with its own workshops \u2014 large Parisian suppliers ran their own tinning shops, as the <a href="e-dehillerin-copper-cookware.html">E. Dehillerin</a> company history records. Tin is soft and does not last forever, so a working pan was expected to be retinned periodically. Retinning is therefore part of normal French copper practice rather than a modern intervention.',
-  guideCopperS6P2: 'On a surviving piece, the lining is one of the more informative surfaces. Original tin usually shows a dulled, slightly mottled grey with utensil marks and thinning where heat and stirring concentrated; copper showing through at the base or on the walls indicates genuine use. A uniformly bright, unmarked interior on an otherwise well-used pan generally indicates professional retinning, which is a legitimate and often desirable treatment \u2014 we simply say when we believe it has happened, and we do not present a relined pan as an untouched original surface.',
-  guideCopperS6P3: 'Before buying from photos, ask for a daylight view of the entire interior and a close-up of worn patches or repairs. Ask whether any relining is documented. A shiny surface on its own does not establish what the lining is. We describe linings, not cooking. Whether a particular vintage piece should be used for food is a decision for its owner, informed by the actual condition of the lining and, where appropriate, by a professional retinner \u2014 and we would rather point someone to a retinning workshop than offer reassurance we are not in a position to give.',
+  guideCopperEmpty: 'No copper pieces are currently listed in our regular collection.',
+  guideCopperInspectionLink: 'Which photographs and records help identify a copper pan’s lining?',
+  guideCopperS6Heading: 'How can you tell if a copper pan is lined with tin?',
+  guideCopperS6P1: 'Look at the inside of the pan, especially where the base meets the sides. A silvery grey layer over reddish copper suggests a lining. Colour alone cannot distinguish tin from other metals. Look for a description of the exact pan or a retinning receipt that names the metal.',
+  guideCopperTinCaption: 'Our record for the 29 cm E. Dehillerin sauté pan identifies the lining as tin. The photograph shows the wear on its surface.',
+  guideCopperLabelCaption: 'The L. Lecellier Cuivralec label reads “sans étamage” (without tinning). It describes the pan as sold and does not identify the silvery surface.',
+  guideCopperS6P2: 'Compare the <a href="e-dehillerin-copper-cookware.html#guide-s3">measurements and construction of the sauté pan</a> with the <a href="lecellier-cuivralec.html#guide-s5">full Cuivralec label</a>.',
+  guideCopperS6P3: 'If you only have photographs, ask for a daylight view of the whole interior and a close-up of any worn patches. A bright finish alone cannot tell you whether the pan has been retinned.',
+  guideCopperTinLink: 'Compare this tinned interior with a Cuivralec pan labelled “sans étamage”.',
+  guideCopperLabelLink: 'See how this label helps distinguish two similar-looking copper pan interiors.',
 
   // ── Mauviel and Villedieu-les-Poêles ──
   guideMauvielS7Heading: 'Mauviel and Villedieu-les-Po\u00eales',
@@ -2016,10 +2022,16 @@ const fr = {
   guideCopperS5P3: 'Lus ensemble, la matière et la forme de la queue, le schéma de rivetage et la façon dont un corps a été formé peuvent situer un objet dans une famille reconnaissable de production française et appuyer ou fragiliser une attribution proposée. Lus séparément, ils prouvent très peu — et en particulier une queue en fer n’est pas une preuve d’ancienneté, le fer ayant été employé sur une très longue période et pour des raisons purement pratiques.',
 
   // ── Étamage, usure et restauration ──
-  guideCopperS6Heading: 'Étamage, usure et restauration',
-  guideCopperS6P1: 'Le cuivre culinaire français traditionnel est étamé : l’intérieur reçoit une fine couche d’étain sur le cuivre, ce qui explique que l’étamage ait été un métier spécialisé doté de ses propres ateliers — les grandes maisons parisiennes exploitaient leurs propres ateliers d’étamage, comme le rapporte l’histoire de la maison <a href="e-dehillerin-copper-cookware.html">E. Dehillerin</a>. L’étain est tendre et ne dure pas indéfiniment : une pièce en service devait être réétamée périodiquement. Le réétamage fait donc partie de la pratique française du cuivre, et non d’une intervention moderne.',
-  guideCopperS6P2: 'Sur une pièce conservée, le revêtement est l’une des surfaces les plus instructives. Un étain d’origine présente en général un gris mat légèrement marbré, avec des traces d’ustensiles et un amincissement là où la chaleur et les gestes se concentraient ; un cuivre apparent au fond ou sur les parois indique un usage réel. Un intérieur uniformément brillant et intact sur une pièce par ailleurs très utilisée signale généralement un réétamage professionnel, traitement légitime et souvent souhaitable — nous indiquons simplement lorsque nous estimons que c’est le cas, et nous ne présentons pas une pièce réétamée comme une surface d’origine intacte.',
-  guideCopperS6P3: 'Nous décrivons des revêtements, pas des usages culinaires. Savoir si une pièce vintage donnée peut servir à cuisiner relève de la décision de son propriétaire, éclairée par l’état réel du revêtement et, le cas échéant, par un étameur professionnel — et nous préférons orienter vers un atelier de réétamage plutôt que de donner une assurance que nous ne sommes pas en mesure de donner.',
+  guideCopperEmpty: 'Notre collection courante ne propose pas de pièce en cuivre pour le moment.',
+  guideCopperInspectionLink: 'Quelles photos et quels documents demander pour identifier le revêtement d’une casserole en cuivre ?',
+  guideCopperS6Heading: 'Comment savoir si une casserole en cuivre est étamée ?',
+  guideCopperS6P1: 'Observez l’intérieur, surtout à la jonction du fond et des parois. Une couche gris argenté sur le cuivre roux suggère un revêtement. La couleur seule ne permet pas de reconnaître l’étain. Cherchez une fiche de la pièce ou une facture de réétamage qui précise le métal employé.',
+  guideCopperTinCaption: 'La fiche de notre sauteuse E. Dehillerin de 29 cm précise que l’intérieur est étamé. La photo montre les traces d’usure de l’étain.',
+  guideCopperLabelCaption: 'Sur la casserole L. Lecellier Cuivralec, l’étiquette indique « sans étamage ». Elle décrit la pièce au moment de la vente sans préciser la composition de la surface gris argenté.',
+  guideCopperS6P2: 'Comparez les <a href="e-dehillerin-copper-cookware.html#guide-s3">dimensions et la fabrication de la sauteuse</a> avec le <a href="lecellier-cuivralec.html#guide-s5">texte intégral de l’étiquette Cuivralec</a>.',
+  guideCopperS6P3: 'Si vous ne disposez que de photos, demandez une vue de tout l’intérieur à la lumière du jour et un gros plan des zones usées. La brillance seule ne prouve pas qu’une pièce a été réétamée.',
+  guideCopperTinLink: 'Comparer cet intérieur étamé à celui d’une casserole Cuivralec portant la mention « sans étamage ».',
+  guideCopperLabelLink: 'Voir comment cette étiquette aide à distinguer deux intérieurs de casseroles d’aspect similaire.',
 
   // ── Mauviel et Villedieu-les-Poêles ──
   guideMauvielS7Heading: 'Mauviel et Villedieu-les-Poêles',

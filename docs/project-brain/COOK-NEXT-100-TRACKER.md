@@ -608,6 +608,29 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
 
+## Copper lining evidence
+
+24 December 2026 · Additional work on existing pages, pending review. Previous numbered steps retain their status.
+
+- P01–P03 and P05. Both copper guides answer the lining question at `#guide-s6`. The existing figure pair reuses the published Cook & Collect photographs with localized captions and alt text. The 29 cm E. Dehillerin record identifies tin. The Cuivralec label reads “sans étamage” and leaves the surface material open. The photo test pins the reviewed images. No third-party illustration or additional product route.
+- P04 and C39. The Dehillerin object section, Lecellier transcription and Mauviel construction section now link to the answer. The Mauviel page previously discussed the limits of its mark without a route to the inspection steps. Its lining remains unspecified. Compare the French page and question separately over the first 15 complete days after confirmed release against the preceding 15 days.
+- P06. Local Chromium at 390 and 1440 px passed both languages with JavaScript enabled and disabled. Only eight guide outputs changed in the staged comparison. The manifest, both sitemaps and both hosted feeds matched byte for byte. Both available copper specimens are Curated. Copper guide cards now require regular stock and the empty state links to the collection.
+- C36. At `2eacb13f1945bae6391ccd485cfc25f5bb160aaf`, the tracked French collection page for `vintage-copper-pan-made-in-france-brass-handle-pro` retained InStock and Disponible. Running `npm run build` and `node scripts/pseo/archive-release/stage-pages.cjs /tmp/cc-pages` produced SoldOut and Sold/Vendu in both locales and omitted the piece from both feeds. [Pages run 51406206506](https://github.com/antibes-apart/vintage/actions/runs/51406206506) succeeded on that SHA. Download of artifact 17692763679 returned Forbidden. Deployed bytes and public responses remain unverified. No stock mutation or production defect inferred.
+- Next independent work is P07. Revalidate regular stock and exact measurements for the Cousances No. 24 specimen before editing its existing FR/EN pages.
+
+## Cousances 24 rim comparison
+
+24 December 2026 · Additional work based on main `2eacb13`. Prior numbered steps retain their status. Pending review and release.
+
+- **P07 implemented.** The yellow regular listing (issue 43) shows the underside of the lid in 2.jpg and the rim span in 7.jpg. Both languages now link those exact gallery views beside the measurement. The existing maker comparison stays in place.
+- **P08 implemented.** The cream regular listing (issue 46) shows the base in 6.jpg and the tape in 3.jpg. Both listings were available for direct sale at build time. Their photographed spans are approximately 24–25 cm across the rim, excluding handles. Neither establishes capacity or lid fit.
+- **P09 implemented.** The French size guide links once to the grey ribbed archive example as a reference only. Its mark is repeated on the pot and lid. The link depends on the reviewed source digest. No archive edits.
+- **P10 implemented.** The sitemap has one dedicated size owner, `fr/guides/cocotte-cousances-24-dimensions.html`. It distinguishes the number from the measurement and explains how to compare 22 or 32. The existing English shop owns the English comparison.
+- **P11 covered without a new archive comparison.** Draft #341 concerns repeated 16, amber 12, red 26 and tan 33. The French guide already pairs all four reviewed photos. The product panels and English comparison reuse their typed records. No second photo gallery or new route.
+- **P12 implemented for English, existing French navigation retained.** Both English products now point their contextual shop link to the comparison. Both regular listings and their reviewed images must qualify for the comparison. The French shop and both French products already linked to the size guide.
+
+Local verification changed six of 3,196 staged files. The four product pages retained exact structured data, alternate and canonical links and purchase actions. Both feeds, both sitemaps, the manifest and archive pages matched main. Eight desktop/mobile Chromium journeys passed in English and French with JavaScript enabled and disabled. The browser test uses local pages and images and blocks external requests.
+
 ## Doufeu lid photographs
 
 24 December 2026 · Additional work on main baseline `2eacb13`. Existing numbered statuses remain unchanged. Draft review and release pending.

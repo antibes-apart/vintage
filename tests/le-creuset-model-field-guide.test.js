@@ -24,7 +24,10 @@ for (const locale of locales) {
     const panel = renderModelGuide(locale);
     for (const [, href] of panel.matchAll(/href="([^"]+)"/g)) {
       if (href.startsWith('https://')) {
-        assert.equal(href, 'https://digitize.gp.lib.mi.us/history/newspapers/grossePointeNews/year_ranges/1960s/1963/pdf/1963-03-14.pdf#page=17');
+        assert.ok([
+          'https://digitize.gp.lib.mi.us/history/newspapers/grossePointeNews/year_ranges/1960s/1963/pdf/1963-03-14.pdf#page=17',
+          'https://americanhistory.si.edu/collections/object/nmah_1001137'
+        ].includes(href), href);
         continue;
       }
       const [target, fragment] = href.split('#');
@@ -40,6 +43,20 @@ for (const locale of locales) {
     }
     assert.ok(read(dating).includes(`href="vintage-le-creuset.html#${section}"`));
     assert.doesNotMatch(read(dating), /data-cc-model=/);
+  });
+  test(`${locale}: La Mama museum measurements remain specific to the museum specimen`, () => {
+    const html = read(pillar);
+    assert.equal(html.split('id="cc-la-mama-smithsonian"').length, 2);
+    const card = html.match(/<article class="guide-preview-card" data-cc-model="la-mama">[\s\S]+?<\/article>/)[0];
+    assert.match(card, /2001\.0253\.0709/);
+    assert.match(card, /Julia Child/);
+    assert.match(card, /1976/);
+    assert.ok(card.includes(locale === 'fr' ? '22 × 33 × 26,5 cm' : '22 × 33 × 26.5 cm'));
+    assert.match(card, locale === 'fr' ? /dimensions hors tout/ : /overall measurements/);
+    assert.match(card, locale === 'fr' ? /ne peut être transposée/ : /cannot be transferred/);
+    assert.match(card, /href="https:\/\/americanhistory\.si\.edu\/collections\/object\/nmah_1001137"/);
+    assert.doesNotMatch(card, /<img[^>]+(?:smithsonian|si\.edu)/i);
+    assert.equal(html.split('id="cc-coquelle-1963-retail"').length, 2);
   });
   test(`${locale}: existing canonical, alternate and sitemap routes unchanged`, () => {
     for (const file of [pillar, dating]) {

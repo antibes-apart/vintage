@@ -1170,8 +1170,9 @@ function renderCollectionPage(item, code, guideHrefs) {
   const lidViews = shopComparisons?.lidInspection({item, code, root:__dirname}) ?? '';
   const productReferenceHTML = lidViews || shopComparisons?.productReference({item, code, root:__dirname}) || '';
   const contextShopCat = shopCategoryFor(item);
+  const sizeLink = shopComparisons?.sizeShopLink({code, category:contextShopCat?.slug, items, id:item.id});
   const contextLinks = [
-    ...(contextShopCat ? [{href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
+    ...(contextShopCat ? [sizeLink ?? {href: `../shop/${contextShopCat.slug}.html`, label: strings[`${contextShopCat.key}LinkLabel`]}] : []),
     ...itemGuideLinks(item, guideHrefs, strings, Boolean(lidViews)).map(l => ({href: `../${l.href}`, label: l.label})),
     ...(shopComparisons?.productLinks({
       code, id:item.id, items, guideExists: slug => commercialGuideExists(code, slug),
