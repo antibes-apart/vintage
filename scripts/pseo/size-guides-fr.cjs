@@ -54,9 +54,18 @@ function prepare(root, cohorts=reviewed){
  return result.manifest.routes.map(r=>{
    const c=byIntent.get(r.intentId), ctx=ordered.get(r.intentId);
    if(!c||!ctx||r.route!==route(c)||r.locale!=="fr"||r.family!=="size")throw Error("Unexpected size-guide route");
-   return {route:r.route.slice(1),title:headline(c),c,ctx};
+   return {comparison:comparisonNote(root,c),route:r.route.slice(1),title:headline(c),c,ctx};
  });
 }
+function comparisonNote(root,c){
+ if(c.makerId!=='cousances'||c.mark!=='24')return '';
+ const note='<p>Le 24 est un marquage. Pour connaître la largeur de chaque cocotte en fonte Cousances, lisez le mètre au bord de la cuve sur les photos ci-dessous. Pour comparer une pièce marquée 22 ou 32, demandez la même vue avec un mètre, sans déduire le diamètre du numéro.</p>';
+ const slug='grey-round-cousances-cocotte-with-ribbed-base-and-24-lid';
+ const file=path.join(root,'archive',slug,'info.json');
+ if(!fs.existsSync(file)||hash.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!=='8441807abf787cd24927e7e7cfbc3a5bd1a12358c0ef2b876303147a5bc5d83e')return note;
+ return note+'<p>Sur la <a href="../archive/'+slug+'.html">cocotte grise des archives, hors vente</a>, le 24 figure à la fois sous la cuve et sous le couvercle. Ce double marquage ne prouve pas que les deux pièces étaient associées à l’origine.</p>';
+}
+
 function render(row,template,{nav,footer,preview=false,nextReference=''}){
  const {c,ctx}=row;
  const title=headline(c)+" : où lire le marquage et quoi mesurer ?";
@@ -71,12 +80,12 @@ function render(row,template,{nav,footer,preview=false,nextReference=''}){
     figure(m.sourceRef,"Mètre en travers de l’ouverture")+'</div><p><a href="../collection/'+esc(s.slug)+
     '.html">Voir la fiche de la pièce photographiée</a></p></article>';
  }).join("\n");
- const tokens={title,description,shortTitle:row.title,canonical:SITE+"/"+row.route,shop:c.shopPath,maker:c.makerLabel,
+ const tokens={comparison:row.comparison,title,description,shortTitle:row.title,canonical:SITE+"/"+row.route,shop:c.shopPath,maker:c.makerLabel,
    nav,footer,cards,nextReference,eyebrow:preview?"Aperçu privé · non publié":"Guide d’identification",
    robots:preview?'<meta name="robots" content="noindex,nofollow">\n':""};
  return template.replace(/\{\{([A-Za-z]+)\}\}/g,(_,k)=>{
     if(!Object.hasOwn(tokens,k))throw Error("Unknown size-guide template token");
-    return ["nav","footer","cards","robots","nextReference"].includes(k)?tokens[k]:esc(tokens[k]);
+    return ["comparison","nav","footer","cards","robots","nextReference"].includes(k)?tokens[k]:esc(tokens[k]);
  });
 }
 function mode(){

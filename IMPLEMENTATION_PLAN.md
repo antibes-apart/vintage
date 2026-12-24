@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 [Cousances 24](docs/project-brain/COOK-NEXT-100-TRACKER.md#cousances-24-rim-comparison) photo evidence on both product pairs, French size guide and English shop. Pending review and release.
+
 - ⬜ Recheck both regular Cousances 24 listings before comparing marked sizes with recorded measurements.
 
 - 🟡 Copper lining identification on the existing FR/EN guides. [Evidence and release gates](docs/project-brain/COOK-NEXT-100-TRACKER.md#copper-lining-evidence).
