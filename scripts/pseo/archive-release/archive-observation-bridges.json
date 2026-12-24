@@ -1,0 +1,514 @@
+{
+  "schema": "cc.archive-observation-bridges/1",
+  "groups": [
+    {
+      "id": "worn-marks",
+      "owner": "archive/index.html",
+      "anchor": "cc-photo-mark-provenance",
+      "title": {
+        "en": "Worn diamond marks: preserve the uncertain reading",
+        "fr": "Marquages en losange usés : conserver une lecture incertaine"
+      },
+      "members": [
+        {
+          "slug": "brown-oval-baking-dish-with-ribbed-grips-and-diamond-mark",
+          "category": "Baking & Serving Dishes",
+          "recordSha256": "37fdfecdf33387df3259c470bde1bd50d9293584b09aeded678b56080296d922",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "e48f0d2f7fe9e52557b8b4c133515830db194bbbb341edb06275010b06094c81",
+                  "smallSha256": "18841e72626103748e1f106ee954ff55223abe7c2e3ddb751703be78121d06ff"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "literal-base-numbers",
+      "owner": "guides/le-creuset-dating-guide.html",
+      "anchor": "dating-step-3",
+      "title": {
+        "en": "Three photographed Le Creuset base numbers: 23, 25 and 40",
+        "fr": "Trois numéros photographiés au fond de pièces Le Creuset : 23, 25 et 40"
+      },
+      "members": [
+        {
+          "slug": "amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark",
+          "category": "Cocottes",
+          "recordSha256": "36a4a629aa097ca6440d7189d66d231c8e51d1630d2466608c661200f4904a74",
+          "observations": [
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "b966ad0bae89ae51020a54c342663f05e22733757f552879aa284872b1375327",
+                  "smallSha256": "5406c8a34aa3a11bec9442949433911a8c0864ba00bfba6e00abc0a8715a239a"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "green-yellow-le-creuset-oval-dish-with-25-base-mark",
+          "category": "Baking & Serving Dishes",
+          "recordSha256": "0e3975c3e37e2b1f40a48ab50ef837a5d96b8f2b6e78ab613e6ceab9b85a81b1",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "c4c15e0f5892e83a0ecf73a071fa8254fb8807c20fe6961a72e75013f9bd70be",
+                  "smallSha256": "81311032f452ceee1d3ebb50bcb28b19a46424882bf73799eb6212c91bbd1485"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "cream-rectangular-le-creuset-dish-with-40-base-mark",
+          "category": "Baking & Serving Dishes",
+          "recordSha256": "f7a128055167e2b712fcc333abdd0a0161e5cf1a0eee902e884acb2025baa145",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "e973f6f7c84840a5b61dec78d504d20bb48d51af3742cdd67d566b296fda2da2",
+                  "smallSha256": "7ce12c0f7f43c6267c0871ae601354e336a50e58ed7cbf0ff0360f3c75a7a21f"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lid-construction",
+      "owner": "archive/reference-archive-cocottes.html",
+      "anchor": "cc-cocotte-lid-compare",
+      "title": {
+        "en": "Three lid undersides: dots, a flat marked face and wavy ribs",
+        "fr": "Trois dessous de couvercle : picots, surface marquée et nervures ondulées"
+      },
+      "members": [
+        {
+          "slug": "dark-green-oval-cocotte-with-angular-grips-and-dotted-lid",
+          "category": "Cocottes",
+          "recordSha256": "86830a61bd300d943b3525d4db247cce6569b3245b697ae328b1da6594a2432b",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "355feda18c5759e2b4386b66353cb9c3e17dbce9a4b5947a2f4370f0fbe5aacd",
+                  "smallSha256": "c6d0577e82ac2dacd4ea382dc3054c3fbb4df2256ba469b7b31a2e91d9394537"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "speckled-grey-cocotte-with-red-knob-and-cousances-24-lid",
+          "category": "Cocottes",
+          "recordSha256": "41f2fa195c0a14734b94e1ee9a61c0aeefab16aa19dfa9475cafeb1cf279cc54",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "320c5be19f59fc036c841bc5681ef15a8828fe97146ab2d0bc154e543e61318d",
+                  "smallSha256": "2eed1c259d21e99848c63b51b37c9a362094cab3c9976bd21eada9d659ad0d0b"
+                }
+              ]
+            },
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "39a3be4fd6bb9e1687654e6adaab7bb1b6b163cf7de3b50b7fb2714cac227a75",
+                  "smallSha256": "d2adaaef5014681c125c7170ea6e140cfa213611bc289c129b10c7e86762d31c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid",
+          "category": "Cocottes",
+          "recordSha256": "996652259fd2905edaa109a76cd2a68f5c0882c054c0ce44dba7a9f4986b0eef",
+          "observations": [
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "52876b19bdc2ec540b1f4d76c562d90d2496473d78375442b2fce4724f97cd51",
+                  "smallSha256": "273e49c54d9092a942838ba1319891bcddb201f12a20262d5cffca2afbab16e8"
+                },
+                {
+                  "number": 5,
+                  "fullSha256": "6877ac1d06848a82628e04b1cef7eb4d88e7679ba86dfbc2e7ca6367a6523790",
+                  "smallSha256": "56c302481fe21eae3d5daf232ac8e603f22c99c60898cd8696d5fb2074ddce14"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fondue-ring-support",
+      "owner": "archive/index.html",
+      "anchor": "cc-set-include-fondue",
+      "title": {
+        "en": "Compare a separate fondue ring and two support layouts",
+        "fr": "Comparer un anneau de fondue séparé et deux formes de support"
+      },
+      "members": [
+        {
+          "slug": "blue-cousances-fondue-with-flared-tab-grips-and-marked-base",
+          "category": "Fondues",
+          "recordSha256": "fe381c36e036e0d9cc0efd06d813c1a618a670d47eab644e837d864bd7f89755",
+          "observations": [
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "7e1355b4299f13759133868e3db2a92deb4b5a3eba9ff0e9036c193028c32c2a",
+                  "smallSha256": "f1ca4e60d6e4e7136a900885414269e5913be11530525c1ebc017879978db9ad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "blue-fondue-with-scalloped-ring-and-rounded-black-support",
+          "category": "Fondues",
+          "recordSha256": "78d3fd0a76caebf7c8ece59cb4c9fb7f819f466055dbe96c0565ac51c193a485",
+          "observations": [
+            {
+              "finding": 0,
+              "views": [
+                {
+                  "number": 1,
+                  "fullSha256": "724d8f3c2d2908bca25c0d5bf10c2075967f20e9c85f9ce33ad3084e61fb9968",
+                  "smallSha256": "d44b2f7187e99ea178ce540975a37b245197864581d6d42af16d7c6fb8b2bb96"
+                }
+              ]
+            },
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "f82d67072738ee7ed55c64972f3e3d3148f359a1517f1bf79aae95cf4df3f8ee",
+                  "smallSha256": "d495c984581edf25124125a78e20669f6d8a510e42ec12fbc18ddfbb7c2021ad"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saucepan-number-position",
+      "owner": "archive/index.html",
+      "anchor": "cc-saucepan-marks-compare",
+      "title": {
+        "en": "Three saucepan examples: a body mark, lid mark and repeated number",
+        "fr": "Trois exemples de casseroles : marque du corps, du couvercle et numéro répété"
+      },
+      "members": [
+        {
+          "slug": "yellow-lidded-saucepan-with-ribbed-20-base",
+          "category": "Saucepans & Casseroles",
+          "recordSha256": "515e90ed24257b2eb4a43c1b8cff2f18ab9dd76d58a863cdb932567ba6c979e8",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "0089e99981d322c5187b4c6dd42de3c69a28f32ebbf81631e3b3c608003823fd",
+                  "smallSha256": "6cba2572509562abd677dd2a90100db6c9ce9898ee0267b09e21e09a114ac807"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "white-blue-floral-saucepan-and-pan-with-23-creuset-lid",
+          "category": "Saucepans & Casseroles",
+          "recordSha256": "efb92899cd125e40e56e244281e487628131fb47c1f6e6efc91f04a7e09df0c2",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "2557206b5cafe5fa377cb7b034ca39876fec2f9c4990eb6acdd9282912d036d7",
+                  "smallSha256": "de1d405684f0a6fc01ce7ffcbc11f89d51a08391ae44a6838efd3cf474720b2c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "blue-le-creuset-saucepan-with-repeated-16-body-and-lid-mark",
+          "category": "Saucepans & Casseroles",
+          "recordSha256": "7a435f503aff6356bbeb819966a436cd31822a20ef44f47759c059eb0fa33b6f",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "860ae85273321780405c1ef2dccf2ea7f82c5b44cfbb91ae4ec0daf61b6528b3",
+                  "smallSha256": "3aa7bce4faa6872e1623fb1b808dd13709e5cbe47f94025f56e6d1a42d910c8d"
+                }
+              ]
+            },
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "355f686c5b7be7c8c107b2940f82ef8e859c43bb72a42f5e68b2bc98b5f5b55f",
+                  "smallSha256": "a808957992f57c44ec96f8767b91c51cb967a4d5110677f8b31072962d2f1ec9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dish-outline",
+      "owner": "archive/reference-archive-baking-serving-dishes.html",
+      "anchor": "cc-photo-dish-outline",
+      "title": {
+        "en": "A tapered serving-dish outline photographed from two angles",
+        "fr": "Un contour de plat effilé photographié sous deux angles"
+      },
+      "members": [
+        {
+          "slug": "long-narrow-yellow-dish-with-tapered-ends",
+          "category": "Baking & Serving Dishes",
+          "recordSha256": "44ebab7570a881e2a13f603aa43089960e7d2ae4d22920b76c5e4f2fab9959cc",
+          "observations": [
+            {
+              "finding": 0,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "b8d055bb5eea41419d0ee738ae5c03a6b1b659188ea146da96aa07366c4619d0",
+                  "smallSha256": "9771497084d078b6f962d7196f6febab78d1b9a4d113eeb2b0d23907d4b3ab34"
+                }
+              ]
+            },
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "d0aafc790975d3a0d323f9aa87d5030b221ac2dce8214d336fa0248f49d805a0",
+                  "smallSha256": "9380bf93c916f184a4ff9213446f6f1f90a62c858414439dc1b78f74baacc40e"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrine-lid-profile",
+      "owner": "archive/reference-archive-baking-serving-dishes.html",
+      "anchor": "cc-terrine-lid-rim-compare",
+      "title": {
+        "en": "Rectangular terrine with an arched lid grip",
+        "fr": "Terrine rectangulaire à prise de couvercle arquée"
+      },
+      "members": [
+        {
+          "slug": "long-yellow-rectangular-terrine-with-arched-lid-grip",
+          "category": "Terrines",
+          "recordSha256": "15162d0c27287287dc9693130840f66c8f59591ae3a8b4ae007cf0d0460d9a4b",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 1,
+                  "fullSha256": "76829e575c4e303368f7d302da22ab2f97f61031c2f2c506443dc32927246b58",
+                  "smallSha256": "3072fc46be3da8915582b6fddabec6814c2d5035206b57b0130410143badd789"
+                },
+                {
+                  "number": 3,
+                  "fullSha256": "6df00131d5479deafe054871fb3dc606c9d7db1177fcee98ec4c678ef9da0a55",
+                  "smallSha256": "6c093e6ab4d3e7b477998d843663d46d9f2526199c60e1a587bb95ab8dbfb1a4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-pans",
+      "owner": "archive/index.html",
+      "anchor": "cc-nested-storage",
+      "title": {
+        "en": "Two amber pans photographed with handles aligned",
+        "fr": "Deux poêles ambrées photographiées avec manches alignés"
+      },
+      "members": [
+        {
+          "slug": "two-amber-pans-with-integral-handles-and-nested-profile",
+          "category": "Skillets & Pans",
+          "recordSha256": "a70c0eb11b7bc7b145b22ade0b97e1140fa9715438ebeea3ad727225d4e69d19",
+          "observations": [
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 4,
+                  "fullSha256": "3ef4041456baa959bd7e3d05ba2c1e6773d0ed2ce95e61654218d30f0076f48a",
+                  "smallSha256": "38afdea5dfed63470014e8482b2ee7482a717832e4fe4174232d7c46276bc119"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grill-faces",
+      "owner": "archive/reference-vintage-grill-plates-and-pans.html",
+      "anchor": "cc-grill-top-underside",
+      "title": {
+        "en": "Parallel ribs visible on both photographed faces",
+        "fr": "Nervures parallèles visibles sur les deux faces photographiées"
+      },
+      "members": [
+        {
+          "slug": "red-round-grill-with-parallel-ribs-and-lettered-channel",
+          "category": "Grill Pans",
+          "recordSha256": "89e9abd159ff031ca92a925d3e681fae1c94166d6dcb3f80aedbd50a739c12d9",
+          "observations": [
+            {
+              "finding": 0,
+              "views": [
+                {
+                  "number": 1,
+                  "fullSha256": "bf175eff054dff1d832685f03a4ccc2b542887aa6dba5f42118b082140e64eb3",
+                  "smallSha256": "3852324eefe483b32686158f0f80e13258cff749b549446365d399205fb12609"
+                },
+                {
+                  "number": 2,
+                  "fullSha256": "4223e765be6040d8a8514c7b96322aab735154f72a1225ff0c89504f7b77b019",
+                  "smallSha256": "da3c6d335d089c30133d129db0ed234f3b9a781b42c8e280ea1c8fd8d7292a5f"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grill-accessory-group",
+      "owner": "archive/reference-vintage-grill-plates-and-pans.html",
+      "anchor": "cc-set-include-accessories",
+      "title": {
+        "en": "Six square pans photographed with a raised grill frame",
+        "fr": "Six poêlons carrés photographiés avec un cadre de gril surélevé"
+      },
+      "members": [
+        {
+          "slug": "rectangular-table-grill-with-six-red-ended-pans",
+          "category": "Grill Pans",
+          "recordSha256": "f99ca3b31f3451599cdcdf079c9ae3cbb5f92f561b99d1717614b784e3a9408b",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "2eefc7b0761c5b8aaaedb1a78eee4aec0a4bab50a681795735eb63bc766bf7ef",
+                  "smallSha256": "c7797eaa9ee1f8f5155a65324321bc960f7dd92c7345a35e720e2bbea3abe9e9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-photographed-groups",
+      "owner": "archive/index.html",
+      "anchor": "cc-set-inclusion",
+      "title": {
+        "en": "Compare co-photographed vessels and separate accessories",
+        "fr": "Comparer des récipients photographiés ensemble et des accessoires séparés"
+      },
+      "members": [
+        {
+          "slug": "pair-of-yellow-and-green-vegetable-shaped-lidded-pots",
+          "category": "Other",
+          "recordSha256": "397c0be28c591c798fca0acd3fc5d514d1e7d84ee4cff951435d692eb4c5a0c7",
+          "observations": [
+            {
+              "finding": 1,
+              "views": [
+                {
+                  "number": 2,
+                  "fullSha256": "72a80f8515ada6e13ff5fa501bf3cd13dc2dd05cf33cec89d3197ab67723edcd",
+                  "smallSha256": "76de74d475f4c0bc117812c9c938300e82e3c389503c72579f18eac1bbb7a661"
+                }
+              ]
+            },
+            {
+              "finding": 2,
+              "views": [
+                {
+                  "number": 3,
+                  "fullSha256": "b4c9e569e1aabb07f9220915d5858814ee91dcbc9e5365b2318a81f72b8beb5b",
+                  "smallSha256": "755bb0eee327854fb92d08a8ec4f277482807f8fcdc34b8e2789602a5a6cb7f5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet",
+          "category": "Other",
+          "recordSha256": "1fb21465e15678d44911096f589b14b799d746833224fb43bfbbfbb7b8d2e8bb",
+          "observations": [
+            {
+              "finding": 0,
+              "views": [
+                {
+                  "number": 1,
+                  "fullSha256": "0913aa623aceb214129a315a79af69311fbeeb2a4432213e67b9c390b8cc3a00",
+                  "smallSha256": "f5bd1f02a4bff2766a24531d0446d3e4256a5ad70d78118c8fd98b047679aa93"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
