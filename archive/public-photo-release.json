@@ -1,5 +1,42 @@
 {
   "objects": {
+    "amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-1-small.webp",
+          "sha256": "77bf6be8245f4ddbba03f5d8eec188d8dfe2f52fce8d9f9969cb7624ab8559ac"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-1.webp",
+          "sha256": "0f688dad722cc66de06a571b346119bd2068c056024cbb15589af60545130f07"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-2-small.webp",
+          "sha256": "8176332f11bdd75ba7bbfb6eda4ed0caeddbe28b23369f057585aa65310444d7"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-2.webp",
+          "sha256": "b53346b4d532ae7195b600f47ed4af89a630d22563d64a21719cb8051aadfeb3"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-3-small.webp",
+          "sha256": "d3c11774d350cd6ed1a08339081117c1e7f7e82d2b043f6c57d5ec317815a91e"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-3.webp",
+          "sha256": "23dea4cc541e447e0de875f0ed4ab4575f6beb09e7058fffe9b3f92e596afaff"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-4-small.webp",
+          "sha256": "5406c8a34aa3a11bec9442949433911a8c0864ba00bfba6e00abc0a8715a239a"
+        },
+        {
+          "path": "/img/archive-specimens/amber-le-creuset-cocotte-with-wide-bridge-lid-and-23-mark/view-4.webp",
+          "sha256": "b966ad0bae89ae51020a54c342663f05e22733757f552879aa284872b1375327"
+        }
+      ],
+      "record_sha256": "36a4a629aa097ca6440d7189d66d231c8e51d1630d2466608c661200f4904a74"
+    },
     "arch-sided-ribbed-grill-with-two-open-grips-5c3f86f61c": {
       "assets": [
         {
@@ -381,6 +418,43 @@
       ],
       "record_sha256": "97a87a9c4e61288b35f43212ccf8e51573a086f816afb12917d538effa29c26c"
     },
+    "blue-fondue-with-scalloped-ring-and-rounded-black-support": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-1-small.webp",
+          "sha256": "d44b2f7187e99ea178ce540975a37b245197864581d6d42af16d7c6fb8b2bb96"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-1.webp",
+          "sha256": "724d8f3c2d2908bca25c0d5bf10c2075967f20e9c85f9ce33ad3084e61fb9968"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-2-small.webp",
+          "sha256": "e63fb50a852a356ad9ea7f8c3fe38480dce4d6eecac0ed9d3cfd4ea28722c562"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-2.webp",
+          "sha256": "eaf319ae049f329e6cbc0571b88d979184158217c32d80d9ad51d23bb3c15567"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-3-small.webp",
+          "sha256": "d495c984581edf25124125a78e20669f6d8a510e42ec12fbc18ddfbb7c2021ad"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-3.webp",
+          "sha256": "f82d67072738ee7ed55c64972f3e3d3148f359a1517f1bf79aae95cf4df3f8ee"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-4-small.webp",
+          "sha256": "2963a32a6a9f96508b5604165ef88e4af01a7c9666ff22b61b61fb02d4b09a74"
+        },
+        {
+          "path": "/img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-4.webp",
+          "sha256": "040a751aded50c0fb13eac778a5f53310d8e96ac22a5412943202ee825f9899a"
+        }
+      ],
+      "record_sha256": "78d3fd0a76caebf7c8ece59cb4c9fb7f819f466055dbe96c0565ac51c193a485"
+    },
     "blue-handled-cocotte-with-recessed-lid-5711f2a13d": {
       "assets": [
         {
@@ -459,6 +533,51 @@
         }
       ],
       "record_sha256": "ddcdea230e43f8159f5a89a0efddd940d815933d174fbbaef660a15ee626dacf"
+    },
+    "blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-1-small.webp",
+          "sha256": "a00d1b2717fabf586d84115273929eb301276a573257df228ee80d50f0b20e73"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-1.webp",
+          "sha256": "7bca4b9f6d67dc81d4ca08156ec6fe31475b3b599d7c2b81c0bd8399ee395d18"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-2-small.webp",
+          "sha256": "d04213d3eda72409832618320ebdcf4b8729f75811ca050ce354d4815d93fca5"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-2.webp",
+          "sha256": "c71629d23127b82c3a249b2702be288f694d2633e70b821880063e7ac5120937"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-3-small.webp",
+          "sha256": "273e49c54d9092a942838ba1319891bcddb201f12a20262d5cffca2afbab16e8"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-3.webp",
+          "sha256": "52876b19bdc2ec540b1f4d76c562d90d2496473d78375442b2fce4724f97cd51"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-4-small.webp",
+          "sha256": "a81b4b3968fa6a8b1baf57805716701d8a8da3598bf3129684012a1e78ebc680"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-4.webp",
+          "sha256": "c01d10a11a2ef9a4d70886576d30403b25c66112902821a9ca2b40d399ae469c"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-5-small.webp",
+          "sha256": "56c302481fe21eae3d5daf232ac8e603f22c99c60898cd8696d5fb2074ddce14"
+        },
+        {
+          "path": "/img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-5.webp",
+          "sha256": "6877ac1d06848a82628e04b1cef7eb4d88e7679ba86dfbc2e7ca6367a6523790"
+        }
+      ],
+      "record_sha256": "996652259fd2905edaa109a76cd2a68f5c0882c054c0ce44dba7a9f4986b0eef"
     },
     "blue-rounded-cocotte-with-pale-knob-and-angular-grips": {
       "assets": [
@@ -945,6 +1064,43 @@
       ],
       "record_sha256": "757ba6b9e3a9e13bbd9988ccb54b888fa49e2671acb8a5b82f6028d71ce58898"
     },
+    "cream-rectangular-le-creuset-dish-with-40-base-mark": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-1-small.webp",
+          "sha256": "66a6bb92190df9f919d265243668de2041bfd6efe0d104ccc37f0f59a97395c2"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-1.webp",
+          "sha256": "03d59d82b70f1b2a1fd2a615b906b24c809e7555af08d8d5751aae351397079e"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-2-small.webp",
+          "sha256": "b726510d76679f8b98e913ae5022a81e5bc18f4969b7df888c0ffd6e95e39fb3"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-2.webp",
+          "sha256": "60206c7447347c53c871f94d659544abc956830f4d13469039cb6a361df35763"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-3-small.webp",
+          "sha256": "7ce12c0f7f43c6267c0871ae601354e336a50e58ed7cbf0ff0360f3c75a7a21f"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-3.webp",
+          "sha256": "e973f6f7c84840a5b61dec78d504d20bb48d51af3742cdd67d566b296fda2da2"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-4-small.webp",
+          "sha256": "fcdb9a39770a63464e44fa57e04ae687c5229228680b6eb7a2e4bc229545d9d9"
+        },
+        {
+          "path": "/img/archive-specimens/cream-rectangular-le-creuset-dish-with-40-base-mark/view-4.webp",
+          "sha256": "aee52e3e6d6ba23398b4bdd3a6b211226b1d3d08cc4962afbf5242a785c75849"
+        }
+      ],
+      "record_sha256": "f7a128055167e2b712fcc333abdd0a0161e5cf1a0eee902e884acb2025baa145"
+    },
     "dark-frying-pan-with-a-separate-wood-tone-handle-section-a8002c89ec": {
       "assets": [
         {
@@ -957,6 +1113,43 @@
         }
       ],
       "record_sha256": "4f73bff200e1de88532df3b6beb1f09085b08ca8e4b1144ffccdc8466694236e"
+    },
+    "dark-green-oval-cocotte-with-angular-grips-and-dotted-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-1-small.webp",
+          "sha256": "518fa1481e9c51bc3d469ee94e04ffe9998efabc210819e38bce1bfa5c80e896"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-1.webp",
+          "sha256": "5897a55876772fa5a4c6f562e902ca56d7eaa8593c77e99b8eda7dbe88e3469e"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-2-small.webp",
+          "sha256": "c6d0577e82ac2dacd4ea382dc3054c3fbb4df2256ba469b7b31a2e91d9394537"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-2.webp",
+          "sha256": "355feda18c5759e2b4386b66353cb9c3e17dbce9a4b5947a2f4370f0fbe5aacd"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-3-small.webp",
+          "sha256": "6435b30defbc563c9f8127d6d0e6807f1c19b1a61147b22189db9f67ee053cc4"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-3.webp",
+          "sha256": "0224a2a1caa40a3aa0d7fd6d619cbccbc21227637bf126bb2ac7e0a7443a548c"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-4-small.webp",
+          "sha256": "2d2f6b75496a5c159277f4b64ada9c0c0417410ce92eb1058507ebcfc0083210"
+        },
+        {
+          "path": "/img/archive-specimens/dark-green-oval-cocotte-with-angular-grips-and-dotted-lid/view-4.webp",
+          "sha256": "8104fb5cc9695c53212dde940a704e678314ef32229d0441356bfac102236349"
+        }
+      ],
+      "record_sha256": "86830a61bd300d943b3525d4db247cce6569b3245b697ae328b1da6594a2432b"
     },
     "dark-oval-warmer-on-feet-with-scrollwork-top-9df74aa032": {
       "assets": [
@@ -5437,6 +5630,43 @@
       ],
       "record_sha256": "415d6dab02afb11650afb25b79642e5ae1a52cd4784cc7e828fff0a4cefcac99"
     },
+    "speckled-grey-cocotte-with-red-knob-and-cousances-24-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-1-small.webp",
+          "sha256": "6cb9aa0e6ca01fa670e7c4e3c4a61a7b5c535d19df1af6935b47ced3a8312d67"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-1.webp",
+          "sha256": "19fa2c850e57ff2f4b959bc1e747e6d5c4551cf1437f48d3b8f7bf4d6717c855"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-2-small.webp",
+          "sha256": "2eed1c259d21e99848c63b51b37c9a362094cab3c9976bd21eada9d659ad0d0b"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-2.webp",
+          "sha256": "320c5be19f59fc036c841bc5681ef15a8828fe97146ab2d0bc154e543e61318d"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-3-small.webp",
+          "sha256": "3b4c5f16050665dfdec457258bb98dd79e4f3a1758d1df1a0d2b21b08659e86f"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-3.webp",
+          "sha256": "0ea0efc9484679feb51ee5436819b25316928a5f8415ac17e18bde3712267caa"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-4-small.webp",
+          "sha256": "d2adaaef5014681c125c7170ea6e140cfa213611bc289c129b10c7e86762d31c"
+        },
+        {
+          "path": "/img/archive-specimens/speckled-grey-cocotte-with-red-knob-and-cousances-24-lid/view-4.webp",
+          "sha256": "39a3be4fd6bb9e1687654e6adaab7bb1b6b163cf7de3b50b7fb2714cac227a75"
+        }
+      ],
+      "record_sha256": "41f2fa195c0a14734b94e1ee9a61c0aeefab16aa19dfa9475cafeb1cf279cc54"
+    },
     "square-decorated-panels-in-different-metal-frames": {
       "assets": [
         {
@@ -5570,6 +5800,51 @@
         }
       ],
       "record_sha256": "fca394472306fd018bde3446171bd06d8f41990987721da410e81befd4eb5076"
+    },
+    "tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-1-small.webp",
+          "sha256": "f5bd1f02a4bff2766a24531d0446d3e4256a5ad70d78118c8fd98b047679aa93"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-1.webp",
+          "sha256": "0913aa623aceb214129a315a79af69311fbeeb2a4432213e67b9c390b8cc3a00"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-2-small.webp",
+          "sha256": "54242830dbb5db112ccd02c0f7fc0a8a9cbd7540c6c5399af38330f9083da000"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-2.webp",
+          "sha256": "d96b6b8702caa3ecaa469ddb9c8ca052d0499a3fccf2ad3a49ee2722da8b798e"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-3-small.webp",
+          "sha256": "20af810579b46441bd1f4ade72f6fc90b657fb3b05108685807766011a3372eb"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-3.webp",
+          "sha256": "f43c804b726dc01cca37209c68dae5f7dacea08ec630f1777f135e5ed422e09d"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-4-small.webp",
+          "sha256": "a00251dfae97fe105b613adaec6182f86e1fcf7d335923ebe3f7e2fc4914670a"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-4.webp",
+          "sha256": "aa516178f2f5f32ca5d96378d58f2f23aea323eb9307625c37b7da7adba3eaa1"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-5-small.webp",
+          "sha256": "f88717967f4b0419c18f94694ccaa1ae2971dbb723fb2a234feeb6e4c72eb4c6"
+        },
+        {
+          "path": "/img/archive-specimens/tan-ringed-cocotte-oval-24-dish-and-sailboat-trivet/view-5.webp",
+          "sha256": "1c7f25308ba6291804754933ea579464f5d926d78ae9fb13967011614b031e20"
+        }
+      ],
+      "record_sha256": "1fb21465e15678d44911096f589b14b799d746833224fb43bfbbfbb7b8d2e8bb"
     },
     "tea-or-coffee-service-7fadf8f5ee": {
       "assets": [
@@ -5851,6 +6126,43 @@
         }
       ],
       "record_sha256": "9829f41cccfb01041b61e5e7feb76791c68ed66bc513d272e236b4a91abc5e1f"
+    },
+    "white-blue-floral-saucepan-and-pan-with-23-creuset-lid": {
+      "assets": [
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-1-small.webp",
+          "sha256": "7a38c97581c6bff9a4b24e1d52f72c4c80e05d72cb8df7acf732b6bc59f2f837"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-1.webp",
+          "sha256": "ce67a2d0a6e707e35cc661dd507eac098da089182924c66dfe5748c6081c182d"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-2-small.webp",
+          "sha256": "de1d405684f0a6fc01ce7ffcbc11f89d51a08391ae44a6838efd3cf474720b2c"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-2.webp",
+          "sha256": "2557206b5cafe5fa377cb7b034ca39876fec2f9c4990eb6acdd9282912d036d7"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-3-small.webp",
+          "sha256": "bcb3bffa9eb4808986f2d42666f4b9c33349ffc31db39b552cddb0abea36cecf"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-3.webp",
+          "sha256": "9d385f49052119e0f64e40adb852c439280f0abbb3999047fcc3d9dfed151a5f"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-4-small.webp",
+          "sha256": "5fe00cf3dac901e5afab0c92dae645dd146ce7d13233f1f8f141651ef71ce395"
+        },
+        {
+          "path": "/img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-4.webp",
+          "sha256": "c5b36ec39ad1686a94a540752088e3f29d028672c05d18cf8e7d3e2a9bd54c94"
+        }
+      ],
+      "record_sha256": "efb92899cd125e40e56e244281e487628131fb47c1f6e6efc91f04a7e09df0c2"
     },
     "white-blue-medallion-lidded-fondue-pot": {
       "assets": [

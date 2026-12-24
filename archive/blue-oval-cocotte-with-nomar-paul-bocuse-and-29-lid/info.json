@@ -1,0 +1,112 @@
+{
+  "archive_findings": [
+    {
+      "en": "The oval vessel has open side loops and a blue stepped lid with a wood-toned central knob. The body interior is dark.",
+      "fr": "Le récipient ovale possède des anses ouvertes et un couvercle bleu à gradins muni d’un bouton de ton bois. Son intérieur est sombre."
+    },
+    {
+      "en": "The upper lid surface visibly reads NOMAR and PAUL BOCUSE. These inscriptions are recorded literally, not as evidence of a design contract or corporate relationship.",
+      "fr": "Le dessus du couvercle porte lisiblement NOMAR et PAUL BOCUSE. Ces inscriptions sont relevées littéralement, sans en déduire un contrat de création ni un lien entre sociétés."
+    },
+    {
+      "en": "The underside of the lid shows radial wavy ribs, 29 and L’AUTOMIJOTEUR near the fastener; the photographed body base is blue and comparatively flat. The number does not establish dimensions, date or replacement-lid fit.",
+      "fr": "Le dessous du couvercle présente des nervures rayonnantes ondulées, 29 et L’AUTOMIJOTEUR près de la fixation ; le fond photographié est bleu et relativement plat. Le numéro ne confirme ni dimensions, ni date, ni compatibilité avec un autre couvercle."
+    }
+  ],
+  "brand": "other",
+  "category": "Cocottes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Exact archive photos show the named blue lid, lateral loops and wavy underside ribs with number 29.",
+    "title": "Blue oval cocotte with NOMAR PAUL BOCUSE and 29 lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les photos d’archive montrent le couvercle bleu inscrit, les anses latérales et les nervures ondulées avec le numéro 29.",
+    "title": "Cocotte ovale bleue avec couvercle NOMAR PAUL BOCUSE et 29"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue oval lidded vessel with open grips",
+        "fr": "Récipient ovale bleu à couvercle et anses ouvertes"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Lid inscribed NOMAR PAUL BOCUSE",
+        "fr": "Couvercle inscrit NOMAR PAUL BOCUSE"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Lid underside with wavy ribs and 29",
+        "fr": "Dessous du couvercle aux nervures ondulées et 29"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark oval internal bowl",
+        "fr": "Intérieur ovale sombre"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Blue body underside",
+        "fr": "Fond bleu du récipient"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-5.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid/view-5-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid"
+}
