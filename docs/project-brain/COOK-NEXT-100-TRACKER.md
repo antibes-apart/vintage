@@ -607,3 +607,15 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 ## Recurring Cook research operations
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
+
+## December 24 · P31–P35 · Fondue component recognition
+
+Independent draft from main `2eacb13`. Earlier numbered statuses are unchanged.
+
+- **P31 carried.** Draft #340 owns the La Mama museum comparison and measurement limits. No overlapping edits.
+- **P32 retained.** Merged #308 covers the boxed set, booklet, forks and inclusion questions. The French parts guide and English buying guide already point to the archive comparison. Keep both entry points and the product unchanged.
+- **P33 implemented.** Both floral Nomar reference pages link to other archived groups. The link requires the exact local record and a complete comparison. The external Nomar media host refused access. No retry, image reuse or attribution of the comparison photographs to Nomar.
+- **P34 implemented.** Four jumps in the existing archive comparison distinguish a scalloped orange ring from a three-opening red stand and compare two six-fork trays. Count visible forks independently of apertures. No inference about original contents or fit. Five release records, 30 local image variants and seven guide photo pins matched SHA-256. No stock or new route.
+- **P35 held.** These releases support existing references only. No independent new specimen with confirmed identity and release rights qualified. No restricted sources used. Next independent review covers C37/C40/C41 sold references and canonical links.
+
+Local build, 483 unit tests and 16 FR/EN Chromium journeys passed across mobile and desktop with JavaScript on and off. Only four of 3,196 staged files changed. Removing the two new link paragraphs and comparison text with its four fragment targets restores byte identity with main. Production verification pending.

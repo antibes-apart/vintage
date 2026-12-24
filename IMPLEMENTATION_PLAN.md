@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+[December 24 fondue component recognition](docs/project-brain/COOK-NEXT-100-TRACKER.md#december-24--p31p35--fondue-component-recognition) is in draft review. Production verification is pending.
+
 - Bring the cocotte archive comparison and the Le Creuset stock status to the opening of both dating guides. Add an archive route from both guide indexes and Le Creuset shop pages; only show appropriately documented, purchasable cocottes in the dating guide.
 - Build the reusable Cousances Model 16 comparison on the existing English shop; connect both product pages to it. Connect the existing French 24 guide to both products and the shop without changing its factual evidence.
 - Keep existing titles, URL structure, archive placement, and sitemap membership. No new standalone identification page and no change to analytics collection. Measure organic cohorts separately after release.
