@@ -250,15 +250,16 @@ const isCopperItem = item => item.category === 'Copper' || /copper|cuivre/.test(
 
 // strKey → which pieces to show, the heading key, and the shop category page
 // (built by build.js) to link to when it exists.
+const copperShop = {match: isCopperItem, heading: 'guideShopHeadingCopper', regularOnly: true};
 const GUIDE_SHOP = {
   guideLeCreuset: {match: isLeCreusetItem, heading: 'guideShopHeadingLeCreuset', shop: 'vintage-le-creuset'},
   guideLeCreusetDating: {match: isDatingCocotte, heading: 'guideShopHeadingLeCreuset', shop: 'vintage-le-creuset'},
   // Cousances first: it is the maker this guide's readers search for most.
   guideCastIron: {match: isFrenchCastIronItem, rank: item => (isCousancesItem(item) ? 0 : 1), heading: 'guideShopHeadingCastIron', shop: 'vintage-cousances'},
-  guideCopper: {match: isCopperItem, heading: 'guideShopHeadingCopper'},
-  guideDehillerin: {match: isCopperItem, heading: 'guideShopHeadingCopper'},
-  guideMauviel: {match: isCopperItem, heading: 'guideShopHeadingCopper'},
-  guideLecellier: {match: isCopperItem, heading: 'guideShopHeadingCopper'},
+  guideCopper: copperShop,
+  guideDehillerin: copperShop,
+  guideMauviel: copperShop,
+  guideLecellier: copperShop,
   guideChampagne: {match: item => item.category === 'Ice Buckets' || /champagne|ice bucket|seau/.test(itemText(item)), heading: 'guideShopHeadingFallback'},
   guideDecorative: {match: () => false, heading: 'guideShopHeadingFallback'}
 };
@@ -277,7 +278,7 @@ function guideShopItems(strKey) {
   const rank = config.rank || (() => 0);
   return availableItems
     .map((item, index) => ({item, index}))
-    .filter(({item}) => config.match(item))
+    .filter(({item}) => (!config.regularOnly || !item.curated) && config.match(item))
     .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
     .slice(0, GUIDE_SHOP_MAX)
     .map(({item}) => item);
@@ -292,11 +293,13 @@ function renderGuideShop(guide, code, strings, rootPrefix, base, curatedHref) {
     ? `${rootPrefix}shop/${config.shop}.html` : null;
   const homeHref = `${rootPrefix}index.html`;
   if (!items.length) {
+    const selectionLink = config.regularOnly ? '' :
+      `<a href="${curatedHref}">${escapeAttr(strings.guideShopFallbackCurated)}</a> · `;
     return `
       <section class="guide-section guide-shop guide-shop-empty" aria-labelledby="guide-shop-heading">
         <h2 id="guide-shop-heading">${escapeAttr(strings.guideShopHeadingFallback)}</h2>
-        <p>${escapeAttr(strings.guideShopFallbackText)}</p>
-        <p class="guide-shop-links"><a href="${curatedHref}">${escapeAttr(strings.guideShopFallbackCurated)}</a> · <a href="${homeHref}">${escapeAttr(strings.guideShopFallbackCollection)}</a></p>
+        <p>${escapeAttr(config.regularOnly ? strings.guideCopperEmpty : strings.guideShopFallbackText)}</p>
+        <p class="guide-shop-links">${selectionLink}<a href="${homeHref}">${escapeAttr(strings.guideShopFallbackCollection)}</a></p>
       </section>
 `;
   }
