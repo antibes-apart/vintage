@@ -960,6 +960,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     throw new Error('imageBase must be an https:// address or a path starting with "/", ending with "/"');
   }
   const {updateCatalogueShapeContext} = require('./scripts/pseo/archive-release/catalogue-shape-context.cjs');
+  const {updateSoldReferenceContext} = require('./scripts/pseo/archive-release/sold-reference-context.cjs');
   const numbers = require("./scripts/pseo/archive-release/cocotte-number-locations.cjs");
   const baseRecords = loadObjects(sourceDir);
   const pinPath = path.join(sourceDir, 'public-photo-release.json');
@@ -988,6 +989,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     photoMarkProvenance.updateDatingLinks(outRoot,[]);
     updateShopArchiveLinks(outRoot, []);
     updateCatalogueShapeContext(outRoot, manifest, []);
+    updateSoldReferenceContext(outRoot, manifest, []);
     numbers.update({outRoot, records:[], pins:{}, linked, sourceDir}, manifest, esc);
     fondueShopping.updateLinks(outRoot,{},esc);
     doufeuDocument.update(outRoot,new Map(),esc);
@@ -1070,6 +1072,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   photoMarkProvenance.updateDatingLinks(outRoot,reviewedMarks);
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateCatalogueShapeContext(outRoot, manifest, shapes);
+  updateSoldReferenceContext(outRoot, manifest, themes);
   updateArchiveGuideOwners(outRoot, themes);
   numbers.update({outRoot, records:withPage, pins:pinManifest.objects, linked, sourceDir}, manifest, esc);
   fondueShopping.updateLinks(outRoot,fondueChoices,esc);

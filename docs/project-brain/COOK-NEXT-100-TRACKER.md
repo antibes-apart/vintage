@@ -668,3 +668,7 @@ Independent draft from main `2eacb13`. Earlier numbered statuses are unchanged.
 - **P35 held.** These releases support existing references only. No independent new specimen with confirmed identity and release rights qualified. No restricted sources used. Next independent review covers C37/C40/C41 sold references and canonical links.
 
 Local build, 483 unit tests and 16 FR/EN Chromium journeys passed across mobile and desktop with JavaScript on and off. Only four of 3,196 staged files changed. Removing the two new link paragraphs and comparison text with its four fragment targets restores byte identity with main. Production verification pending.
+
+## December 24 — classic SEO and localization
+
+[Sold-reference navigation and native locale dispositions](execution-logs/2026-12-24-sold-reference-navigation.md). C37/C40/C41 candidate uses two existing bilingual archive category owners and preserves stock/CTA boundaries; I44–I50 preserve existing DE/NL pair and hold unqualified markets. Exact candidate CI and release remain pending.

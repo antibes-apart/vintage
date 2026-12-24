@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 December 24 classic SEO: sold-reference archive navigation and legacy no-JS fallback prepared; see [execution log](docs/project-brain/execution-logs/2026-12-24-sold-reference-navigation.md). No publication until exact CI and owner approval.
+
 [December 24 fondue component recognition](docs/project-brain/COOK-NEXT-100-TRACKER.md#december-24--p31p35--fondue-component-recognition) is in draft review. Production verification is pending.
 
 - 🟡 [Cocotte mark positions](docs/project-brain/COOK-NEXT-100-TRACKER.md#cocotte-mark-positions) in the existing bilingual archive finder with a link from each Dating Guide. Pending review and release.
