@@ -608,6 +608,16 @@ Exact local acceptance after #255: 395 unit/build assertions and four mobile/des
 
 [Optional reviewed rounds](features/COOK-REGULAR-REVIEWED-RESEARCH.md) — pending review and a verified current deployment. Keep the existing Paris slots and separate Dot decisions. Verify each private settlement and cumulative spend before any follow-up. No recurring change or live proof is recorded here.
 
+## Copper lining evidence
+
+24 December 2026 · Additional work on existing pages, pending review. Previous numbered steps retain their status.
+
+- P01–P03 and P05. Both copper guides answer the lining question at `#guide-s6`. The existing figure pair reuses the published Cook & Collect photographs with localized captions and alt text. The 29 cm E. Dehillerin record identifies tin. The Cuivralec label reads “sans étamage” and leaves the surface material open. The photo test pins the reviewed images. No third-party illustration or additional product route.
+- P04 and C39. The Dehillerin object section, Lecellier transcription and Mauviel construction section now link to the answer. The Mauviel page previously discussed the limits of its mark without a route to the inspection steps. Its lining remains unspecified. Compare the French page and question separately over the first 15 complete days after confirmed release against the preceding 15 days.
+- P06. Local Chromium at 390 and 1440 px passed both languages with JavaScript enabled and disabled. Only eight guide outputs changed in the staged comparison. The manifest, both sitemaps and both hosted feeds matched byte for byte. Both available copper specimens are Curated. Copper guide cards now require regular stock and the empty state links to the collection.
+- C36. At `2eacb13f1945bae6391ccd485cfc25f5bb160aaf`, the tracked French collection page for `vintage-copper-pan-made-in-france-brass-handle-pro` retained InStock and Disponible. Running `npm run build` and `node scripts/pseo/archive-release/stage-pages.cjs /tmp/cc-pages` produced SoldOut and Sold/Vendu in both locales and omitted the piece from both feeds. [Pages run 51406206506](https://github.com/antibes-apart/vintage/actions/runs/51406206506) succeeded on that SHA. Download of artifact 17692763679 returned Forbidden. Deployed bytes and public responses remain unverified. No stock mutation or production defect inferred.
+- Next independent work is P07. Revalidate regular stock and exact measurements for the Cousances No. 24 specimen before editing its existing FR/EN pages.
+
 ## Cousances 24 rim comparison
 
 24 December 2026 · Additional work based on main `2eacb13`. Prior numbered steps retain their status. Pending review and release.
