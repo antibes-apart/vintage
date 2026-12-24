@@ -489,7 +489,7 @@ ${head({lang, title: `${t.title} | Cook & Collect`, description: t.meta_descript
         <p class="archive-not-for-sale">${s.archiveNotForSale}</p>${archiveReferenceEnquiry.render(ctx.referenceEnquiries, object, lang.code, canonical, esc)}${themeLinks}${guideLink}${assembledSets.backLinks(ctx.assembledSets, object.slug, lang.code, esc)}${setInclusion.back(ctx.setInclusion,object.slug,lang.code,esc)}${collectorPhoto.backLinks(ctx.collectorPhoto,object.slug,lang.code,esc)}${archiveAnatomy.backLinks(ctx.anatomy,object.slug,lang.code,esc)}${terrineNavigation.link(ctx.terrineNavigation, object.slug, lang.code, esc)}${bakingMarks.link(ctx.bakingMarks, object.slug, lang.code, esc)}${bakingListed.link(ctx.bakingListed,object.slug,lang.code)}${grillViewEvidence.link(ctx.grillViewEvidence, object.slug, lang.code, esc)}${grillTostadorPeriod.link(ctx.grillTostadorPeriod, object.slug, lang.code, esc)}${saucepanLidSeat.link(ctx.saucepanLidSeat, object.slug, lang.code, esc)}
       </div>
     </div>${identification}${require("./scripts/pseo/inpi-design-context.cjs").renderArchive(object,lang.code,esc)}${archiveContextual.renderLinks(ctx.specimenComparisons.get(object.slug),lang.code,esc)}${dimensions}
-    ${setPurchaseCheck.render(ctx.setPurchaseCheck, object.slug, lang.code, esc)}<section class="archive-section">
+    ${saucepanForms.back(ctx.saucepanForms, object.slug, lang.code, esc)}${setPurchaseCheck.render(ctx.setPurchaseCheck, object.slug, lang.code, esc)}<section class="archive-section">
       <h2>${s.archiveConditionTitle}</h2>
       <p>${esc(t.condition)}</p>
     </section>${availableBlock}${similarBlock}
@@ -707,6 +707,7 @@ const archiveContextual = require('./scripts/pseo/archive-release/specimen-compa
 const archiveMaterialEvidence = require('./scripts/pseo/archive-release/material-evidence-links.cjs');
 const cocotteSizeMark = require('./scripts/pseo/archive-release/cocotte-size-mark-evidence.cjs');
 const photoEvidence = require('./scripts/pseo/archive-release/photo-evidence-lookup.cjs');
+const saucepanForms = require('./scripts/pseo/archive-release/saucepan-forms.cjs');
 const saucepanFootprint = require('./scripts/pseo/archive-release/saucepan-footprint.cjs');
 const saucepanLidSeat = require('./scripts/pseo/archive-release/saucepan-lid-seat.cjs');
 const decoratedWare = require('./scripts/pseo/archive-release/decorated-ware-evidence.cjs');
@@ -822,7 +823,7 @@ ${ctx.measuredViews.size ? '    '+measuredViews.shortcuts(ctx.measuredViews,lang
         ${g.landing ? `<img class="archive-category-thumb" src="${esc(photoUrl(ctx.imageBase,g.objects[0].photos[0].small?.key ?? g.objects[0].photos[0].key))}" alt="" width="72" height="72" loading="lazy" decoding="async">` : ''}
         <h3 id="archive-group-${g.id}">${g.landing ? `<a href="${esc(g.landing.route)}">${esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</a>` : esc(archiveNavLabels[g.id]?.[lang.code] ?? g.titles[lang.code])}</h3>
         <p class="archive-category-examples">${g.objects.slice(0, 2).map(o=>`<a href="${hrefFor(o)}">${esc(o[lang.code].title)}</a>`).join(' · ')}</p>
-        ${g.landing ? `
+        ${g.id==='archive-saucepans' && ctx.saucepanForms ? `<p><a href="#cc-saucepan-forms">${lang.code==='fr'?'Casserole seule ou série ?':'Single saucepan or set?'}</a></p>` : ''}${g.landing ? `
           <a class="archive-category-open"${g.landing.archiveOnly ? ` id="browse-${esc(g.id)}"` : ""} href="${esc(g.landing.route)}">${lang.code === 'fr' ? 'Voir la galerie et le comparatif' : 'View the gallery and comparison'} <span aria-hidden="true">→</span></a>
           ${[g,...ctx.themes.filter(c => c.parent === g.id)].map(c=>{
             const b=ctx.comparisons.get(c.id);
@@ -841,6 +842,7 @@ ${ctx.measuredViews.size ? '    '+measuredViews.shortcuts(ctx.measuredViews,lang
     ${setInclusion.render(ctx.setInclusion,null,lang.code,esc)}
     ${fondueShopping.render(ctx.fondueChoices,lang.code,esc,shopCard)}
     ${collectorPhoto.render(ctx.collectorPhoto, lang.code, esc)}
+    ${saucepanForms.render(ctx.saucepanForms, lang.code, esc)}
     ${saucepanLidSeat.render(ctx.saucepanLidSeat, lang.code, esc)}${ctx.saucepanLidSeat.length ? archiveShopIntents.render('check-included-saucepan-lid',ctx.archiveShopIntents.select('check-included-saucepan-lid'),lang.code,esc,shopCard):''}
     <section class="archive-brand-directory" aria-labelledby="archive-brand-title">
       <h2 id="archive-brand-title">${lang.code === 'fr' ? 'Chercher par fabricant' : 'Browse by maker'}</h2>
@@ -985,6 +987,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
   for (const lang of LANGS) fs.rmSync(path.join(outRoot, lang.code, 'archive'), {recursive: true, force: true});
   fs.rmSync(path.join(outRoot, 'sitemap-archive.xml'), {force: true});
   if (!all.length) {
+    saucepanForms.update(outRoot,null,esc);
     updateShopArchiveLinks(outRoot, []);
     updateCatalogueShapeContext(outRoot, manifest, []);
     numbers.update({outRoot, records:[], pins:{}, linked, sourceDir}, manifest, esc);
@@ -1043,6 +1046,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     terrineNavigation: terrineNavigation.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, comparisons}),
     bakingListed: listedViews,
     bakingMarks: bakingMarks.select({records: withPage, pins: pinManifest.objects, linked, sourceDir, outRoot, themes}),
+    saucepanForms: saucepanForms.select({sourceDir,outRoot,objects:withPage,themes,catalog:manifest}),
     saucepanFootprint: saucepanFootprint.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     saucepanLidSeat: saucepanLidSeat.select({records: withPage, themes, pins: pinManifest.objects, linked, sourceDir, outRoot}),
     photoLookup: photoEvidence.selectPhotoEvidence({
@@ -1066,6 +1070,7 @@ function buildArchive({sourceDir, outRoot, manifest, imageBase = DEFAULT_IMAGE_B
     for (const shape of shapes) fs.writeFileSync(path.join(dir, shape.route), shapePage(shape, lang, langCtx));
     for (const object of withPage) fs.writeFileSync(path.join(dir, `${object.slug}.html`), objectPage(object, lang, langCtx));
   }
+  saucepanForms.update(outRoot,ctx.saucepanForms,esc);
   updateShopArchiveLinks(outRoot, withPage, themes);
   updateCatalogueShapeContext(outRoot, manifest, shapes);
   updateArchiveGuideOwners(outRoot, themes);
