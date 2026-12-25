@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 December 25: [Nomar 20/29 photographic comparison](docs/project-brain/execution-logs/2026-12-25-nomar-inscriptions-20-29.md) in the existing French identification guide and reciprocal archive owners. Exact candidate build and units passed; hosted browser checks and owner release approval pending.
+
 - 🟡 December 24 classic SEO: sold-reference archive navigation and legacy no-JS fallback prepared; see [execution log](docs/project-brain/execution-logs/2026-12-24-sold-reference-navigation.md). No publication until exact CI and owner approval.
 
 [December 24 fondue component recognition](docs/project-brain/COOK-NEXT-100-TRACKER.md#december-24--p31p35--fondue-component-recognition) is in draft review. Production verification is pending.
@@ -48,7 +50,7 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 🟡 [La Mama museum specimen comparison](docs/project-brain/execution-logs/2026-12-23-la-mama-smithsonian-comparator.md): clarify overall dimensions and dating boundaries in the existing bilingual model field guide; candidate checks and owner release approval pending.
 
