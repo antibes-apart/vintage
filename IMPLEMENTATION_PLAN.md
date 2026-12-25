@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 December 25: [Cousances 28 lid / 12 body evidence](docs/project-brain/execution-logs/2026-12-25-cousances-28-12-components.md) in both existing sold listing pages and maker guides. Exact candidate build and units passed; hosted browser checks and owner release approval pending.
+
 - 🟡 December 25: [Nomar 20/29 photographic comparison](docs/project-brain/execution-logs/2026-12-25-nomar-inscriptions-20-29.md) in the existing French identification guide and reciprocal archive owners. Exact candidate build and units passed; hosted browser checks and owner release approval pending.
 
 - 🟡 December 24 classic SEO: sold-reference archive navigation and legacy no-JS fallback prepared; see [execution log](docs/project-brain/execution-logs/2026-12-24-sold-reference-navigation.md). No publication until exact CI and owner approval.
