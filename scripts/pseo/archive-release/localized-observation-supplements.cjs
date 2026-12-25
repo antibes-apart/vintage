@@ -4,6 +4,8 @@ const fs=require('node:fs'),path=require('node:path');
 const registry=require('../localized-evidence-guides.cjs');
 const {verifyMember,validate:validateBridge}=require('./archive-observation-bridges.cjs');
 const configured=require('./localized-observation-supplements.json');
+const standalone=require('./standalone.json');
+const approvedRoutes=new Set(require('./release-policy.json').approvedRoutes);
 const token=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const site='https://cookandcollect.eu';
 const marker='cc-localized-observation';
@@ -24,13 +26,25 @@ const altLink=(h,lang,route)=>{
  const hits=[...h.matchAll(/<link\b[^>]*>/gi)].map(([s])=>({lang:s.match(/\shreflang=["']([^"']+)["']/i)?.[1],href:s.match(/\shref=["']([^"']+)["']/i)?.[1],rel:s.match(/\srel=["']([^"']+)["']/i)?.[1]})).filter(x=>x.lang===lang&&x.rel==='alternate');
  return hits.length===1&&hits[0].href===site+route;
 };
+// Both existing native localized guides and approved standalone evidence guides
+// can host a reviewed photo comparison. The guide identity remains exact;
+// reject owners with equivalent-language peers rather than changing just one.
+function ownerContract(g){
+ const native=registry.registered().find(r=>r.locale===g.locale&&r.route===g.owner);
+ if(native&&Object.keys(registry.alternatesFor(g.owner)).length===0)
+  return {category:native.archiveCategory,marker:'name="cc-localized-guide" content="'+g.owner+'"',sourceLocale:'en'};
+ const authored=standalone.find(r=>r.mode==='new'&&r.locale===g.locale&&r.route===g.owner&&!r.cluster&&approvedRoutes.has(r.route));
+ if(!authored||!locales.includes(g.locale)||!Array.isArray(g.examples)||!g.examples.length)return null;
+ const category=g.examples[0]?.source?.category;
+ if(!category||!g.examples.every(e=>e.source?.category===category))return null;
+ return {category,marker:'name="cc-archive-guide" content="'+authored.intentId+'"',sourceLocale:g.locale};
+}
 function validate(config){
  if(!fields(config,['schema','groups'])||config.schema!=='cc.localized-observation-supplements/1'||!Array.isArray(config.groups)||config.groups.length>12)throw Error('Invalid localized observation supplement configuration');
  const ids=new Set(),owners=new Set();
- const registered=registry.registered();
  for(const g of config.groups){
   if(!fields(g,['id','locale','owner','anchor','before','copy','examples'])||!key(g.id)||ids.has(g.id)||owners.has(g.owner)||!key(g.anchor)||!key(g.before)||g.anchor===g.before||
-    !registered.some(r=>r.locale===g.locale&&r.route===g.owner)||Object.keys(registry.alternatesFor(g.owner)).length!==0||
+    !ownerContract(g)||
     !fields(g.copy,['title','intro','note','anchor','open','zoom','back'])||!fields(g.copy.back,locales)||
     !['title','intro','note','anchor','open','zoom'].every(x=>clean(g.copy[x]))||!locales.every(l=>clean(g.copy.back[l]))||
     !Array.isArray(g.examples)||g.examples.length<2||g.examples.length>4)
@@ -57,20 +71,20 @@ function apply(root,{read,isOwner,esc,config=configured}){
  const load=q=>{if(!originals.has(q)){const h=read(q);originals.set(q,h);if(h)output.set(q,strip(h));}return output.get(q);};
  const put=(q,h)=>output.set(q,h);
  for(const g of config.groups){
-  const cfg=registry.registered().find(r=>r.route===g.owner),h=load(g.owner),id=marker+'-'+g.id;
+  const cfg=ownerContract(g),h=load(g.owner),id=marker+'-'+g.id;
   const pairs=g.examples.map(e=>({e,en:article('en',e.source.slug),fr:article('fr',e.source.slug)}));
   // Clean all configured sides before testing eligibility; a revoked/missing
   // proof removes the whole comparison, not just one of its two examples.
   for(const p of pairs){load(p.en);load(p.fr);}
   const heading=new RegExp('<h2\\b[^>]*\\sid=(["\'])'+g.anchor+'\\1[^>]*>[\\s\\S]*?<\\/h2>','g');
   const slot='<section class="guide-section" aria-labelledby="'+g.before+'">';
-  if(!h||!isOwner(h,g.owner)||!h.includes('<html lang="'+g.locale+'">')||!h.includes('name="cc-localized-guide" content="'+g.owner+'"')||
+  if(!h||!isOwner(h,g.owner)||!h.includes('<html lang="'+g.locale+'">')||!h.includes(cfg.marker)||
      /<link\b[^>]*\brel=["']alternate["']/i.test(h)||idCount(h,g.anchor)!==1||idCount(h,g.before)!==1||idCount(h,id)||count(h,slot)!==1||
      [...h.matchAll(heading)].length!==1)continue;
   const verified=[];
   for(const p of pairs){
    const {e,en,fr}=p, a=load(en),b=load(fr);
-   if(e.source.category!==cfg.archiveCategory||!a||!b||!isOwner(a,en)||!isOwner(b,fr)||!altLink(a,'fr',fr)||!altLink(b,'en',en)||
+   if(e.source.category!==cfg.category||!a||!b||!isOwner(a,en)||!isOwner(b,fr)||!altLink(a,'fr',fr)||!altLink(b,'en',en)||
       [a,b].some(s=>[...s.matchAll(nonSale)].length!==1||idCount(s,id+'-back')))break;
    const proof=verifyMember(root,sourceDir,pins,e.source);
    if(!proof||proof.views.length!==e.alt.length)break;
@@ -79,9 +93,9 @@ function apply(root,{read,isOwner,esc,config=configured}){
   if(verified.length!==pairs.length)continue;
   const c=g.copy;
   const prompt=block(g,'anchor','<p class="guide-note"><a href="#'+id+'">'+esc(c.anchor)+'</a></p>');
-  const cards=verified.map(({e,proof:p,en})=>'<section class="guide-subsection"><h3>'+esc(e.title)+'</h3><p>'+esc(e.text)+'</p><div class="guide-figure-pair">'+
+  const cards=verified.map(({e,proof:p,[cfg.sourceLocale]:sourceRoute})=>'<section class="guide-subsection"><h3>'+esc(e.title)+'</h3><p>'+esc(e.text)+'</p><div class="guide-figure-pair">'+
     p.views.map((v,i)=>'<figure class="guide-figure guide-figure-full"><a href="'+esc(v.full)+'" aria-label="'+esc(c.zoom+' : '+e.alt[i])+'"><img src="'+esc(v.image)+'" width="'+v.width+'" height="'+v.height+'" loading="lazy" decoding="async" alt="'+esc(e.alt[i])+'"></a><figcaption>'+esc(e.alt[i])+'</figcaption></figure>').join('')+
-    '</div><p><a href="'+esc(en)+'">'+esc(c.open)+'</a></p></section>').join('');
+    '</div><p><a href="'+esc(sourceRoute)+'">'+esc(c.open)+'</a></p></section>').join('');
   const panel=block(g,'guide','<details class="guide-section" id="'+id+'" aria-labelledby="'+id+'-title"><summary id="'+id+'-title">'+esc(c.title)+'</summary><p>'+esc(c.intro)+'</p>'+cards+'<p class="guide-note">'+esc(c.note)+'</p></details>');
   put(g.owner,h.replace(heading,m=>m+prompt).replace(slot,panel+slot));
   for(const p of verified)for(const l of locales){
