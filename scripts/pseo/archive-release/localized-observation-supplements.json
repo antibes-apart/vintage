@@ -86,6 +86,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "fr-nomar-inscriptions-20-29",
+      "locale": "fr",
+      "owner": "/fr/guides/cocotte-nomar-identification.html",
+      "anchor": "nomar-identification-cocotte-ou-fondue-fr-part-0",
+      "before": "nomar-identification-cocotte-ou-fondue-fr-part-1",
+      "copy": {
+        "title": "Nomar sur le couvercle ou sous la cuve : deux pièces photographiées",
+        "intro": "Deux exemples de nos archives permettent de comparer l’emplacement du nom et la géométrie des revers de couvercle. Lisez d’abord les inscriptions, puis comparez les pièces séparément.",
+        "note": "Ces deux exemplaires sont des références, hors vente. Les nombres 20 et 29 ne sont pas ici des diamètres mesurés. Une inscription au couvercle ne suffit pas à attribuer la cuve, et ces photos ne démontrent ni lien entre sociétés, ni date de fabrication, ni appariement d’origine, ni compatibilité de couvercles.",
+        "anchor": "Comparer en photos les marquages Nomar 20 et 29",
+        "open": "Consulter la fiche d’archive (français)",
+        "zoom": "Agrandir la photographie",
+        "back": {
+          "en": "Compare the Nomar 20 and 29 inscriptions (French guide)",
+          "fr": "Comparer les marquages Nomar 20 et 29 dans le guide"
+        }
+      },
+      "examples": [
+        {
+          "source": {
+            "slug": "blue-oval-cocotte-with-nomar-paul-bocuse-and-29-lid",
+            "category": "Cocottes",
+            "recordSha256": "996652259fd2905edaa109a76cd2a68f5c0882c054c0ce44dba7a9f4986b0eef",
+            "observations": [
+              {
+                "finding": 1,
+                "views": [
+                  {
+                    "number": 2,
+                    "fullSha256": "c71629d23127b82c3a249b2702be288f694d2633e70b821880063e7ac5120937",
+                    "smallSha256": "d04213d3eda72409832618320ebdcf4b8729f75811ca050ce354d4815d93fca5"
+                  }
+                ]
+              },
+              {
+                "finding": 2,
+                "views": [
+                  {
+                    "number": 3,
+                    "fullSha256": "52876b19bdc2ec540b1f4d76c562d90d2496473d78375442b2fce4724f97cd51",
+                    "smallSha256": "273e49c54d9092a942838ba1319891bcddb201f12a20262d5cffca2afbab16e8"
+                  }
+                ]
+              }
+            ]
+          },
+          "title": "Cocotte ovale bleue : NOMAR et PAUL BOCUSE sur le couvercle",
+          "text": "Le dessus porte NOMAR et PAUL BOCUSE, de part et d’autre du bouton de ton bois. Au revers, le 29 et L’AUTOMIJOTEUR accompagnent des nervures ondulées rayonnantes. Ces inscriptions sont celles du couvercle photographié, pas une preuve de l’atelier qui a fabriqué la cuve.",
+          "alt": [
+            "Dessus du couvercle bleu portant NOMAR et PAUL BOCUSE autour du bouton",
+            "Revers du même couvercle : 29, L’AUTOMIJOTEUR et nervures ondulées rayonnantes"
+          ]
+        },
+        {
+          "source": {
+            "slug": "rounded-amber-cocotte-with-brown-transition-and-pale-interior",
+            "category": "Cocottes",
+            "recordSha256": "a32da87080afe22f7d211faff74f7d4d7a5291af780cc95c60e83d0dcd754dae",
+            "observations": [
+              {
+                "finding": 3,
+                "views": [
+                  {
+                    "number": 4,
+                    "fullSha256": "1c6e708e0e5525965d5885f2361bd251d0ae837432245cae1687ff33dd56282a",
+                    "smallSha256": "0e1296eccff6478d14836b90e8e0f47df979406ad0f4a88933d463457643f3b7"
+                  }
+                ]
+              },
+              {
+                "finding": 4,
+                "views": [
+                  {
+                    "number": 5,
+                    "fullSha256": "4e68ffdd1e93e2bec26ebf8b8836184d1e5bfb976b25058489166820e3e43f42",
+                    "smallSha256": "e94e95e599bfe8521c84f0a53d87db0c061bc7aa0c85b967ed9b453247fd98c3"
+                  }
+                ]
+              }
+            ]
+          },
+          "title": "Cocotte ambrée : 20 / nomar / FRANCE sous la cuve",
+          "text": "Le nom nomar est lisible sous la cuve avec 20 et FRANCE dans un contour circulaire. Le couvercle photographié avec la cuve présente un revers clair lisse, sans nervures ni picots visibles. Le petit emblème sous le cercle reste non interprété.",
+          "alt": [
+            "Fond extérieur de la cuve avec 20, nomar, FRANCE et un petit emblème distinct",
+            "Dessous clair et lisse du couvercle photographié avec la cuve ambrée"
+          ]
+        }
+      ]
     }
   ]
 }
