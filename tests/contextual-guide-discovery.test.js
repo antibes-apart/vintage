@@ -32,3 +32,13 @@ test('donor safeguards fail closed on changed canonical or missing main',()=>{
  assert.throws(()=>contextualDiscovery(shell('/wrong.html'),donor),/canonical changed/);
  assert.throws(()=>contextualDiscovery(shell(donor).replace('</main>',''),donor),/boundary changed/);
 });
+
+test('preserves the article/main boundary required by archive-owner navigation',()=>{
+ const [donor,target]=pairs[pairs.length-1];
+ const html=shell(donor,'<article><p>Existing content</p></article>\n  ');
+ const next=contextualDiscovery(html,donor);
+ assert.match(next,/<\/article>\s*<\/main>/i);
+ assert.ok(next.indexOf('href="'+target+'"')<next.indexOf('</article>'));
+ assert.ok(next.includes('<p>Existing content</p>'));
+ assert.equal(contextualDiscovery(next,donor),next);
+});

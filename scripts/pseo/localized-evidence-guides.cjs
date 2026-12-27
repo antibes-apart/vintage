@@ -263,7 +263,12 @@ function contextualDiscovery(html, owner) {
   return '<p class="guide-index-intro" data-contextual-guide-link><a href="'+esc(link.href)+'" data-target-language="'+esc(link.lang)+'">'+esc(link.label)+'</a></p>';
  }).filter(Boolean);
  if (!additions.length) return html;
- return html.replace('</main>', additions.join('\n')+'\n</main>');
+ // The downstream archive-owner navigation pass requires the article/main
+ // closing boundary to remain intact. Insert inside the article when present.
+ const articleEnd=/<\/article>\s*<\/main>/i;
+ const insertion=additions.join('\n')+'\n';
+ if(articleEnd.test(html))return html.replace(articleEnd,m=>insertion+m);
+ return html.replace('</main>',()=>insertion+'</main>');
 }
 
 function write(root) {
