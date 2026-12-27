@@ -903,7 +903,7 @@ GUIDES.forEach(guide => {
 
     const outDir = path.join(__dirname, locale.dir);
     fs.mkdirSync(outDir, {recursive: true});
-    fs.writeFileSync(path.join(outDir, guide.file), canonGuideNavigation(html, locale.code));
+    fs.writeFileSync(path.join(outDir, guide.file), localizedEvidenceGuides.contextualDiscovery(canonGuideNavigation(html, locale.code), '/'+locale.code+'/guides/'+guide.file));
     generated++;
   });
 });
@@ -956,7 +956,7 @@ const controlledGuideOutputs = programmaticMode === 'legacy' ? legacyGuideOutput
     legacy: legacyGuideOutputs, mode: programmaticMode
   });
 fs.writeFileSync(sizeOut, canonGuideNavigation(controlledGuideOutputs.get(SIZE_GUIDE.route), 'en'));
-fs.writeFileSync(fondueOut, canonGuideNavigation(controlledGuideOutputs.get(FONDUE_GUIDE.route), 'en'));
+fs.writeFileSync(fondueOut, localizedEvidenceGuides.contextualDiscovery(canonGuideNavigation(controlledGuideOutputs.get(FONDUE_GUIDE.route), 'en'), '/'+FONDUE_GUIDE.route));
 
 
 // Reviewed French size guides stay monolingual until a real translation exists.

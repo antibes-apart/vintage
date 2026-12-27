@@ -224,6 +224,48 @@ function discovery(locale) {
   return `<p class="guide-index-intro" data-localized-guide-link><a href="${esc(guide.route)}" lang="${esc(guide.locale)}">${esc(guide.title)}</a> (${esc(label)})</p>`;
  }).join('');
 }
+// Exact, editorially related donor pages already observed in Search Console.
+// These are links to separate guides, not new hreflang relationships or routes.
+const contextualLinks = Object.freeze({
+  '/en/guides/vintage-le-creuset.html': [
+    {href:'/en/guides/vintage-cocotte-photo-checklist.html', lang:'en', label:'Before buying, ask the seller for these four cocotte photographs.'}
+  ],
+  '/fr/guides/vintage-le-creuset.html': [
+    {href:'/fr/guides/vintage-cocotte-photo-checklist.html', lang:'fr', label:'Avant d’acheter, demandez ces quatre photographies de la cocotte.'},
+    {href:'/pt/guides/cacarola-ferro-fundido-usada-verificar-esmalte.html', lang:'pt', label:'Vérifier l’état de l’émail sur les photos : guide en portugais.'}
+  ],
+  '/en/guides/le-creuset-dating-guide.html': [
+    {href:'/nl/guides/vintage-le-creuset-braadpan-markeringen.html', lang:'nl', label:'Compare marks on three vintage archive examples in our Dutch-language guide.'}
+  ],
+  '/fr/guides/european-enamelled-cast-iron-makers.html': [
+    {href:'/de/guides/gusseisenbraeter-ersatzdeckel-richtig-messen.html', lang:'de', label:'Mesurer une cocotte pour un couvercle de remplacement : guide en allemand.'}
+  ],
+  '/en/guides/vintage-le-creuset-fondue-sets.html': [
+    {href:'/es/guides/fondue-vintage-soporte-quemador.html', lang:'es', label:'Distinguish the stand and burner with our Spanish-language fondue guide.'}
+  ]
+});
+function contextualDiscovery(html, owner) {
+ const links=contextualLinks[owner];
+ if (!links) return html;
+ if (!html.includes('<link rel="canonical" href="'+domain+owner+'">'))
+  throw Error('Contextual guide donor canonical changed: '+owner);
+ const targets=new Set([...registered().map(g=>g.route),'/en/guides/vintage-cocotte-photo-checklist.html','/fr/guides/vintage-cocotte-photo-checklist.html']);
+ const mainEnd=/<\/main>/g;
+ if ((html.match(mainEnd)||[]).length!==1) throw Error('Contextual guide donor main boundary changed: '+owner);
+ const existing=[...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m=>{
+  try {return new URL(m[1],domain+owner).href;} catch {return null;}
+ });
+ const additions=links.map(link=>{
+  if(!targets.has(link.href)||!link.href.startsWith('/'+link.lang+'/')||link.href===owner)
+   throw Error('Unregistered contextual discovery target: '+link.href);
+  if(existing.includes(domain+link.href))return '';
+  // The text is the language of the donor, not the language of the destination.
+  return '<p class="guide-index-intro" data-contextual-guide-link><a href="'+esc(link.href)+'" data-target-language="'+esc(link.lang)+'">'+esc(link.label)+'</a></p>';
+ }).filter(Boolean);
+ if (!additions.length) return html;
+ return html.replace('</main>', additions.join('\n')+'\n</main>');
+}
+
 function write(root) {
  const template=fs.readFileSync(path.join(root,'templates/guides/localized-evidence-guide.html'),'utf8');
  const output=registered().map(guide=>[guide.route,render(root,guide,template)]);
@@ -234,4 +276,4 @@ function write(root) {
  }
  return output.map(x=>x[0]);
 }
-module.exports={registered,routes,evidence,render,discovery,write,alternatesFor};
+module.exports={registered,routes,evidence,render,discovery,write,alternatesFor,contextualDiscovery};
