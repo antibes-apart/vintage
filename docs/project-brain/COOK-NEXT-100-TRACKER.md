@@ -680,3 +680,18 @@ Local build, 483 unit tests and 16 FR/EN Chromium journeys passed across mobile 
 - **24 Dec — next reviewed archive cohort (draft):** Eight further distinct archive groups, 34 source views/68 stripped variants, 16 EN/FR canonical candidates; archive sitemap staged 540→556, main 263 and feeds/stock unchanged. Existing owner and held evidence checked. See [execution log](execution-logs/2026-12-24-next-reviewed-archive-groups.md). Await exact CI and scoped publication approval.
 
 - **24 Dec — reusable archive observation bridges (draft):** nineteen released source groups now form a prepared reciprocal discovery batch across eleven exact comparison anchors on five bilingual canonical owners (including Dating Guide). Exact record, full/small image bytes, observation and reciprocal owner gates; fail closed per edge. 48 existing HTML files change, no new URLs, both sitemaps and commerce files unchanged. See [execution log](execution-logs/2026-12-24-archive-observation-bridges.md). Await exact CI and scoped publication approval.
+
+## Individual saucepans and graduated sets
+
+24 December 2026 · Independent draft based on main `2eacb13`. Previous numbered statuses remain unchanged.
+
+- **P19 implemented.** The regular orange listing retains its existing saucepan versus cocotte buyer check. Photos 4 and 2 document the profile and handle span. The product now points to the overhead view and explains what length to allow for storage.
+- **P20 implemented.** The archive pan with listing reference 14 has a visible pouring lip and a long handle. The number is a record reference. No stamped number or measured diameter inferred. The existing category return remains intact.
+- **P21 implemented.** Compare that listing reference with the documented Cousances base reading MADE IN FRANCE COUSANCES 14. The five-piece record documents four readings. Its existing set checklist and original archive category are preserved. Nesting is a viewing consideration, with no claim that these specific pans fit together.
+- **P22 implemented.** The regular floral listing links to photo 12 for LE CREUSET and FRANCE and the hub pairs that view with profile photo 2. No dating claim added.
+- **P23 implemented.** Both archive indexes own the comparison at `#cc-saucepan-forms`, reached from the existing `#archive-saucepans` category without opening its gallery. The component uses reviewed photos and record hashes. No standalone route.
+- **P24 implemented.** Both listings were regular direct-sale items at build time. Each product link depends independently on its photos, both generated canonicals and catalogue eligibility. The two archive records remain reference only. Removing the comparison also clears product return links on rebuild.
+
+Verification passed 487 unit tests and eight desktop/mobile Chromium journeys across both languages with JavaScript enabled and disabled. Ten of 3,196 staged files changed. Only the contextual note changed on each product page. Both feeds, sitemaps, the manifest and all other routes matched main. Browser checks used local output and blocked external requests. The set comparison uses the published markings register. Remote gallery images and production were not revalidated.
+
+28 December 2026: refreshed on exact main `9a67c446`; all unrelated main changes retained. Existing source records and archive-mark register are byte-identical to the reviewed candidate. Exact refreshed hosted checks and release approval pending; the 24 December local result above is not a new verification.
