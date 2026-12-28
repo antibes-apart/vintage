@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The two lidded vessels have sculpted lobes and contrasting stem-shaped dark grips. One is yellow, the other green.",
+      "fr": "Les deux récipients ont des lobes sculptés et des poignées sombres contrastantes en forme de tige. L’un est jaune, l’autre vert."
+    },
+    {
+      "en": "The separated components show light interiors and darker edges; the shapes of the bowls differ.",
+      "fr": "Les éléments séparés montrent des intérieurs clairs et des bords plus sombres ; la forme des deux récipients diffère."
+    },
+    {
+      "en": "The underside view records both bases. The group is documented as photographed, without a claim about manufacturer, material or original factory grouping.",
+      "fr": "La vue de dessous documente les deux bases. Le groupe est présenté tel que photographié, sans attribution de fabricant, de matière ni de composition d’origine."
+    }
+  ],
+  "brand": "other",
+  "category": "Other",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive group showing two sculpted lidded vessels, contrasting dark stem-like handles and pale interiors.",
+    "title": "Pair of yellow and green vegetable-shaped lidded pots"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Groupe d’archive montrant deux récipients à couvercle sculpté, poignées sombres en forme de tige et intérieurs clairs.",
+    "title": "Paire de petits pots jaunes et verts en forme de légumes"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Yellow and green vegetable-shaped vessels with lids",
+        "fr": "Récipients jaunes et verts en forme de légumes avec couvercles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Both bowls and lids shown separately with pale interiors",
+        "fr": "Deux récipients et leurs couvercles séparés avec intérieurs clairs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Two vessels turned over beside their lids",
+        "fr": "Deux récipients retournés à côté de leurs couvercles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Sculpted yellow lid with a dark stem-like grip",
+        "fr": "Couvercle jaune sculpté à poignée sombre en forme de tige"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/pair-of-yellow-and-green-vegetable-shaped-lidded-pots/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "pair-of-yellow-and-green-vegetable-shaped-lidded-pots"
+}

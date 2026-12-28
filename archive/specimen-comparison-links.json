@@ -130,6 +130,46 @@
         "fr": "Comparez ce seau à anses en anneau à la vasque large et aux autres profils d’ouverture."
       },
       "sourceSha256": "0766f7b7742517d222f8b533a40e8ceae11c7e37d4924552b6a0283fa3d041b7"
+    },
+    {
+      "specimen": "four-orange-long-handled-pans-with-repeated-16-marks",
+      "owner": "archive-frying-pans",
+      "evidenceFinding": 0,
+      "context": {
+        "en": "The four pictured shallow pans have opposed pouring lips and long pierced handles. Compare the rim from above and the cooking face separately from the underside marks.",
+        "fr": "Les quatre poêles peu profondes photographiées ont des becs opposés et des manches longs ajourés. Comparez le rebord vu de dessus et distinguez la surface de cuisson des marquages sous le fond."
+      },
+      "sourceSha256": "5b8f14c58fa87f4f1f0a1aa6fdcd4cd7411946cd00c0415b19d120a75eb84411"
+    },
+    {
+      "specimen": "oval-amber-cocotte-with-cousances-12-lid-mark",
+      "owner": "archive-cocottes",
+      "evidenceFinding": 1,
+      "context": {
+        "en": "The separated lid is marked 12 and COUSANCES; the body underside is not documented in this photo set. Check the lid seating profile as a separate observation, without transferring the mark to the body.",
+        "fr": "Le couvercle séparé porte 12 et COUSANCES ; le dessous du corps n’est pas documenté dans cette série. Examinez séparément la portée du couvercle, sans transposer son marquage au corps."
+      },
+      "sourceSha256": "b47de0be260570eccd1d445c4e47475309eeb502fc94497d2b7092fd23f4a95e"
+    },
+    {
+      "specimen": "red-round-cousances-cocotte-with-ring-base-and-26-lid",
+      "owner": "archive-cocottes",
+      "evidenceFinding": 1,
+      "context": {
+        "en": "The lid and circular base mark both read COUSANCES and 26. Record the two marking positions separately; compare the lid seating rim rather than assuming a replacement fits from the repeated number.",
+        "fr": "Le couvercle et le marquage circulaire du fond indiquent COUSANCES et 26. Relevez séparément les deux emplacements ; comparez la portée du couvercle sans déduire son ajustement du numéro répété."
+      },
+      "sourceSha256": "fae95d14ff53c16a64f8e188a81af92d81f667869385587f09d8072f36616831"
+    },
+    {
+      "specimen": "tan-oval-cocotte-with-repeated-33-body-and-lid-marks",
+      "owner": "archive-cocottes",
+      "evidenceFinding": 1,
+      "context": {
+        "en": "The worn underside and the separate lid both show 33. Record the number but leave the maker unresolved; the oval seating rim must be examined on both axes to compare another lid.",
+        "fr": "Le dessous usé et le couvercle séparé montrent tous deux 33. Relevez ce numéro sans confirmer le fabricant ; examinez la portée ovale sur ses deux axes pour comparer un autre couvercle."
+      },
+      "sourceSha256": "fca394472306fd018bde3446171bd06d8f41990987721da410e81befd4eb5076"
     }
   ]
 }

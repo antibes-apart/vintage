@@ -41,7 +41,7 @@ for(const code of ['en','fr'])test(code+' mark snippets point only to correspond
  const block=hub.match(/<section id="cc-archive-mark-register"[\s\S]+?<\/section>/)[0];
  assert.match(block,/<strong>MADE IN FRANCE COUSANCES 20<\/strong>/);
  const links=[...block.matchAll(/href="([a-z0-9-]+)\.html#cc-archive-recorded-markings"/g)];
- assert.equal(new Set(links.map(x=>x[1])).size,18);
+ assert.equal(new Set(links.map(x=>x[1])).size,20);
  for(const [,slug] of links){
   const html=fs.readFileSync(code+'/archive/'+slug+'.html','utf8');
   assert.ok(html.includes('id="cc-archive-recorded-markings"'));
@@ -55,8 +55,8 @@ for(const code of ['en','fr'])test(code+' shared literals link only to their exa
  const hub=fs.readFileSync(dir+'index.html','utf8');
  const block=hub.match(/<section id="cc-archive-mark-register"[\s\S]+?<\/section>/)[0];
  const anchors=[...block.matchAll(/<dt id="(cc-archive-mark-[a-f0-9]+)"><strong>/g)].map(x=>x[1]);
- assert.equal(anchors.length,25);
- assert.equal(new Set(anchors).size,25);
+ assert.equal(anchors.length,27);
+ assert.equal(new Set(anchors).size,27);
  const reference=name=>fs.readFileSync(dir+name+'.html','utf8');
  const three=reference('baking-dish-listed-ref-32-91956b9a2f');
  assert.match(three,/href="index.html#cc-archive-mark-3332">32<\/a>/);

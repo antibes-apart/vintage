@@ -5,12 +5,12 @@
     "copy": {
       "en": {
         "title": "Cousances Doufeu: what to photograph to compare two pieces",
-        "intro": "Photograph the top and underside of the lid, then the base of the pot. A number is only useful if you know where it appears.",
+        "intro": "Start with the hollow on top. Turn the lid over to look for raised dots. Keep any number on the pot’s base separate from a number under the lid.",
         "limit": "A photographed number is not a measurement and does not establish which replacement lid fits."
       },
       "fr": {
         "title": "Cousances Doufeu : quelles photos prendre pour comparer deux pièces ?",
-        "intro": "Photographiez le dessus et le dessous du couvercle, puis le fond de la cuve. Un numéro n’est utile que si l’on sait où il apparaît.",
+        "intro": "Repérez le creux sur le dessus du couvercle, puis cherchez les picots au revers. Distinguez le numéro sous la cuve de celui qui figure sous le couvercle.",
         "limit": "Un numéro photographié ne remplace pas une mesure et ne permet pas de confirmer l’ajustement d’un autre couvercle."
       }
     },
@@ -28,6 +28,15 @@
             }
           },
           {
+            "file": "4.jpg",
+            "sha256": "826bc2021d3551d09bb70204610fe1367ecd6fab895175ddcb8dbdd21a766e0c",
+            "surface": "side",
+            "text": {
+              "en": "Open orange pot beside the detached lid.",
+              "fr": "Cuve orange ouverte à côté du couvercle séparé."
+            }
+          },
+          {
             "file": "7.jpg",
             "sha256": "0bb8dc60a1fbd636ab149c0647fc731b481274e09a9c94ddba78d573174e1399",
             "surface": "base",
@@ -40,11 +49,24 @@
         "label": {
           "en": "Orange Doufeu",
           "fr": "Doufeu orange"
+        },
+        "inspection": {
+          "en": "The water well on this orange lid surrounds the raised DOUFEU COUSANCES lettering. The second view shows the lid beside the pot, still face up. Neither view shows the underside.",
+          "fr": "La réserve d’eau du couvercle orange entoure les lettres en relief DOUFEU COUSANCES. Sur la seconde photo, le couvercle est posé à côté de la cuve, toujours face visible. Son revers reste hors champ."
         }
       },
       {
         "id": "cousances-doufeu-cast-iron-casserole-brown-made-in",
         "views": [
+          {
+            "file": "6.jpg",
+            "sha256": "e8f0b494f352c9be32d28ac2219db09d7e14da5074b03d7937bb285a698f3f37",
+            "surface": "lid-top",
+            "text": {
+              "en": "Oval recess inside the raised brown rim.",
+              "fr": "Creux ovale entouré d’un rebord marron en relief."
+            }
+          },
           {
             "file": "11.jpg",
             "sha256": "6414692d2601ac87d937cecaffa0f9bbe0df2ea651d23da4cb42b53a2c7052d5",
@@ -67,11 +89,24 @@
         "label": {
           "en": "Brown Doufeu",
           "fr": "Doufeu marron"
+        },
+        "inspection": {
+          "en": "The water well is the oval hollow on top of the brown lid. The raised dots are on its cream underside. Look on the ribbed base of the pot for the number 12.",
+          "fr": "La réserve d’eau est le creux ovale sur le dessus du couvercle marron. Les picots se trouvent sur son revers crème. Pour repérer le 12, regardez le fond strié de la cuve."
         }
       },
       {
         "id": "vintage-cousances-doufeu-le-creuset-group-rare-blu",
         "views": [
+          {
+            "file": "2.jpg",
+            "sha256": "68e44c2c8758f47d56b1a544c1b2a2e36d4bdf4e873c7e95847964021970c0ee",
+            "surface": "lid-top",
+            "text": {
+              "en": "Blue lid with a broad oval recess.",
+              "fr": "Couvercle bleu à large creux ovale."
+            }
+          },
           {
             "file": "15.jpg",
             "sha256": "b0751839183976667befe0db5d69cfff22174e78120d25a781ed5cb30d074e87",
@@ -85,6 +120,10 @@
         "label": {
           "en": "Blue Doufeu",
           "fr": "Doufeu bleue"
+        },
+        "inspection": {
+          "en": "“Le Creuset Group” in the title refers to the company. The photos show one blue oval pot with a recessed lid. Look for 16 among the dots under the lid. It gives no measurement of the opening.",
+          "fr": "« Groupe Le Creuset » dans le titre désigne l’entreprise. Les photos documentent une seule cocotte ovale bleue avec son couvercle creux. Le 16 parmi les picots au revers du couvercle ne donne pas la largeur de l’ouverture."
         }
       }
     ]

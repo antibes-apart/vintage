@@ -5,6 +5,9 @@ const {createHash}=require('node:crypto');
 const root=path.join(__dirname,'..');
 const base='img/guides/copper-cookware/';
 const pins={
+ 'dehillerin-saute/6-interior.jpeg':'142c6837422ba6b1b408f83a06d649787811f385',
+ 'lecellier-cuivralec/3-label.jpeg':'a12960776f9ff498ec8e4d1cacf2079ea5f7364d',
+ 'lecellier-cuivralec/1-set.jpeg':'bd2eceb8954a17d198905b921e37935d5fb76e45',
  'dehillerin-saute/2-mark.jpeg':'2d36a752f81666170eb1d6f1e0df55974a4e81f8',
  'dehillerin-saute/5-rivets.jpeg':'8e3bc30e996e426557bdb9d13b7576307570fd78',
  'mauviel-saute/2-mark.jpeg':'a5cf2d90bd7db36695e5681a6a8ec6ec851c6568',
@@ -41,4 +44,31 @@ for(const lang of ['en','fr'])test(lang+' copper guides cite dated commercial ra
   assert.ok(html.includes('rel="canonical" href="https://cookandcollect.eu/'+lang+'/guides/'+route+'.html"'));
   assert.ok(html.includes('https://cookandcollect.eu/'+(lang==='en'?'fr':'en')+'/guides/'+route+'.html'));
  }
+});
+
+for (const lang of ['en', 'fr']) test(lang + ' copper lining comparison ties each claim to its own source', () => {
+  const pillar = 'vintage-french-copper-cookware';
+  const answer = section(read(lang, pillar), 'guide-s6');
+  assert.match(answer, lang === 'fr' ? /La couleur seule ne permet pas/ : /Colour alone cannot/);
+  const photos = [...answer.matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.equal(photos.length, 2);
+  assert.match(photos[0][1], /6-interior\.jpeg[\s\S]*<figcaption>[^<]*29 cm/);
+  assert.match(photos[1][1], /3-label\.jpeg[\s\S]*<figcaption>[^<]*sans étamage/);
+  const items = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'))).items;
+  for (const [slug, anchor] of [[pillar], ['e-dehillerin-copper-cookware', 'guide-s3'],
+    ['lecellier-cuivralec', 'guide-s5'], ['mauviel-vintage-copper-cookware', 'guide-s4']]) {
+    const html = read(lang, slug);
+    const url = code => 'https://cookandcollect.eu/' + code + '/guides/' + slug + '.html';
+    assert.ok(html.includes('rel="canonical" href="' + url(lang) + '"'));
+    for (const code of ['en', 'fr']) assert.ok(html.includes('hreflang="' + code + '" href="' + url(code) + '"'));
+    if (anchor) {
+      assert.ok(section(html, anchor).includes('href="' + pillar + '.html#guide-s6"'));
+      if (anchor !== 'guide-s4') assert.ok(answer.includes('href="' + slug + '.html#' + anchor + '"'));
+    }
+    const shop = section(html, 'guide-shop-heading');
+    assert.doesNotMatch(shop, /curated|selection\//i);
+    for (const [, id] of shop.matchAll(/data-item-id="([^"]+)"/g)) {
+      assert.ok(items.some(item => item.id === id && !item.sold && !item.curated && item.directSale !== false));
+    }
+  }
 });

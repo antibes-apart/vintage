@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The vessel has a long tapered outline with nearly pointed ends and small flat end extensions. Its pale interior contrasts with the yellow exterior.",
+      "fr": "Le récipient présente un contour allongé et effilé, aux extrémités presque pointues prolongées par de petites prises plates. Son intérieur clair contraste avec l’extérieur jaune."
+    },
+    {
+      "en": "The yellow underside has a narrow dark line tracing the tapered base. The worn detail is not sufficient to assert a maker or model.",
+      "fr": "Le dessous jaune présente une fine ligne sombre suivant le fond effilé. Le détail usé ne suffit pas à affirmer un fabricant ou un modèle."
+    },
+    {
+      "en": "A low side photograph complements the overhead outline; neither view alone establishes exact dimensions, capacity or intended use.",
+      "fr": "Une photo de profil bas complète le contour vu de dessus ; aucune des vues ne suffit à établir des dimensions exactes, la capacité ou l’usage prévu."
+    }
+  ],
+  "brand": "other",
+  "category": "Baking & Serving Dishes",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive views of a narrow pale-interior dish with tapered ends, yellow exterior and outlined base rim.",
+    "title": "Long narrow yellow dish with tapered ends"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Vues d’archive d’un plat étroit à intérieur clair, extrémités effilées, extérieur jaune et rebord du fond souligné.",
+    "title": "Plat jaune étroit et allongé aux extrémités effilées"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Narrow pale-interior dish seen at an angle",
+        "fr": "Plat étroit à intérieur clair vu de biais"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Long tapered outline and pale interior",
+        "fr": "Contour allongé et effilé et intérieur clair"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-2.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-2-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Yellow underside with dark line around tapered base",
+        "fr": "Dessous jaune à ligne sombre autour du fond effilé"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-3.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-3-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Low long side profile of yellow dish",
+        "fr": "Profil bas et allongé du plat jaune"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-4.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/long-narrow-yellow-dish-with-tapered-ends/view-4-small.webp",
+        "width": 420
+      },
+      "width": 840
+    }
+  ],
+  "schema_version": "1",
+  "slug": "long-narrow-yellow-dish-with-tapered-ends"
+}

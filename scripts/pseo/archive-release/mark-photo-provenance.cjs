@@ -69,6 +69,47 @@ const copy={
   date:'La date d’un document n’est pas celle d’une pièce',dateText:'L’Industriemuseum de Gand date la publicité RE00001 de 1959. Sa notice ne date pas les exemplaires photographiés ci-dessus.'}
 };
 const id='cc-photo-mark-provenance';
+const comparisonId='cc-cocotte-mark-positions';
+const positions=[
+  {feature:'ribbed-base-name',text:'LE CREUSET',part:'Underside',slug:'red-orange-cocotte-with-ribbed-le-creuset-base',view:2,
+    en:'Follow the parallel ribs to the smooth panel near the edge. The name on the base gives no production date.',
+    fr:'Suivez les nervures parallèles jusqu’au cartouche lisse près du bord. Le nom sur le fond ne donne pas la date de fabrication.'},
+  {feature:'ring-base-26',text:'26',part:'Underside',slug:'red-round-cousances-cocotte-with-ring-base-and-26-lid',view:2,
+    en:'Look inside the large ring on the red pot. A smaller circle surrounds 26 with COUSANCES and MADE IN FRANCE.',
+    fr:'À l’intérieur du grand anneau de la cuve rouge, un petit cercle entoure le 26 avec COUSANCES et MADE IN FRANCE.'},
+  {feature:'red-lid-26',text:'26',part:'Lid',slug:'red-round-cousances-cocotte-with-ring-base-and-26-lid',view:3,
+    en:'On the red lid, 26 sits above COUSANCES near the fastener. Record it separately from the base. The repeated number cannot prove an original pairing.',
+    fr:'Au revers du couvercle rouge, le 26 se trouve au-dessus de COUSANCES, près de la fixation. Relevez-le séparément du fond. Sa répétition ne prouve pas un assemblage d’origine.'},
+  {feature:'amber-lid-12',text:'12',part:'Lid',slug:'oval-amber-cocotte-with-cousances-12-lid-mark',view:2,
+    en:'On the amber oval example, 12 and COUSANCES are visible on the lid. The pot base is out of view. Leave its inscription unknown.',
+    fr:'Sur l’exemplaire ovale ambré, le 12 et COUSANCES sont visibles sur le couvercle. Le fond de la cuve reste hors champ. Son inscription demeure inconnue.'}
+];
+
+function comparePositions(rows) {
+  const selected=positions.map(({feature,text,part,slug,view})=>rows.find(row=>
+    row.feature===feature && row.text===text && row.part.en===part && row.specimen===slug &&
+    row.full==='/img/archive-specimens/'+slug+'/view-'+view+'.webp'));
+  return selected.every(Boolean) ? selected : [];
+}
+
+function updateDatingLinks(root,rows) {
+  const mount=/<section class="guide-section" id="dating-step-2"[^>]*>[\s\S]*?(?=\s*<\/section>)/;
+  const pages=['en','fr'].map(lang=>{
+    const file=path.join(root,lang,'guides/le-creuset-dating-guide.html');
+    const original=fs.existsSync(file)?fs.readFileSync(file,'utf8'):'';
+    return {lang,file,original,html:original.replace(/\n        <p data-mark-positions>[^\n]*<\/p>/g,'')};
+  });
+  const ready=comparePositions(rows).length && pages.every(({lang,html})=>
+    html.includes('rel="canonical" href="https://cookandcollect.eu/'+lang+'/guides/le-creuset-dating-guide.html"') &&
+    html.split(mount).length===2);
+  for (const {lang,file,original,html} of pages) {
+    const label=lang==='fr'?'Comparer les inscriptions sur un fond nervuré, un fond à anneau et deux couvercles':
+      'Compare markings on a ribbed base, a ring base and two lid undersides';
+    const next=ready?html.replace(mount,block=>block+'\n        <p data-mark-positions><a href="../archive/#'+comparisonId+'">'+label+'</a></p>'):html;
+    if(next!==original)fs.writeFileSync(file,next);
+  }
+}
+
 function render(rows,model,l,esc,book=historyData){
  if(!rows.length)return '';
  const c=copy[l],registry=history.load(book);
@@ -82,16 +123,23 @@ function render(rows,model,l,esc,book=historyData){
  const available=new Set(Object.values(model.groups).flat().map(x=>x.text));
  const num=available.has('31')&&available.has('32')?
   '<p><strong>'+esc(c.number)+'</strong> '+esc(c.n1)+' <a href="#cc-archive-mark-3331">'+esc(c.n2)+'</a> '+esc(c.n3)+' <a href="#cc-archive-mark-3332">'+esc(c.n4)+'</a>'+esc(c.n5)+'</p>':'';
+ const card=(r,note)=>'<article id="'+id+'-'+r.feature+'"><h3>'+esc(r.text)+'</h3><p>'+esc(r.part[l])+' · '+esc(roleText[r.role][l])+'</p>'+
+ '<figure><img src="'+esc(r.image)+'" width="'+r.width+'" height="'+r.height+'" loading="lazy" decoding="async" alt="'+esc(r.alt[l])+'"></figure>'+(note?'<p>'+esc(note)+'</p>':'')+
+ '<p><a href="'+esc(r.full)+'">'+esc(c.photo)+' · '+esc(r.text)+(note?' · '+esc(r.part[l]):'')+'</a></p><p><a href="'+esc(r.specimen)+'.html#cc-archive-recorded-markings">'+esc(c.record)+'</a></p>'+
+ (r.context?'<p><a href="'+esc(r.context.url)+'">'+esc(r.context.label[l])+'</a></p>':'')+'</article>';
+ const compared=comparePositions(rows);
+ const remaining=rows.filter(r=>!compared.includes(r));
+ const title=l==='fr'?'Fond ou couvercle ? Lire les marques de trois cocottes':'Base or lid? Reading the marks on three cocottes';
+ const comparison=compared.length?'<div id="'+comparisonId+'"><h3>'+title+'</h3><div class="cc-cards">'+
+   compared.map((r,i)=>card(r,positions[i][l])).join('')+'</div></div>':'';
  return '<section id="'+id+'" class="archive-section cc-compare" aria-labelledby="'+id+'-title"><h2 id="'+id+'-title">'+esc(c.title)+'</h2><p>'+esc(c.none)+'</p>'+
- '<div class="cc-cards">'+rows.map(r=>'<article id="'+id+'-'+r.feature+'"><h3>'+esc(r.text)+'</h3><p>'+esc(r.part[l])+' · '+esc(roleText[r.role][l])+'</p>'+
- '<figure><img src="'+esc(r.image)+'" width="'+r.width+'" height="'+r.height+'" loading="lazy" decoding="async" alt="'+esc(r.alt[l])+'"></figure>'+
- '<p><a href="'+esc(r.full)+'">'+esc(c.photo)+' · '+esc(r.text)+'</a></p><p><a href="'+esc(r.specimen)+'.html#cc-archive-recorded-markings">'+esc(c.record)+'</a></p>'+
- (r.context?'<p><a href="'+esc(r.context.url)+'">'+esc(r.context.label[l])+'</a></p>':'')+'</article>').join('')+'</div>'+
+ comparison+'<div class="cc-cards">'+remaining.map(r=>card(r)).join('')+'</div>'+
  num+'<h3>'+esc(c.checklist)+'</h3><ol>'+c.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
  (documented?'<h3>'+esc(c.documented)+'</h3><p>'+esc(c.documentedText)+' <a href="'+esc(objectSource.url)+'">'+esc(objectSource.publisher+' · 47152')+'</a></p>':'')+
  (dated?'<h3>'+esc(c.date)+'</h3><p>'+esc(c.dateText)+' <a href="'+esc(source.url)+'">'+esc(source.publisher+' · RE00001')+'</a></p>':'')+'</section>';
 }
 function link(rows,slug,l,esc){
- return rows.filter(r=>r.specimen===slug).map(r=>'<p class="archive-guide-link"><a href="./#'+id+'-'+r.feature+'">'+esc(copy[l].title)+' · '+esc(r.text)+'</a></p>').join('');
+ const links=rows.filter(r=>r.specimen===slug);
+ return links.map(r=>'<p class="archive-guide-link"><a href="./#'+id+'-'+r.feature+'">'+esc(copy[l].title)+' · '+esc(r.text)+(links.some(other=>other!==r&&other.text===r.text)?' · '+esc(r.part[l]):'')+'</a></p>').join('');
 }
-module.exports={select,render,link,roleText,id};
+module.exports={select,render,link,roleText,id,comparePositions,updateDatingLinks};

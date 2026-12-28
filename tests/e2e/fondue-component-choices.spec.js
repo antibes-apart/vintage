@@ -54,3 +54,28 @@ for(const javaScriptEnabled of [true,false]){
   });
  });
 }
+
+for(const javaScriptEnabled of [true,false]){
+ test.describe(`Nomar reference with JS ${javaScriptEnabled}`,()=>{
+  test.use({javaScriptEnabled});
+  for(const lang of ['en','fr'])test(lang+' opens four distinct component photographs',async({page})=>{
+   const archive='/'+lang+'/archive/';
+   await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(test.info().project.use.baseURL).origin?route.continue():route.abort());
+   await page.goto(archive+'nomar-cast-iron-fondue-set-with-floral-motif-c719f0.html');
+   await expect(page.locator('.archive-not-for-sale')).toBeVisible();
+   await page.locator('a[href="./#cc-set-include-fondue"]').click();
+   const comparison=page.locator('#cc-set-include-fondue [data-fondue-parts]');
+   await expect(comparison).toContainText(lang==='en'?'six forks':'six fourchettes');
+   for(const [key,file] of Object.entries({ring:/orange-fondue.*view-3/,stand:/grey-fondue.*view-3/,dark:/grey-fondue.*view-2/,floral:/white-floral.*view-3/})){
+    const target='#cc-fondue-detail-'+key;
+    await comparison.locator('a[href="'+target+'"]').click();
+    await expect(page).toHaveURL(new RegExp(target+'$'));
+    const img=page.locator(target+' img');
+    await expect(img).toBeInViewport();
+    await expect(img).toHaveAttribute('src',file);
+    await expect.poll(()=>img.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+ });
+}

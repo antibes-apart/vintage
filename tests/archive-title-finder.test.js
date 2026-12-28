@@ -149,7 +149,14 @@ for(const l of ['en','fr'])test(l+' real mark finder is projected only by the pu
   .map(m=>JSON.parse(m[1])).find(x=>x['@type']==='CollectionPage').mainEntity.itemListElement;
  const known=new Set(owner.map(x=>new URL(x.url).pathname));
  const rows=markCatalogue(l,entries,catalogue(l,owner,known));
- assert.equal(rows.length,18);
+ assert.equal(rows.length,20);
+ for(const part of ['lid','underside']){
+  const found=matchMarks(rows,'26',{part,locale:l});
+  assert.equal(found.length,1);
+  assert.ok(found[0].href.includes('red-round-cousances-cocotte-with-ring-base-and-26-lid.html'));
+ }
+ assert.equal(matchMarks(rows,'12',{part:'lid',locale:l}).length,1);
+ assert.deepEqual(matchMarks(rows,'12',{part:'underside',locale:l}),[]);
  assert.equal(matchMarks(rows,"nomar",{part:"underside",locale:l}).length,1);
  assert.equal(matchMarks(rows,"nomar",{part:"lid",locale:l}).length,0);
  assert.equal(matchMarks(rows,'32').length,3);

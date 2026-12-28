@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "A rounded blue pot sits on a broad black pedestal with two small lateral tabs and a scalloped circular opening at the top.",
+      "fr": "Un récipient bleu arrondi repose sur un large socle noir, avec deux petites prises latérales et une ouverture circulaire festonnée en haut."
+    },
+    {
+      "en": "The top ring is photographed separately, exposing the dark interior and smooth curved bowl.",
+      "fr": "L’anneau supérieur est photographié à part et laisse voir l’intérieur sombre et la cuve aux parois incurvées."
+    },
+    {
+      "en": "The separate forks and shallow metallic insert in the support help compare assembly layout. Their presence does not establish the original retail contents, maker or current usability.",
+      "fr": "Les fourchettes séparées et l’insert métallique peu profond du support permettent de comparer l’agencement. Leur présence ne confirme ni le contenu commercial d’origine, ni le fabricant, ni l’aptitude actuelle à l’usage."
+    }
+  ],
+  "brand": "other",
+  "category": "Fondues",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "Archive views document a removable scalloped ring, a broad rounded pedestal and separately photographed forks.",
+    "title": "Blue fondue pot with scalloped ring and rounded black support"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Les vues d’archive documentent un anneau festonné amovible, un large support arrondi et des fourchettes photographiées séparément.",
+    "title": "Service à fondue bleu à anneau festonné et support noir arrondi"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Blue fondue pot on black pedestal with separate forks",
+        "fr": "Service à fondue bleu sur socle noir et fourchettes séparées"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-1.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-1-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Scalloped opening of the blue ring",
+        "fr": "Ouverture festonnée de l’anneau bleu"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Dark bowl with ring removed",
+        "fr": "Intérieur sombre avec anneau retiré"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Support opened to show shallow metallic insert",
+        "fr": "Support ouvert montrant un insert métallique peu profond"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/blue-fondue-with-scalloped-ring-and-rounded-black-support/view-4-small.webp",
+        "width": 315
+      },
+      "width": 630
+    }
+  ],
+  "schema_version": "1",
+  "slug": "blue-fondue-with-scalloped-ring-and-rounded-black-support"
+}

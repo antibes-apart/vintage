@@ -19,3 +19,5 @@ Start each session here, then read [current state](CURRENT-STATE.md), [decisions
 - [Catalogue-to-archive shape context](execution-logs/2026-12-16-catalogue-shape-context.md)
 - [December 16 Italian guide to reading marks on French copper cookware](execution-logs/2026-12-16-it-copper-marks.md).
 - [ChatGPT Commerce & GEO workstream and France/EUR hosted catalogue checklist](../CHATGPT_COMMERCE_GEO_PLAN.md).
+
+- [December 23 La Mama museum specimen measurement boundary](execution-logs/2026-12-23-la-mama-smithsonian-comparator.md).

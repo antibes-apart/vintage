@@ -5,6 +5,15 @@ const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {selectPhotoEvidence}=require('./photo-evidence-lookup.cjs');
 const configured=require('./set-inclusion-evidence.json');
+// Text-only wayfinding. The Nomar record is not a source for the comparison photos.
+const nomar='nomar-cast-iron-fondue-set-with-floral-motif-c719f0';
+function hasNomarReference({records,linked,sourceDir}){
+ if(linked.has(nomar)||!records.some(r=>r.slug===nomar&&!r.shop_item&&r.category==='Fondues'))return false;
+ try{
+  const bytes=fs.readFileSync(path.join(sourceDir,nomar,'info.json'));
+  return createHash('sha256').update(bytes).digest('hex')==='f0432974ffc956fc1dbcf5623a63c87c0a4368bdf9e5ea7d3c7d956ec9013c74';
+ }catch(err){if(err.code==='ENOENT')return false;throw err;}
+}
 const anchor='cc-set-inclusion';
 const kind={
  'shown-together':['Shown together','Photographiés ensemble'],
@@ -37,12 +46,20 @@ const labels={
  'wire-grid-over-tray':['Wire grid above a recessed tray','Grille en fils au-dessus d’un bac creux'],
 };
 const c={
- en:{title:'What is actually included in a multi-piece listing?',lead:'An archive group shows only what could be documented together or apart. It does not certify a factory set, a complete inventory, safe use, compatibility or current availability.',
+ en:{
+ parts:'Which ring is shown? Follow the edge of the opening. On the orange piece the scallops face inwards. On the red stand three broad openings surround a smaller central ring.',
+ forks:'Count the forks separately from the openings. In the yellow tray, follow each dark handle up to its two tines. In the other tray, follow each floral handle to the right. Both photos show six forks. Neither tells you how many came with a particular pot.',
+ fromNomar:'Compare rings, stands and fork trays in other archived sets',
+ title:'What is actually included in a multi-piece listing?',lead:'An archive group shows only what could be documented together or apart. It does not certify a factory set, a complete inventory, safe use, compatibility or current availability.',
  steps:['Ask for a single photo of every piece included in the asking price, laid out separately. Keep the pot, cover, support and accessories in the same frame.',
  'Ask for a second photograph of visible contact points with the pieces apart. Similar colours and decorative patterns do not prove that the parts started together.',
  'If a fork box, saucer, tray or illustrated accessory is shown, ask whether that exact piece is included. A separate box or an empty space in the tray is not proof of missing original pieces.'],
  open:'Open the archive record',photo:'Open full photograph',back:'See the set and component comparison',checklist:'See the inclusion checklist', guide:['../guides/vintage-le-creuset-fondue-sets.html','Read the existing fondue buyer guide'],note:'Archive documentation only, not for sale. Original association and completeness remain unverified.'},
- fr:{title:'Qu’est-ce qui est réellement compris dans un lot ?',lead:'Une archive montre ce qui a pu être photographié ensemble ou séparément. Elle ne confirme ni un ensemble d’origine, ni une liste complète, ni l’aptitude à l’usage, ni la compatibilité ou la disponibilité.',
+ fr:{
+ parts:'Comment distinguer la collerette du support ? Sur la pièce orange, les festons bordent l’ouverture centrale. Sur le support rouge, trois grandes ouvertures entourent un petit anneau central.',
+ forks:'Pour compter les fourchettes, suivez les manches sans vous fier au nombre d’ouvertures. Dans le plateau jaune, les deux dents de chaque fourchette sont en haut, les manches foncés en bas. Dans l’autre plateau, les manches fleuris sont à gauche. On compte six fourchettes sur chaque photo, sans pouvoir en déduire le nombre fourni à l’origine avec un caquelon.',
+ fromNomar:'Comparer les collerettes, supports et plateaux de fourchettes d’autres services en archive',
+ title:'Qu’est-ce qui est réellement compris dans un lot ?',lead:'Une archive montre ce qui a pu être photographié ensemble ou séparément. Elle ne confirme ni un ensemble d’origine, ni une liste complète, ni l’aptitude à l’usage, ni la compatibilité ou la disponibilité.',
  steps:['Demandez une seule photo de toutes les pièces comprises dans le prix annoncé, disposées séparément. Le récipient, le couvercle, le support et les accessoires doivent tenir dans le même cadre.',
  'Demandez une seconde photo des points de contact visibles lorsque les pièces sont séparées. La même couleur ou le même décor ne prouve pas qu’elles allaient ensemble à l’origine.',
  'Si un coffret de fourchettes, une soucoupe, un plateau ou un accessoire illustré apparaît, demandez si cette pièce précise est comprise. Un coffret à part ou une place vide ne prouve pas qu’un élément d’origine manque.'],
@@ -83,17 +100,44 @@ function pick(inputs,bundle=configured){
   }
   if(rows.length===group.cards.length&&rows.length>=2&&new Set(rows.flatMap(r=>r.photos.map(p=>p.feature))).size>=2)profiles.set(group.id,{...scope,rows});
  }
+ const fondue=profiles.get('fondue');
+ if(fondue){
+  const photos=fondue.rows.flatMap(r=>r.photos);
+  const grey='grey-fondue-pot-with-red-open-support-and-separate-forks';
+  const targets=[
+   ['ring','orange-fondue-pot-with-scalloped-ring-and-domed-cover',3,'scalloped-ring-aperture','Orange ring','Collerette orange'],
+   ['stand',grey,3,'support-openings','Red stand','Support rouge'],
+   ['dark',grey,2,'separate-forks','Dark handles','Manches foncés'],
+   ['floral','white-floral-fondue-pot-with-separate-ring-and-fork-tray',3,'separate-forks','Floral handles','Manches fleuris']
+  ].map(([key,slug,n,feature,en,fr])=>({
+   id:'cc-fondue-detail-'+key,labels:[en,fr],
+   photo:photos.find(p=>p.feature===feature&&p.full===`/img/archive-specimens/${slug}/view-${n}.webp`)
+  }));
+  if(targets.every(t=>t.photo)){
+   fondue.compareParts=targets;
+   for(const target of targets)target.photo.detailId=target.id;
+  }
+  fondue.fromNomar=fondue.compareParts&&hasNomarReference(inputs);
+ }
  return profiles;
+}
+function renderDetails(targets,copy,L,e){
+ if(!targets)return '';
+ const link=t=>`<a href="#${t.id}">${e(t.labels[L])}</a>`;
+ return `<div data-fondue-parts><p>${e(copy.parts)}</p><p>${link(targets[0])} · ${link(targets[1])}</p>
+ <p>${e(copy.forks)}</p><p>${link(targets[2])} · ${link(targets[3])}</p></div>`;
 }
 function render(profiles,owner,locale,escape){
  const copy=c[locale];if(!copy)return '';
  const e=escape,L=locale==='fr'?1:0;
- const sections=[...profiles.values()].filter(p=>p.owner===owner).map(p=>`<section class="archive-section cc-compare" id="${p.id}" aria-labelledby="${p.id}-title"><h2 id="${p.id}-title">${e(p.title[L])}</h2><p>${e(copy.note)}</p><div class="cc-cards">${p.rows.map(r=>`<article><p><a href="${e(r.specimen)}.html">${e(copy.open)} · ${e(r.photos[0].alt[locale])}</a></p>${r.photos.map(photo=>`<figure data-set-relation="${photo.relation}"><a href="${e(photo.full)}"><img src="${e(photo.image)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" alt="${e(photo.alt[locale])}"><span>${e(copy.photo)}</span></a><figcaption>${e(kind[photo.relation][L])} : ${e(labels[photo.feature][L])}</figcaption></figure>`).join('')}</article>`).join('')}</div><p><a href="./#${anchor}">${e(copy.checklist)}</a></p></section>`).join('');
+ const sections=[...profiles.values()].filter(p=>p.owner===owner).map(p=>`<section class="archive-section cc-compare" id="${p.id}" aria-labelledby="${p.id}-title"><h2 id="${p.id}-title">${e(p.title[L])}</h2><p>${e(copy.note)}</p>${renderDetails(p.compareParts,copy,L,e)}<div class="cc-cards">${p.rows.map(r=>`<article><p><a href="${e(r.specimen)}.html">${e(copy.open)} · ${e(r.photos[0].alt[locale])}</a></p>${r.photos.map(photo=>`<figure data-set-relation="${photo.relation}"${photo.detailId?` id="${photo.detailId}"`: ''}><a href="${e(photo.full)}"><img src="${e(photo.image)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" alt="${e(photo.alt[locale])}"><span>${e(copy.photo)}</span></a><figcaption>${e(kind[photo.relation][L])} : ${e(labels[photo.feature][L])}</figcaption></figure>`).join('')}</article>`).join('')}</div><p><a href="./#${anchor}">${e(copy.checklist)}</a></p></section>`).join('');
  if(owner!==null||!profiles.size)return sections;
  return `<section class="archive-section cc-compare" id="${anchor}" aria-labelledby="${anchor}-title"><h2 id="${anchor}-title">${e(copy.title)}</h2><p>${e(copy.lead)}</p><ol>${copy.steps.map(x=>`<li>${e(x)}</li>`).join('')}</ol><ul>${[...profiles.values()].map(p=>`<li><a href="${p.route}#${p.id}">${e(p.title[L])}</a></li>`).join('')}</ul>${profiles.has('fondue')?`<p><a href="${copy.guide[0]}">${e(copy.guide[1])}</a></p>`:''}</section>`+sections;
 }
 function back(profiles,specimen,locale,esc){
  const copy=c[locale];if(!copy)return '';
+ const fondue=profiles.get('fondue');
+ if(specimen===nomar&&fondue?.fromNomar)return `<p><a href="./#${fondue.id}">${esc(copy.fromNomar)}</a></p>`;
  return [...profiles.values()].filter(p=>p.rows.some(r=>r.specimen===specimen)).map(p=>`<p><a href="${p.route}#${p.id}">${esc(copy.back)}</a></p>`).join('');
 }
 module.exports={pick,render,back,anchor};

@@ -8,12 +8,19 @@
   <link rel="icon" href="{{BASE}}favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="{{BASE}}apple-touch-icon.png">
   <link rel="stylesheet" href="{{BASE}}css/style.css?v=27">
+  <noscript><style>.legacy-loading{display:none}</style></noscript>
 </head>
 <body data-page="item">
   {{nav}}
   <main>
     <div id="item-detail">
-      <div class="empty-state"><p>{{loading}}</p></div>
+      <div class="empty-state">
+        <p class="legacy-loading">{{loading}}</p>
+        <noscript>
+          <p>{{legacyNoScript}}</p>
+          <p><a href="sold.html">{{legacyNoScriptSold}}</a> · <a href="index.html">{{legacyNoScriptCollection}}</a></p>
+        </noscript>
+      </div>
     </div>
   </main>
   {{lightbox}}

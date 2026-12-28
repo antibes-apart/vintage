@@ -1,0 +1,98 @@
+{
+  "archive_findings": [
+    {
+      "en": "The photographed group contains a deeper long-handled vessel, a shallow pan and a white domed lid with blue decoration. The deeper vessel carries blue floral panels and pouring lips.",
+      "fr": "Le groupe photographié comprend un récipient profond à manche long, une poêle peu profonde et un couvercle bombé blanc à décor bleu. Le récipient profond porte des panneaux floraux bleus et des becs verseurs."
+    },
+    {
+      "en": "The underside of the lid reads 23 and LE CREUSET around the knob fastener; the mark applies to the photographed lid, not automatically to both vessels.",
+      "fr": "Le dessous du couvercle porte 23 et LE CREUSET autour de la fixation du bouton ; le marquage concerne ce couvercle et non automatiquement les deux récipients."
+    },
+    {
+      "en": "One photographed base has long parallel ribs and the other is smooth inside a circular perimeter. The group is documented as photographed without asserting an original set, mutual fit or manufacture date.",
+      "fr": "L’un des fonds photographiés présente de longues nervures parallèles et l’autre est lisse à l’intérieur d’un contour circulaire. Le groupe est documenté tel que photographié sans affirmer un ensemble d’origine, une compatibilité ou une date de fabrication."
+    }
+  ],
+  "brand": "other",
+  "category": "Saucepans & Casseroles",
+  "date_modified": "2026-12-24",
+  "date_published": "2026-12-24",
+  "dimensions": [],
+  "en": {
+    "condition": "The photographs document the appearance at the time they were taken; no current condition or suitability claim is made.",
+    "intro": [
+      "Cook & Collect archive reference. Not available for purchase."
+    ],
+    "meta_description": "An archive group of two vessels and a floral lid, with plain and ribbed bases and a literal Le Creuset 23 lid mark.",
+    "title": "White and blue floral saucepan and pan with Le Creuset 23 lid"
+  },
+  "fr": {
+    "condition": "Les photographies documentent l’aspect au moment de la prise de vue ; elles ne certifient ni l’état actuel ni l’aptitude à l’usage.",
+    "intro": [
+      "Exemplaire des archives Cook & Collect, non disponible à la vente."
+    ],
+    "meta_description": "Un groupe d’archive de deux récipients et d’un couvercle fleuri, à fonds lisse et strié et marquage littéral Le Creuset 23.",
+    "title": "Casserole et poêle blanches à décor bleu avec couvercle Le Creuset 23"
+  },
+  "markings": [],
+  "photos": [
+    {
+      "alt": {
+        "en": "Two long-handled pale vessels and a blue floral lid",
+        "fr": "Deux récipients clairs à manche long et couvercle à fleurs bleues"
+      },
+      "height": 630,
+      "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-1.webp",
+      "small": {
+        "height": 315,
+        "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-1-small.webp",
+        "width": 420
+      },
+      "width": 840
+    },
+    {
+      "alt": {
+        "en": "Lid marked 23 and LE CREUSET on underside",
+        "fr": "Dessous du couvercle marqué 23 et LE CREUSET"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-2.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-2-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Contrasting plain and parallel-ribbed bases",
+        "fr": "Fonds contrastés lisse et à nervures parallèles"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-3.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-3-small.webp",
+        "width": 315
+      },
+      "width": 630
+    },
+    {
+      "alt": {
+        "en": "Deeper vessel with pale interior and pouring lips",
+        "fr": "Récipient profond à intérieur clair et becs verseurs"
+      },
+      "height": 840,
+      "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-4.webp",
+      "small": {
+        "height": 420,
+        "key": "img/archive-specimens/white-blue-floral-saucepan-and-pan-with-23-creuset-lid/view-4-small.webp",
+        "width": 324
+      },
+      "width": 649
+    }
+  ],
+  "schema_version": "1",
+  "slug": "white-blue-floral-saucepan-and-pan-with-23-creuset-lid"
+}
