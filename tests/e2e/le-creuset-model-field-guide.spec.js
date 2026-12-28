@@ -36,3 +36,20 @@ test.describe('Museum comparator without JavaScript', () => {
     });
   }
 });
+
+test.describe('La Mama sold reference gallery without JavaScript', () => {
+  test.use({javaScriptEnabled: false});
+  for (const lang of ['fr','en']) {
+    test(`${lang}: collector reaches the sold cocotte gallery from the model evidence`, async ({page}) => {
+      const id = 'vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si';
+      await page.goto(`/${lang}/guides/vintage-le-creuset.html#cc-le-creuset-model-field-guide`);
+      const link = page.locator(`[data-cc-model="la-mama"] a[href="../collection/${id}.html"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toContainText(lang === 'fr' ? 'vendue (référence)' : 'sold La Mama cocotte (reference)');
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/collection/${id}\\.html$`));
+      await expect(page.locator('body')).toHaveAttribute('data-purchasable','false');
+      await expect(page.locator('[data-enquiry="purchase"],[data-enquiry="offer"]')).toHaveCount(0);
+    });
+  }
+});
