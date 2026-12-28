@@ -32,3 +32,17 @@ test('missing, duplicate or unsafe records cannot silently enter the fondue guid
   assert.throws(() => renderFondueGuide(root, edit({ ...data.models[0], limitation: '' }), template), /Incomplete/);
   assert.match(renderFondueGuide(root, edit({ ...data.models[0], name: '<test>' }), template), /&lt;test&gt;/);
 });
+
+test('Paon buying guide reports the particular photographed contents and pot size without attributing the entire set', () => {
+  const id = 'vintage-le-creuset-paon-fondue-set-made-in-france';
+  const source = JSON.parse(read('items/' + id + '/info.json'));
+  assert.match(source.description, /pot with its lid, a stand, forks and matching divided plates/);
+  assert.match(source.description, /13 cm high and 14 cm in diameter/);
+  assert.match(source.description, /One plate shows the words LE CREUSET and MADE IN FRANCE/);
+  const page = read(data.route);
+  assert.match(page, /pot with lid, a stand, forks and matching divided plates/);
+  assert.match(page, /approximately 13 cm high and 14 cm in diameter/);
+  assert.match(page, /maker mark belongs to the plate/);
+  assert.match(page, /does not identify every component or establish the original factory contents or a production date/);
+  assert.equal(occurrences(page, 'href="../collection/' + id + '.html"'), 1);
+});
