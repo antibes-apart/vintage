@@ -17,7 +17,8 @@ const rows = [
     links: [
       ['https://americanhistory.si.edu/collections/object/nmah_1001137', 'Smithsonian, object 2001.0253.0709 (separate museum example)', 'Smithsonian, objet 2001.0253.0709 (exemplaire de musée distinct)'],
       ['../collection/vintage-le-creuset-la-mama-dish-by-enzo-mari-size-.html', 'Photos of the dish', 'Photos du plat'],
-      ['#cc-la-mama-photo', 'La Mama cocotte archive photo', 'Photo d’archive de la cocotte La Mama']
+      ['#cc-la-mama-photo', 'La Mama cocotte archive photo', 'Photo d’archive de la cocotte La Mama'],
+      ['../collection/vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si.html', 'More photographs: sold La Mama cocotte (reference)', 'Autres photographies : cocotte La Mama vendue (référence)']
     ]
   }, {
     id: 'coquelle',

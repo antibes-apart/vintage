@@ -8,6 +8,8 @@
 
 ## Post-audit: existing URL improvements
 
+- 🟡 [Individual saucepans and graduated sets](docs/project-brain/COOK-NEXT-100-TRACKER.md#individual-saucepans-and-graduated-sets) on the existing archive hubs and four bilingual records. Pending review and release.
+
 - 🟡 December 25: [Cousances 28 lid / 12 body evidence](docs/project-brain/execution-logs/2026-12-25-cousances-28-12-components.md) in both existing sold listing pages and maker guides. Exact candidate build and units passed; hosted browser checks and owner release approval pending.
 
 - 🟡 December 25: [Nomar 20/29 photographic comparison](docs/project-brain/execution-logs/2026-12-25-nomar-inscriptions-20-29.md) in the existing French identification guide and reciprocal archive owners. Exact candidate build and units passed; hosted browser checks and owner release approval pending.
@@ -52,7 +54,7 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-25
+Last updated: 2026-12-28
 
 🟡 [La Mama museum specimen comparison](docs/project-brain/execution-logs/2026-12-23-la-mama-smithsonian-comparator.md): clarify overall dimensions and dating boundaries in the existing bilingual model field guide; candidate checks and owner release approval pending.
 
