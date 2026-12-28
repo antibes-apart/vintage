@@ -128,5 +128,6 @@ function update(inputs, manifest, esc) {
   require('./cocotte-letter-e.cjs').update(outRoot,esc);
   require('./cocotte-identify-without-mark.cjs').update(outRoot,esc);
   require('./cocotte-28-component-evidence.cjs').update(outRoot,manifest,esc);
+  require('./cousances-ac-20-component-evidence.cjs').update(outRoot,manifest,esc);
 }
 module.exports = {select,update,eligible};
