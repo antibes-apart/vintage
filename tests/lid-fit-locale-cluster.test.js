@@ -51,3 +51,19 @@ test('both dating guides lead directly to existing public primary-source citatio
 
  }
 });
+
+test('Dutch measuring guide points to the existing Doufeu photo guidance without making it an alternate',()=>{
+ const lid='/nl/guides/vervangend-deksel-gietijzeren-braadpan-opmeten.html';
+ const doufeu='/nl/guides/cousances-doufeu.html';
+ const h=read(lid), d=read(doufeu);
+ assert.equal(h.split('href="'+doufeu+'"').length,2);
+ assert.match(h,/Heb je een Doufeu-deksel\? Bekijk de verdieping, ribben en markeringen op de foto/);
+ assert.ok(d.includes('<link rel="canonical" href="'+host+doufeu+'">'));
+ assert.match(d,/<html lang="nl">/);
+ assert.doesNotMatch(d,/rel="alternate"|noindex/);
+ const hrefs=[...d.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m=>new URL(m[1],host+doufeu).pathname);
+ assert.ok(hrefs.includes(lid));
+ assert.equal(read('sitemap.xml').split('<loc>'+host+doufeu+'</loc>').length,2);
+ assert.equal(read('sitemap.xml').split('<loc>'+host+lid+'</loc>').length,2);
+ assert.doesNotMatch(read('/de/guides/gusseisenbraeter-ersatzdeckel-richtig-messen.html'),/cousances-doufeu\.html/);
+});
