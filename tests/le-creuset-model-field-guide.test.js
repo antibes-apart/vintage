@@ -73,3 +73,19 @@ for (const locale of locales) {
 test('comparison renderer rejects unsupported locales instead of serving wrong-language evidence', () => {
   assert.throws(() => renderModelGuide('nl'), /Unsupported/);
 });
+
+for (const locale of locales) {
+  test(`${locale}: La Mama model card links to the sold gallery as reference, not stock`, () => {
+    const id = 'vintage-le-creuset-la-mama-cocotte-by-enzo-mari-si';
+    const source = JSON.parse(read(`items/${id}/info.json`));
+    assert.equal(source.sold, true);
+    const pillar = read(`${locale}/guides/vintage-le-creuset.html`);
+    const card = pillar.match(/<article class="guide-preview-card" data-cc-model="la-mama">[\s\S]+?<\/article>/)[0];
+    assert.equal(card.split(`href="../collection/${id}.html"`).length, 2);
+    assert.match(card, locale === 'fr' ? /cocotte La Mama vendue \(référence\)/ : /sold La Mama cocotte \(reference\)/);
+    const dest = read(`${locale}/collection/${id}.html`);
+    assert.match(dest, /data-purchasable="false"/);
+    assert.ok(dest.includes(`rel="canonical" href="https://cookandcollect.eu/${locale}/collection/${id}.html"`));
+    assert.doesNotMatch(dest, /data-enquiry="purchase"|data-enquiry="offer"/);
+  });
+}
