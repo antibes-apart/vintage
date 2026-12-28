@@ -19,3 +19,22 @@ for(const lang of ['fr','en'])test(lang+' discovery to Dutch lid measurements th
  await page.locator('a[href="/en/archive/le-creuset-vintage-oval-cocotte-in-shaded-brown-and-tan-0164f6.html"]').click();
  await expect(page.locator('.archive-not-for-sale')).toBeVisible();
 });
+
+test('Dutch measuring and Doufeu guides interlink without JS or another alternate',async({page})=>{
+ const doufeu='/nl/guides/cousances-doufeu.html';
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+ await page.goto(nl);
+ const link=page.locator('a[href="'+doufeu+'"]');
+ await expect(link).toHaveCount(1);
+ await expect(link).toContainText('Heb je een Doufeu-deksel?');
+ await link.click();
+ await expect(page.locator('html')).toHaveAttribute('lang','nl');
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+doufeu);
+ await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+ const back=page.locator('a[href$="vervangend-deksel-gietijzeren-braadpan-opmeten.html"]');
+ await expect(back.first()).toBeVisible();
+ await back.first().click();
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://cookandcollect.eu'+nl);
+ await expect(page.locator('link[hreflang="de"]')).toHaveAttribute('href','https://cookandcollect.eu'+de);
+ await expect(page.locator('[data-measurement-view] img')).toHaveCount(6);
+});
