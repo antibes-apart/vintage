@@ -89,3 +89,31 @@ for (const locale of locales) {
     assert.doesNotMatch(dest, /data-enquiry="purchase"|data-enquiry="offer"/);
   });
 }
+
+const { renderDoufeuPeriodEvidence } = require('../scripts/pseo/le-creuset-model-field-guide.cjs');
+const primaryDoufeuSources = [
+ 'https://gallica.bnf.fr/ark:/12148/bd6t513963327/f4.item',
+ 'https://gallica.bnf.fr/ark:/12148/bpt6k70546960/f19.item',
+ 'https://gallica.bnf.fr/ark:/12148/bpt6k7407288k/f12.item',
+ 'https://gallica.bnf.fr/ark:/12148/bd6t5959297w/f32.item',
+ 'https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset',
+ 'https://resolver.kb.nl/resolve?urn=ABCDDD:010822351:mpeg21:p041'
+];
+for (const locale of locales) {
+  test(`${locale}: original Doufeu evidence remains documentary and component scoped`, () => {
+    const html = read(`${locale}/guides/le-creuset-dating-guide.html`);
+    const piece = renderDoufeuPeriodEvidence(locale);
+    assert.equal(html.split('id="dating-doufeu-period-evidence"').length, 2);
+    assert.ok(html.includes(piece));
+    assert.deepEqual([...piece.matchAll(/href="([^"]+)"/g)].map(([,href])=>href),primaryDoufeuSources);
+    assert.match(piece,/1933/); assert.match(piece,/1934/); assert.match(piece,/1992/);
+    assert.match(piece,locale==='en'?/internal bottom depression, not exterior underside ribs/:/dépression du fond intérieur, et non des nervures/);
+    assert.match(piece,locale==='en'?/not proof of the first launch/:/sans prouver la date du lancement/);
+    assert.match(piece,locale==='en'?/not established as the exact underside/:/Rien ne démontre que ce fond régulateur/);
+    assert.match(piece,locale==='en'?/features alone cannot date your piece/:/ces seuls traits ne permettent donc pas de dater votre pièce/);
+    assert.doesNotMatch(piece,/<img|<iframe|<script/i);
+    assert.match(html,/id="dating-period-citations"/);
+    assert.match(html,/id="dating-doufeu-patent"/);
+  });
+}
+test('Doufeu documentary renderer rejects unsupported locales',()=>assert.throws(()=>renderDoufeuPeriodEvidence('nl'),/Unsupported/));
