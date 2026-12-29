@@ -53,3 +53,23 @@ test.describe('La Mama sold reference gallery without JavaScript', () => {
     });
   }
 });
+
+for (const javascript of [true,false]) {
+ test.describe(`Doufeu primary literature navigation JS=${javascript}`,()=>{
+  test.use({javaScriptEnabled:javascript});
+  for(const lang of ['en','fr']) {
+   test(`${lang}: collector reaches dated original sources from the Doufeu model card`,async({page})=>{
+    await page.goto(`/${lang}/guides/vintage-le-creuset.html#doufeu-water-lid`);
+    await page.locator('#doufeu-water-lid a[href="le-creuset-dating-guide.html#dating-doufeu-period-evidence"]').click();
+    await expect(page).toHaveURL(/#dating-doufeu-period-evidence$/);
+    const entry=page.locator('#dating-doufeu-period-evidence + dd');
+    await expect(entry.locator('a')).toHaveCount(6);
+    await expect(entry).toContainText('1933');
+    await expect(entry).toContainText('1992');
+    await expect(entry).toContainText(lang==='en'?'features alone cannot date your piece':'ces seuls traits ne permettent donc pas de dater votre pièce');
+    await expect(entry.locator('a[href="https://resolver.kb.nl/resolve?urn=ABCDDD:010822351:mpeg21:p041"]')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+   });
+  }
+ });
+}

@@ -794,7 +794,7 @@ const datingPilot = process.env.CC_CRO_DATING_GUIDE === '0' ? null : datingPilot
 if (datingPilot) datingPilot.writeAssets(__dirname);
 else datingPilotModule?.removeAssets(__dirname);
 
-const { renderModelGuide, renderDatingModelLink } = require('./scripts/pseo/le-creuset-model-field-guide.cjs');
+const { renderModelGuide, renderDatingModelLink, renderDoufeuPeriodEvidence } = require('./scripts/pseo/le-creuset-model-field-guide.cjs');
 
 /* ─── Generate ─── */
 let generated = 0;
@@ -864,7 +864,7 @@ GUIDES.forEach(guide => {
       html = html.replace('{{datingModelLink}}', () => renderDatingModelLink(locale.code));
       const intro = '<p class="guide-intro">{{guideLeCreusetDatingIntro}}</p>';
       if (html.split(intro).length !== 2) throw Error('Dating guide intro placement changed');
-      html = html.replace('{{datingPeriodCitations}}', () => renderDatingPeriodCitations(locale.code));
+      html = html.replace('{{datingPeriodCitations}}', () => renderDatingPeriodCitations(locale.code) + renderDoufeuPeriodEvidence(locale.code));
       const sourceLink = locale.code === 'fr'
         ? 'Vérifier les sources : ce qui date le modèle, et ce qui reste incertain pour l’objet'
         : 'Check the sources: what dates the design, and what remains uncertain for the object';

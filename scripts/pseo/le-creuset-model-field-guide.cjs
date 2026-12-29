@@ -42,7 +42,8 @@ const rows = [
     fr: 'La réserve d’eau est le creux sur le dessus du couvercle Doufeu. Cherchez les picots au revers. Une annonce peut mentionner Le Creuset en raison de ses liens avec Cousances. Relevez séparément les inscriptions sur la cuve et le couvercle avant d’attribuer la pièce.',
     links: [
       ['../shop/vintage-cousances.html#compare-doufeu-lids-and-marks', 'Compare documented Doufeu lids and marks', 'Comparer les couvercles et marquages Doufeu documentés'],
-      ['european-enamelled-cast-iron-makers.html#cc-cousances-brand-context', 'Why Cousances and Le Creuset appear together', 'Pourquoi Cousances et Le Creuset sont associés']
+      ['european-enamelled-cast-iron-makers.html#cc-cousances-brand-context', 'Why Cousances and Le Creuset appear together', 'Pourquoi Cousances et Le Creuset sont associés'],
+      ['le-creuset-dating-guide.html#dating-doufeu-period-evidence', 'Why the water well alone cannot date a Doufeu: original documents from 1933 to 1992', 'Pourquoi la seule réserve d’eau ne date pas une Doufeu : documents originaux de 1933 à 1992']
     ]
   }, {
     id: 'futura',
@@ -94,4 +95,37 @@ function renderDatingModelLink(locale) {
   return `<p class="guide-inline-cta"><a href="${owner}#${section}">${escape(copy[locale].back)}</a></p>`;
 }
 
-module.exports = { renderModelGuide, renderDatingModelLink };
+const doufeuPeriodEvidence = {
+  en: {
+    heading: 'Doufeu: original retail and technical evidence, 1933–1992',
+    rows: [
+      ['https://gallica.bnf.fr/ark:/12148/bd6t513963327/f4.item', 'L’Union républicaine, 19 May 1933 (scan 4)', 'A Mâcon retailer’s advertisement illustrates a raised lid reservoir and paired side grips, with DOUFEU lettering in the illustration. It does not show the exterior bottom or identify the manufacturer.'],
+      ['https://gallica.bnf.fr/ark:/12148/bpt6k70546960/f19.item', 'Au Bon Marché, 1933, printed p. 17 (scan 19)', 'The catalogue offers named Doufeu cocottes in oxidised or enamelled cast iron. This is contemporary retail evidence by 1933, not proof of the first launch or of the first manufacturer.'],
+      ['https://gallica.bnf.fr/ark:/12148/bpt6k7407288k/f12.item', 'Système D, October 1934, p. 202 (scan 12)', 'The labelled cross-section shows the water reservoir and condensation points. Label F denotes an internal bottom depression, not exterior underside ribs.'],
+      ['https://gallica.bnf.fr/ark:/12148/bd6t5959297w/f32.item', 'Strassburger neueste Nachrichten, 22 December 1934 (scan 32)', 'Retail text expressly offers round and oval Doufeu pots; the illustration alone does not establish both shapes.'],
+      ['https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset', 'Industriemuseum, advertisement RE00001, 1959', 'Separate panels show a Dou Feu and a Fond Régulateur underside. The regulator illustration is not established as the exact underside of the pictured Dou Feu.'],
+      ['https://resolver.kb.nl/resolve?urn=ABCDDD:010822351:mpeg21:p041', 'Trouw, 19 September 1992 (page scan 41)', 'A contemporary photograph shows a deep round-looking Cousances Doufeu with ice in its central reservoir and side grips; the text describes round and oval offerings. The exterior underside is not visible.']
+    ],
+    limits: 'A central reservoir and side grips appear in both early and later sources, so these features alone cannot date your piece. Record the lid top, lid underside, body underside and literal marks separately. None of these documents establishes a manufacturing interval for an individual object or an exterior-base variant.'
+  },
+  fr: {
+    heading: 'Doufeu : documents commerciaux et techniques originaux, 1933–1992',
+    rows: [
+      ['https://gallica.bnf.fr/ark:/12148/bd6t513963327/f4.item', 'L’Union républicaine, 19 mai 1933 (vue 4)', 'La publicité d’un détaillant de Mâcon illustre un couvercle à réserve surélevée et des anses latérales, avec le mot DOUFEU dans le dessin. Elle ne montre ni le fond extérieur ni l’identité du fabricant.'],
+      ['https://gallica.bnf.fr/ark:/12148/bpt6k70546960/f19.item', 'Au Bon Marché, 1933, p. 17 imprimée (vue 19)', 'Le catalogue propose des cocottes nommées Doufeu en fonte oxydée ou émaillée. Il atteste une offre commerciale dès 1933, sans prouver la date du lancement ni l’identité du premier fabricant.'],
+      ['https://gallica.bnf.fr/ark:/12148/bpt6k7407288k/f12.item', 'Système D, octobre 1934, p. 202 (vue 12)', 'La coupe légendée montre la réserve d’eau et les points de condensation. Le repère F désigne une dépression du fond intérieur, et non des nervures sous le fond extérieur.'],
+      ['https://gallica.bnf.fr/ark:/12148/bd6t5959297w/f32.item', 'Strassburger neueste Nachrichten, 22 décembre 1934 (vue 32)', 'Le texte commercial propose explicitement des cocottes Doufeu rondes et ovales ; le dessin seul ne permet pas de reconnaître les deux formes.'],
+      ['https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset', 'Industriemuseum, publicité RE00001, 1959', 'Deux panneaux distincts montrent un Dou Feu et un dessous Fond Régulateur. Rien ne démontre que ce fond régulateur est exactement celui du Dou Feu illustré.'],
+      ['https://resolver.kb.nl/resolve?urn=ABCDDD:010822351:mpeg21:p041', 'Trouw, 19 septembre 1992 (vue 41)', 'Une photographie d’époque montre une Doufeu Cousances profonde, d’apparence ronde, avec des glaçons dans sa réserve centrale et des anses latérales ; le texte décrit des modèles ronds et ovales. Le dessous extérieur n’est pas visible.']
+    ],
+    limits: 'La réserve centrale et les anses latérales figurent dans les documents anciens comme plus récents : ces seuls traits ne permettent donc pas de dater votre pièce. Relevez séparément le dessus et le dessous du couvercle, le fond de la cuve et les inscriptions littérales. Aucun de ces documents ne fixe un intervalle de fabrication pour un objet individuel ou une variante de fond extérieur.'
+  }
+};
+
+function renderDoufeuPeriodEvidence(locale) {
+  if (!languages.has(locale)) throw new Error('Unsupported Doufeu evidence locale');
+  const x = doufeuPeriodEvidence[locale];
+  return `<dt id="dating-doufeu-period-evidence">${escape(x.heading)}</dt><dd><ul>${x.rows.map(([href,label,detail]) => `<li><a href="${escape(href)}">${escape(label)}</a> — ${escape(detail)}</li>`).join('')}</ul><p>${escape(x.limits)}</p></dd>`;
+}
+
+module.exports = { renderModelGuide, renderDatingModelLink, renderDoufeuPeriodEvidence };
