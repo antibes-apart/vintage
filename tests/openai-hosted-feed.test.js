@@ -129,6 +129,12 @@ test('the exact Pages staging entry point includes the unchanged France feed and
  const source=engine.report(root,{preview:true});
  const candidate=engine.projectEurope(source.rows);
  assert.equal(fs.readFileSync(path.join(dst,engine.EUROPE_ROUTE),'utf8'),serialize(candidate,'csv'));
+ // The actual staged CSV bytes are logged as auditable release evidence; the
+ // review gate compares these hashes to the approved prior deployment rather
+ // than freezing unrelated stock or prices permanently in the regression suite.
+ const hash=require('node:crypto').createHash;
+ const digests=[engine.ROUTE,engine.EUROPE_ROUTE].map(route=>[route,hash('sha256').update(fs.readFileSync(path.join(dst,route))).digest('hex')]);
+ console.log('Exact staged hosted feed SHA-256 '+JSON.stringify({rows:source.rows.length,digests}));
  const otherFields=({target_countries,...rest})=>rest;
  assert.deepEqual(candidate.map(otherFields),source.rows.map(otherFields));
  for(const row of candidate)assert.deepEqual(row.target_countries,['AT','BE','DE','ES','GB','IT','NL','PL','PT','RO']);
