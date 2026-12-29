@@ -48,3 +48,22 @@ test('No. 5 remains a sold reference at its historical price and canonical pair'
     assert.doesNotMatch(html, /1950[–-]1960|premium line|gamme premium/);
   }
 });
+
+test('Coquelle early and later reissues are separately documented without dating the specimen',()=>{
+  const asp='https://www.ars-metallica.fr/wp-content/uploads/2019/01/or-blanc_fonte-emailV1.pdf#page=20';
+  const dw='https://www.designweek.co.uk/issues/18-august-2005/le-creuset-launches-limited-edition-1950s-kitchen-classic/';
+  for(const lang of ['en','fr']){
+    const h=read(`${lang}/guides/vintage-le-creuset.html`);
+    const match=h.match(/<h3>[^<]*<\/h3><p>[^]*?<\/p>/g).find(p=>p.includes(asp));
+    assert.ok(match);
+    assert.ok(match.includes('href="'+asp+'"')); assert.ok(match.includes('href="'+dw+'"'));
+    assert.match(match,lang==='en'?/4\.75 qt as printed/:/4,75 qt selon la publicité/);
+    assert.match(match,lang==='en'?/reproduction does not print the advertisement’s calendar year/:/reproduction ne porte pas l’année civile/);
+    assert.match(match,lang==='en'?/18 August 2005 Design Week announcement \(indexed article text\)/:/18 août 2005 \(texte indexé de l’article\)/);
+    assert.match(match,lang==='en'?/planned September release/:/prévoyait une sortie en septembre/);
+    assert.match(match,lang==='en'?/limited 2014 reissue/:/réédition limitée en 2014/);
+    assert.match(match,lang==='en'?/shows no exterior underside/:/ne montre pas le dessous extérieur/);
+    assert.match(match,lang==='en'?/or date a particular piece/:/ni à dater une pièce particulière/);
+    assert.doesNotMatch(match,/<img|<iframe/i);
+  }
+});
