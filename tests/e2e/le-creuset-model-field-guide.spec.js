@@ -73,3 +73,17 @@ for (const javascript of [true,false]) {
   }
  });
 }
+
+for (const lang of ['en','fr']) {
+ test(`${lang}: collector sees both anniversary and 2014 Coquelle references without ambiguity`,async({page})=>{
+  await page.goto(`/${lang}/guides/vintage-le-creuset.html`);
+  const evidence=page.locator('p').filter({has:page.locator('a[href="https://www.ars-metallica.fr/wp-content/uploads/2019/01/or-blanc_fonte-emailV1.pdf#page=20"]')});
+  await expect(evidence).toHaveCount(1);
+  await expect(evidence).toBeVisible();
+  await expect(evidence.locator('a[href="https://www.designweek.co.uk/issues/18-august-2005/le-creuset-launches-limited-edition-1950s-kitchen-classic/"]')).toBeVisible();
+  await expect(evidence).toContainText('2005');
+  await expect(evidence).toContainText('2014');
+  await expect(evidence).toContainText(lang==='en'?'shows no exterior underside':'ne montre pas le dessous extérieur');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ });
+}
