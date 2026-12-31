@@ -81,12 +81,17 @@ def verify_content(doc,selection,token,*,deploy=current_deployment,artifact=name
     commit,run=doc["website_commit"],doc["deployment_run"]
     attempt=deploy(token,commit,run)
     compact=artifact(token,run,commit,f"cook-pages-content-{run}-{attempt}")
-    full=artifact(token,run,commit,f"github-pages-{run}-{attempt}")
+    # The compact index is produced by the pinned Pages build only after it
+    # verifies the exact Pages artifact. GitHub may remove that deployment
+    # artifact after a successful deployment. Validate the downloaded index
+    # digest and its embedded Pages identity instead of requiring a second
+    # download-time lookup of the transient artifact. This proves build
+    # provenance, not continued availability or public-host content.
     with NamedTemporaryFile() as tmp:
         tmp.write(download(token,compact["id"],compact["size_in_bytes"]))
         tmp.flush()
         index,digest=validate_snapshot_index(tmp.name,compact,commit,run,attempt)
-    valid(index["pages_artifact"]==full,"mismatched deployment packages")
+    full=index["pages_artifact"]
     checks=author_checks(index,selection.private_owner_urls,locales=selection.locales,
                          owner_languages=selection.owner_languages or None)
     return {"deployment_attempt":attempt,"deployment_run":run,"website_commit":commit,

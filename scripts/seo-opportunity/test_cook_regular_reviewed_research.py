@@ -335,3 +335,50 @@ class Numbered(TestCase):
         with patch("cook_reviewed_seed_handoff.github_json",self.api),ThreadPoolExecutor(2) as pool:
             self.assertCountEqual(pool.map(dispatch,["1010","1011"]),["settled","held"])
         f.transport.assert_called_once()
+
+
+class CompactPagesProvenance(TestCase):
+    def fixture(self, *, embedded=None, corrupt=False):
+        from io import BytesIO
+        from hashlib import sha256
+        from zipfile import ZipFile
+        from types import SimpleNamespace
+        run, attempt = "123", 1
+        pages = embedded if embedded is not None else {
+            "id": 42, "name": "github-pages-123-1",
+            "digest": "sha256:" + "b"*64, "size_in_bytes": 100}
+        index = {"schema": "cook-pages-content-index/1", "repository": "antibes-apart/vintage",
+                 "website_commit": S, "deployment_run": run, "deployment_attempt": attempt,
+                 "pages_artifact": pages, "publication_authorized": False, "rows": {}}
+        out = BytesIO()
+        with ZipFile(out, "w") as archive:
+            archive.writestr("cook-pages-content-index.json", json.dumps(index))
+        blob = out.getvalue()
+        meta = {"id": 43, "name": "cook-pages-content-123-1",
+                "size_in_bytes": len(blob), "digest": "sha256:" + sha256(blob).hexdigest()}
+        lookup = MagicMock(return_value=meta)
+        selection = SimpleNamespace(private_owner_urls=(), locales=(), owner_languages=())
+        def download(*_):
+            return blob[:-1] + bytes([blob[-1] ^ 1]) if corrupt else blob
+        def verify():
+            return engine.verify_content({"website_commit": S, "deployment_run": run}, selection,
+                "fixture", deploy=lambda *_: attempt, artifact=lookup, download=download)
+        return verify, lookup, pages
+
+    def test_compact_index_binds_transient_pages_artifact(self):
+        verify, lookup, pages = self.fixture()
+        result = verify()
+        lookup.assert_called_once_with("fixture", "123", S, "cook-pages-content-123-1")
+        self.assertEqual(result["pages"], pages)
+        self.assertFalse(result["public_host_verified"])
+
+    def test_rejects_wrong_embedded_pages_identity(self):
+        verify, _, _ = self.fixture(embedded={"id": 42, "name": "github-pages-999-1",
+            "digest": "sha256:" + "b"*64, "size_in_bytes": 100})
+        with self.assertRaises(ValueError):
+            verify()
+
+    def test_rejects_corrupted_compact_archive(self):
+        verify, _, _ = self.fixture(corrupt=True)
+        with self.assertRaises(ValueError):
+            verify()
