@@ -92,3 +92,9 @@ test('counter exposes only thresholded aggregates and rejects cross-origin write
  const publicCounts=await (await handleDatingCounts(new Request(url),env)).json();
  assert.equal(publicCounts.total,100);assert.equal(publicCounts.brands['Le Creuset'],100);assert.equal(publicCounts.brands.Cousances,null);
 });
+test('browser scripts parse',()=>{
+ const vm=require('node:vm');
+ for(const f of ['dating-tools-engine.js','dating-tools-ui.js','dating-tools-counter.js']){
+  new vm.Script(fs.readFileSync(path.join(root,'js',f),'utf8'),{filename:f});
+ }
+});
