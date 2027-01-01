@@ -92,5 +92,6 @@
   nav(root);h.focus();
  }
  render();
+ const fallback=document.querySelector('[data-dating-fallback]');if(fallback)fallback.hidden=true;
 })();
 
