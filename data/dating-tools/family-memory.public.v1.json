@@ -1,0 +1,2269 @@
+{
+  "schemaVersion": 1,
+  "scope": "public-dating-tools",
+  "brands": [
+    {
+      "id": "Le Creuset",
+      "bodyMarks": [
+        "lc"
+      ]
+    },
+    {
+      "id": "Cousances",
+      "bodyMarks": [
+        "cousances",
+        "ac",
+        "cousances-lc"
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "S2-FD61D208BF36",
+      "brand": "Le Creuset",
+      "shape": "round",
+      "design": "classic",
+      "label": {
+        "en": "Classic casserole",
+        "fr": "Cocotte classique"
+      },
+      "variants": [
+        {
+          "id": "S3-0059B0879820EA",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-0209536E3E4467",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-3015BA5E479D91",
+          "candidateChronologyIds": [
+            "G3",
+            "G4",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-49C10138EDBC8F",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-4B867648B5FA89",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-70F4C1F056AD24",
+          "candidateChronologyIds": [
+            "G1",
+            "post-1989",
+            "G1a",
+            "G1b"
+          ]
+        },
+        {
+          "id": "S3-A798C4DBFF31A2",
+          "candidateChronologyIds": [
+            "G3",
+            "G4",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-C6FFB9AEE2B34D",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-FEBFF8D9C0E822",
+          "candidateChronologyIds": [
+            "G3",
+            "G4",
+            "post-1989"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1925,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "Early raised peripheral foot; origin markings may refine this estimate.",
+            "fr": "Pied périphérique ancien ; la marque d’origine peut préciser cette estimation."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
+        },
+        {
+          "id": "G1a",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "origin": [
+              "absent"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1925,
+            "to": 1936
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The complete body inspection shows no FRANCE origin mark.",
+            "fr": "L’examen complet du corps ne montre pas de mention FRANCE."
+          },
+          "sources": []
+        },
+        {
+          "id": "G1b",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "origin": [
+              "france"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1936,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "FRANCE or MADE IN FRANCE is visible on the body.",
+            "fr": "FRANCE ou MADE IN FRANCE est visible sur le corps."
+          },
+          "sources": []
+        },
+        {
+          "id": "G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "Parallel regulator-style ribs are consistent with this working period; overlap is possible.",
+            "fr": "Les stries de type régulateur correspondent à cette période indicative ; un chevauchement reste possible."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A smooth raw-iron base, round grip and unlettered lid support this estimate.",
+            "fr": "Un fond lisse en fonte brute, une prise ronde et un couvercle sans inscription appuient cette estimation."
+          },
+          "sources": [
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A smooth coloured-enamel contact surface supports the later working generation.",
+            "fr": "Une surface d’appui lisse en émail coloré correspond à la génération plus récente."
+          },
+          "sources": [
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "post-1989",
+          "requires": {
+            "lid": [
+              "wordmark"
+            ]
+          },
+          "priority": 3,
+          "period": {
+            "from": 1989,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The specific raised LE CREUSET wordmark in the interrupted three-ring design supports this estimate, not the rings alone.",
+            "fr": "Le marquage LE CREUSET en relief dans les trois anneaux interrompus appuie cette estimation, pas les anneaux seuls."
+          },
+          "sources": [
+            {
+              "id": "lclid1989",
+              "title": "USPTO SN76715492, registration 4721891",
+              "url": "https://tsdr.uspto.gov/documentviewer?caseId=sn76715492&docId=APP20131204140030&linkId=34",
+              "locator": "APP20131204140030, drawing ADW20140924111257, 2015 cert.",
+              "kind": "registrant-declared first use and commerce use; later registration"
+            }
+          ]
+        }
+      ],
+      "contexts": []
+    },
+    {
+      "id": "S2-6E8C5A8E7009",
+      "brand": "Le Creuset",
+      "shape": "oval",
+      "design": "classic",
+      "label": {
+        "en": "Classic casserole",
+        "fr": "Cocotte classique"
+      },
+      "variants": [
+        {
+          "id": "S3-270969F34A1D30",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-3AE28F7AFD5131",
+          "candidateChronologyIds": [
+            "G1",
+            "post-1989",
+            "G1a",
+            "G1b"
+          ]
+        },
+        {
+          "id": "S3-6526D6915776F8",
+          "candidateChronologyIds": [
+            "G1",
+            "post-1989",
+            "G1a",
+            "G1b"
+          ]
+        },
+        {
+          "id": "S3-6E8408F807BF51",
+          "candidateChronologyIds": [
+            "G3",
+            "G4",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-7CED8BE592783E",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-95B1CD3A1D5BF3",
+          "candidateChronologyIds": [
+            "G3",
+            "G4",
+            "post-1989"
+          ]
+        },
+        {
+          "id": "S3-D20DF6FD9BF02B",
+          "candidateChronologyIds": [
+            "G2",
+            "post-1989"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1925,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "Early raised peripheral foot; origin markings may refine this estimate.",
+            "fr": "Pied périphérique ancien ; la marque d’origine peut préciser cette estimation."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
+        },
+        {
+          "id": "G1a",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "origin": [
+              "absent"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1925,
+            "to": 1936
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The complete body inspection shows no FRANCE origin mark.",
+            "fr": "L’examen complet du corps ne montre pas de mention FRANCE."
+          },
+          "sources": []
+        },
+        {
+          "id": "G1b",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "origin": [
+              "france"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1936,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "FRANCE or MADE IN FRANCE is visible on the body.",
+            "fr": "FRANCE ou MADE IN FRANCE est visible sur le corps."
+          },
+          "sources": []
+        },
+        {
+          "id": "G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "Parallel regulator-style ribs are consistent with this working period; overlap is possible.",
+            "fr": "Les stries de type régulateur correspondent à cette période indicative ; un chevauchement reste possible."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A smooth raw-iron base, round grip and unlettered lid support this estimate.",
+            "fr": "Un fond lisse en fonte brute, une prise ronde et un couvercle sans inscription appuient cette estimation."
+          },
+          "sources": [
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A smooth coloured-enamel contact surface supports the later working generation.",
+            "fr": "Une surface d’appui lisse en émail coloré correspond à la génération plus récente."
+          },
+          "sources": [
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "post-1989",
+          "requires": {
+            "lid": [
+              "wordmark"
+            ]
+          },
+          "priority": 3,
+          "period": {
+            "from": 1989,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The specific raised LE CREUSET wordmark in the interrupted three-ring design supports this estimate, not the rings alone.",
+            "fr": "Le marquage LE CREUSET en relief dans les trois anneaux interrompus appuie cette estimation, pas les anneaux seuls."
+          },
+          "sources": [
+            {
+              "id": "lclid1989",
+              "title": "USPTO SN76715492, registration 4721891",
+              "url": "https://tsdr.uspto.gov/documentviewer?caseId=sn76715492&docId=APP20131204140030&linkId=34",
+              "locator": "APP20131204140030, drawing ADW20140924111257, 2015 cert.",
+              "kind": "registrant-declared first use and commerce use; later registration"
+            }
+          ]
+        }
+      ],
+      "contexts": []
+    },
+    {
+      "id": "S2-CB6301E5450D",
+      "brand": "Cousances",
+      "shape": "round",
+      "design": "classic",
+      "label": {
+        "en": "Classic casserole",
+        "fr": "Cocotte classique"
+      },
+      "variants": [
+        {
+          "id": "S3-2F48893C1466BD",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-51C2A63B1196C7",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-80318D141E2AA7",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-9540B1E931A12A",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-CB514CCFB2070D",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-D15C174BE4548A",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "cousances-C1-smooth",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "ac"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": null,
+            "to": 1956
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "An early peripheral foot and André/AC marking may fit pre-acquisition manufacture; AC alone cannot establish it.",
+            "fr": "Un pied ancien et la marque André/AC peuvent correspondre à la fabrication avant rachat ; AC seul ne le prouve pas."
+          },
+          "sources": [
+            {
+              "id": "cousances-doufeu-us1968950",
+              "title": "André Maigret US1968950A",
+              "url": "https://patentimages.storage.googleapis.com/7d/92/a3/061040cfeb1652/US1968950.pdf#page=1",
+              "locator": "PDF pp1–2 figs1–9, fig2; heading p3",
+              "kind": "French priority date stated in 1934 US grant; separate US filing 1932-05-19"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1957,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking supports post-acquisition manufacture with an early peripheral foot.",
+            "fr": "La marque conjointe indique une fabrication après rachat avec pied périphérique ancien."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
+            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
+            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable smooth enamel base support this estimate.",
+            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1957,
+            "to": 1959
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        }
+      ],
+      "contexts": []
+    },
+    {
+      "id": "S2-F1707AE28024",
+      "brand": "Cousances",
+      "shape": "oval",
+      "design": "classic",
+      "label": {
+        "en": "Classic casserole",
+        "fr": "Cocotte classique"
+      },
+      "variants": [
+        {
+          "id": "S3-5BCA2CDA269761",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-98D469C2AE594E",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-C111BFB7F1ECF0",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-C601A7E81946E4",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        },
+        {
+          "id": "S3-C7B3ADDBE62CEA",
+          "candidateChronologyIds": [
+            "cousances-C1-smooth",
+            "cousances-post-G1",
+            "cousances-post-G2",
+            "cousances-post-G3",
+            "cousances-post-G4"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "cousances-C1-smooth",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "ac"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": null,
+            "to": 1956
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "An early peripheral foot and André/AC marking may fit pre-acquisition manufacture; AC alone cannot establish it.",
+            "fr": "Un pied ancien et la marque André/AC peuvent correspondre à la fabrication avant rachat ; AC seul ne le prouve pas."
+          },
+          "sources": [
+            {
+              "id": "cousances-doufeu-us1968950",
+              "title": "André Maigret US1968950A",
+              "url": "https://patentimages.storage.googleapis.com/7d/92/a3/061040cfeb1652/US1968950.pdf#page=1",
+              "locator": "PDF pp1–2 figs1–9, fig2; heading p3",
+              "kind": "French priority date stated in 1934 US grant; separate US filing 1932-05-19"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1957,
+            "to": 1959
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking supports post-acquisition manufacture with an early peripheral foot.",
+            "fr": "La marque conjointe indique une fabrication après rachat avec pied périphérique ancien."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
+            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
+            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The joint marking and comparable smooth enamel base support this estimate.",
+            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G1",
+          "requires": {
+            "base": [
+              "smooth-foot"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1957,
+            "to": 1959
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "ac",
+              "cousances"
+            ]
+          },
+          "priority": 0,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
+            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+          },
+          "sources": []
+        }
+      ],
+      "contexts": []
+    },
+    {
+      "id": "S2-C8F573F02F2E",
+      "brand": "Cousances",
+      "shape": "round",
+      "design": "doufeu",
+      "label": {
+        "en": "Doufeu",
+        "fr": "Doufeu"
+      },
+      "variants": [
+        {
+          "id": "S3-0011D01642C2B0",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-08ADD5DDB39E0E",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-127677FD5FA25F",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-15097FF4AD9A00",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-311124BAA282FE",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-5E4EF21DD39154",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-B0222D99023342",
+          "candidateChronologyIds": []
+        }
+      ],
+      "rules": [
+        {
+          "id": "cousances-doufeu-peripheral-1980s",
+          "requires": {
+            "model": [
+              "doufeu"
+            ],
+            "underside": [
+              "radial-return"
+            ],
+            "mark": [
+              "cousances",
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1980,
+            "to": 1989
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The marked body and specific radial peripheral-return lid resemble the 1980s design context; earlier and later Doufeu versions remain possible.",
+            "fr": "Le corps marqué et le couvercle à reliefs rayonnants et retour périphérique ressemblent au contexte des années 1980 ; des versions antérieures et ultérieures existent."
+          },
+          "sources": [
+            {
+              "id": "doufschmitt1980",
+              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
+              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
+              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
+              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+            },
+            {
+              "id": "doufaujame1982",
+              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
+              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
+              "locator": "15 April 1982, Cousances Doufeu paragraph",
+              "kind": "contemporary commercial reporting"
+            }
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "id": "cousances-doufeu-peripheral-1980s",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 1980,
+            "to": 1989
+          },
+          "sources": [
+            {
+              "id": "doufschmitt1980",
+              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
+              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
+              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
+              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+            },
+            {
+              "id": "doufaujame1982",
+              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
+              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
+              "locator": "15 April 1982, Cousances Doufeu paragraph",
+              "kind": "contemporary commercial reporting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2-E5AD48B5AD44",
+      "brand": "Cousances",
+      "shape": "oval",
+      "design": "doufeu",
+      "label": {
+        "en": "Doufeu",
+        "fr": "Doufeu"
+      },
+      "variants": [
+        {
+          "id": "S3-2446B64C86AB41",
+          "candidateChronologyIds": [
+            "cousances-doufeu-peripheral-1980s"
+          ]
+        },
+        {
+          "id": "S3-A4B65F6A08B544",
+          "candidateChronologyIds": [
+            "cousances-doufeu-peripheral-1980s"
+          ]
+        },
+        {
+          "id": "S3-AF7F3BBD133D63",
+          "candidateChronologyIds": [
+            "cousances-doufeu-peripheral-1980s"
+          ]
+        },
+        {
+          "id": "S3-B81F9A740F87B3",
+          "candidateChronologyIds": [
+            "cousances-doufeu-peripheral-1980s"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "cousances-doufeu-peripheral-1980s",
+          "requires": {
+            "model": [
+              "doufeu"
+            ],
+            "underside": [
+              "radial-return"
+            ],
+            "mark": [
+              "cousances",
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1980,
+            "to": 1989
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The marked body and specific radial peripheral-return lid resemble the 1980s design context; earlier and later Doufeu versions remain possible.",
+            "fr": "Le corps marqué et le couvercle à reliefs rayonnants et retour périphérique ressemblent au contexte des années 1980 ; des versions antérieures et ultérieures existent."
+          },
+          "sources": [
+            {
+              "id": "doufschmitt1980",
+              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
+              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
+              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
+              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+            },
+            {
+              "id": "doufaujame1982",
+              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
+              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
+              "locator": "15 April 1982, Cousances Doufeu paragraph",
+              "kind": "contemporary commercial reporting"
+            }
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "id": "cousances-doufeu-peripheral-1980s",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 1980,
+            "to": 1989
+          },
+          "sources": [
+            {
+              "id": "doufschmitt1980",
+              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
+              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
+              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
+              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+            },
+            {
+              "id": "doufaujame1982",
+              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
+              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
+              "locator": "15 April 1982, Cousances Doufeu paragraph",
+              "kind": "contemporary commercial reporting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2-746A0A65D886",
+      "brand": "Le Creuset",
+      "shape": "rectangular",
+      "design": "coquelle",
+      "label": {
+        "en": "Coquelle",
+        "fr": "Coquelle"
+      },
+      "variants": [
+        {
+          "id": "S3-0B4E34126C34BE",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-171A45AB1557EF",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-19142FD83BE609",
+          "candidateChronologyIds": []
+        }
+      ],
+      "rules": [],
+      "contexts": [
+        {
+          "id": "coquelle-anniversary-2005",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 2005,
+            "to": 2005
+          },
+          "sources": [
+            {
+              "id": "coquelle2005art",
+              "title": "ASPM Fontes émaillées — c’est du propre!, V1 December 2018, reproduced anniversary advertisement",
+              "url": "https://www.ars-metallica.fr/wp-content/uploads/2019/01/or-blanc_fonte-emailV1.pdf#page=20",
+              "locator": "PDF p20, reproduced original 80th-anniversary ad",
+              "kind": "advertised anniversary event; calendar year inferred"
+            },
+            {
+              "id": "coquelle2005trade",
+              "title": "Design Week, 18 August 2005",
+              "url": "https://www.designweek.co.uk/issues/18-august-2005/le-creuset-launches-limited-edition-1950s-kitchen-classic/",
+              "locator": "Dated article, indexed text",
+              "kind": "contemporary announced planned commercial release"
+            }
+          ]
+        },
+        {
+          "id": "coquelle-limited-2014",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 2014,
+            "to": 2014
+          },
+          "sources": [
+            {
+              "id": "coquelle2014rights",
+              "title": "Raymond Loewy rights-holder announcement",
+              "url": "https://www.raymondloewy.com/raymond-loewy-limited-edition-le-creuset-cast-iron-coquelle-launches-in-south-korea/",
+              "locator": "16 July 2014 announcement",
+              "kind": "marketed limited relaunch announcement"
+            },
+            {
+              "id": "coquelle2014dwell",
+              "title": "Dwell Holiday Gift Guide 2014, For the Chef",
+              "url": "https://www.dwell.com/collection/holiday-gift-guide-2014-for-the-chef-f5c72b9c",
+              "locator": "Third listed product after SQ Trivet",
+              "kind": "contemporary reissue price listing"
+            }
+          ]
+        },
+        {
+          "id": "coquelle-launch-era",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 1958,
+            "to": 1960
+          },
+          "sources": [
+            {
+              "id": "coquelle1958",
+              "title": "Le Creuset Archive Series: Designer Collections",
+              "url": "https://www.lecreuset.ca/en_CA/blog/archive-series-designer-collection.html",
+              "locator": "1958 section, July 2025",
+              "kind": "manufacturer retrospective collaboration and design association"
+            },
+            {
+              "id": "coquelle1959mad",
+              "title": "Musée des Arts Décoratifs, Coquelle inv.987.619",
+              "url": "https://collections.madparis.fr/en/document/collections/627a8b8a3edd95462240bb07",
+              "locator": "Institutional object date and inscription fields",
+              "kind": "other institutional object date"
+            },
+            {
+              "id": "coquelle1960offer",
+              "title": "Almanach Ouvrier-Paysan 1960, L’Humanité",
+              "url": "https://pandor.ube.fr/pleade/functions/ead/detached/AOP/AOP_1960.pdf#page=156",
+              "locator": "Cover PDF p1; printed p147/PDF p156, lower-left",
+              "kind": "contemporary illustrated commercial offer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2-B70757AF88BB",
+      "brand": "Le Creuset",
+      "shape": "round",
+      "design": "mama",
+      "label": {
+        "en": "La Mama",
+        "fr": "La Mama"
+      },
+      "variants": [
+        {
+          "id": "S3-FB4E9A6F6A0263",
+          "candidateChronologyIds": []
+        }
+      ],
+      "rules": [],
+      "contexts": [
+        {
+          "id": "mama-launch-era",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 1972,
+            "to": 1974
+          },
+          "sources": [
+            {
+              "id": "mama1972manufacturer",
+              "title": "Le Creuset Archive Series: Designer Collections",
+              "url": "https://www.lecreuset.ca/en_CA/blog/archive-series-designer-collection.html",
+              "locator": "1972 section; first paragraph, 4 July 2025",
+              "kind": "manufacturer retrospective line design"
+            },
+            {
+              "id": "mama1972oval",
+              "title": "Cose di Casa centenary editorial",
+              "url": "https://www.cosedicasa.com/news/i-cento-anni-della-cocotte-in-ghisa-vetrificata-29343",
+              "locator": "20 December 2025 paragraph before Star Wars reference",
+              "kind": "retrospective oval design attribution"
+            },
+            {
+              "id": "mama1973mad",
+              "title": "Musée des Arts Décoratifs, Mama inv.989.538",
+              "url": "https://collections.madparis.fr/fr/document/cocotte/627a8b8d3edd95462240debb",
+              "locator": "Creation and accession fields",
+              "kind": "institutional object creation attribution"
+            },
+            {
+              "id": "mama1974round",
+              "title": "American Home, August 1974",
+              "url": "https://www.usmodernist.org/AH/AH-1974-08.pdf#page=74",
+              "locator": "Printed p78/PDF p74, upper-left column",
+              "kind": "contemporary named commercial editorial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2-69AB098EF17E",
+      "brand": "Le Creuset",
+      "shape": "oval",
+      "design": "mama",
+      "label": {
+        "en": "La Mama",
+        "fr": "La Mama"
+      },
+      "variants": [
+        {
+          "id": "S3-6A8E72E7925CC3",
+          "candidateChronologyIds": []
+        },
+        {
+          "id": "S3-D48404286F391D",
+          "candidateChronologyIds": []
+        }
+      ],
+      "rules": [],
+      "contexts": [
+        {
+          "id": "mama-launch-era",
+          "kind": "historical-context-not-specimen-date",
+          "period": {
+            "from": 1972,
+            "to": 1974
+          },
+          "sources": [
+            {
+              "id": "mama1972manufacturer",
+              "title": "Le Creuset Archive Series: Designer Collections",
+              "url": "https://www.lecreuset.ca/en_CA/blog/archive-series-designer-collection.html",
+              "locator": "1972 section; first paragraph, 4 July 2025",
+              "kind": "manufacturer retrospective line design"
+            },
+            {
+              "id": "mama1972oval",
+              "title": "Cose di Casa centenary editorial",
+              "url": "https://www.cosedicasa.com/news/i-cento-anni-della-cocotte-in-ghisa-vetrificata-29343",
+              "locator": "20 December 2025 paragraph before Star Wars reference",
+              "kind": "retrospective oval design attribution"
+            },
+            {
+              "id": "mama1973mad",
+              "title": "Musée des Arts Décoratifs, Mama inv.989.538",
+              "url": "https://collections.madparis.fr/fr/document/cocotte/627a8b8d3edd95462240debb",
+              "locator": "Creation and accession fields",
+              "kind": "institutional object creation attribution"
+            },
+            {
+              "id": "mama1974round",
+              "title": "American Home, August 1974",
+              "url": "https://www.usmodernist.org/AH/AH-1974-08.pdf#page=74",
+              "locator": "Printed p78/PDF p74, upper-left column",
+              "kind": "contemporary named commercial editorial"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "shape",
+      "label": {
+        "en": "What shape is the body?",
+        "fr": "Quelle est la forme du corps ?"
+      },
+      "options": [
+        {
+          "id": "round",
+          "label": {
+            "en": "Round",
+            "fr": "Ronde"
+          }
+        },
+        {
+          "id": "oval",
+          "label": {
+            "en": "Oval",
+            "fr": "Ovale"
+          },
+          "photo": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg"
+        },
+        {
+          "id": "rectangular",
+          "label": {
+            "en": "Rectangular or oblong",
+            "fr": "Rectangulaire ou oblongue"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other",
+            "fr": "Autre"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "label": {
+        "en": "Which design is closest?",
+        "fr": "Quel dessin est le plus proche ?"
+      },
+      "options": [
+        {
+          "id": "classic",
+          "label": {
+            "en": "Classic casserole",
+            "fr": "Cocotte classique"
+          }
+        },
+        {
+          "id": "doufeu",
+          "label": {
+            "en": "Doufeu: recessed lid with radial underside",
+            "fr": "Doufeu : couvercle creux avec reliefs rayonnants"
+          },
+          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/cover.jpg"
+        },
+        {
+          "id": "coquelle",
+          "label": {
+            "en": "Coquelle: rectangular body with end grips",
+            "fr": "Coquelle : corps rectangulaire avec prises aux extrémités"
+          }
+        },
+        {
+          "id": "mama",
+          "label": {
+            "en": "La Mama: rounded sculptural body",
+            "fr": "La Mama : corps arrondi sculptural"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Another design",
+            "fr": "Autre dessin"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "label": {
+        "en": "What does the base look like?",
+        "fr": "À quoi ressemble le fond ?"
+      },
+      "options": [
+        {
+          "id": "smooth-foot",
+          "label": {
+            "en": "Smooth field with raised peripheral foot",
+            "fr": "Surface lisse avec pied périphérique en relief"
+          }
+        },
+        {
+          "id": "smooth",
+          "label": {
+            "en": "Smooth field without raised foot",
+            "fr": "Surface lisse sans pied périphérique en relief"
+          }
+        },
+        {
+          "id": "ribbed",
+          "label": {
+            "en": "Parallel ribs",
+            "fr": "Stries parallèles"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other construction",
+            "fr": "Autre construction"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "label": {
+        "en": "What covers the contact surface of the base?",
+        "fr": "Quel est le revêtement de la surface d’appui du fond ?"
+      },
+      "options": [
+        {
+          "id": "raw",
+          "label": {
+            "en": "Exposed grey cast iron",
+            "fr": "Fonte grise brute"
+          }
+        },
+        {
+          "id": "dark-enamel",
+          "label": {
+            "en": "Dark enamel",
+            "fr": "Émail sombre"
+          }
+        },
+        {
+          "id": "colour-enamel",
+          "label": {
+            "en": "Coloured enamel",
+            "fr": "Émail coloré"
+          },
+          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg"
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "label": {
+        "en": "Is FRANCE or MADE IN FRANCE on the body or base?",
+        "fr": "FRANCE ou MADE IN FRANCE figure-t-il sur le corps ou le fond ?"
+      },
+      "options": [
+        {
+          "id": "france",
+          "label": {
+            "en": "Yes, on body or base",
+            "fr": "Oui, sur le corps ou le fond"
+          }
+        },
+        {
+          "id": "absent",
+          "label": {
+            "en": "No, I checked the entire body and base",
+            "fr": "Non, j’ai vérifié tout le corps et le fond"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "label": {
+        "en": "Which mark is on the body or base?",
+        "fr": "Quelle marque figure sur le corps ou le fond ?"
+      },
+      "options": [
+        {
+          "id": "lc",
+          "label": {
+            "en": "LE CREUSET",
+            "fr": "LE CREUSET"
+          }
+        },
+        {
+          "id": "cousances",
+          "label": {
+            "en": "COUSANCES",
+            "fr": "COUSANCES"
+          }
+        },
+        {
+          "id": "ac",
+          "label": {
+            "en": "AC or André",
+            "fr": "AC ou André"
+          }
+        },
+        {
+          "id": "cousances-lc",
+          "label": {
+            "en": "COUSANCES PAR LE CREUSET",
+            "fr": "COUSANCES PAR LE CREUSET"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Another mark",
+            "fr": "Autre marque"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "label": {
+        "en": "What is on the outside of the lid?",
+        "fr": "Que voit-on sur le dessus du couvercle ?"
+      },
+      "options": [
+        {
+          "id": "wordmark",
+          "label": {
+            "en": "Raised LE CREUSET in the gap of three rings",
+            "fr": "LE CREUSET en relief dans l’ouverture de trois anneaux"
+          }
+        },
+        {
+          "id": "blank",
+          "label": {
+            "en": "No exterior lettering, fully checked",
+            "fr": "Aucune inscription extérieure, dessus vérifié"
+          },
+          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg"
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other marking or design",
+            "fr": "Autre marque ou dessin"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "underside",
+      "label": {
+        "en": "What does the underside of the lid look like?",
+        "fr": "À quoi ressemble le dessous du couvercle ?"
+      },
+      "options": [
+        {
+          "id": "radial-return",
+          "label": {
+            "en": "Radial ribs with a peripheral return",
+            "fr": "Reliefs rayonnants avec retour périphérique"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Another construction",
+            "fr": "Autre construction"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "knob",
+      "label": {
+        "en": "What is the lid grip like?",
+        "fr": "Quelle forme a la prise du couvercle ?"
+      },
+      "options": [
+        {
+          "id": "round",
+          "label": {
+            "en": "Round knob or disc",
+            "fr": "Bouton rond ou disque"
+          }
+        },
+        {
+          "id": "loop",
+          "label": {
+            "en": "Cast loop or bridge",
+            "fr": "Boucle ou pont moulé"
+          },
+          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg"
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other",
+            "fr": "Autre"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "label": {
+        "en": "Is there a major mismatch between lid and body?",
+        "fr": "Le couvercle et le corps présentent-ils une différence majeure ?"
+      },
+      "options": [
+        {
+          "id": "compatible",
+          "label": {
+            "en": "No obvious mismatch",
+            "fr": "Aucune différence manifeste"
+          }
+        },
+        {
+          "id": "conflict",
+          "label": {
+            "en": "They seem incompatible",
+            "fr": "Ils semblent incompatibles"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    }
+  ],
+  "colours": [
+    {
+      "id": "grenade",
+      "from": 1950,
+      "kind": "collection",
+      "limitation": "Requires Arlequin collection finish, not a generic hue.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1950 Arlequin collection + reproduced artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "pamplemousse",
+      "from": 1950,
+      "kind": "collection",
+      "limitation": "Requires Arlequin collection finish, not a generic hue.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1950 Arlequin collection + reproduced artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "anthracite",
+      "from": 1950,
+      "kind": "collection",
+      "limitation": "Requires Arlequin collection finish, not a generic hue.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1950 Arlequin collection + reproduced artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "vert-florentin",
+      "from": 1950,
+      "kind": "collection",
+      "limitation": "Requires Arlequin collection finish, not a generic hue.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1950 Arlequin collection + reproduced artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "rayure",
+      "from": 1950,
+      "kind": "collection",
+      "limitation": "1950s working context; retrospective heading conflicts with prose. Require vertical striped-gradient pattern; round scope.",
+      "source": {
+        "title": "La série des archives: La cocotte ronde",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-round-dutch-oven.html",
+        "locator": "Rayure round cocotte retrospective section"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "jaune-elysee",
+      "from": 1955,
+      "kind": "launch-context",
+      "limitation": "Named Jaune Élysée, not generic yellow.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1955 Jaune Élysée retrospective section"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "bleu-gauloises",
+      "from": 1960,
+      "kind": "decade-context",
+      "limitation": "1960s named Gauloises narrative, not all blue; earlier generic blue is documented.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1960s Bleu Gauloises retrospective section"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "bleu-bell",
+      "from": 1970,
+      "kind": "launch-context",
+      "limitation": "Bleu Bell/Belle named finish, not generic blue.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1970 Bleu Bell + reproduced Bleu Belle ad"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "caviar",
+      "from": 1981,
+      "kind": "advertising-context",
+      "limitation": "Circa 1981 US Iron advertising; not an exact universal first-use date or generic black/red.",
+      "source": {
+        "title": "Metropolitan Home Oct 1981",
+        "url": "https://www.usmodernist.org/MHO/MHO-1981-10.pdf#page=124",
+        "locator": "PDF p124"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "rouge",
+      "from": 1981,
+      "kind": "advertising-context",
+      "limitation": "Circa 1981 US Iron advertising; not an exact universal first-use date or generic black/red.",
+      "source": {
+        "title": "Metropolitan Home Oct 1981",
+        "url": "https://www.usmodernist.org/MHO/MHO-1981-10.pdf#page=124",
+        "locator": "PDF p124"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "pueblo-saphir",
+      "from": 1995,
+      "kind": "collection",
+      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1995 Pueblo + reproduced collection artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "pueblo-vert-chasseur",
+      "from": 1995,
+      "kind": "collection",
+      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1995 Pueblo + reproduced collection artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    },
+    {
+      "id": "pueblo-brun",
+      "from": 1995,
+      "kind": "collection",
+      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
+      "source": {
+        "title": "La série des archives: Nos couleurs",
+        "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
+        "locator": "1995 Pueblo + reproduced collection artwork"
+      },
+      "familyIds": [
+        "S2-FD61D208BF36",
+        "S2-6E8C5A8E7009"
+      ]
+    }
+  ],
+  "version": "4228d81e112a43f3"
+}
