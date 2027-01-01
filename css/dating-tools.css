@@ -29,3 +29,6 @@
 
 .dt-page .dt-button{color:white}
 .dating-tools-discovery .dt-button{display:inline-block;background:#913a25;color:#fff;padding:.55rem .8rem;border-radius:.35rem}
+.dt-page .guide-breadcrumb{max-width:70rem;margin:1rem auto 0;padding:0 1rem}
+.dt-page .guide-breadcrumb ol{list-style:none;padding:0;display:flex;gap:.6rem;flex-wrap:wrap}
+.dt-page .guide-breadcrumb li+li:before{content:"›";margin-right:.6rem;color:var(--dt-muted)}
