@@ -1,6 +1,19 @@
 {
   "schemaVersion": 1,
   "scope": "public-dating-tools",
+  "conflicts": [
+    {
+      "requires": {
+        "lid": [
+          "wordmark"
+        ],
+        "base": [
+          "ribbed"
+        ]
+      },
+      "reason": "component-conflict"
+    }
+  ],
   "photos": [
     {
       "id": "lc-hero",
@@ -1536,6 +1549,7 @@
         {
           "id": "cousances-doufeu-peripheral-1980s",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "launch-or-catalogue",
           "period": {
             "from": 1980,
             "to": 1989
@@ -1657,6 +1671,7 @@
         {
           "id": "cousances-doufeu-peripheral-1980s",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "launch-or-catalogue",
           "period": {
             "from": 1980,
             "to": 1989
@@ -1720,6 +1735,7 @@
         {
           "id": "coquelle-anniversary-2005",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "reissue",
           "period": {
             "from": 2005,
             "to": 2005
@@ -1744,6 +1760,7 @@
         {
           "id": "coquelle-limited-2014",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "reissue",
           "period": {
             "from": 2014,
             "to": 2014
@@ -1768,6 +1785,7 @@
         {
           "id": "coquelle-launch-era",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "launch-or-catalogue",
           "period": {
             "from": 1958,
             "to": 1960
@@ -1822,6 +1840,7 @@
         {
           "id": "mama-launch-era",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "launch-or-catalogue",
           "period": {
             "from": 1972,
             "to": 1974
@@ -1891,6 +1910,7 @@
         {
           "id": "mama-launch-era",
           "kind": "historical-context-not-specimen-date",
+          "eventType": "launch-or-catalogue",
           "period": {
             "from": 1972,
             "to": 1974
@@ -2572,5 +2592,5 @@
       ]
     }
   ],
-  "version": "452bc03b99c6e317"
+  "version": "6cc35a64a5d281c4"
 }
