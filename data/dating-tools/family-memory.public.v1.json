@@ -1,6 +1,89 @@
 {
   "schemaVersion": 1,
   "scope": "public-dating-tools",
+  "photos": [
+    {
+      "id": "lc-hero",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-round-cocotte-volcanique.jpeg",
+      "label": {
+        "en": "Round Le Creuset example",
+        "fr": "Exemple rond Le Creuset"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "cousances-hero",
+      "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg",
+      "label": {
+        "en": "Oval Cousances example",
+        "fr": "Exemple ovale Cousances"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "cousances-oval",
+      "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg",
+      "label": {
+        "en": "Oval body",
+        "fr": "Corps ovale"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "doufeu-lid",
+      "src": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/3.jpg",
+      "label": {
+        "en": "Recessed Doufeu lid",
+        "fr": "Couvercle Doufeu creux"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "enamel-base",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg",
+      "label": {
+        "en": "Coloured enamel base",
+        "fr": "Fond émaillé coloré"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "ribbed-base",
+      "src": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2.webp",
+      "label": {
+        "en": "Parallel ribbed base",
+        "fr": "Fond à stries parallèles"
+      },
+      "sourcePage": "/en/archive/red-orange-cocotte-with-ribbed-le-creuset-base.html"
+    },
+    {
+      "id": "lc-mark",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base-le-creuset-legend.jpeg",
+      "label": {
+        "en": "LE CREUSET base marking",
+        "fr": "Marque LE CREUSET sous le fond"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "cousances-raw-base",
+      "src": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg",
+      "label": {
+        "en": "Exposed iron with COUSANCES base marking",
+        "fr": "Fonte brute et marque COUSANCES sous le fond"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "loop-lid",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg",
+      "label": {
+        "en": "Integral loop on an unlettered lid",
+        "fr": "Boucle intégrée sur un couvercle sans inscription"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    }
+  ],
   "brands": [
     {
       "id": "Le Creuset",
@@ -30,6 +113,10 @@
       "variants": [
         {
           "id": "S3-0059B0879820EA",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -37,6 +124,10 @@
         },
         {
           "id": "S3-0209536E3E4467",
+          "features": {
+            "base": "ribbed",
+            "layout": "letter-panel"
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -44,6 +135,10 @@
         },
         {
           "id": "S3-3015BA5E479D91",
+          "features": {
+            "base": "smooth",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "G3",
             "G4",
@@ -52,6 +147,10 @@
         },
         {
           "id": "S3-49C10138EDBC8F",
+          "features": {
+            "base": "ribbed",
+            "layout": "letter-panel"
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -59,6 +158,10 @@
         },
         {
           "id": "S3-4B867648B5FA89",
+          "features": {
+            "base": "ribbed",
+            "layout": "letter-panel"
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -66,6 +169,10 @@
         },
         {
           "id": "S3-70F4C1F056AD24",
+          "features": {
+            "base": "smooth-foot",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G1",
             "post-1989",
@@ -75,6 +182,10 @@
         },
         {
           "id": "S3-A798C4DBFF31A2",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G3",
             "G4",
@@ -83,6 +194,10 @@
         },
         {
           "id": "S3-C6FFB9AEE2B34D",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -90,6 +205,10 @@
         },
         {
           "id": "S3-FEBFF8D9C0E822",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G3",
             "G4",
@@ -339,6 +458,10 @@
       "variants": [
         {
           "id": "S3-270969F34A1D30",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -346,6 +469,10 @@
         },
         {
           "id": "S3-3AE28F7AFD5131",
+          "features": {
+            "base": "smooth-foot",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G1",
             "post-1989",
@@ -355,6 +482,10 @@
         },
         {
           "id": "S3-6526D6915776F8",
+          "features": {
+            "base": "smooth-foot",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G1",
             "post-1989",
@@ -364,6 +495,10 @@
         },
         {
           "id": "S3-6E8408F807BF51",
+          "features": {
+            "base": "smooth",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "G3",
             "G4",
@@ -372,6 +507,10 @@
         },
         {
           "id": "S3-7CED8BE592783E",
+          "features": {
+            "base": "ribbed",
+            "layout": "letter-panel"
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -379,6 +518,10 @@
         },
         {
           "id": "S3-95B1CD3A1D5BF3",
+          "features": {
+            "base": "smooth",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "G3",
             "G4",
@@ -387,6 +530,10 @@
         },
         {
           "id": "S3-D20DF6FD9BF02B",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "G2",
             "post-1989"
@@ -635,6 +782,10 @@
       "variants": [
         {
           "id": "S3-2F48893C1466BD",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -645,6 +796,10 @@
         },
         {
           "id": "S3-51C2A63B1196C7",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -655,6 +810,10 @@
         },
         {
           "id": "S3-80318D141E2AA7",
+          "features": {
+            "base": "ribbed",
+            "layout": "opposed"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -665,6 +824,10 @@
         },
         {
           "id": "S3-9540B1E931A12A",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -675,6 +838,10 @@
         },
         {
           "id": "S3-CB514CCFB2070D",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -685,6 +852,10 @@
         },
         {
           "id": "S3-D15C174BE4548A",
+          "features": {
+            "base": "smooth-foot",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -944,6 +1115,10 @@
       "variants": [
         {
           "id": "S3-5BCA2CDA269761",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -954,6 +1129,10 @@
         },
         {
           "id": "S3-98D469C2AE594E",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -964,6 +1143,10 @@
         },
         {
           "id": "S3-C111BFB7F1ECF0",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -974,6 +1157,10 @@
         },
         {
           "id": "S3-C601A7E81946E4",
+          "features": {
+            "base": "smooth-foot",
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -984,6 +1171,10 @@
         },
         {
           "id": "S3-C7B3ADDBE62CEA",
+          "features": {
+            "base": "ribbed",
+            "layout": "opposed"
+          },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
             "cousances-post-G1",
@@ -1243,30 +1434,58 @@
       "variants": [
         {
           "id": "S3-0011D01642C2B0",
+          "features": {
+            "base": "ribbed",
+            "layout": "opposed"
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-08ADD5DDB39E0E",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-127677FD5FA25F",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-15097FF4AD9A00",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-311124BAA282FE",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-5E4EF21DD39154",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-B0222D99023342",
+          "features": {
+            "base": "smooth",
+            "layout": null
+          },
           "candidateChronologyIds": []
         }
       ],
@@ -1352,24 +1571,40 @@
       "variants": [
         {
           "id": "S3-2446B64C86AB41",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": [
             "cousances-doufeu-peripheral-1980s"
           ]
         },
         {
           "id": "S3-A4B65F6A08B544",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-doufeu-peripheral-1980s"
           ]
         },
         {
           "id": "S3-AF7F3BBD133D63",
+          "features": {
+            "base": "ribbed",
+            "layout": "opposed"
+          },
           "candidateChronologyIds": [
             "cousances-doufeu-peripheral-1980s"
           ]
         },
         {
           "id": "S3-B81F9A740F87B3",
+          "features": {
+            "base": "ribbed",
+            "layout": "central-circle"
+          },
           "candidateChronologyIds": [
             "cousances-doufeu-peripheral-1980s"
           ]
@@ -1457,14 +1692,26 @@
       "variants": [
         {
           "id": "S3-0B4E34126C34BE",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-171A45AB1557EF",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-19142FD83BE609",
+          "features": {
+            "base": "ribbed",
+            "layout": null
+          },
           "candidateChronologyIds": []
         }
       ],
@@ -1563,6 +1810,10 @@
       "variants": [
         {
           "id": "S3-FB4E9A6F6A0263",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": []
         }
       ],
@@ -1620,10 +1871,18 @@
       "variants": [
         {
           "id": "S3-6A8E72E7925CC3",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": []
         },
         {
           "id": "S3-D48404286F391D",
+          "features": {
+            "base": null,
+            "layout": null
+          },
           "candidateChronologyIds": []
         }
       ],
@@ -1683,7 +1942,8 @@
           "label": {
             "en": "Round",
             "fr": "Ronde"
-          }
+          },
+          "photoId": "lc-hero"
         },
         {
           "id": "oval",
@@ -1691,7 +1951,7 @@
             "en": "Oval",
             "fr": "Ovale"
           },
-          "photo": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg"
+          "photoId": "cousances-oval"
         },
         {
           "id": "rectangular",
@@ -1736,7 +1996,7 @@
             "en": "Doufeu: recessed lid with radial underside",
             "fr": "Doufeu : couvercle creux avec reliefs rayonnants"
           },
-          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/3.jpg"
+          "photoId": "doufeu-lid"
         },
         {
           "id": "coquelle",
@@ -1794,13 +2054,58 @@
           "label": {
             "en": "Parallel ribs",
             "fr": "Stries parallèles"
-          }
+          },
+          "photoId": "ribbed-base"
         },
         {
           "id": "other",
           "label": {
             "en": "Other construction",
             "fr": "Autre construction"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": {
+        "en": "How are the markings arranged on the base?",
+        "fr": "Comment les marques sont-elles disposées sous le fond ?"
+      },
+      "options": [
+        {
+          "id": "central-circle",
+          "label": {
+            "en": "Circular central mark or medallion",
+            "fr": "Marque centrale circulaire ou médaillon"
+          }
+        },
+        {
+          "id": "letter-panel",
+          "label": {
+            "en": "Letter in a panel or cartouche",
+            "fr": "Lettre dans un cartouche"
+          }
+        },
+        {
+          "id": "opposed",
+          "label": {
+            "en": "Markings at opposite ends",
+            "fr": "Marques aux deux extrémités"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Another arrangement",
+            "fr": "Autre disposition"
           }
         },
         {
@@ -1825,7 +2130,7 @@
             "en": "Exposed grey cast iron",
             "fr": "Fonte grise brute"
           },
-          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg"
+          "photoId": "cousances-raw-base"
         },
         {
           "id": "dark-enamel",
@@ -1840,7 +2145,7 @@
             "en": "Coloured enamel",
             "fr": "Émail coloré"
           },
-          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg"
+          "photoId": "enamel-base"
         },
         {
           "id": "unknown",
@@ -1901,7 +2206,7 @@
             "en": "COUSANCES",
             "fr": "COUSANCES"
           },
-          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg"
+          "photoId": "cousances-raw-base"
         },
         {
           "id": "ac",
@@ -1953,7 +2258,7 @@
             "en": "No exterior lettering, fully checked",
             "fr": "Aucune inscription extérieure, dessus vérifié"
           },
-          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg"
+          "photoId": "loop-lid"
         },
         {
           "id": "other",
@@ -2021,7 +2326,7 @@
             "en": "Cast loop or bridge",
             "fr": "Boucle ou pont moulé"
           },
-          "photo": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg"
+          "photoId": "loop-lid"
         },
         {
           "id": "other",
@@ -2267,5 +2572,5 @@
       ]
     }
   ],
-  "version": "85391c741e041369"
+  "version": "452bc03b99c6e317"
 }
