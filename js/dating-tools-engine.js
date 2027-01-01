@@ -27,7 +27,7 @@
  function result(data,brand,a){
   const possible=candidates(data,brand,a);
   const out={status:'undetermined',families:possible.map(f=>({id:f.id,label:f.label,shape:f.shape})),estimates:[],contexts:[],signatures:[],limitations:[]};
-  if(a.assembly==='conflict'||(a.lid==='wordmark'&&a.base==='ribbed')){
+  if(a.assembly==='conflict'||(data.conflicts||[]).some(c=>matches(c,a))){
    out.limitations.push('component-conflict');return out;
   }
   const brandConfig=(data.brands||[]).find(b=>b.id===brand);
