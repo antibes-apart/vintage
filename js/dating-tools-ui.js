@@ -40,8 +40,9 @@
    const label=el('label',null,'dt-option'),input=el('input');input.type='radio';input.name=q.id;input.value=opt.id;
    input.addEventListener('change',()=>{choice=opt.id;pending=choice;});
    label.append(input);
-   if(opt.photo){const img=el('img');img.src=opt.photo;img.alt='';img.loading='lazy';label.append(img);}
-   label.append(el('span',opt.label[lang]));if(opt.photo)label.append(el('small',t('Illustrative detail; other features may differ.','Détail illustratif ; les autres caractéristiques peuvent différer.')));fieldset.append(label);
+   const photo=data.photos.find(p=>p.id===opt.photoId);
+   if(photo){const img=el('img');img.src=photo.src;img.alt='';img.loading='lazy';label.append(img);}
+   label.append(el('span',opt.label[lang]));if(photo)label.append(el('small',t('Illustrative detail; other features may differ.','Détail illustratif ; les autres caractéristiques peuvent différer.')));fieldset.append(label);
   }
   form.append(fieldset);
   const submit=el('button',words.next,'dt-button');submit.type='submit';submit.disabled=true;
@@ -61,7 +62,12 @@
    const box=el('section',null,'dt-result');box.append(el('h3',period(x.period)),el('p',x.explanation[lang]),el('p',x.kind==='conditional-alternative'?words.conditional:words.estimate));
    links(box,x.sources);root.append(box);
   }
-  for(const c of r.contexts){
+  if(r.signatures.length){
+   const details=el('details'),summary=el('summary',t('Possible manufacturing signatures','Signatures de fabrication possibles'));
+   details.append(summary,el('p',t('These are candidate variants, not confirmed matches.','Ce sont des variantes candidates, pas des correspondances confirmées.')));
+   const list=el('ul');for(const v of r.signatures)list.append(el('li',v.id));details.append(list);root.append(details);
+  }
+
    const box=el('section',null,'dt-result');box.append(el('h3',words.context),el('p',period(c.period)));links(box,c.sources);root.append(box);
   }
   if(r.estimates.length&&brand==='Le Creuset'&&r.families.length===1){
