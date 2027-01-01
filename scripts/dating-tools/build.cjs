@@ -5,8 +5,9 @@ const root=path.resolve(__dirname,'../..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/dating-tools/family-memory.public.v1.json'),'utf8'));
 if(data.schemaVersion!==1||!data.version||!Array.isArray(data.families))throw Error('Invalid public Family Memory projection');
 const site='https://cookandcollect.eu';
-const brands=[{id:'Le Creuset',slug:'le-creuset',image:'/img/guides/le-creuset/dating/early-le-creuset-round-cocotte-volcanique.jpeg'},
- {id:'Cousances',slug:'cousances',image:'/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg'}];
+const photo=id=>{const p=data.photos.find(p=>p.id===id);if(!p)throw Error('Missing public photo '+id);return p.src;};
+const brands=[{id:'Le Creuset',slug:'le-creuset',image:photo('lc-hero')},
+ {id:'Cousances',slug:'cousances',image:photo('cousances-hero')}];
 const copy={
  en:{hub:'Vintage Cookware Dating Tools',intro:'Compare your cookware with real photographs and select the details you can see. The tools suggest compatible families and approximate periods where the historical record supports them.',
  method:'Examine the body, base, lid and markings together. These estimates are not certificates; colours and individual marks can be ambiguous.',
