@@ -39,6 +39,7 @@ function shell(lang,slug,title,description,body,interactive=false){
  '<link rel="alternate" hreflang="'+other+'" href="'+site+route(other,slug)+'"><link rel="alternate" hreflang="x-default" href="'+site+route('en',slug)+'">'+
  '<link rel="stylesheet" href="/css/dating-tools.css"><script type="application/ld+json">'+JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head><body class="dt-page">'+
  '<header class="dt-header"><a href="/'+lang+'/">Cook &amp; Collect</a><nav aria-label="Language"><a href="'+route(other,slug)+'">'+other.toUpperCase()+'</a></nav></header>'+
+ '<nav class="guide-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/'+lang+'/">Cook &amp; Collect</a></li><li><a href="/'+lang+'/guides/">'+(lang==='fr'?'Guides':'Guides')+'</a></li><li aria-current="page">'+esc(title)+'</li></ol></nav>'+
  '<main class="dt-main">'+body+'</main><footer class="dt-footer"><a href="'+route(lang,hub)+'">'+esc(copy[lang].home)+'</a></footer>'+
  (interactive?'<script defer src="/js/dating-tools-engine.js"></script><script defer src="/js/dating-tools-ui.js"></script>':'')+
  '</body></html>\n';
