@@ -1736,7 +1736,7 @@
             "en": "Doufeu: recessed lid with radial underside",
             "fr": "Doufeu : couvercle creux avec reliefs rayonnants"
           },
-          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/cover.jpg"
+          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/3.jpg"
         },
         {
           "id": "coquelle",
@@ -1824,7 +1824,8 @@
           "label": {
             "en": "Exposed grey cast iron",
             "fr": "Fonte grise brute"
-          }
+          },
+          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg"
         },
         {
           "id": "dark-enamel",
@@ -1899,7 +1900,8 @@
           "label": {
             "en": "COUSANCES",
             "fr": "COUSANCES"
-          }
+          },
+          "photo": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg"
         },
         {
           "id": "ac",
@@ -2265,5 +2267,5 @@
       ]
     }
   ],
-  "version": "4228d81e112a43f3"
+  "version": "85391c741e041369"
 }
