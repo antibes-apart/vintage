@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editorial image references only; no chronology or identification rules",
+  "sourceRevision": "f605b61a41f24129ddaa13a22749b7315e573ad9",
+  "images": [
+    {
+      "id": "public-example-1",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg",
+      "feature": "bottom",
+      "en": {
+        "label": "Enamelled base and peripheral foot",
+        "caption": "The base is enamelled; wear is visible around the edge."
+      },
+      "fr": {
+        "label": "Fond émaillé et pied périphérique",
+        "caption": "Le fond est émaillé ; une usure est visible au bord."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-2",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-base-marking.jpeg",
+      "feature": "bottom-mark",
+      "en": {
+        "label": "Impressed mark detail",
+        "caption": "A lozenge-shaped mark on this example; not a date code."
+      },
+      "fr": {
+        "label": "Détail du marquage en creux",
+        "caption": "Un marquage en losange sur cet exemple ; ce n’est pas un code de date."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-3",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg",
+      "feature": "lid-top",
+      "en": {
+        "label": "Lid with integral loop",
+        "caption": "The loop is cast into the lid; the rings alone do not date it."
+      },
+      "fr": {
+        "label": "Couvercle à prise en boucle intégrée",
+        "caption": "La boucle est moulée avec le couvercle ; les anneaux seuls ne le datent pas."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-4",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-underside.jpeg",
+      "feature": "lid-underside",
+      "en": {
+        "label": "Underside of lid",
+        "caption": "An enamelled underside with a dark rim, shown as a comparison."
+      },
+      "fr": {
+        "label": "Dessous du couvercle",
+        "caption": "Dessous émaillé avec bord sombre, présenté pour comparaison."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-5",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-interior.jpeg",
+      "feature": "interior",
+      "en": {
+        "label": "Dark interior enamel",
+        "caption": "The interior appears grey; it is not evidence that the bottom is raw iron."
+      },
+      "fr": {
+        "label": "Émail intérieur sombre",
+        "caption": "L’intérieur paraît gris ; cela ne prouve pas que le fond est en fonte brute."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-6",
+      "path": "img/guides/le-creuset/dating/early-le-creuset-cocotte-handles.jpeg",
+      "feature": "handles",
+      "en": {
+        "label": "Integral side handles",
+        "caption": "Compare the side handles and lid grip separately."
+      },
+      "fr": {
+        "label": "Poignées latérales intégrées",
+        "caption": "Comparez séparément les poignées latérales et la prise du couvercle."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-7",
+      "path": "items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg",
+      "feature": "overall",
+      "en": {
+        "label": "Cousances oval casserole example",
+        "caption": "Overall view of a publicly listed Cousances by Le Creuset example."
+      },
+      "fr": {
+        "label": "Exemple de cocotte ovale Cousances",
+        "caption": "Vue générale d’un exemple Cousances by Le Creuset présenté dans le catalogue public."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "public-example-8",
+      "path": "items/le-creuset-cousances-doufeu-cast-iron-cocotte/cover.jpg",
+      "feature": "overall",
+      "en": {
+        "label": "Doufeu example",
+        "caption": "Overall view of the public Doufeu example; inspect the lid underside separately."
+      },
+      "fr": {
+        "label": "Exemple Doufeu",
+        "caption": "Vue générale de l’exemple Doufeu public ; examinez séparément le dessous du couvercle."
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html",
+      "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    }
+  ]
+}
