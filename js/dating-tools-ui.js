@@ -68,6 +68,7 @@
    const list=el('ul');for(const v of r.signatures)list.append(el('li',v.id));details.append(list);root.append(details);
   }
 
+  for(const c of r.contexts){
    const box=el('section',null,'dt-result');box.append(el('h3',words.context),el('p',c.eventType==='reissue'?t('Reissue context','Contexte de réédition'):t('Introduction or catalogue context','Contexte de lancement ou de catalogue')),el('p',period(c.period)));links(box,c.sources);root.append(box);
   }
   if(r.estimates.length&&r.families.length===1){
