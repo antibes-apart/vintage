@@ -10,11 +10,12 @@
  function next(data,brand,a){
   const c=candidates(data,brand,a);
   if(!c.length)return null;
-  const order=['shape','model','mark','base','finish','origin','lid','underside','knob','assembly'];
+  const order=['shape','model','mark','base','finish','layout','origin','lid','underside','knob','assembly'];
   const needs=id=>c.some(f=>f.rules.some(r=>Object.hasOwn(r.requires,id)));
   for(const id of order){
    if(Object.hasOwn(a,id))continue;
-   if(!['shape','model','mark'].includes(id)&&!needs(id)&&id!=='assembly')continue;
+   if(!['shape','model','mark'].includes(id)&&!needs(id)&&!['assembly','layout'].includes(id))continue;
+   if(id==='layout'&&(!known(a.base)||!c.some(f=>f.variants.length>1)))continue;
    if(id==='finish'&&!['smooth','smooth-foot','ribbed'].includes(a.base))continue;
    if(id==='origin'&&a.base!=='smooth-foot')continue;
    if(id==='knob'&&!(a.base==='smooth'&&a.finish==='raw'))continue;
@@ -25,7 +26,7 @@
  }
  function result(data,brand,a){
   const possible=candidates(data,brand,a);
-  const out={status:'undetermined',families:possible.map(f=>({id:f.id,label:f.label,shape:f.shape})),estimates:[],contexts:[],limitations:[]};
+  const out={status:'undetermined',families:possible.map(f=>({id:f.id,label:f.label,shape:f.shape})),estimates:[],contexts:[],signatures:[],limitations:[]};
   if(a.assembly==='conflict'||(a.lid==='wordmark'&&a.base==='ribbed')){
    out.limitations.push('component-conflict');return out;
   }
@@ -38,6 +39,11 @@
    out.limitations.push('identity-uncertain');return out;
   }
   const f=possible[0];out.contexts=f.contexts;
+  if(known(a.base)){
+   out.signatures=f.variants.filter(v=>(!v.features.base||v.features.base===a.base)&&
+    (!known(a.layout)||!v.features.layout||v.features.layout===a.layout))
+    .map(v=>({id:v.id,features:v.features,confidence:'candidate'}));
+  }
   let rs=f.rules.filter(r=>matches(r,a)).sort((x,y)=>y.priority-x.priority);
   // A more specific wordmark or origin rule supersedes a broad rule.
   if(rs.length){
