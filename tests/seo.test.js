@@ -190,6 +190,12 @@ test('guide product sections show only matching available pieces, or a fallback 
     for (const file of fs.readdirSync(path.join(root, code, 'guides'))) {
       if (file === 'index.html' || !file.endsWith('.html')) continue;
       const html = read(`${code}/guides/${file}`);
+      // Interactive tools are not editorial product guides and do not imply stock.
+      if (['vintage-cookware-dating-tools.html', 'le-creuset-dating-tool.html', 'cousances-dating-tool.html'].includes(file)) {
+        assert.match(html, /rel="canonical"/);
+        assert.doesNotMatch(html, /track\\.js|\/events/);
+        continue;
+      }
       const section = html.match(/<section class="guide-section guide-shop[^"]*"[\s\S]*?<\/section>/);
       assert.ok(section, `${code}/guides/${file} has a shop section`);
       const ids = [...section[0].matchAll(/data-item-id="([^"]+)"/g)].map(m => m[1]);
@@ -349,3 +355,4 @@ test('item title and description carry a lang attribute only when not in the pag
     }
   }
 });
+
