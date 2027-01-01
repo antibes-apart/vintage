@@ -29,6 +29,14 @@ const tool=b=>b.slug+'-dating-tool';
 const endpoint=process.env.CC_DATING_COUNTER_PATH||'';
 if(endpoint&&!/^\/api\/[a-z0-9/-]+$/.test(endpoint))throw Error('Invalid same-origin counter path');
 const publicData=(brand)=>({...data,families:data.families.filter(f=>f.brand===brand),colours:data.colours.filter(c=>c.familyIds.some(id=>data.families.some(f=>f.id===id&&f.brand===brand)))});
+function siteNav(lang,slug){
+ const t=lang==='fr'?['Collection','Notre sélection','Guides','À propos','Livraison','Vendus']:['Collection','Our Selection','Guides','About','Shipping','Sold'];
+ const links=['/'+lang+'/',(lang==='en'?'/en/curatedselection':'/fr/curated-selection.html'),'/'+lang+'/guides/','/'+lang+'/about.html','/'+lang+'/shipping.html','/'+lang+'/sold.html'];
+ return '<nav><div class="nav-inner"><a href="/'+lang+'/" class="logo">Cook &amp; Collect</a><ul class="nav-links">'+
+  links.map((url,i)=>'<li><a href="'+url+'"'+(i===2?' class="active"':'')+'>'+esc(t[i])+'</a></li>').join('')+
+  '<li class="lang-switch"><select aria-label="Language" onchange="location.href=this.value">'+
+  ['en','fr'].map(l=>'<option value="'+route(l,slug)+'"'+(l===lang?' selected':'')+'>'+l.toUpperCase()+'</option>').join('')+'</select></li></ul></div></nav>';
+}
 function shell(lang,slug,title,description,body,interactive=false){
  const other=lang==='en'?'fr':'en',url=site+route(lang,slug);
  const structured={'@context':'https://schema.org','@type':'WebPage',name:title,description,url,inLanguage:lang,
@@ -37,10 +45,9 @@ function shell(lang,slug,title,description,body,interactive=false){
  '<title>'+esc(title)+' | Cook &amp; Collect</title><meta name="description" content="'+esc(description)+'">'+
  '<link rel="canonical" href="'+url+'"><link rel="alternate" hreflang="'+lang+'" href="'+url+'">'+
  '<link rel="alternate" hreflang="'+other+'" href="'+site+route(other,slug)+'"><link rel="alternate" hreflang="x-default" href="'+site+route('en',slug)+'">'+
- '<link rel="stylesheet" href="/css/dating-tools.css"><script type="application/ld+json">'+JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head><body class="dt-page">'+
- '<header class="dt-header"><a href="/'+lang+'/">Cook &amp; Collect</a><nav aria-label="Language"><a href="'+route(other,slug)+'">'+other.toUpperCase()+'</a></nav></header>'+
- '<nav class="guide-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/'+lang+'/">Cook &amp; Collect</a></li><li><a href="/'+lang+'/guides/">'+(lang==='fr'?'Guides':'Guides')+'</a></li><li aria-current="page">'+esc(title)+'</li></ol></nav>'+
- '<main class="dt-main">'+body+'</main><footer class="dt-footer"><a href="'+route(lang,hub)+'">'+esc(copy[lang].home)+'</a></footer>'+
+ '<link rel="stylesheet" href="/css/style.css?v=27"><link rel="stylesheet" href="/css/dating-tools.css"><script type="application/ld+json">'+JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head><body class="dt-page guide-page">'+
+ siteNav(lang,slug)+
+ '<main class="dt-main"><nav class="guide-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/'+lang+'/">Cook &amp; Collect</a></li><li><a href="/'+lang+'/guides/">Guides</a></li><li aria-current="page">'+esc(title)+'</li></ol></nav>'+body+'</main><footer class="dt-footer"><a href="'+route(lang,hub)+'">'+esc(copy[lang].home)+'</a></footer>'+
  (interactive?'<script defer src="/js/dating-tools-engine.js"></script><script defer src="/js/dating-tools-ui.js"></script>':'')+
  '</body></html>\n';
 }
