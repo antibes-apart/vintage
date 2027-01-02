@@ -8,3 +8,5 @@ Steps 16–20: shared PSEO placement hook and profile contract implemented in pr
 Steps 18–20: ten-route release candidate assembled; exact-head GitHub checks and owner production approval pending. Retains the live pilot as-is and keeps non-eligible no-stock categories untouched.
 
 2 January 2027. The [interactive dating tools review](execution-logs/2027-01-02-dating-tools-review.md) covers two bilingual brand tools and a shared hub in draft. No deployment, tracking activation or changes to Identify Agent runtime.
+
+Expanded draft dating coverage: 110 cookware families / 244 signatures; 75 construction comparisons, 35 without a specimen interval. The remaining 45 registry entries are outside the vessel questionnaire. See the [review](execution-logs/2027-01-02-dating-tools-review.md). No deployment or counter activation.

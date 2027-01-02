@@ -5,7 +5,7 @@ async function answer(page,values,continueLabel){
   const radio=page.locator('[data-dating-tool] input[type="radio"]').first();
   if(!await radio.count())return;
   const name=await radio.getAttribute('name');
-  const value=values[name]||'unknown';
+  const value=values[name]||(name==='category'?'cocottes':'unknown');
   await page.locator('[data-dating-tool] input[name="'+name+'"][value="'+value+'"]').check();
   await page.getByRole('button',{name:continueLabel}).click();
  }
@@ -24,13 +24,15 @@ test('English guide links to the hub and a real LC estimate',async({page})=>{
  await expect(tool.locator('[aria-live]')).toContainText('1981–1990');
  await expect(tool.getByText('≈ 1970–1990')).toBeVisible();
  await page.getByRole('button',{name:'Start again'}).click();
- await expect(page.getByText('What shape is the body?')).toBeVisible();
+ await expect(page.getByText('What kind of vessel is it?')).toBeVisible();
  await expect(tool.locator('input:checked')).toHaveCount(0);
 });
 test('French Cousances AC remains conditional and navigation is reversible',async({page})=>{
  await page.setViewportSize({width:320,height:740});
  await page.goto('/fr/guides/vintage-cookware-dating-tools.html');
  await page.getByRole('link',{name:'Commencer l’identification'}).nth(1).click();
+ await page.locator('input[name="category"][value="cocottes"]').check();
+ await page.getByRole('button',{name:'Continuer'}).click();
  const oval=page.locator('input[name="shape"][value="oval"]');
  await expect(oval).toHaveAccessibleName('Ovale');
  await expect(oval).toHaveAccessibleDescription(/Exemple/);
@@ -122,4 +124,12 @@ test('a joint lid inscription does not date the body',async({page})=>{
  await expect(tool).toContainText('It does not establish the date of the body.');
  await expect(tool).toContainText('before or after the acquisition');
  await expect(tool.locator('.dt-result')).toHaveCount(0);
+});
+
+test('expanded saucepan family can reach a conditional period without a lid',async({page})=>{
+ await page.goto('/en/guides/le-creuset-dating-tool.html');
+ await answer(page,{category:'saucepans',shape:'round',model:'S2-8C3AA0E8F561',mark:'lc',base:'smooth',finish:'raw'},'Continue');
+ const tool=page.locator('[data-dating-tool]');
+ await expect(tool.getByText('≈ 1970–1990')).toBeVisible();
+ await expect(tool).toContainText('conditional');
 });

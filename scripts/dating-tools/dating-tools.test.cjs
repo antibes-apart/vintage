@@ -133,7 +133,7 @@ function walk(brand,observed){
 
 test('all exported rules are reachable through the actual dynamic questionnaire',()=>{
  for(const f of data.families)for(const r of f.rules){
-  const given={shape:f.shape,model:f.design};
+  const given={category:f.category,shape:f.shape,model:f.design};
   for(const [key,values] of Object.entries(r.requires))given[key]=values[0];
   const {result}=walk(f.brand,given);
   assert(result.estimates.includes(r),f.id+' '+r.id);
@@ -201,4 +201,18 @@ test('published bilingual tools include correct guide links, no counter or exter
   }
   assert(file('cousances-dating-tool').includes('/guides/european-enamelled-cast-iron-makers.html#maker-cousances'));
  }
+});
+
+test('expanded category, shape and model choices lead to the intended family without guessing dates',()=>{
+ for(const f of data.families){
+  const given={category:f.category,shape:f.shape,model:f.design};
+  const {result}=walk(f.brand,given);
+  assert(result.families.some(x=>x.id===f.id),f.id);
+  if(!f.rules.length)assert.equal(result.estimates.length,0,f.id);
+ }
+ assert.equal(data.families.filter(f=>f.category==='cocottes').length,33);
+ assert(data.families.some(f=>f.category==='saucepans'));
+ assert(data.families.filter(f=>/ceramic|sheet-metal/i.test(f.label.en)).every(f=>!f.rules.length));
+ const q=E.next(data,'Cousances',{category:'saucepans',shape:'round'});
+ assert(q.options.every(o=>o.id==='unknown'||o.id==='other'||data.families.some(f=>f.brand==='Cousances'&&f.category==='saucepans'&&f.shape==='round'&&f.design===o.id)));
 });

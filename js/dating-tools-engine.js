@@ -12,6 +12,7 @@
 
   function candidates(data, brand, a) {
     return data.families.filter(f => f.brand === brand &&
+      (!known(a.category) || a.category === f.category) &&
       (!known(a.shape) || a.shape === f.shape) && (!known(a.model) || a.model === f.design));
   }
 
@@ -42,11 +43,15 @@
     const separates = key => variants.some(v => v.features[key]);
     const needed = key => possible.some(r => Object.hasOwn(r.requires, key));
     const covered = rules.length > 0;
+    const needsLid = rules.some(r => ['lid','lidMark','knob','underside'].some(k => Object.hasOwn(r.requires,k)));
     const hasLid = a.lid !== 'missing';
     for (const question of data.questions) {
       const {id} = question;
       if (Object.hasOwn(a, id)) continue;
-      if (id === 'shape') return question;
+      if (id === 'category') return {...question, options: question.options.filter(o =>
+        families.some(f => f.category === o.id) || o.id === 'unknown')};
+      if (id === 'shape') return {...question, options: question.options.filter(o =>
+        families.some(f => f.shape === o.id) || ['other', 'unknown'].includes(o.id))};
       if (id === 'model') {
         const designs = new Set(families.map(f => f.design));
         return {...question, options: question.options.filter(o =>
@@ -57,11 +62,11 @@
       if (id === 'handles' && (separates(id) || covered)) return question;
       if (id === 'base' && (needed(id) || separates(id))) return question;
       if (id === 'layout' && known(a.base) && separates(id)) return question;
-      if (id === 'lid' && covered) return question;
+      if (id === 'lid' && needsLid) return question;
       if (['lidMark', 'knob', 'underside', 'assembly'].includes(id) && !hasLid) continue;
-      if (id === 'lidMark' && covered) return question;
+      if (id === 'lidMark' && needed(id)) return question;
       if (id === 'knob' && a.lid === 'wordmark') return question;
-      if (id === 'assembly' && possible.some(rule => matches(rule, a))) return question;
+      if (id === 'assembly' && (needsLid || a.category === 'cocottes') && possible.some(rule => matches(rule, a))) return question;
       if (['finish', 'origin', 'knob', 'underside'].includes(id) && needed(id)) return question;
     }
     return null;

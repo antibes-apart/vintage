@@ -4,7 +4,15 @@ Run `npm ci` and `npm run build`. The last build step generates three routes und
 
 ## Evidence and coverage
 
-The first public release covers nine reviewed families with 44 stable manufacturing signature IDs. The round and oval classic Le Creuset cocottes have working estimates. The two Cousances classics and two Cousances Doufeu models support conditional comparisons. The rectangular Coquelle and the two La Mama shapes provide context only. The other 146 operational families fall outside the release. An unreviewed piece, an unknown model, a missing observation and a contradiction are different outcomes. Missing features cannot count as positive evidence.
+The reviewed projection includes 110 cookware families and 244 signatures:
+33 cocottes, 28 baking/serving, 14 fondue vessels, 22 pans, 12 saucepans and one
+open pot. 75 families have construction comparisons; 35 have no specimen interval,
+including three with historical context only. The other 45 registry entries are
+outside this vessel questionnaire. These counts are coverage, not measured accuracy.
+Category, shape and model choices narrow the catalogue before construction questions.
+The original nine reviewed cocotte families retain their existing interpretation rules.
+An unknown model, missing observation, unsupported interval and contradiction are
+distinct outcomes. Named-model context is never automatically a specimen date.
 
 The shared engine uses the export’s option IDs, candidate families, observed signature traits, conditions and priorities. A construction detail can match several variants. Origin marks only refine a fully examined early foot. A precise raised wordmark takes precedence over the finish of a smooth base. A conflicting early base stops a combined estimate. Separate the mark on the body from writing on the lid. AC alone cannot establish the acquisition phase. The conditional Doufeu comparison needs the marked body, the specific lid inscription and the radial peripheral return. Named finishes can suggest a narrower comparison beside the original estimate. A generic hue or a catalogue entry cannot date a specimen.
 
