@@ -28,7 +28,7 @@ const root=path.resolve(__dirname,'../..');
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(base+'/fr/guides/vintage-cookware-dating-tools.html');
   await page.getByRole('link',{name:'Commencer l’identification'}).first().click();
-  const answers={shape:'round',model:'classic',mark:'lc',base:'smooth',finish:'raw',lid:'blank',knob:'round',assembly:'compatible'};
+  const answers={category:'cocottes',shape:'round',model:'classic',mark:'lc',base:'smooth',finish:'raw',lid:'blank',knob:'round',assembly:'compatible'};
   for(let i=0;i<20;i++){
    const radio=page.locator('[data-dating-tool] input[type=radio]').first();
    if(!await radio.count())break;
@@ -38,7 +38,7 @@ const root=path.resolve(__dirname,'../..');
   }
   await page.getByText('≈ 1970–1990').waitFor();
   await page.getByRole('button',{name:'Recommencer'}).click();
-  assert.ok(await page.locator('input[name="shape"]').count());
+  assert.ok(await page.locator('input[name="category"]').count());
   await page.getByRole('button',{name:'Recommencer'}).click();
   assert.deepEqual(errors,[]);
   const nojs=await browser.newPage({javaScriptEnabled:false});

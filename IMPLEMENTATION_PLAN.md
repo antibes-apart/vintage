@@ -8,7 +8,7 @@
 
 ## Interactive dating tools
 
-- 🟡 [Bilingual hub and guided comparisons](docs/project-brain/execution-logs/2027-01-02-dating-tools-review.md) for nine reviewed families. Draft review in progress. Counters remain disabled.
+- 🟡 [Bilingual hub and guided comparisons](docs/project-brain/execution-logs/2027-01-02-dating-tools-review.md) for 112 vessel families across six categories. Draft review in progress. Counters remain disabled.
 
 ## Post-audit: existing URL improvements
 

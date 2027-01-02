@@ -43,7 +43,7 @@ test('French Cousances AC remains conditional and navigation is reversible',asyn
  await expect(page.getByText('Quelle est la forme du corps ?')).toBeVisible();
  await expect(oval).toBeChecked();
  await expect(page.getByRole('button',{name:'Continuer'})).toBeEnabled();
- await answer(page,{shape:'oval',model:'classic',mark:'ac',base:'smooth-foot',assembly:'compatible'},'Continuer');
+ await answer(page,{shape:'oval',model:'classic',material:'iron',mark:'ac',base:'smooth-foot',assembly:'compatible'},'Continuer');
  await expect(page.getByText('Comparaison conditionnelle, et non date de fabrication confirmée.').first()).toBeVisible();
  await expect(page.locator('[data-dating-tool]')).toContainText('avant ou après le rachat');
  await expect(page.locator('[data-dating-tool] h2')).toBeFocused();
@@ -112,7 +112,7 @@ test('Global Privacy Control suppresses a configured completion request',async({
  await page.goto('/en/guides/cousances-dating-tool.html');
  const tool=page.locator('[data-dating-tool]');
  await tool.evaluate(e=>{e.dataset.counterEndpoint='/api/dating-counts';});
- await answer(page,{shape:'round',model:'classic',mark:'cousances-lc',base:'unknown'},'Continue');
+ await answer(page,{shape:'round',model:'classic',material:'iron',mark:'cousances-lc',base:'unknown'},'Continue');
  await expect(tool.getByRole('heading',{name:'Supporting observations'})).toBeVisible();
  expect(sent).toEqual([]);
 });
@@ -123,13 +123,52 @@ test('a joint lid inscription does not date the body',async({page})=>{
  const tool=page.locator('[data-dating-tool]');
  await expect(tool).toContainText('It does not establish the date of the body.');
  await expect(tool).toContainText('before or after the acquisition');
- await expect(tool.locator('.dt-result')).toHaveCount(0);
+ await expect(tool.getByRole('heading',{name:'Supporting observations'})).toHaveCount(0);
+ await expect(tool).toContainText('It does not date your piece.');
 });
 
-test('expanded saucepan family can reach a conditional period without a lid',async({page})=>{
+test('open saucepan shows retail history without inferring a lidded generation',async({page})=>{
  await page.goto('/en/guides/le-creuset-dating-tool.html');
- await answer(page,{category:'saucepans',shape:'round',model:'S2-8C3AA0E8F561',mark:'lc',base:'smooth',finish:'raw'},'Continue');
+ await answer(page,{category:'saucepans',shape:'round',model:'S2-8C3AA0E8F561',mark:'lc',material:'iron',comparison:'comparable',base:'smooth',finish:'raw'},'Continue');
  const tool=page.locator('[data-dating-tool]');
- await expect(tool.getByText('≈ 1970–1990')).toBeVisible();
- await expect(tool).toContainText('conditional');
+ await expect(tool).not.toContainText('1970–1990');
+ await expect(tool).toContainText('Early retail examples');
+ await expect(tool).toContainText('1958–1963');
+ await expect(tool).toContainText('insufficient');
+});
+
+test('French guide reaches the fondue comparison with confirmed base construction',async({page})=>{
+ await page.goto('/fr/guides/le-creuset-dating-guide.html');
+ await page.locator('.dating-tools-discovery a[href$="/vintage-cookware-dating-tools.html"]').click();
+ await page.locator('.dt-card a[href$="/le-creuset-dating-tool.html"]').click();
+ await answer(page,{category:'fondue',shape:'round',model:'S2-034CF11D2BBF',material:'iron',
+  comparison:'comparable',mark:'lc',base:'smooth',finish:'dark-enamel',darkField:'yes'},'Continuer');
+ const tool=page.locator('[data-dating-tool]');
+ await expect(tool).toContainText('Poêlons pour fondue bourguignonne');
+ await expect(tool).toContainText('1970–1990');
+ await expect(tool).toContainText('Comparaison conditionnelle');
+ await expect(tool).not.toContainText('couvercle');
+});
+
+test('named Cousances cast-iron vessel receives only the supported phase',async({page})=>{
+ await page.goto('/en/guides/vintage-cookware-dating-tools.html');
+ await page.locator('.dt-card a[href$="/cousances-dating-tool.html"]').click();
+ await answer(page,{category:'cocottes',shape:'oval',model:'S2-0A11E6C2299F',material:'iron',
+  mark:'cousances-lc',base:'ribbed'},'Continue');
+ const tool=page.locator('[data-dating-tool]');
+ await expect(tool).toContainText('Model 16');
+ await expect(tool).toContainText('1957');
+ await expect(tool).not.toContainText('1975');
+});
+
+test('lid alone cannot trigger a body colour refinement or a completion',async({page})=>{
+ const sent=[];
+ await page.route('**/api/dating-counts',async route=>{sent.push(route.request().method());await route.fulfill({status:204});});
+ await page.goto('/en/guides/le-creuset-dating-tool.html');
+ const tool=page.locator('[data-dating-tool]');
+ await tool.evaluate(e=>{e.dataset.counterEndpoint='/api/dating-counts';});
+ await answer(page,{shape:'oval',model:'classic',mark:'lc',base:'unknown',lid:'wordmark'},'Continue');
+ await expect(tool).toContainText('Only the lid design');
+ await expect(tool.locator('select')).toHaveCount(0);
+ expect(sent).toEqual([]);
 });

@@ -23,7 +23,17 @@ function validate(bytes) {
       assert(choices.length && choices.every(value => options.get(field)?.has(value)), 'Invalid condition ' + field);
     }
   };
-  data.families.flatMap(f => f.rules).forEach(check);
+  for (const f of data.families) {
+    assert(typeof f.hasLid === 'boolean' && f.label.en && f.label.fr);
+    assert(options.get('category').has(f.category) && options.get('shape').has(f.shape) && options.get('model').has(f.design));
+    for (const r of f.rules) {
+      assert(['lid','vessel'].includes(r.scope) && r.sources.length);
+      check(r);
+    }
+    for (const v of f.variants) for (const [field, values] of Object.entries(v.features)) {
+      if (values) assert([values].flat().every(x => options.get(field)?.has(x)));
+    }
+  }
   data.conflicts.forEach(check);
   for (const q of data.questions) {
     assert(options.get(q.id).has('unknown') && options.get(q.id).size === q.options.length);

@@ -9,4 +9,4 @@ Steps 18–20: ten-route release candidate assembled; exact-head GitHub checks a
 
 2 January 2027. The [interactive dating tools review](execution-logs/2027-01-02-dating-tools-review.md) covers two bilingual brand tools and a shared hub in draft. No deployment, tracking activation or changes to Identify Agent runtime.
 
-Expanded draft dating coverage: 110 cookware families / 244 signatures; 75 construction comparisons, 35 without a specimen interval. The remaining 45 registry entries are outside the vessel questionnaire. See the [review](execution-logs/2027-01-02-dating-tools-review.md). No deployment or counter activation.
+The [expanded draft review](execution-logs/2027-01-02-dating-tools-review.md) covers 112 cookware families and 246 signatures. There are 76 families with construction estimates or comparisons, four with only an acquisition phase and 32 without specimen intervals. The 43 exclusions remain in the source registry. No publication or counter activation.

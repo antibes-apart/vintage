@@ -4,15 +4,35 @@ Run `npm ci` and `npm run build`. The last build step generates three routes und
 
 ## Evidence and coverage
 
-The reviewed projection includes 110 cookware families and 244 signatures:
-33 cocottes, 28 baking/serving, 14 fondue vessels, 22 pans, 12 saucepans and one
-open pot. 75 families have construction comparisons; 35 have no specimen interval,
-including three with historical context only. The other 45 registry entries are
-outside this vessel questionnaire. These counts are coverage, not measured accuracy.
-Category, shape and model choices narrow the catalogue before construction questions.
-The original nine reviewed cocotte families retain their existing interpretation rules.
-An unknown model, missing observation, unsupported interval and contradiction are
-distinct outcomes. Named-model context is never automatically a specimen date.
+The two makers have 112 selectable families and 246 signatures. Of the 229
+signatures with at least one projected observation, several share visible traits.
+The other 17 lack enough public detail for signature matching. No trait is
+filled in for a visitor. A family-level estimate can stand without a signature.
+
+| Vessel category | Families | Signatures | Construction | Acquisition phase only | Context only | No interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Cocottes | 33 | 68 | 18 | 2 | 3 | 10 |
+| Oven and serving dishes | 29 | 63 | 17 | 0 | 0 | 12 |
+| Fondue | 14 | 24 | 13 | 0 | 0 | 1 |
+| Pans and grills | 22 | 43 | 17 | 2 | 0 | 3 |
+| Saucepans | 13 | 47 | 11 | 0 | 0 | 2 |
+| Open pots | 1 | 1 | 0 | 0 | 0 | 1 |
+| Total | 112 | 246 | 76 | 4 | 3 | 29 |
+
+Two classic Le Creuset families can support working estimates. Another 74
+families have conditional comparisons. Four named Cousances families can
+show only a broad acquisition phase after confirmation of the cast-iron body
+and full inscription. The remaining 32 have no specimen interval. Three
+of these have documented model context. The 43 exclusions from the wider
+registry include accessories, supports, tableware and a standalone lid.
+
+The filter keeps the complete two-in-one saucepan distinct from its lid.
+A multi-well escargot dish has an identification path without a flat-base
+estimate. Open dishes cannot receive the lidded G3 generation. The distinct
+dark-base comparison applies only to eligible fondue vessels. Cross-model
+transfers require positive confirmation of cast iron and comparable construction.
+The retail history of a pouring saucepan cannot establish its production date.
+A lid-only comparison cannot trigger a body colour refinement or a completion.
 
 The shared engine uses the export’s option IDs, candidate families, observed signature traits, conditions and priorities. A construction detail can match several variants. Origin marks only refine a fully examined early foot. A precise raised wordmark takes precedence over the finish of a smooth base. A conflicting early base stops a combined estimate. Separate the mark on the body from writing on the lid. AC alone cannot establish the acquisition phase. The conditional Doufeu comparison needs the marked body, the specific lid inscription and the radial peripheral return. Named finishes can suggest a narrower comparison beside the original estimate. A generic hue or a catalogue entry cannot date a specimen.
 
@@ -28,7 +48,10 @@ The build verifies exact snapshot bytes, content version and cross-references be
 
 ## Photographs
 
-The reviewed catalogue in the projection uses 16 original Cook & Collect images already published in bilingual guides and regular catalogue listings. Each has a `sourcePage`, an image path and a bilingual caption. The publication file pins their SHA-256 values. The builder checks both language pages and current manifest membership for listings. A removed, changed or unpublished photograph is omitted. Review a replacement before updating the pin. The editorial examples in this folder are reference material only. No private archive image, third-party illustration or image copied from a historical reference is licensed by this change. Text-only options remain available where a photograph cannot distinguish a feature, including raw iron.
+The reviewed catalogue in the projection uses 16 original Cook & Collect images already published in bilingual guides and regular catalogue listings. Each has a `sourcePage`, an image path and a bilingual caption. The publication file pins their SHA-256 values. The builder checks both language pages and current manifest membership for listings. A removed, changed or unpublished photograph is omitted. Review a replacement before updating the pin. The editorial examples in this folder are reference material only. No private archive image, third-party illustration or image copied from a historical reference is licensed by this change. The three illustrated design choices are Doufeu, Coquelle and La Mama.
+Other choices use descriptions, including all 103 added family selectors.
+Shared shape and feature illustrations are examples only. No new family-specific
+image rights were presumed. A raw iron surface has no verified photograph here.
 
 ## Optional counters remain disabled
 

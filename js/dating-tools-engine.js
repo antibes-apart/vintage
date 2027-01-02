@@ -42,9 +42,16 @@
       !Object.hasOwn(a, k) || options.includes(a[k])));
     const separates = key => variants.some(v => v.features[key]);
     const needed = key => possible.some(r => Object.hasOwn(r.requires, key));
-    const covered = rules.length > 0;
-    const needsLid = rules.some(r => ['lid','lidMark','knob','underside'].some(k => Object.hasOwn(r.requires,k)));
-    const hasLid = a.lid !== 'missing';
+    const lidded = families.some(f => f.hasLid);
+    const hasLid = lidded && a.lid !== 'missing';
+    // Signature-only choices must come from the remaining candidates.
+    // Keep a catch-all so an unrecorded feature cannot force a false match.
+    const observedOptions = (q, defaults = []) => {
+      const ids = new Set(['unknown', 'other', ...defaults]);
+      for (const v of variants) for (const value of values(v.features[q.id])) if (value) ids.add(value);
+      for (const r of possible) for (const value of r.requires[q.id] || []) ids.add(value);
+      return {...q, options: q.options.filter(o => ids.has(o.id))};
+    };
     for (const question of data.questions) {
       const {id} = question;
       if (Object.hasOwn(a, id)) continue;
@@ -53,21 +60,25 @@
       if (id === 'shape') return {...question, options: question.options.filter(o =>
         families.some(f => f.shape === o.id) || ['other', 'unknown'].includes(o.id))};
       if (id === 'model') {
+        if (!known(a.shape)) return null;
         const designs = new Set(families.map(f => f.design));
         return {...question, options: question.options.filter(o =>
           designs.has(o.id) || o.id === 'other' || o.id === 'unknown')};
       }
-      if (!known(a.model) || !known(a.shape)) return null;
+      if (!known(a.model) || !known(a.shape) || families.length !== 1) return null;
       if (id === 'mark') return question;
-      if (id === 'handles' && (separates(id) || covered)) return question;
+      if (id === 'handles' && (separates(id) || a.model === 'classic')) {
+        return observedOptions(question, a.model === 'classic' ? ['loops', 'ends'] : []);
+      }
       if (id === 'base' && (needed(id) || separates(id))) return question;
-      if (id === 'layout' && known(a.base) && separates(id)) return question;
-      if (id === 'lid' && needsLid) return question;
+      if (id === 'layout' && separates(id)) return observedOptions(question);
+      if (id === 'lid' && lidded && (rules.length || separates('underside'))) return question;
       if (['lidMark', 'knob', 'underside', 'assembly'].includes(id) && !hasLid) continue;
-      if (id === 'lidMark' && (needed(id) || (needsLid && a.category === 'cocottes'))) return question;
+      if (id === 'lidMark' && Object.hasOwn(a, 'lid')) return question;
       if (id === 'knob' && a.lid === 'wordmark') return question;
-      if (id === 'assembly' && (needsLid || a.category === 'cocottes') && possible.some(rule => matches(rule, a))) return question;
-      if (['finish', 'origin', 'knob', 'underside'].includes(id) && needed(id)) return question;
+      if (id === 'assembly' && possible.some(rule => matches(rule, a))) return question;
+      if (id === 'underside' && (separates(id) || needed(id))) return observedOptions(question);
+      if (['material', 'comparison', 'finish', 'darkField', 'origin', 'knob'].includes(id) && needed(id)) return question;
     }
     return null;
   }
@@ -92,7 +103,8 @@
     out.signatures = f.variants.filter(v => compatibleVariant(v, a) &&
       Object.entries(v.features).some(([k, feature]) => feature && known(a[k])))
       .map(v => ({id: v.id, features: v.features, confidence: 'candidate'}));
-    const applicable = f.rules.filter(r => matches(r, a));
+    const applicable = f.rules.filter(r => matches(r, a) &&
+      !(a.lid === 'missing' && ['lidMark', 'knob', 'underside'].some(k => k in r.requires)));
     if (applicable.length) {
       const max = Math.max(...applicable.map(r => r.priority));
       out.estimates = applicable.filter(r => r.priority === max);
@@ -100,13 +112,13 @@
         ? 'estimated' : 'conditional';
     } else {
       out.status = f.contexts.length ? 'context-only' : 'undetermined';
-      out.limitations.push('no-supported-interval');
+      out.limitations.push(f.rules.length ? 'insufficient-observations' : 'no-supported-interval');
     }
     return out;
   }
 
   function colourRefinement(data, brand, familyId, estimate, colourId) {
-    if (!estimate || !colourId) return null;
+    if (!estimate || estimate.scope !== 'vessel' || !colourId) return null;
     const family = data.families.find(f => f.id === familyId && f.brand === brand);
     if (!family?.rules.includes(estimate)) return null;
     const c = data.colours.find(c => c.id === colourId && c.familyIds.includes(familyId));

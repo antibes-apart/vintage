@@ -115,6 +115,10 @@
     const question = DatingEngine.next(data, brand, answers);
     if (!question) return showResult();
 
+    if (question.id === 'model' && question.options.some(opt => !['unknown','other'].includes(opt.id) && !photos.has(opt.photoId))) {
+      root.append(el('p', t('Some designs have no verified photograph here. Use the description or select “Not sure”.',
+        'Certains modèles n’ont pas de photo vérifiée ici. Utilisez la description ou choisissez « Je ne sais pas ».')));
+    }
     const form = el('form');
     const fieldset = el('fieldset');
     const legend = el('legend', question.label[lang]);
@@ -203,21 +207,25 @@
         'Cette forme ou ce modèle ne figure pas parmi les familles étudiées dans ce guide.')));
     } else {
       const list = el('ul');
-      for (const family of result.families) {
+      const choices = result.families.length <= 12 ? result.families : [];
+      for (const family of choices) {
         const shape = label('shape', family.shape);
         list.append(el('li', [family.label[lang], shape].filter(Boolean).join(' · ')));
       }
-      root.append(list);
+      if (choices.length) root.append(list);
       if (result.limitations.includes('identity-uncertain')) {
         root.append(el('p', t('Check the shape and model before choosing a production period.',
           'Vérifiez la forme et le modèle avant de retenir une période de fabrication.')));
+      } else if (result.limitations.includes('no-supported-interval')) {
+        root.append(el('p', t('We have no supported manufacturing interval for this design.',
+          'Nous ne disposons pas de période de fabrication étayée pour ce modèle.')));
       } else if (!result.estimates.length) {
         root.append(el('p', t('These observations are insufficient to date this piece.',
           'Ces observations ne suffisent pas pour dater cette pièce.')));
       }
     }
     if (result.families.length && !conflict) {
-      root.append(el('p', t('We assume the parts are original unless the observations strongly disagree.',
+      if (answers.lid && answers.lid !== 'missing') root.append(el('p', t('We assume the parts are original unless the observations strongly disagree.',
         'Nous supposons que les éléments sont d’origine, sauf contradiction majeure entre les indices.')));
       const profile = data.brands.find(b => b.id === brand);
       if (profile?.markNote && ['unknown', 'ac', 'cousances'].includes(answers.mark)) {
@@ -245,6 +253,7 @@
     const contextTitles = {
       reissue: t('Reissue', 'Réédition'),
       design: t('Design', 'Création'),
+      retail: t('Early retail examples', 'Premières offres commerciales'),
       'museum-catalogue': t('Museum catalogue', 'Catalogue du musée')
     };
     for (const context of result.contexts) {
@@ -256,8 +265,9 @@
       links(box, context.sources);
       root.append(box);
     }
-    if (result.estimates.length === 1 && result.families.length === 1) showColour(result.families[0], result.estimates[0]);
-    if (!counted && result.estimates.length && !conflict &&
+    const vesselEstimate = result.estimates.some(r => r.scope === 'vessel');
+    if (vesselEstimate && result.estimates.length === 1 && result.families.length === 1) showColour(result.families[0], result.estimates[0]);
+    if (!counted && vesselEstimate && !conflict &&
         root.dataset.counterEndpoint === '/api/dating-counts' && navigator.globalPrivacyControl !== true) {
       counted = true;
       fetch('/api/dating-counts', {

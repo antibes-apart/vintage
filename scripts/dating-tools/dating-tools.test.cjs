@@ -28,7 +28,7 @@ test('early origin requires a complete explicit answer',()=>{
  assert.equal(E.result(data,'Le Creuset',{...a,origin:'unknown'}).estimates[0].id,'G1');
 });
 test('Cousances AC is not proof of pre-acquisition manufacture',()=>{
- const r=E.result(data,'Cousances',{shape:'round',model:'classic',mark:'ac',base:'smooth-foot',assembly:'compatible'});
+ const r=E.result(data,'Cousances',{shape:'round',model:'classic',material:'iron',mark:'ac',base:'smooth-foot',assembly:'compatible'});
  assert.equal(r.status,'conditional');assert.ok(r.estimates.some(x=>x.id==='cousances-C1-smooth'));
  assert.ok(r.estimates.some(x=>x.id==='cousances-post-G1'));
 });
@@ -37,7 +37,7 @@ test('named design context is not classic chronology',()=>{
  assert.equal(r.status,'context-only');assert.equal(r.estimates.length,0);assert.ok(r.contexts.length);
 });
 test('Doufeu comparison requires specific lid underside and marked body',()=>{
- const a={shape:'round',model:'doufeu',mark:'cousances',lidMark:'doufeu-cousances',underside:'radial-return',assembly:'compatible'};
+ const a={shape:'round',model:'doufeu',material:'iron',mark:'cousances',lidMark:'doufeu-cousances',underside:'radial-return',assembly:'compatible'};
  assert.equal(E.result(data,'Cousances',a).estimates[0].kind,'conditional-alternative');
  assert.equal(E.result(data,'Cousances',{...a,lidMark:'unknown'}).estimates.length,0);
  assert.equal(E.result(data,'Cousances',{...a,underside:'unknown'}).estimates.length,0);
@@ -156,7 +156,7 @@ test('no smooth-foot or loop conflict, uncertain ring or dark base silently beco
 });
 
 test('full body inscription identifies acquisition phase, not a date inferred from AC or the lid',()=>{
- const observed={shape:'oval',model:'classic'};
+ const observed={shape:'oval',model:'classic',material:'iron'};
  for(const mark of ['unknown','ac','cousances']){
   assert.deepEqual(walk('Cousances',{...observed,mark,lidMark:'par'}).result.estimates,[]);
  }
@@ -207,7 +207,7 @@ test('expanded category, shape and model choices lead to the intended family wit
  for(const f of data.families){
   const given={category:f.category,shape:f.shape,model:f.design};
   const {result}=walk(f.brand,given);
-  assert(result.families.some(x=>x.id===f.id),f.id);
+  assert.deepEqual(result.families.map(x=>x.id),[f.id],f.id);
   if(!f.rules.length)assert.equal(result.estimates.length,0,f.id);
  }
  assert.equal(data.families.filter(f=>f.category==='cocottes').length,33);
@@ -215,4 +215,52 @@ test('expanded category, shape and model choices lead to the intended family wit
  assert(data.families.filter(f=>/ceramic|sheet-metal/i.test(f.label.en)).every(f=>!f.rules.length));
  const q=E.next(data,'Cousances',{category:'saucepans',shape:'round'});
  assert(q.options.every(o=>o.id==='unknown'||o.id==='other'||data.families.some(f=>f.brand==='Cousances'&&f.category==='saucepans'&&f.shape==='round'&&f.design===o.id)));
+});
+
+test('observations reach the represented signatures without turning empty features into evidence',()=>{
+ let evidenced=0;
+ for(const f of data.families)for(const v of f.variants){
+  const given={category:f.category,shape:f.shape,model:f.design};
+  for(const [k,feature] of Object.entries(v.features))if(feature)given[k]=[feature].flat()[0];
+  const {result}=walk(f.brand,given);
+  assert.equal(result.signatures.some(s=>s.id===v.id),Object.values(v.features).some(Boolean),v.id);
+  if(Object.values(v.features).some(Boolean))evidenced++;
+ }
+ assert.equal(evidenced,229);
+});
+
+test('all open vessels skip the lid and never receive a lidded generation',()=>{
+ for(const f of data.families.filter(f=>!f.hasLid)){
+  const given={...base,category:f.category,shape:f.shape,model:f.design,material:'iron',comparison:'comparable',
+    mark:f.brand==='Cousances'?'cousances-lc':'lc'};
+  const {answers,result}=walk(f.brand,given);
+  for(const k of ['lid','lidMark','underside','assembly','knob'])assert(!(k in answers),f.id+' '+k);
+  assert(!result.estimates.some(r=>['G3','cousances-post-G3'].includes(r.id)));
+ }
+});
+
+test('cast iron and comparable construction are required for cross-model periods',()=>{
+ const a={category:'saucepans',shape:'round',model:'S2-D813AA9583A5',mark:'lc',
+   material:'iron',comparison:'comparable',base:'smooth',finish:'raw',knob:'round',lid:'blank'};
+ const run=extra=>walk('Le Creuset',{...a,...extra}).result.estimates;
+ assert.equal(run({})[0].id,'G3');
+ for(const key of ['material','comparison','lid','knob','finish'])assert.deepEqual(run({[key]:'unknown'}),[]);
+ assert.deepEqual(run({lid:'missing'}),[]);
+ const fondue={...a,category:'fondue',model:'S2-034CF11D2BBF',darkField:'yes'};
+ assert.equal(run(fondue)[0].id,'G3-base-comparison');
+ assert.deepEqual(run({...fondue,darkField:'unknown'}),[]);
+ const pot={...a,category:'cocottes',model:'S2-DD63910F1CA8',lid:'wordmark'};
+ for(const finish of ['raw','colour-enamel'])assert.equal(run({...pot,finish})[0].id,'post-1989');
+ const lid=run({...pot,comparison:'unknown'})[0];
+ assert.equal(lid.scope,'lid');
+ assert.equal(E.colourRefinement(data,'Le Creuset',pot.model,lid,'pueblo-saphir'),null);
+});
+
+test('named Cousances models keep the acquisition phase only, with a literal cast-iron body mark',()=>{
+ const a={category:'cocottes',shape:'oval',model:'S2-0A11E6C2299F',mark:'cousances-lc',material:'iron',base:'ribbed'};
+ const run=extra=>walk('Cousances',{...a,...extra}).result.estimates;
+ assert.deepEqual(run({}).map(r=>r.id),['cousances-post1957']);
+ for(const extra of [{material:'unknown'},{mark:'ac'},{mark:'cousances'},{mark:'unknown',lidMark:'par'}]){
+  assert.deepEqual(run(extra),[]);
+ }
 });
