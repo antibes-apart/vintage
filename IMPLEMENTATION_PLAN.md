@@ -1,6 +1,8 @@
 # Implementation plan — SEO and conversion
 
 **Project entry point:** [Project Brain](docs/project-brain/README.md). CC-CRO-01 execution and statuses live in [INTERNAL-ADS.md](docs/project-brain/features/INTERNAL-ADS.md); do not mirror them here.
+Research account safeguards and dynamic discovery are [offline fixtures](docs/project-brain/features/SEO-ACCOUNT-POLICY.md) pending credential isolation and durable reconciliation.
+
 
 **Current numbered execution queue:** [C-SEO-AUDIT permanent roadmap](docs/seo/C-SEO-AUDIT.md). Use its statuses and acceptance tests without rerunning the audit.
 
