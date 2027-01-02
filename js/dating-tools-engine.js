@@ -64,7 +64,7 @@
       if (id === 'layout' && known(a.base) && separates(id)) return question;
       if (id === 'lid' && needsLid) return question;
       if (['lidMark', 'knob', 'underside', 'assembly'].includes(id) && !hasLid) continue;
-      if (id === 'lidMark' && needed(id)) return question;
+      if (id === 'lidMark' && (needed(id) || (needsLid && a.category === 'cocottes'))) return question;
       if (id === 'knob' && a.lid === 'wordmark') return question;
       if (id === 'assembly' && (needsLid || a.category === 'cocottes') && possible.some(rule => matches(rule, a))) return question;
       if (['finish', 'origin', 'knob', 'underside'].includes(id) && needed(id)) return question;
