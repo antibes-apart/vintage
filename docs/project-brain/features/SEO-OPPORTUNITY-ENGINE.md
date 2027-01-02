@@ -1,5 +1,7 @@
 # SEO Opportunity Engine — Cook & Collect
 
+[Cook synthetic priority backlog](COOK-PRIORITY-FIXTURE.md) — PR-only ranking and eligibility checks.
+
 [Finalized GSC window and encrypted retrieval rehearsal](COOK-GSC-RESEARCH.md) — manual and PR fixtures only.
 
 **State:** zero-spend offline fixture and protected manual provider smoke paths; no scheduled collection or publishing. Both narrow provider smokes have been verified as manual runs. No paid lookup, live queue write, recurring workflow or publication was enabled. Independent of the [programmatic roadmap](../COOK-NEXT-100.md), existing Search Console checks, feeds, GEO, and stock. Apart Antibes is a separate implementation only after this pilot is verified.

@@ -1,0 +1,175 @@
+{
+  "source": "synthetic_fixture",
+  "cycle": "cook-gsc-2026-12-21",
+  "weights": {
+    "demand": 25,
+    "readiness": 25,
+    "commercial": 20,
+    "organic": 15,
+    "scale": 10,
+    "timing": 5
+  },
+  "dispatch_enabled": false,
+  "publish_enabled": false,
+  "paid_requests": 0,
+  "backlog": [
+    {
+      "id": "FR:fr:plat-marque-32",
+      "action": "IMPROVE_EXISTING",
+      "reasons": [],
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "proposed_review": "Distinguish the listed reference 32 from a measurement on the existing guide.",
+      "family": null,
+      "historical_evidence": [
+        "archive/baking-dish-listed-ref-32-91956b9a2f/info.json"
+      ],
+      "score": {
+        "minimum": 77.66,
+        "maximum": 77.66,
+        "coverage": 100,
+        "unknown": []
+      },
+      "volume": 40,
+      "impressions": {
+        "week": 36,
+        "current": 99,
+        "previous": 51,
+        "quarter": 232
+      },
+      "organic_difficulty": 20,
+      "paid_competition": 93
+    },
+    {
+      "id": "FR:fr:bord-compare-reviewed",
+      "action": "EXPAND_FAMILY",
+      "reasons": [],
+      "owner": null,
+      "proposed_review": "Compare rim profiles across rectangular and oval dishes using the existing baking-serving family.",
+      "family": "baking-serving",
+      "historical_evidence": [
+        "archive/le-creuset-baking-dish-oval-blue-narrow-rim-69794345ba/info.json",
+        "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+      ],
+      "score": {
+        "minimum": 72.16,
+        "maximum": 77.16,
+        "coverage": 95,
+        "unknown": [
+          "timing"
+        ]
+      },
+      "volume": 9,
+      "impressions": {
+        "week": 23,
+        "current": 87,
+        "previous": 71,
+        "quarter": 206
+      },
+      "organic_difficulty": 18,
+      "paid_competition": 97
+    },
+    {
+      "id": "FR:fr:anses-fil",
+      "action": "HOLD",
+      "reasons": [
+        "duplicate_intent"
+      ],
+      "owner": "/fr/archive/reference-archive-baking-serving-dishes.html",
+      "proposed_review": null,
+      "family": "baking-serving",
+      "historical_evidence": [
+        "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+      ],
+      "score": {
+        "minimum": 46.5,
+        "maximum": 61.5,
+        "coverage": 85,
+        "unknown": [
+          "organic"
+        ]
+      },
+      "volume": 0,
+      "impressions": {
+        "week": 0,
+        "current": 8,
+        "previous": 12,
+        "quarter": 41
+      },
+      "organic_difficulty": null,
+      "paid_competition": 12
+    },
+    {
+      "id": "FR:fr:attribution-inconnue",
+      "action": "HOLD",
+      "reasons": [
+        "factual",
+        "unique",
+        "visitor_value",
+        "commercial_relevance",
+        "insufficient_evidence",
+        "no_reviewed_target"
+      ],
+      "owner": null,
+      "proposed_review": null,
+      "family": null,
+      "historical_evidence": [],
+      "score": {
+        "minimum": 34.34,
+        "maximum": 49.34,
+        "coverage": 85,
+        "unknown": [
+          "scale",
+          "timing"
+        ]
+      },
+      "volume": 500,
+      "impressions": {
+        "week": 260,
+        "current": 900,
+        "previous": 530,
+        "quarter": 2120
+      },
+      "organic_difficulty": 3,
+      "paid_competition": null
+    },
+    {
+      "id": "FR:fr:rebord-sans-demande",
+      "action": "HOLD",
+      "reasons": [
+        "missing_or_stale_review",
+        "commercial_relevance",
+        "insufficient_evidence",
+        "no_reviewed_target"
+      ],
+      "owner": null,
+      "proposed_review": null,
+      "family": null,
+      "historical_evidence": [
+        "archive/red-rectangular-serving-dish-with-wire-side-loops/info.json"
+      ],
+      "score": {
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "coverage": 0,
+        "unknown": [
+          "commercial",
+          "organic",
+          "readiness",
+          "scale",
+          "timing",
+          "trend",
+          "volume"
+        ]
+      },
+      "volume": null,
+      "impressions": {
+        "week": null,
+        "current": null,
+        "previous": null,
+        "quarter": null
+      },
+      "organic_difficulty": null,
+      "paid_competition": null
+    }
+  ]
+}

@@ -20,6 +20,11 @@ on:
       - "scripts/seo-opportunity/gsc_research.py"
       - "scripts/seo-opportunity/gsc_fixture_handoff.py"
       - "scripts/seo-opportunity/test_gsc_research.py"
+      - "scripts/seo-opportunity/*priority*.py"
+      - "scripts/seo-opportunity/fixtures/priority-*.json"
+      - "scripts/seo-opportunity/engine.py"
+      - "scripts/seo-opportunity/seeds.json"
+      - "scripts/seo-opportunity/fixtures/demand.json"
 
 permissions:
   contents: read
