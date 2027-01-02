@@ -1,0 +1,33 @@
+name: Cook private GSC collection (disabled)
+on:
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: Paris Monday or Thursday cook-gsc-YYYY-MM-DD
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    # Replace the literal false only in a reviewed activation change.
+    if: ${{ false && github.repository == 'antibes-apart/vintage' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    environment: seo-opportunity-gsc
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Collect and seal for private retrieval
+        env:
+          CYCLE_ID: ${{ inputs.cycle }}
+          COOK_PUBLIC_CERT: ${{ vars.COOK_PUBLIC_CERT }}
+          COOK_STORE_WRITER: ${{ secrets.COOK_STORE_WRITER }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
+        run: python3 scripts/seo-opportunity/private_gsc.py

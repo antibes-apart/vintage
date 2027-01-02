@@ -1,5 +1,7 @@
 # Cook finalized search research
 
+See the [disabled private storage adapter](COOK-GSC-PRIVATE.md) for the separate credentialed path and activation prerequisites.
+
 [Manual workflow](../../../.github/workflows/cook-gsc-research.yml) and PR checks
 are synthetic only. No credentials, live switch, outbound provider requests,
 private artifacts, schedules or publishing. Existing smoke runs remain separate.
