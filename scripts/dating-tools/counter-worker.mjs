@@ -7,16 +7,20 @@ export async function handleDatingCounts(request,env){
  const url=new URL(request.url),headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8'};
  const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
  if(url.pathname!=='/api/dating-counts')return reply({error:'not-found'},404);
+ if(request.headers.get('Sec-GPC')==='1')return new Response(null,{status:204,headers});
  if(!env.DATING_COUNTS)return reply({error:'not-configured'},503);
  if(request.method==='GET'){
   const rows=await env.DATING_COUNTS.prepare('SELECT brand, completed FROM dating_counts').all();
   const counts=Object.fromEntries([...brands].map(b=>[b,0]));
-  for(const row of rows.results||[])if(brands.has(row.brand))counts[row.brand]=Number(row.completed)||0;
+  for(const row of rows.results||[])if(brands.has(row.brand)){
+   if(!Number.isSafeInteger(row.completed)||row.completed<0)return reply({error:'invalid-count'},503);
+   counts[row.brand]=row.completed;
+  }
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
   return reply({total:total>=100?total:null,brands:Object.fromEntries(Object.entries(counts).map(([b,n])=>[b,n>=100?n:null]))});
  }
  if(request.method!=='POST')return reply({error:'method'},405);
- if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))
+ if(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return reply({error:'origin-or-type'},403);
  const declared=Number(request.headers.get('Content-Length')||0);if(declared>100)return reply({error:'size'},413);
  const reader=request.body?.getReader();let raw='',size=0;const decoder=new TextDecoder();

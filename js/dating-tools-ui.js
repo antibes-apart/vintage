@@ -1,97 +1,275 @@
-/* Browser UI: no inference or network calls except the optional first-party counter. */
-(function(){
- 'use strict';
- const root=document.querySelector('[data-dating-tool]');if(!root)return;
- const data=JSON.parse(document.getElementById('dating-data').textContent);
- const brand=root.dataset.brand,lang=document.documentElement.lang==='fr'?'fr':'en';
- const t=(en,fr)=>lang==='fr'?fr:en;
- const words={
-  back:t('Back','Retour'),reset:t('Start again','Recommencer'),next:t('Continue','Continuer'),
-  result:t('Your estimated result','Votre estimation'),unknown:t('No supported production interval. Check the visible details or consult the historical context.','Aucune période de fabrication suffisamment étayée. Vérifiez les détails visibles ou consultez le contexte historique.'),
-  conflict:t('The body and lid or brand answers conflict. Recheck them before dating.','Les réponses sur le corps, le couvercle ou la marque sont contradictoires. Vérifiez-les avant de dater.'),
-  identity:t('Several families remain possible. No single period can be assigned.','Plusieurs familles restent possibles. Aucune période unique ne peut être attribuée.'),
-  conditional:t('Conditional comparison, not a confirmed manufacturing date.','Comparaison conditionnelle, et non date de fabrication confirmée.'),
-  estimate:t('Approximate working interval, not a certificate.','Intervalle de travail approximatif, sans valeur de certificat.'),
-  context:t('Historical context only; not a specimen production interval.','Contexte historique uniquement ; ce n’est pas une période de fabrication de cette pièce.'),
-  sources:t('Historical references','Références historiques'),colour:t('Optional: named historical finish','Facultatif : émail historique nommé'),
-  colourNone:t('Not sure / no refinement','Je ne sais pas / sans précision'),colourNote:t('A named finish is a conditional clue, not proof of date.','Un émail nommé est un indice conditionnel, pas une preuve de date.')
- };
- let answers={},history=[],pending=null,finished=false,counted=false;
- const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
- const button=(label,fn)=>{const b=el('button',label,'dt-button');b.type='button';b.addEventListener('click',fn);return b;};
- const period=p=>p.from==null?t('Before ','Avant ')+(p.to+1):p.to==null?t('Circa ','Vers ')+p.from+' – '+t('onward','et après'):'≈ '+p.from+'–'+p.to;
- function links(parent,refs){
-  if(!refs.length)return;
-  parent.append(el('h3',words.sources));
-  const ul=el('ul');for(const r of refs){const li=el('li'),a=el('a',r.title);a.href=r.url;a.rel='noopener noreferrer';li.append(a,document.createTextNode(r.locator?' · '+r.locator:''));ul.append(li);}parent.append(ul);
- }
- function nav(container){
-  const n=el('div',null,'dt-actions');
-  if(history.length)n.append(button(words.back,()=>{const h=history.pop();answers=h.answers;finished=false;pending=null;render();}));
-  n.append(button(words.reset,()=>{answers={};history=[];finished=false;counted=false;pending=null;render();}));container.append(n);
- }
- function render(){
-  root.replaceChildren();
-  const q=finished?null:DatingEngine.next(data,brand,answers);
-  if(!q){showResult();return;}
-  const form=el('form'),fieldset=el('fieldset'),legend=el('legend',q.label[lang]);fieldset.append(legend);
-  let choice=null;
-  for(const opt of q.options){
-   const label=el('label',null,'dt-option'),input=el('input');input.type='radio';input.name=q.id;input.value=opt.id;
-   input.addEventListener('change',()=>{choice=opt.id;pending=choice;});
-   label.append(input);
-   const photo=data.photos.find(p=>p.id===opt.photoId);
-   if(photo){const img=el('img');img.src=photo.src;img.alt='';img.loading='lazy';label.append(img);}
-   label.append(el('span',opt.label[lang]));if(photo)label.append(el('small',t('Illustrative detail; other features may differ.','Détail illustratif ; les autres caractéristiques peuvent différer.')));fieldset.append(label);
-  }
-  form.append(fieldset);
-  const submit=el('button',words.next,'dt-button');submit.type='submit';submit.disabled=true;
-  fieldset.addEventListener('change',()=>{submit.disabled=false;});
-  form.append(submit);
-  form.addEventListener('submit',e=>{e.preventDefault();if(!choice)return;history.push({answers:{...answers}});answers[q.id]=choice;pending=null;render();});
-  root.append(form);nav(root);legend.tabIndex=-1;legend.focus();
- }
- function showResult(){
-  finished=true;const r=DatingEngine.result(data,brand,answers);
-  const h=el('h2',words.result);h.tabIndex=-1;root.append(h);
-  if(r.families.length){const ul=el('ul');for(const f of r.families)ul.append(el('li',f.label[lang]));root.append(ul);}
-  if(r.limitations.includes('component-conflict')||r.limitations.includes('brand-conflict'))root.append(el('p',words.conflict));
-  else if(r.limitations.includes('identity-uncertain'))root.append(el('p',words.identity));
-  else if(!r.estimates.length)root.append(el('p',words.unknown));
-  for(const x of r.estimates){
-   const box=el('section',null,'dt-result');box.append(el('h3',period(x.period)),el('p',x.explanation[lang]),el('p',x.kind==='conditional-alternative'?words.conditional:words.estimate));
-   links(box,x.sources);root.append(box);
-  }
-  if(r.signatures.length){
-   const details=el('details'),summary=el('summary',t('Possible manufacturing signatures','Signatures de fabrication possibles'));
-   details.append(summary,el('p',t('These are candidate variants, not confirmed matches.','Ce sont des variantes candidates, pas des correspondances confirmées.')));
-   const list=el('ul');for(const v of r.signatures)list.append(el('li',v.id));details.append(list);root.append(details);
+/* All comparison and navigation state stays on this page. */
+(function () {
+  'use strict';
+  const root = document.querySelector('[data-dating-tool]');
+  if (!root) return;
+  const data = JSON.parse(document.getElementById('dating-data').textContent);
+  const brand = root.dataset.brand;
+  const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+  const t = (en, fr) => lang === 'fr' ? fr : en;
+  const questions = new Map(data.questions.map(q => [q.id, q]));
+  const photos = new Map(data.photos.map(p => [p.id, p]));
+  const answers = {};
+  const history = [];
+  let counted = false;
+
+  function el(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
   }
 
-  for(const c of r.contexts){
-   const box=el('section',null,'dt-result');box.append(el('h3',words.context),el('p',c.eventType==='reissue'?t('Reissue context','Contexte de réédition'):t('Introduction or catalogue context','Contexte de lancement ou de catalogue')),el('p',period(c.period)));links(box,c.sources);root.append(box);
+  function button(label, action) {
+    const b = el('button', label, 'dt-button');
+    b.type = 'button';
+    b.addEventListener('click', action);
+    return b;
   }
-  if(r.estimates.length&&r.families.length===1){
-   const familyId=r.families[0].id,available=data.colours.filter(c=>c.familyIds.includes(familyId));
-   if(available.length){
-    const label=el('label',words.colour),select=el('select'),none=el('option',words.colourNone);none.value='';select.append(none);
-    for(const c of available){const o=el('option',c.id.replace(/-/g,' '));o.value=c.id;select.append(o);}
-    const detail=el('p');select.addEventListener('change',()=>{
-     detail.replaceChildren();if(!select.value)return;
-     const refined=DatingEngine.colourRefinement(data,brand,familyId,r.estimates[0],select.value);
-     detail.append(document.createTextNode(words.colourNote+' '));
-     if(refined){detail.append(document.createTextNode(period(refined.period)+' '));const a=el('a',refined.source.title);a.href=refined.source.url;detail.append(a);}
-    });label.append(select);root.append(label,detail);
-   }
+
+  function period(p) {
+    if (p.from == null) return t('Before ', 'Avant ') + (p.to + 1);
+    if (p.to == null) return t('From about ', 'À partir de ') + p.from + t('', ' environ');
+    if (p.from === p.to) return String(p.from);
+    return '≈ ' + p.from + '–' + p.to;
   }
-  if(!counted&&r.estimates.length){counted=true;const endpoint=root.dataset.counterEndpoint;
-   if(endpoint&&/^\/[a-z0-9/-]+$/.test(endpoint)&&navigator.globalPrivacyControl!==true){
-    fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brand}),credentials:'omit',keepalive:true}).catch(()=>{});
-   }
+
+  function links(parent, refs) {
+    if (!refs?.length) return;
+    parent.append(el('h4', t('Historical references', 'Références historiques')));
+    const ul = el('ul');
+    for (const ref of refs) {
+      const li = el('li');
+      const a = el('a', ref.title);
+      a.href = ref.url;
+      a.rel = 'noopener noreferrer';
+      li.append(a);
+      if (ref.locator) li.append(document.createTextNode(' · ' + ref.locator));
+      ul.append(li);
+    }
+    parent.append(ul);
   }
-  nav(root);h.focus();
- }
- render();
- const fallback=document.querySelector('[data-dating-fallback]');if(fallback)fallback.hidden=true;
+
+  function label(key, value) {
+    return questions.get(key)?.options.find(opt => opt.id === value)?.label[lang];
+  }
+
+  // Sticky navigation wraps to different heights by language, width and zoom.
+  const menu = document.querySelector('body > nav');
+  if (menu) {
+    const update = () => document.documentElement.style.scrollPaddingTop = menu.offsetHeight + 12 + 'px';
+    update();
+    if (window.ResizeObserver) new ResizeObserver(update).observe(menu);
+  }
+
+  function focusStep(heading) {
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    root.scrollIntoView({block: 'start'});
+  }
+
+  function nav() {
+    const row = el('div', null, 'dt-actions');
+    if (history.length) row.append(button(t('Back', 'Retour'), () => {
+      const key = history.pop();
+      const previous = answers[key];
+      delete answers[key];
+      render(previous);
+    }));
+    row.append(button(t('Start again', 'Recommencer'), () => {
+      for (const key of history) delete answers[key];
+      history.length = 0;
+      counted = false;
+      render();
+    }));
+    root.append(row);
+  }
+
+  function option(question, opt, previous) {
+    const row = el('label', null, 'dt-option');
+    const input = el('input');
+    input.type = 'radio';
+    input.name = question.id;
+    input.value = opt.id;
+    input.checked = previous === opt.id;
+    const title = el('span', opt.label[lang]);
+    title.id = 'dt-option-' + opt.id;
+    input.setAttribute('aria-labelledby', title.id);
+    row.append(input, title);
+    const photo = photos.get(opt.photoId);
+    if (photo) {
+      const img = el('img');
+      img.src = photo.src;
+      img.alt = photo.label[lang];
+      img.loading = 'lazy';
+      const caption = el('small', t('Example only. ', 'Exemple uniquement. ') + photo.label[lang]);
+      caption.id = 'dt-caption-' + opt.id;
+      input.setAttribute('aria-describedby', caption.id);
+      row.append(img, caption);
+    }
+    return row;
+  }
+
+  function render(previous, initial = false) {
+    root.replaceChildren();
+    const question = DatingEngine.next(data, brand, answers);
+    if (!question) return showResult();
+
+    const form = el('form');
+    const fieldset = el('fieldset');
+    const legend = el('legend', question.label[lang]);
+    fieldset.append(legend);
+    for (const opt of question.options) fieldset.append(option(question, opt, previous));
+
+    const submit = el('button', t('Continue', 'Continuer'), 'dt-button');
+    submit.type = 'submit';
+    submit.disabled = !fieldset.querySelector('input:checked');
+    fieldset.addEventListener('change', () => { submit.disabled = false; });
+    form.append(fieldset, submit);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const choice = new FormData(form).get(question.id);
+      if (!question.options.some(opt => opt.id === choice)) return;
+      history.push(question.id);
+      answers[question.id] = choice;
+      render();
+    });
+    root.append(form);
+    nav();
+    if (!initial) focusStep(legend);
+  }
+
+  function showVariants(signatures) {
+    const matches = new Set();
+    for (const {features} of signatures) {
+      const traits = Object.entries(features)
+        .filter(([key, values]) => answers[key] && answers[key] !== 'unknown' && [values].flat().includes(answers[key]))
+        .map(([key]) => label(key, answers[key])).filter(Boolean);
+      if (traits.length) matches.add(traits.join(' · '));
+    }
+    if (!matches.size) return;
+    const details = el('details');
+    const list = el('ul');
+    for (const text of matches) list.append(el('li', text));
+    details.append(el('summary', t('Compatible construction details', 'Détails de fabrication compatibles')),
+      el('p', t('Several variants can share these features.', 'Plusieurs variantes peuvent présenter ces détails.')), list);
+    root.append(details);
+  }
+
+  function showColour(family, estimate) {
+    const colours = data.colours.filter(c => c.familyIds.includes(family.id) && c.label?.[lang] && c.note?.[lang]);
+    if (!colours.length) return;
+    const prompt = el('label', t('Original colour name (optional)', 'Nom du coloris d’origine (facultatif)'));
+    const select = el('select');
+    const none = el('option', t('Not sure / no refinement', 'Je ne sais pas / sans précision'));
+    none.value = '';
+    select.append(none);
+    for (const c of colours) {
+      const opt = el('option', c.label[lang]);
+      opt.value = c.id;
+      select.append(opt);
+    }
+    const detail = el('div');
+    detail.setAttribute('aria-live', 'polite');
+    select.addEventListener('change', () => {
+      detail.replaceChildren();
+      const colour = colours.find(c => c.id === select.value);
+      if (!colour) return;
+      detail.append(el('p', colour.note[lang]));
+      const refined = DatingEngine.colourRefinement(data, brand, family.id, estimate, colour.id);
+      if (!refined) {
+        detail.append(el('p', t('This colour does not support a narrower estimate. Check the colour name and the construction.',
+          'Ce coloris ne permet pas de préciser la période. Revérifiez son nom et la construction.')));
+        return;
+      }
+      detail.append(el('p', t('Possible period if the named finish is confirmed', 'Période possible si le coloris est confirmé') +
+        ' · ' + period(refined.period)));
+      links(detail, [refined.source]);
+    });
+    prompt.append(select);
+    root.append(prompt, detail);
+  }
+
+  function showResult() {
+    const result = DatingEngine.result(data, brand, answers);
+    const h = el('h2', t('Your estimated result', 'Votre estimation'));
+    root.append(h);
+    const conflict = result.limitations.some(key => ['component-conflict', 'brand-conflict'].includes(key));
+    if (conflict) {
+      root.append(el('p', t('The observations disagree. Check whether the body, lid and maker’s mark belong together.',
+        'Les indices se contredisent. Vérifiez si le corps, le couvercle et la marque vont ensemble.')));
+    } else if (!result.families.length) {
+      root.append(el('p', t('This shape or model is outside the families covered by this guide.',
+        'Cette forme ou ce modèle ne figure pas parmi les familles étudiées dans ce guide.')));
+    } else {
+      const list = el('ul');
+      for (const family of result.families) {
+        const shape = label('shape', family.shape);
+        list.append(el('li', [family.label[lang], shape].filter(Boolean).join(' · ')));
+      }
+      root.append(list);
+      if (result.limitations.includes('identity-uncertain')) {
+        root.append(el('p', t('Check the shape and model before choosing a production period.',
+          'Vérifiez la forme et le modèle avant de retenir une période de fabrication.')));
+      } else if (!result.estimates.length) {
+        root.append(el('p', t('These observations are insufficient to date this piece.',
+          'Ces observations ne suffisent pas pour dater cette pièce.')));
+      }
+    }
+    if (result.families.length && !conflict) {
+      root.append(el('p', t('We assume the parts are original unless the observations strongly disagree.',
+        'Nous supposons que les éléments sont d’origine, sauf contradiction majeure entre les indices.')));
+      const profile = data.brands.find(b => b.id === brand);
+      if (profile?.markNote && ['unknown', 'ac', 'cousances'].includes(answers.mark)) {
+        root.append(el('p', profile.markNote[lang]));
+      }
+      if (profile?.lidNote && answers.lidMark === 'par') root.append(el('p', profile.lidNote[lang]));
+    }
+    for (const estimate of result.estimates) {
+      const box = el('section', null, 'dt-result');
+      box.append(el('h3', period(estimate.period)), el('p', estimate.explanation[lang]),
+        el('p', estimate.kind === 'conditional-alternative'
+          ? t('Conditional comparison, not a confirmed manufacturing date.', 'Comparaison conditionnelle, et non date de fabrication confirmée.')
+          : t('This period is an estimate. The dates can overlap.', 'La période est approximative. Les dates peuvent se chevaucher.')));
+      const evidence = Object.keys(estimate.requires).map(key => label(key, answers[key])).filter(Boolean);
+      if (evidence.length) {
+        box.append(el('h4', t('Supporting observations', 'Indices retenus')));
+        const list = el('ul');
+        for (const observation of evidence) list.append(el('li', observation));
+        box.append(list);
+      }
+      links(box, estimate.sources);
+      root.append(box);
+    }
+    showVariants(result.signatures);
+    const contextTitles = {
+      reissue: t('Reissue', 'Réédition'),
+      design: t('Design', 'Création'),
+      'museum-catalogue': t('Museum catalogue', 'Catalogue du musée')
+    };
+    for (const context of result.contexts) {
+      const box = el('section', null, 'dt-result');
+      const title = contextTitles[context.eventType] || t('Introduction or catalogue', 'Lancement ou catalogue');
+      box.append(el('h3', title + ' · ' + period(context.period)),
+        el('p', t('This is a historical reference. It does not date your piece.',
+          'Ce repère historique ne date pas votre exemplaire.')));
+      links(box, context.sources);
+      root.append(box);
+    }
+    if (result.estimates.length === 1 && result.families.length === 1) showColour(result.families[0], result.estimates[0]);
+    if (!counted && result.estimates.length && !conflict &&
+        root.dataset.counterEndpoint === '/api/dating-counts' && navigator.globalPrivacyControl !== true) {
+      counted = true;
+      fetch('/api/dating-counts', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({brand}),
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
+      }).catch(() => {});
+    }
+    nav();
+    focusStep(h);
+  }
+
+  render(undefined, true);
+  const fallback = document.querySelector('[data-dating-fallback]');
+  if (fallback) fallback.hidden = true;
 })();
-

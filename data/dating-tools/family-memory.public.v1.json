@@ -8,7 +8,50 @@
           "wordmark"
         ],
         "base": [
-          "ribbed"
+          "ribbed",
+          "smooth-foot"
+        ]
+      },
+      "reason": "component-conflict"
+    },
+    {
+      "requires": {
+        "lid": [
+          "wordmark"
+        ],
+        "knob": [
+          "loop"
+        ]
+      },
+      "reason": "component-conflict"
+    },
+    {
+      "requires": {
+        "model": [
+          "classic"
+        ],
+        "lidMark": [
+          "doufeu-cousances"
+        ]
+      },
+      "reason": "component-conflict"
+    },
+    {
+      "requires": {
+        "model": [
+          "classic"
+        ],
+        "handles": [
+          "ends"
+        ]
+      },
+      "reason": "component-conflict"
+    },
+    {
+      "brand": "Cousances",
+      "requires": {
+        "lid": [
+          "wordmark"
         ]
       },
       "reason": "component-conflict"
@@ -19,8 +62,8 @@
       "id": "lc-hero",
       "src": "/img/guides/le-creuset/dating/early-le-creuset-round-cocotte-volcanique.jpeg",
       "label": {
-        "en": "Round Le Creuset example",
-        "fr": "Exemple rond Le Creuset"
+        "en": "Round Le Creuset cocotte in Volcanique",
+        "fr": "Cocotte ronde Le Creuset en coloris Volcanique"
       },
       "sourcePage": "/en/guides/le-creuset-dating-guide.html"
     },
@@ -28,73 +71,136 @@
       "id": "cousances-hero",
       "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg",
       "label": {
-        "en": "Oval Cousances example",
-        "fr": "Exemple ovale Cousances"
+        "en": "Oval Cousances cocotte",
+        "fr": "Cocotte ovale Cousances"
       },
-      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
-    },
-    {
-      "id": "cousances-oval",
-      "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/cover.jpg",
-      "label": {
-        "en": "Oval body",
-        "fr": "Corps ovale"
-      },
-      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+      "sourcePage": "/en/collection/vintage-cousances-by-le-creuset-oval-cocotte-flame.html"
     },
     {
       "id": "doufeu-lid",
       "src": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/3.jpg",
       "label": {
-        "en": "Recessed Doufeu lid",
-        "fr": "Couvercle Doufeu creux"
+        "en": "Recessed lid marked DOUFEU COUSANCES",
+        "fr": "Couvercle creux marqué DOUFEU COUSANCES"
+      },
+      "sourcePage": "/en/collection/le-creuset-cousances-doufeu-cast-iron-cocotte.html"
+    },
+    {
+      "id": "foot",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg",
+      "label": {
+        "en": "Look at the raised edge around the smooth field.",
+        "fr": "Observez le pied en relief autour du centre lisse."
       },
       "sourcePage": "/en/guides/le-creuset-dating-guide.html"
     },
     {
       "id": "enamel-base",
-      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base.jpeg",
+      "src": "/items/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad/8.jpg",
       "label": {
-        "en": "Coloured enamel base",
-        "fr": "Fond émaillé coloré"
+        "en": "Enamel extends across the contact surface.",
+        "fr": "L’émail couvre la surface d’appui."
       },
-      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+      "sourcePage": "/en/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html"
     },
     {
       "id": "ribbed-base",
-      "src": "/img/archive-specimens/red-orange-cocotte-with-ribbed-le-creuset-base/view-2.webp",
+      "src": "/items/vintage-le-creuset-cast-iron-cocotte-rare-floral-d/6.jpg",
       "label": {
-        "en": "Parallel ribbed base",
-        "fr": "Fond à stries parallèles"
+        "en": "Parallel ribs across the base",
+        "fr": "Nervures parallèles sous le fond"
       },
-      "sourcePage": "/en/archive/red-orange-cocotte-with-ribbed-le-creuset-base.html"
+      "sourcePage": "/en/collection/vintage-le-creuset-cast-iron-cocotte-rare-floral-d.html"
     },
     {
       "id": "lc-mark",
       "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-base-le-creuset-legend.jpeg",
       "label": {
-        "en": "LE CREUSET base marking",
-        "fr": "Marque LE CREUSET sous le fond"
+        "en": "LE CREUSET on the base",
+        "fr": "LE CREUSET sous le fond"
       },
       "sourcePage": "/en/guides/le-creuset-dating-guide.html"
     },
     {
-      "id": "cousances-raw-base",
-      "src": "/items/le-creuset-cousances-doufeu-cast-iron-cocotte/4.jpg",
+      "id": "cousances-mark",
+      "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/6.jpg",
       "label": {
-        "en": "Exposed iron with COUSANCES base marking",
-        "fr": "Fonte brute et marque COUSANCES sous le fond"
+        "en": "COUSANCES on the body",
+        "fr": "COUSANCES sous la cuve"
       },
-      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+      "sourcePage": "/en/collection/vintage-cousances-by-le-creuset-oval-cocotte-flame.html"
+    },
+    {
+      "id": "par-lid",
+      "src": "/items/vintage-cousances-by-le-creuset-oval-cocotte-flame/10.jpg",
+      "label": {
+        "en": "The joint mark is under the lid. Inspect the body separately.",
+        "fr": "Le marquage conjoint est sous le couvercle. Vérifiez la cuve séparément."
+      },
+      "sourcePage": "/en/collection/vintage-cousances-by-le-creuset-oval-cocotte-flame.html"
+    },
+    {
+      "id": "wordmark",
+      "src": "/items/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad/cover.jpg",
+      "label": {
+        "en": "The raised name breaks the middle ring.",
+        "fr": "La marque en relief interrompt l’anneau médian."
+      },
+      "sourcePage": "/en/collection/le-creuset-26-cast-iron-dutch-oven-cream-ivory-mad.html"
+    },
+    {
+      "id": "rings",
+      "src": "/items/le-creuset-cocotte-ovale-vintage-fonte-maille-oran/4.jpg",
+      "label": {
+        "en": "Rings alone cannot date the lid.",
+        "fr": "Les anneaux seuls ne datent pas le couvercle."
+      },
+      "sourcePage": "/en/collection/le-creuset-cocotte-ovale-vintage-fonte-maille-oran.html"
+    },
+    {
+      "id": "dimples",
+      "src": "/items/vintage-cousances-doufeu-le-creuset-group-rare-blu/15.jpg",
+      "label": {
+        "en": "Small projections under the lid",
+        "fr": "Picots sous le couvercle"
+      },
+      "sourcePage": "/en/collection/vintage-cousances-doufeu-le-creuset-group-rare-blu.html"
     },
     {
       "id": "loop-lid",
       "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-lid-top.jpeg",
       "label": {
-        "en": "Integral loop on an unlettered lid",
-        "fr": "Boucle intégrée sur un couvercle sans inscription"
+        "en": "Integral grip on an unlettered lid",
+        "fr": "Prise intégrée sur un couvercle sans inscription"
       },
       "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "handles",
+      "src": "/img/guides/le-creuset/dating/early-le-creuset-cocotte-handles.jpeg",
+      "label": {
+        "en": "Open side handles",
+        "fr": "Anses latérales ajourées"
+      },
+      "sourcePage": "/en/guides/le-creuset-dating-guide.html"
+    },
+    {
+      "id": "coquelle",
+      "src": "/img/guides/le-creuset/archive/le-creuset-raymond-loewy-coquelle-turquoise.jpeg",
+      "label": {
+        "en": "Coquelle by Raymond Loewy",
+        "fr": "Coquelle de Raymond Loewy"
+      },
+      "sourcePage": "/en/guides/vintage-le-creuset.html"
+    },
+    {
+      "id": "mama",
+      "src": "/img/guides/le-creuset/archive/le-creuset-enzo-mari-la-mama-brown.jpeg",
+      "label": {
+        "en": "La Mama by Enzo Mari",
+        "fr": "La Mama d’Enzo Mari"
+      },
+      "sourcePage": "/en/guides/vintage-le-creuset.html"
     }
   ],
   "brands": [
@@ -110,7 +216,15 @@
         "cousances",
         "ac",
         "cousances-lc"
-      ]
+      ],
+      "markNote": {
+        "en": "AC, André or COUSANCES alone cannot distinguish manufacture before or after the acquisition. Check the full inscription on the body.",
+        "fr": "AC, André ou COUSANCES seul ne permet pas de distinguer une fabrication avant ou après le rachat. Vérifiez la mention complète sur la cuve."
+      },
+      "lidNote": {
+        "en": "COUSANCES PAR LE CREUSET on the lid places the lid after the acquisition. It does not establish the date of the body.",
+        "fr": "COUSANCES PAR LE CREUSET sur le couvercle situe celui-ci après le rachat. Cette inscription ne date pas la cuve."
+      }
     }
   ],
   "families": [
@@ -139,7 +253,9 @@
           "id": "S3-0209536E3E4467",
           "features": {
             "base": "ribbed",
-            "layout": "letter-panel"
+            "layout": [
+              "letter-panel"
+            ]
           },
           "candidateChronologyIds": [
             "G2",
@@ -150,7 +266,9 @@
           "id": "S3-3015BA5E479D91",
           "features": {
             "base": "smooth",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ]
           },
           "candidateChronologyIds": [
             "G3",
@@ -162,7 +280,9 @@
           "id": "S3-49C10138EDBC8F",
           "features": {
             "base": "ribbed",
-            "layout": "letter-panel"
+            "layout": [
+              "letter-panel"
+            ]
           },
           "candidateChronologyIds": [
             "G2",
@@ -173,7 +293,9 @@
           "id": "S3-4B867648B5FA89",
           "features": {
             "base": "ribbed",
-            "layout": "letter-panel"
+            "layout": [
+              "letter-panel"
+            ]
           },
           "candidateChronologyIds": [
             "G2",
@@ -244,8 +366,8 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "Early raised peripheral foot; origin markings may refine this estimate.",
-            "fr": "Pied périphérique ancien ; la marque d’origine peut préciser cette estimation."
+            "en": "Early raised peripheral foot; origin markings may refine this estimate. Some later examples also have a foot.",
+            "fr": "Pied périphérique ancien ; le marquage peut préciser cette estimation. Des exemplaires plus tardifs présentent aussi un pied."
           },
           "sources": [
             {
@@ -274,10 +396,18 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "The complete body inspection shows no FRANCE origin mark.",
-            "fr": "L’examen complet du corps ne montre pas de mention FRANCE."
+            "en": "No FRANCE mark is visible on the fully inspected footed body. This working split may overlap across markets. The advertisement illustrates construction only.",
+            "fr": "La cuve à pied entièrement visible ne porte pas la mention FRANCE. Les périodes peuvent se chevaucher selon les marchés. La publicité illustre uniquement la construction."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "G1b",
@@ -296,10 +426,18 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "FRANCE or MADE IN FRANCE is visible on the body.",
-            "fr": "FRANCE ou MADE IN FRANCE est visible sur le corps."
+            "en": "FRANCE or MADE IN FRANCE is visible on the footed body. Markets may overlap. The advertisement illustrates construction only.",
+            "fr": "FRANCE ou MADE IN FRANCE figure sur la cuve à pied. Les périodes peuvent se chevaucher selon les marchés. La publicité illustre uniquement la construction."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "G2",
@@ -313,10 +451,54 @@
             "from": 1959,
             "to": 1975
           },
-          "kind": "operational-estimate",
+          "kind": "conditional-alternative",
           "explanation": {
             "en": "Parallel regulator-style ribs are consistent with this working period; overlap is possible.",
             "fr": "Les stries de type régulateur correspondent à cette période indicative ; un chevauchement reste possible."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "knob": [
+              "loop"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A bridge grip supports the ribbed-base comparison. Later overlap remains possible.",
+            "fr": "La prise en arceau renforce la comparaison avec le fond strié. Des exemplaires plus tardifs restent possibles."
           },
           "sources": [
             {
@@ -434,6 +616,9 @@
           "requires": {
             "lid": [
               "wordmark"
+            ],
+            "base": [
+              "smooth"
             ]
           },
           "priority": 3,
@@ -443,8 +628,35 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "The specific raised LE CREUSET wordmark in the interrupted three-ring design supports this estimate, not the rings alone.",
-            "fr": "Le marquage LE CREUSET en relief dans les trois anneaux interrompus appuie cette estimation, pas les anneaux seuls."
+            "en": "The raised name interrupts the middle of three rings. With a compatible smooth base, either raw or enamelled, this supports a design era. A replacement lid would date only the lid.",
+            "fr": "La marque en relief interrompt l’anneau médian. Cette estimation suppose un fond lisse, brut ou émaillé, et un couvercle d’origine. Un couvercle remplacé ne daterait que lui-même."
+          },
+          "sources": [
+            {
+              "id": "lclid1989",
+              "title": "USPTO SN76715492, registration 4721891",
+              "url": "https://tsdr.uspto.gov/documentviewer?caseId=sn76715492&docId=APP20131204140030&linkId=34",
+              "locator": "APP20131204140030, drawing ADW20140924111257, 2015 cert.",
+              "kind": "registrant-declared first use and commerce use; later registration"
+            }
+          ]
+        },
+        {
+          "id": "post-1989",
+          "requires": {
+            "lid": [
+              "wordmark"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1989,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "This estimate applies only to the raised lid design. Check for a compatible smooth base before dating the complete pot.",
+            "fr": "Cette estimation concerne uniquement le dessin du couvercle. Vérifiez la présence d’un fond lisse compatible avant de dater la cocotte entière."
           },
           "sources": [
             {
@@ -510,7 +722,9 @@
           "id": "S3-6E8408F807BF51",
           "features": {
             "base": "smooth",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ]
           },
           "candidateChronologyIds": [
             "G3",
@@ -522,7 +736,9 @@
           "id": "S3-7CED8BE592783E",
           "features": {
             "base": "ribbed",
-            "layout": "letter-panel"
+            "layout": [
+              "letter-panel"
+            ]
           },
           "candidateChronologyIds": [
             "G2",
@@ -533,7 +749,9 @@
           "id": "S3-95B1CD3A1D5BF3",
           "features": {
             "base": "smooth",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ]
           },
           "candidateChronologyIds": [
             "G3",
@@ -568,8 +786,8 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "Early raised peripheral foot; origin markings may refine this estimate.",
-            "fr": "Pied périphérique ancien ; la marque d’origine peut préciser cette estimation."
+            "en": "Early raised peripheral foot; origin markings may refine this estimate. Some later examples also have a foot.",
+            "fr": "Pied périphérique ancien ; le marquage peut préciser cette estimation. Des exemplaires plus tardifs présentent aussi un pied."
           },
           "sources": [
             {
@@ -598,10 +816,18 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "The complete body inspection shows no FRANCE origin mark.",
-            "fr": "L’examen complet du corps ne montre pas de mention FRANCE."
+            "en": "No FRANCE mark is visible on the fully inspected footed body. This working split may overlap across markets. The advertisement illustrates construction only.",
+            "fr": "La cuve à pied entièrement visible ne porte pas la mention FRANCE. Les périodes peuvent se chevaucher selon les marchés. La publicité illustre uniquement la construction."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "G1b",
@@ -620,10 +846,18 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "FRANCE or MADE IN FRANCE is visible on the body.",
-            "fr": "FRANCE ou MADE IN FRANCE est visible sur le corps."
+            "en": "FRANCE or MADE IN FRANCE is visible on the footed body. Markets may overlap. The advertisement illustrates construction only.",
+            "fr": "FRANCE ou MADE IN FRANCE figure sur la cuve à pied. Les périodes peuvent se chevaucher selon les marchés. La publicité illustre uniquement la construction."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "G2",
@@ -637,10 +871,54 @@
             "from": 1959,
             "to": 1975
           },
-          "kind": "operational-estimate",
+          "kind": "conditional-alternative",
           "explanation": {
             "en": "Parallel regulator-style ribs are consistent with this working period; overlap is possible.",
             "fr": "Les stries de type régulateur correspondent à cette période indicative ; un chevauchement reste possible."
+          },
+          "sources": [
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "knob": [
+              "loop"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "A bridge grip supports the ribbed-base comparison. Later overlap remains possible.",
+            "fr": "La prise en arceau renforce la comparaison avec le fond strié. Des exemplaires plus tardifs restent possibles."
           },
           "sources": [
             {
@@ -758,6 +1036,9 @@
           "requires": {
             "lid": [
               "wordmark"
+            ],
+            "base": [
+              "smooth"
             ]
           },
           "priority": 3,
@@ -767,8 +1048,35 @@
           },
           "kind": "operational-estimate",
           "explanation": {
-            "en": "The specific raised LE CREUSET wordmark in the interrupted three-ring design supports this estimate, not the rings alone.",
-            "fr": "Le marquage LE CREUSET en relief dans les trois anneaux interrompus appuie cette estimation, pas les anneaux seuls."
+            "en": "The raised name interrupts the middle of three rings. With a compatible smooth base, either raw or enamelled, this supports a design era. A replacement lid would date only the lid.",
+            "fr": "La marque en relief interrompt l’anneau médian. Cette estimation suppose un fond lisse, brut ou émaillé, et un couvercle d’origine. Un couvercle remplacé ne daterait que lui-même."
+          },
+          "sources": [
+            {
+              "id": "lclid1989",
+              "title": "USPTO SN76715492, registration 4721891",
+              "url": "https://tsdr.uspto.gov/documentviewer?caseId=sn76715492&docId=APP20131204140030&linkId=34",
+              "locator": "APP20131204140030, drawing ADW20140924111257, 2015 cert.",
+              "kind": "registrant-declared first use and commerce use; later registration"
+            }
+          ]
+        },
+        {
+          "id": "post-1989",
+          "requires": {
+            "lid": [
+              "wordmark"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1989,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "This estimate applies only to the raised lid design. Check for a compatible smooth base before dating the complete pot.",
+            "fr": "Cette estimation concerne uniquement le dessin du couvercle. Vérifiez la présence d’un fond lisse compatible avant de dater la cocotte entière."
           },
           "sources": [
             {
@@ -797,10 +1105,14 @@
           "id": "S3-2F48893C1466BD",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle",
+              "opposed"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -815,6 +1127,7 @@
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -825,10 +1138,13 @@
           "id": "S3-80318D141E2AA7",
           "features": {
             "base": "ribbed",
-            "layout": "opposed"
+            "layout": [
+              "opposed"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -839,10 +1155,13 @@
           "id": "S3-9540B1E931A12A",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -857,6 +1176,7 @@
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -871,6 +1191,7 @@
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -924,90 +1245,34 @@
             "from": 1957,
             "to": 1959
           },
-          "kind": "operational-estimate",
+          "kind": "conditional-alternative",
           "explanation": {
             "en": "The joint marking supports post-acquisition manufacture with an early peripheral foot.",
             "fr": "La marque conjointe indique une fabrication après rachat avec pied périphérique ancien."
           },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G2",
-          "requires": {
-            "base": [
-              "ribbed"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1959,
-            "to": 1975
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
-            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
-          },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G3",
-          "requires": {
-            "base": [
-              "smooth"
-            ],
-            "finish": [
-              "raw"
-            ],
-            "knob": [
-              "round"
-            ],
-            "lid": [
-              "blank"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1970,
-            "to": 1990
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
-            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
-          },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G4",
-          "requires": {
-            "base": [
-              "smooth"
-            ],
-            "finish": [
-              "colour-enamel"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1988,
-            "to": null
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable smooth enamel base support this estimate.",
-            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
-          },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "cousances-post-G1",
@@ -1027,10 +1292,90 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
+            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
         },
         {
           "id": "cousances-post-G2",
@@ -1050,10 +1395,113 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
+            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
         },
         {
           "id": "cousances-post-G3",
@@ -1082,10 +1530,100 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable smooth enamel base support this estimate.",
+            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
         },
         {
           "id": "cousances-post-G4",
@@ -1108,10 +1646,73 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post1957",
+          "requires": {
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1957,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The full body mark places the pot after the acquisition. It does not distinguish a particular generation.",
+            "fr": "La marque complète sur la cuve situe la pièce après le rachat sans identifier une génération précise."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            }
+          ]
         }
       ],
       "contexts": []
@@ -1130,10 +1731,14 @@
           "id": "S3-5BCA2CDA269761",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle",
+              "opposed"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -1144,10 +1749,13 @@
           "id": "S3-98D469C2AE594E",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -1162,6 +1770,7 @@
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -1176,6 +1785,7 @@
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -1186,10 +1796,13 @@
           "id": "S3-C7B3ADDBE62CEA",
           "features": {
             "base": "ribbed",
-            "layout": "opposed"
+            "layout": [
+              "opposed"
+            ]
           },
           "candidateChronologyIds": [
             "cousances-C1-smooth",
+            "cousances-post1957",
             "cousances-post-G1",
             "cousances-post-G2",
             "cousances-post-G3",
@@ -1243,90 +1856,34 @@
             "from": 1957,
             "to": 1959
           },
-          "kind": "operational-estimate",
+          "kind": "conditional-alternative",
           "explanation": {
             "en": "The joint marking supports post-acquisition manufacture with an early peripheral foot.",
             "fr": "La marque conjointe indique une fabrication après rachat avec pied périphérique ancien."
           },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G2",
-          "requires": {
-            "base": [
-              "ribbed"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1959,
-            "to": 1975
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
-            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
-          },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G3",
-          "requires": {
-            "base": [
-              "smooth"
-            ],
-            "finish": [
-              "raw"
-            ],
-            "knob": [
-              "round"
-            ],
-            "lid": [
-              "blank"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1970,
-            "to": 1990
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
-            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
-          },
-          "sources": []
-        },
-        {
-          "id": "cousances-post-G4",
-          "requires": {
-            "base": [
-              "smooth"
-            ],
-            "finish": [
-              "colour-enamel"
-            ],
-            "mark": [
-              "cousances-lc"
-            ]
-          },
-          "priority": 2,
-          "period": {
-            "from": 1988,
-            "to": null
-          },
-          "kind": "operational-estimate",
-          "explanation": {
-            "en": "The joint marking and comparable smooth enamel base support this estimate.",
-            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
-          },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
         },
         {
           "id": "cousances-post-G1",
@@ -1346,10 +1903,90 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G2",
+          "requires": {
+            "base": [
+              "ribbed"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1959,
+            "to": 1975
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable ribbed construction support the post-acquisition comparison.",
+            "fr": "La marque conjointe et les stries comparables appuient la comparaison après rachat."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
         },
         {
           "id": "cousances-post-G2",
@@ -1369,10 +2006,113 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001, bottom left beside FOND RÉGULATEUR",
+              "kind": "museum-attributed advertisement date"
+            },
+            {
+              "id": "lclogo1970",
+              "title": "Official Le Creuset manufacturer history",
+              "url": "https://www.lecreuset.ca/en_CA/about.html",
+              "locator": "Branding Le Creuset, 1970",
+              "kind": "manufacturer retrospective design event"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G3",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "raw"
+            ],
+            "knob": [
+              "round"
+            ],
+            "lid": [
+              "blank"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1970,
+            "to": 1990
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable smooth raw base support this post-acquisition estimate.",
+            "fr": "La marque conjointe et le fond lisse en fonte brute comparable appuient cette estimation après rachat."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
         },
         {
           "id": "cousances-post-G3",
@@ -1401,10 +2141,100 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1973rounddiscgrip",
+              "title": "American Home, December 1973, vol. 76 no. 1, Brown & Blue",
+              "url": "https://www.usmodernist.org/AH/AH-1973-12.pdf#page=49",
+              "locator": "PDF 49, lower right (printed p51 inferred)",
+              "kind": "contemporary commercial depiction and offer"
+            },
+            {
+              "id": "lc1984",
+              "title": "Le Creuset EP0117801A2; same FR2540751A1 family",
+              "url": "https://patentimages.storage.googleapis.com/2e/51/53/89abcc15a6b624/EP0117801A2.pdf",
+              "locator": "PDF p16 fig4; p12 description; FR priority",
+              "kind": "patent publication; FR priority"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post-G4",
+          "requires": {
+            "base": [
+              "smooth"
+            ],
+            "finish": [
+              "colour-enamel"
+            ],
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 2,
+          "period": {
+            "from": 1988,
+            "to": null
+          },
+          "kind": "conditional-alternative",
+          "explanation": {
+            "en": "The joint marking and comparable smooth enamel base support this estimate.",
+            "fr": "La marque conjointe et le fond lisse émaillé comparable appuient cette estimation."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
         },
         {
           "id": "cousances-post-G4",
@@ -1427,10 +2257,73 @@
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "Comparable post-acquisition construction is possible; AC or COUSANCES alone does not establish the period.",
-            "fr": "Une construction comparable après rachat est possible ; AC ou COUSANCES seul ne fixe pas la période."
+            "en": "Only a comparison if production followed the acquisition. Earlier production remains possible. AC or COUSANCES alone cannot establish the phase.",
+            "fr": "Comparaison valable seulement si la fabrication est postérieure au rachat. Une fabrication antérieure reste possible. AC ou COUSANCES seul ne tranche pas."
           },
-          "sources": []
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            },
+            {
+              "id": "lc1988",
+              "title": "USPTO VITROBASE SN73771920 & CIPO 0622771",
+              "url": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0622771?lang=eng",
+              "locator": "SN73771920 & CIPO0622771; FR1474709",
+              "kind": "foreign trademark priority/registration; declared France use"
+            },
+            {
+              "id": "lc1992",
+              "title": "Le Creuset FR2690463A1",
+              "url": "https://patentimages.storage.googleapis.com/0a/be/60/3cb26a5b6d2a35/FR2690463A1.pdf",
+              "locator": "PDF p2 text; fig1–2 PDF p9",
+              "kind": "patent publication; filing"
+            }
+          ]
+        },
+        {
+          "id": "cousances-post1957",
+          "requires": {
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1957,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The full body mark places the pot after the acquisition. It does not distinguish a particular generation.",
+            "fr": "La marque complète sur la cuve situe la pièce après le rachat sans identifier une génération précise."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            }
+          ]
         }
       ],
       "contexts": []
@@ -1449,25 +2342,36 @@
           "id": "S3-0011D01642C2B0",
           "features": {
             "base": "ribbed",
-            "layout": "opposed"
+            "layout": [
+              "opposed"
+            ],
+            "underside": "dimples"
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-08ADD5DDB39E0E",
           "features": {
             "base": null,
-            "layout": null
+            "layout": null,
+            "underside": "dimples"
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-127677FD5FA25F",
           "features": {
             "base": "smooth",
-            "layout": null
+            "layout": null,
+            "underside": "dimples"
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-15097FF4AD9A00",
@@ -1475,15 +2379,23 @@
             "base": null,
             "layout": null
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-311124BAA282FE",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle",
+              "opposed"
+            ],
+            "underside": "dimples"
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-5E4EF21DD39154",
@@ -1491,7 +2403,9 @@
             "base": "smooth",
             "layout": null
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         },
         {
           "id": "S3-B0222D99023342",
@@ -1499,15 +2413,54 @@
             "base": "smooth",
             "layout": null
           },
-          "candidateChronologyIds": []
+          "candidateChronologyIds": [
+            "cousances-post1957"
+          ]
         }
       ],
       "rules": [
+        {
+          "id": "cousances-post1957",
+          "requires": {
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1957,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The full body mark places the pot after the acquisition. It does not distinguish a particular generation.",
+            "fr": "La marque complète sur la cuve situe la pièce après le rachat sans identifier une génération précise."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            }
+          ]
+        },
         {
           "id": "cousances-doufeu-peripheral-1980s",
           "requires": {
             "model": [
               "doufeu"
+            ],
+            "lidMark": [
+              "doufeu-cousances"
             ],
             "underside": [
               "radial-return"
@@ -1517,15 +2470,15 @@
               "cousances-lc"
             ]
           },
-          "priority": 1,
+          "priority": 3,
           "period": {
             "from": 1980,
             "to": 1989
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "The marked body and specific radial peripheral-return lid resemble the 1980s design context; earlier and later Doufeu versions remain possible.",
-            "fr": "Le corps marqué et le couvercle à reliefs rayonnants et retour périphérique ressemblent au contexte des années 1980 ; des versions antérieures et ultérieures existent."
+            "en": "The marked body, DOUFEU COUSANCES lid and radial peripheral return support this comparison. Earlier and later Doufeu versions exist.",
+            "fr": "La cuve marquée, le couvercle DOUFEU COUSANCES et le retour périphérique rayonnant appuient cette comparaison. Il existe des versions antérieures et ultérieures."
           },
           "sources": [
             {
@@ -1547,27 +2500,34 @@
       ],
       "contexts": [
         {
-          "id": "cousances-doufeu-peripheral-1980s",
+          "id": "doufeu-early-catalogue-era",
           "kind": "historical-context-not-specimen-date",
           "eventType": "launch-or-catalogue",
           "period": {
-            "from": 1980,
-            "to": 1989
+            "from": 1933,
+            "to": 1939
           },
           "sources": [
             {
-              "id": "doufschmitt1980",
-              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
-              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
-              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
-              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+              "id": "doufbonmarche1933",
+              "title": "Au Bon Marché August 1933 impression for September offer",
+              "url": "https://gallica.bnf.fr/ark:/12148/bpt6k70546960/f19.item",
+              "locator": "Cover f1 and printed p17/f19 upper right, OG. 55248",
+              "kind": "dated retail catalogue impression/offer"
             },
             {
-              "id": "doufaujame1982",
-              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
-              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
-              "locator": "15 April 1982, Cousances Doufeu paragraph",
-              "kind": "contemporary commercial reporting"
+              "id": "doufsystemed1934",
+              "title": "Système D, October 1934, Le Doufeu",
+              "url": "https://gallica.bnf.fr/ark:/12148/bpt6k7407288k/f12.item",
+              "locator": "Printed p202/f12 upper left, section A–G",
+              "kind": "contemporary technical description and section"
+            },
+            {
+              "id": "doufstrasbourg1934",
+              "title": "Strassburger neueste Nachrichten, Auguste Eberhardt",
+              "url": "https://gallica.bnf.fr/ark:/12148/bd6t5959297w/f32.item",
+              "locator": "f32 upper right",
+              "kind": "contemporary illustrated retail offer"
             }
           ]
         }
@@ -1587,49 +2547,101 @@
           "id": "S3-2446B64C86AB41",
           "features": {
             "base": null,
-            "layout": null
+            "layout": null,
+            "underside": "dimples"
           },
           "candidateChronologyIds": [
-            "cousances-doufeu-peripheral-1980s"
+            "cousances-doufeu-peripheral-1980s",
+            "cousances-post1957"
           ]
         },
         {
           "id": "S3-A4B65F6A08B544",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle",
+              "opposed"
+            ],
+            "underside": "dimples"
           },
           "candidateChronologyIds": [
-            "cousances-doufeu-peripheral-1980s"
+            "cousances-doufeu-peripheral-1980s",
+            "cousances-post1957"
           ]
         },
         {
           "id": "S3-AF7F3BBD133D63",
           "features": {
             "base": "ribbed",
-            "layout": "opposed"
+            "layout": [
+              "opposed"
+            ],
+            "underside": "dimples"
           },
           "candidateChronologyIds": [
-            "cousances-doufeu-peripheral-1980s"
+            "cousances-doufeu-peripheral-1980s",
+            "cousances-post1957"
           ]
         },
         {
           "id": "S3-B81F9A740F87B3",
           "features": {
             "base": "ribbed",
-            "layout": "central-circle"
+            "layout": [
+              "central-circle"
+            ],
+            "underside": "dimples"
           },
           "candidateChronologyIds": [
-            "cousances-doufeu-peripheral-1980s"
+            "cousances-doufeu-peripheral-1980s",
+            "cousances-post1957"
           ]
         }
       ],
       "rules": [
         {
+          "id": "cousances-post1957",
+          "requires": {
+            "mark": [
+              "cousances-lc"
+            ]
+          },
+          "priority": 1,
+          "period": {
+            "from": 1957,
+            "to": null
+          },
+          "kind": "operational-estimate",
+          "explanation": {
+            "en": "The full body mark places the pot after the acquisition. It does not distinguish a particular generation.",
+            "fr": "La marque complète sur la cuve situe la pièce après le rachat sans identifier une génération précise."
+          },
+          "sources": [
+            {
+              "id": "couswittmann1961",
+              "title": "Michel Wittmann, Revue Géographique de l’Est 1(4), 1961",
+              "url": "https://doi.org/10.3406/rgest.1961.2419",
+              "locator": "Printed p325, pp334–335; PDF p4, pp13–14",
+              "kind": "contemporary industrial survey; retrospectively reported 1957 corporate event"
+            },
+            {
+              "id": "doufgent1959",
+              "title": "Industriemuseum Gent RE00001",
+              "url": "https://www.industriemuseum.be/nl/collectie-item/reclame-voor-kookpotten-van-het-merk-le-creuset",
+              "locator": "RE00001 upper Dou Feu panel and lower regulator panel",
+              "kind": "museum-assigned date of advertisement"
+            }
+          ]
+        },
+        {
           "id": "cousances-doufeu-peripheral-1980s",
           "requires": {
             "model": [
               "doufeu"
+            ],
+            "lidMark": [
+              "doufeu-cousances"
             ],
             "underside": [
               "radial-return"
@@ -1639,15 +2651,15 @@
               "cousances-lc"
             ]
           },
-          "priority": 1,
+          "priority": 3,
           "period": {
             "from": 1980,
             "to": 1989
           },
           "kind": "conditional-alternative",
           "explanation": {
-            "en": "The marked body and specific radial peripheral-return lid resemble the 1980s design context; earlier and later Doufeu versions remain possible.",
-            "fr": "Le corps marqué et le couvercle à reliefs rayonnants et retour périphérique ressemblent au contexte des années 1980 ; des versions antérieures et ultérieures existent."
+            "en": "The marked body, DOUFEU COUSANCES lid and radial peripheral return support this comparison. Earlier and later Doufeu versions exist.",
+            "fr": "La cuve marquée, le couvercle DOUFEU COUSANCES et le retour périphérique rayonnant appuient cette comparaison. Il existe des versions antérieures et ultérieures."
           },
           "sources": [
             {
@@ -1669,27 +2681,34 @@
       ],
       "contexts": [
         {
-          "id": "cousances-doufeu-peripheral-1980s",
+          "id": "doufeu-early-catalogue-era",
           "kind": "historical-context-not-specimen-date",
           "eventType": "launch-or-catalogue",
           "period": {
-            "from": 1980,
-            "to": 1989
+            "from": 1933,
+            "to": 1939
           },
           "sources": [
             {
-              "id": "doufschmitt1980",
-              "title": "Paul Schmitt / Cousances FR2490475A1 (EP0048653 family)",
-              "url": "https://patentimages.storage.googleapis.com/78/be/9c/fc62f41c696085/FR2490475A1.pdf#page=8",
-              "locator": "FR cover PDF1, pp3–5; p7 claims 1,4–6; p8 Figs1–2",
-              "kind": "French filing/priority; FR publication 1982-03-26; EP grant issue 1984-12-19"
+              "id": "doufbonmarche1933",
+              "title": "Au Bon Marché August 1933 impression for September offer",
+              "url": "https://gallica.bnf.fr/ark:/12148/bpt6k70546960/f19.item",
+              "locator": "Cover f1 and printed p17/f19 upper right, OG. 55248",
+              "kind": "dated retail catalogue impression/offer"
             },
             {
-              "id": "doufaujame1982",
-              "title": "Jany Aujame, Le Monde, La batterie des cordons-bleus",
-              "url": "https://www.lemonde.fr/archives/article/1982/04/15/la-batterie-des-cordons-bleus_2901904_1819218.html",
-              "locator": "15 April 1982, Cousances Doufeu paragraph",
-              "kind": "contemporary commercial reporting"
+              "id": "doufsystemed1934",
+              "title": "Système D, October 1934, Le Doufeu",
+              "url": "https://gallica.bnf.fr/ark:/12148/bpt6k7407288k/f12.item",
+              "locator": "Printed p202/f12 upper left, section A–G",
+              "kind": "contemporary technical description and section"
+            },
+            {
+              "id": "doufstrasbourg1934",
+              "title": "Strassburger neueste Nachrichten, Auguste Eberhardt",
+              "url": "https://gallica.bnf.fr/ark:/12148/bd6t5959297w/f32.item",
+              "locator": "f32 upper right",
+              "kind": "contemporary illustrated retail offer"
             }
           ]
         }
@@ -1709,7 +2728,8 @@
           "id": "S3-0B4E34126C34BE",
           "features": {
             "base": "ribbed",
-            "layout": null
+            "layout": null,
+            "handles": "ends"
           },
           "candidateChronologyIds": []
         },
@@ -1813,6 +2833,42 @@
               "kind": "contemporary illustrated commercial offer"
             }
           ]
+        },
+        {
+          "id": "design",
+          "kind": "historical-context-not-specimen-date",
+          "eventType": "design",
+          "period": {
+            "from": 1958,
+            "to": 1958
+          },
+          "sources": [
+            {
+              "id": "coquelle1958",
+              "title": "Le Creuset Archive Series: Designer Collections",
+              "url": "https://www.lecreuset.ca/en_CA/blog/archive-series-designer-collection.html",
+              "locator": "1958 section, July 2025",
+              "kind": "manufacturer retrospective collaboration and design association"
+            }
+          ]
+        },
+        {
+          "id": "catalogue",
+          "kind": "historical-context-not-specimen-date",
+          "eventType": "museum-catalogue",
+          "period": {
+            "from": 1958,
+            "to": 1975
+          },
+          "sources": [
+            {
+              "id": "coquelle1960pompidou",
+              "title": "Centre Pompidou Coquelle AM 2002-1-23",
+              "url": "https://www.centrepompidou.fr/en/ressources/oeuvre/cAbqA7",
+              "locator": "Creation date and design entry",
+              "kind": "institutional other-object/design date"
+            }
+          ]
         }
       ]
     },
@@ -1829,7 +2885,7 @@
         {
           "id": "S3-FB4E9A6F6A0263",
           "features": {
-            "base": null,
+            "base": "smooth",
             "layout": null
           },
           "candidateChronologyIds": []
@@ -1891,7 +2947,7 @@
         {
           "id": "S3-6A8E72E7925CC3",
           "features": {
-            "base": null,
+            "base": "smooth",
             "layout": null
           },
           "candidateChronologyIds": []
@@ -1899,7 +2955,7 @@
         {
           "id": "S3-D48404286F391D",
           "features": {
-            "base": null,
+            "base": "smooth",
             "layout": null
           },
           "candidateChronologyIds": []
@@ -1971,13 +3027,13 @@
             "en": "Oval",
             "fr": "Ovale"
           },
-          "photoId": "cousances-oval"
+          "photoId": "cousances-hero"
         },
         {
           "id": "rectangular",
           "label": {
-            "en": "Rectangular or oblong",
-            "fr": "Rectangulaire ou oblongue"
+            "en": "Rectangular",
+            "fr": "Rectangulaire"
           }
         },
         {
@@ -2006,15 +3062,15 @@
         {
           "id": "classic",
           "label": {
-            "en": "Classic casserole",
-            "fr": "Cocotte classique"
+            "en": "Classic cast-iron casserole",
+            "fr": "Cocotte classique en fonte"
           }
         },
         {
           "id": "doufeu",
           "label": {
-            "en": "Doufeu: recessed lid with radial underside",
-            "fr": "Doufeu : couvercle creux avec reliefs rayonnants"
+            "en": "Doufeu with a recessed water well",
+            "fr": "Doufeu à couvercle creux avec réserve d’eau"
           },
           "photoId": "doufeu-lid"
         },
@@ -2022,21 +3078,61 @@
           "id": "coquelle",
           "label": {
             "en": "Coquelle: rectangular body with end grips",
-            "fr": "Coquelle : corps rectangulaire avec prises aux extrémités"
-          }
+            "fr": "Coquelle à corps rectangulaire et poignées aux extrémités"
+          },
+          "photoId": "coquelle"
         },
         {
           "id": "mama",
           "label": {
             "en": "La Mama: rounded sculptural body",
-            "fr": "La Mama : corps arrondi sculptural"
-          }
+            "fr": "La Mama à corps arrondi sculptural"
+          },
+          "photoId": "mama"
         },
         {
           "id": "other",
           "label": {
             "en": "Another design",
             "fr": "Autre dessin"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "handles",
+      "label": {
+        "en": "What kind of handles does the body have?",
+        "fr": "Quelles poignées voyez-vous sur la cuve ?"
+      },
+      "options": [
+        {
+          "id": "loops",
+          "label": {
+            "en": "Two open loop handles",
+            "fr": "Deux anses ajourées"
+          },
+          "photoId": "handles"
+        },
+        {
+          "id": "ends",
+          "label": {
+            "en": "Attached end grips",
+            "fr": "Poignées rapportées aux extrémités"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Another construction",
+            "fr": "Autre construction"
           }
         },
         {
@@ -2060,7 +3156,8 @@
           "label": {
             "en": "Smooth field with raised peripheral foot",
             "fr": "Surface lisse avec pied périphérique en relief"
-          }
+          },
+          "photoId": "foot"
         },
         {
           "id": "smooth",
@@ -2147,10 +3244,9 @@
         {
           "id": "raw",
           "label": {
-            "en": "Exposed grey cast iron",
-            "fr": "Fonte grise brute"
-          },
-          "photoId": "cousances-raw-base"
+            "en": "Bare cast iron, no enamel",
+            "fr": "Fonte brute sans émail"
+          }
         },
         {
           "id": "dark-enamel",
@@ -2218,7 +3314,8 @@
           "label": {
             "en": "LE CREUSET",
             "fr": "LE CREUSET"
-          }
+          },
+          "photoId": "lc-mark"
         },
         {
           "id": "cousances",
@@ -2226,7 +3323,7 @@
             "en": "COUSANCES",
             "fr": "COUSANCES"
           },
-          "photoId": "cousances-raw-base"
+          "photoId": "cousances-mark"
         },
         {
           "id": "ac",
@@ -2268,9 +3365,18 @@
         {
           "id": "wordmark",
           "label": {
-            "en": "Raised LE CREUSET in the gap of three rings",
-            "fr": "LE CREUSET en relief dans l’ouverture de trois anneaux"
-          }
+            "en": "Raised LE CREUSET interrupts the middle of three raised rings",
+            "fr": "LE CREUSET en relief interrompt l’anneau médian de trois anneaux en relief"
+          },
+          "photoId": "wordmark"
+        },
+        {
+          "id": "rings",
+          "label": {
+            "en": "Rings but lettering or layout unclear",
+            "fr": "Anneaux visibles, inscription ou disposition incertaine"
+          },
+          "photoId": "rings"
         },
         {
           "id": "blank",
@@ -2285,6 +3391,59 @@
           "label": {
             "en": "Other marking or design",
             "fr": "Autre marque ou dessin"
+          }
+        },
+        {
+          "id": "missing",
+          "label": {
+            "en": "No lid to inspect",
+            "fr": "Pas de couvercle à examiner"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Not sure / not visible",
+            "fr": "Je ne sais pas / non visible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lidMark",
+      "label": {
+        "en": "Which words are on the lid itself?",
+        "fr": "Quelle inscription figure sur le couvercle lui-même ?"
+      },
+      "options": [
+        {
+          "id": "doufeu-cousances",
+          "label": {
+            "en": "DOUFEU COUSANCES",
+            "fr": "DOUFEU COUSANCES"
+          },
+          "photoId": "doufeu-lid"
+        },
+        {
+          "id": "par",
+          "label": {
+            "en": "COUSANCES PAR LE CREUSET",
+            "fr": "COUSANCES PAR LE CREUSET"
+          },
+          "photoId": "par-lid"
+        },
+        {
+          "id": "lc",
+          "label": {
+            "en": "LE CREUSET",
+            "fr": "LE CREUSET"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other or none",
+            "fr": "Autre ou aucune"
           }
         },
         {
@@ -2309,6 +3468,14 @@
             "en": "Radial ribs with a peripheral return",
             "fr": "Reliefs rayonnants avec retour périphérique"
           }
+        },
+        {
+          "id": "dimples",
+          "label": {
+            "en": "Rows of small bumps",
+            "fr": "Rangées de picots"
+          },
+          "photoId": "dimples"
         },
         {
           "id": "other",
@@ -2398,13 +3565,22 @@
   "colours": [
     {
       "id": "grenade",
+      "label": {
+        "en": "Arlequin · Grenade",
+        "fr": "Arlequin · Grenade"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1950,
       "kind": "collection",
-      "limitation": "Requires Arlequin collection finish, not a generic hue.",
       "source": {
+        "id": "col-arlequin-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1950 Arlequin collection + reproduced artwork"
+        "locator": "1950 Arlequin collection + reproduced artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2413,13 +3589,22 @@
     },
     {
       "id": "pamplemousse",
+      "label": {
+        "en": "Arlequin · Pamplemousse",
+        "fr": "Arlequin · Pamplemousse"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1950,
       "kind": "collection",
-      "limitation": "Requires Arlequin collection finish, not a generic hue.",
       "source": {
+        "id": "col-arlequin-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1950 Arlequin collection + reproduced artwork"
+        "locator": "1950 Arlequin collection + reproduced artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2428,13 +3613,22 @@
     },
     {
       "id": "anthracite",
+      "label": {
+        "en": "Arlequin · Anthracite",
+        "fr": "Arlequin · Anthracite"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1950,
       "kind": "collection",
-      "limitation": "Requires Arlequin collection finish, not a generic hue.",
       "source": {
+        "id": "col-arlequin-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1950 Arlequin collection + reproduced artwork"
+        "locator": "1950 Arlequin collection + reproduced artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2443,13 +3637,22 @@
     },
     {
       "id": "vert-florentin",
+      "label": {
+        "en": "Arlequin · Vert Florentin",
+        "fr": "Arlequin · Vert Florentin"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1950,
       "kind": "collection",
-      "limitation": "Requires Arlequin collection finish, not a generic hue.",
       "source": {
+        "id": "col-arlequin-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1950 Arlequin collection + reproduced artwork"
+        "locator": "1950 Arlequin collection + reproduced artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2458,28 +3661,45 @@
     },
     {
       "id": "rayure",
+      "label": {
+        "en": "Rayure",
+        "fr": "Rayure"
+      },
+      "note": {
+        "en": "Round pieces with a vertical striped gradient only. The retrospective is inconsistent.",
+        "fr": "Uniquement pour le dégradé à rayures verticales des pièces rondes. La rétrospective est contradictoire."
+      },
       "from": 1950,
       "kind": "collection",
-      "limitation": "1950s working context; retrospective heading conflicts with prose. Require vertical striped-gradient pattern; round scope.",
       "source": {
+        "id": "col-rayure-round-2025",
         "title": "La série des archives: La cocotte ronde",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-round-dutch-oven.html",
-        "locator": "Rayure round cocotte retrospective section"
+        "locator": "Rayure round cocotte retrospective section",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
-        "S2-FD61D208BF36",
-        "S2-6E8C5A8E7009"
+        "S2-FD61D208BF36"
       ]
     },
     {
       "id": "jaune-elysee",
+      "label": {
+        "en": "Jaune Élysée",
+        "fr": "Jaune Élysée"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1955,
       "kind": "launch-context",
-      "limitation": "Named Jaune Élysée, not generic yellow.",
       "source": {
+        "id": "col-elysee-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1955 Jaune Élysée retrospective section"
+        "locator": "1955 Jaune Élysée retrospective section",
+        "kind": "retrospective_launch_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2488,13 +3708,22 @@
     },
     {
       "id": "bleu-gauloises",
+      "label": {
+        "en": "Bleu Gauloises",
+        "fr": "Bleu Gauloises"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1960,
       "kind": "decade-context",
-      "limitation": "1960s named Gauloises narrative, not all blue; earlier generic blue is documented.",
       "source": {
+        "id": "col-gauloises-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1960s Bleu Gauloises retrospective section"
+        "locator": "1960s Bleu Gauloises retrospective section",
+        "kind": "retrospective_decade_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2503,13 +3732,22 @@
     },
     {
       "id": "bleu-bell",
+      "label": {
+        "en": "Bleu Bell / Belle",
+        "fr": "Bleu Bell / Belle"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1970,
       "kind": "launch-context",
-      "limitation": "Bleu Bell/Belle named finish, not generic blue.",
       "source": {
+        "id": "col-bleu-belle-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1970 Bleu Bell + reproduced Bleu Belle ad"
+        "locator": "1970 Bleu Bell + reproduced Bleu Belle ad",
+        "kind": "retrospective_launch_claim_with_reproduced_ad"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2518,13 +3756,22 @@
     },
     {
       "id": "caviar",
+      "label": {
+        "en": "US Iron · Caviar",
+        "fr": "US Iron · Caviar"
+      },
+      "note": {
+        "en": "US advertising documents the named finish. The first use may differ.",
+        "fr": "Une publicité américaine montre ce coloris nommé. Sa première utilisation peut différer."
+      },
       "from": 1981,
       "kind": "advertising-context",
-      "limitation": "Circa 1981 US Iron advertising; not an exact universal first-use date or generic black/red.",
       "source": {
+        "id": "col-caviar-rouge-1981",
         "title": "Metropolitan Home Oct 1981",
         "url": "https://www.usmodernist.org/MHO/MHO-1981-10.pdf#page=124",
-        "locator": "PDF p124"
+        "locator": "PDF p124",
+        "kind": "period_brand_claim_of_new_colours_text"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2533,13 +3780,22 @@
     },
     {
       "id": "rouge",
+      "label": {
+        "en": "US Iron · Rouge",
+        "fr": "US Iron · Rouge"
+      },
+      "note": {
+        "en": "US advertising documents the named finish. The first use may differ.",
+        "fr": "Une publicité américaine montre ce coloris nommé. Sa première utilisation peut différer."
+      },
       "from": 1981,
       "kind": "advertising-context",
-      "limitation": "Circa 1981 US Iron advertising; not an exact universal first-use date or generic black/red.",
       "source": {
+        "id": "col-caviar-rouge-1981",
         "title": "Metropolitan Home Oct 1981",
         "url": "https://www.usmodernist.org/MHO/MHO-1981-10.pdf#page=124",
-        "locator": "PDF p124"
+        "locator": "PDF p124",
+        "kind": "period_brand_claim_of_new_colours_text"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2548,13 +3804,22 @@
     },
     {
       "id": "pueblo-saphir",
+      "label": {
+        "en": "Pueblo · Saphir",
+        "fr": "Pueblo · Saphir"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1995,
       "kind": "collection",
-      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
       "source": {
+        "id": "col-pueblo-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1995 Pueblo + reproduced collection artwork"
+        "locator": "1995 Pueblo + reproduced collection artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2563,13 +3828,22 @@
     },
     {
       "id": "pueblo-vert-chasseur",
+      "label": {
+        "en": "Pueblo · Vert Chasseur",
+        "fr": "Pueblo · Vert Chasseur"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1995,
       "kind": "collection",
-      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
       "source": {
+        "id": "col-pueblo-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1995 Pueblo + reproduced collection artwork"
+        "locator": "1995 Pueblo + reproduced collection artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2578,13 +3852,22 @@
     },
     {
       "id": "pueblo-brun",
+      "label": {
+        "en": "Pueblo · Brun",
+        "fr": "Pueblo · Brun"
+      },
+      "note": {
+        "en": "Use only a documented match to this named finish or collection. A similar hue is insufficient.",
+        "fr": "Vérifiez le nom du coloris ou de la collection dans un document. Une teinte ressemblante ne suffit pas."
+      },
       "from": 1995,
       "kind": "collection",
-      "limitation": "Require Pueblo finish/collection identity; gingerbread interior is supporting evidence, not proof by itself.",
       "source": {
+        "id": "col-pueblo-2025",
         "title": "La série des archives: Nos couleurs",
         "url": "https://www.lecreuset.ca/fr_CA/blogue/archive-series-colours.html",
-        "locator": "1995 Pueblo + reproduced collection artwork"
+        "locator": "1995 Pueblo + reproduced collection artwork",
+        "kind": "retrospective_collection_claim"
       },
       "familyIds": [
         "S2-FD61D208BF36",
@@ -2592,5 +3875,5 @@
       ]
     }
   ],
-  "version": "6cc35a64a5d281c4"
+  "version": "9bd9cc87e66f94f8"
 }

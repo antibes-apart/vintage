@@ -6,6 +6,10 @@
 
 **Parallel infrastructure:** [SEO Opportunity Engine fixture pilot](docs/project-brain/features/SEO-OPPORTUNITY-ENGINE.md); this does not change numbered roadmap status.
 
+## Interactive dating tools
+
+- 🟡 [Bilingual hub and guided comparisons](docs/project-brain/execution-logs/2027-01-02-dating-tools-review.md) for nine reviewed families. Draft review in progress. Counters remain disabled.
+
 ## Post-audit: existing URL improvements
 
 - 🟡 [Individual saucepans and graduated sets](docs/project-brain/COOK-NEXT-100-TRACKER.md#individual-saucepans-and-graduated-sets) on the existing archive hubs and four bilingual records. Pending review and release.
@@ -54,7 +58,7 @@ export of 30 Sep – 11 Nov 2026 (119 clicks, 3,533 impressions, CTR 3.4%, avera
 
 Status keys: ✅ done (tested locally) · 🟡 done in code, waiting for external setup · ⬜ to do
 
-Last updated: 2026-12-28
+Last updated: 2027-01-02
 
 🟡 [La Mama museum specimen comparison](docs/project-brain/execution-logs/2026-12-23-la-mama-smithsonian-comparator.md): clarify overall dimensions and dating boundaries in the existing bilingual model field guide; candidate checks and owner release approval pending.
 

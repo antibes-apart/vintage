@@ -193,7 +193,7 @@ test('guide product sections show only matching available pieces, or a fallback 
       // Interactive tools are not editorial product guides and do not imply stock.
       if (['vintage-cookware-dating-tools.html', 'le-creuset-dating-tool.html', 'cousances-dating-tool.html'].includes(file)) {
         assert.match(html, /rel="canonical"/);
-        assert.doesNotMatch(html, /track\\.js|\/events/);
+        assert.doesNotMatch(html, /track\.js|\/events/);
         continue;
       }
       const section = html.match(/<section class="guide-section guide-shop[^"]*"[\s\S]*?<\/section>/);

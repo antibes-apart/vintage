@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'../..');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dating-browser-'));
  let server,browser;
  try{
-  for(const p of ['scripts/dating-tools/build.cjs','data/dating-tools/family-memory.public.v1.json','js/dating-tools-engine.js','js/dating-tools-ui.js','js/dating-tools-counter.js','css/dating-tools.css']){
+  for(const p of ['scripts/dating-tools/build.cjs','scripts/dating-tools/validate.cjs','scripts/dating-tools/publication.json','data/dating-tools/family-memory.public.v1.json','js/dating-tools-engine.js','js/dating-tools-ui.js','js/dating-tools-counter.js','css/dating-tools.css']){
    fs.mkdirSync(path.dirname(path.join(dir,p)),{recursive:true});fs.copyFileSync(path.join(root,p),path.join(dir,p));
   }
   for(const l of ['en','fr']){fs.mkdirSync(path.join(dir,l,'guides'),{recursive:true});fs.writeFileSync(path.join(dir,l,'guides/le-creuset-dating-guide.html'),'<html><head></head><body><h1>Guide</h1></body></html>');}
@@ -28,7 +28,11 @@ const root=path.resolve(__dirname,'../..');
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(base+'/fr/guides/vintage-cookware-dating-tools.html');
   await page.getByRole('link',{name:'Commencer l’identification'}).first().click();
-  for(const [name,value] of [['shape','round'],['model','classic'],['mark','lc'],['base','smooth'],['finish','raw'],['layout','unknown'],['lid','blank'],['knob','round'],['assembly','compatible']]){
+  const answers={shape:'round',model:'classic',mark:'lc',base:'smooth',finish:'raw',lid:'blank',knob:'round',assembly:'compatible'};
+  for(let i=0;i<20;i++){
+   const radio=page.locator('[data-dating-tool] input[type=radio]').first();
+   if(!await radio.count())break;
+   const name=await radio.getAttribute('name'),value=answers[name]||'unknown';
    await page.locator('input[name="'+name+'"][value="'+value+'"]').check();
    await page.getByRole('button',{name:'Continuer'}).click();
   }

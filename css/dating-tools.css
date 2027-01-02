@@ -3,10 +3,16 @@
 .dt-page *{box-sizing:border-box}
 .dt-page{margin:0;background:var(--dt-paper);color:var(--dt-ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 .dt-header,.dt-footer{display:flex;justify-content:space-between;align-items:center;padding:1rem max(1rem,calc((100vw - 70rem)/2));background:#fff;border-bottom:1px solid var(--dt-line)}
-.dt-main{max-width:70rem;margin:auto;padding:2rem 1rem 4rem}
+.dt-main{max-width:70rem;margin:auto;padding:2rem 1rem 4rem;overflow-wrap:anywhere}
 .dt-main h1{font:clamp(2rem,5vw,3.3rem)/1.12 Georgia,serif;max-width:22ch}
 .dt-main h2,.dt-main h3{line-height:1.25}
-.dt-main p{max-width:72ch}
+.dt-main p{max-width:72ch;margin:.65rem 0}
+.dt-main ul{padding-left:1.25rem}
+.dt-main h4,.dt-main details,.dt-main [data-dating-tool]>label{display:block;margin-top:1rem}
+.dt-main summary{cursor:pointer;min-height:44px}
+.dt-main summary:focus-visible{outline:3px solid #1666a0;outline-offset:3px}
+.dt-main [data-dating-tool]{margin:1.5rem 0}
+.dt-main [data-dating-tool] h2{margin-bottom:.75rem}
 .dt-page a,.dating-tools-discovery a{color:var(--dt-accent);text-underline-offset:.18em}
 .dt-page a:focus-visible,.dt-page button:focus-visible,.dt-page input:focus-visible,.dt-page select:focus-visible,.dating-tools-discovery a:focus-visible{outline:3px solid #1666a0;outline-offset:3px}
 .dt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;margin:2rem 0}
@@ -15,11 +21,15 @@
 .dt-card>div,.dt-result{padding:1.15rem}
 .dt-button{display:inline-block;background:var(--dt-accent);color:white;border:0;border-radius:.35rem;padding:.7rem 1rem;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .dt-button:disabled{opacity:.55;cursor:not-allowed}
-[data-dating-tool] fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+[data-dating-tool] fieldset{border:0;min-width:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;align-items:start}
 [data-dating-tool] legend{font-size:1.4rem;font-weight:650;margin-bottom:1rem}
-.dt-option{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;background:white;border:1px solid var(--dt-line);padding:.8rem;border-radius:.5rem;cursor:pointer}
+.dt-option{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;background:white;border:1px solid var(--dt-line);padding:.8rem;border-radius:.5rem;cursor:pointer}
+.dt-option input{width:1.25rem;height:1.25rem;accent-color:var(--dt-accent);margin-top:.15rem}
+.dt-option small,.dt-option img{grid-column:1 / -1}
+.dt-option small{color:var(--dt-muted)}
+.dt-option:has(input:focus-visible){outline:3px solid #1666a0;outline-offset:3px}
 .dt-option:has(input:checked){border-color:var(--dt-accent);box-shadow:0 0 0 1px var(--dt-accent)}
-.dt-option img{width:100%;height:9rem;object-fit:contain;order:1}
+.dt-option img{width:100%;height:clamp(11rem,52vw,15rem);object-fit:contain}
 .dt-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
 .dt-result{margin:1rem 0}
 [data-dating-tool] form>.dt-button{margin-top:1rem}
@@ -35,3 +45,5 @@
 .dt-page .guide-breadcrumb{background:transparent;border:0;padding:0}
 .dt-page .guide-breadcrumb a{color:rgb(107,83,68);text-decoration:none}
 .dt-page .guide-breadcrumb ol{list-style:none}
+.dt-card figcaption{font-size:.9rem;color:var(--dt-muted);padding:.5rem 1.15rem 0}
+.dt-card .dt-button,.dating-tools-discovery a.dt-button{color:white}
