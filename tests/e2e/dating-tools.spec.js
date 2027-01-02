@@ -197,3 +197,16 @@ test('model search and earlier-answer review preserve only valid answers',async(
  await tool.getByRole('button',{name:'Continue'}).click();
  await expect(tool.locator('input[name="model"]:checked')).toHaveCount(0);
 });
+
+test('reviewed Futura photo is displayed only as a model example',async({page})=>{
+ await page.goto('/fr/guides/le-creuset-dating-tool.html');
+ const tool=page.locator('[data-dating-tool]');
+ for(const [name,value] of [['category','cocottes'],['shape','round']]){
+  await tool.locator('input[name="'+name+'"][value="'+value+'"]').check();
+  await tool.getByRole('button',{name:'Continuer'}).click();
+ }
+ const option=tool.locator('label.dt-option').filter({has:page.locator('input[name="model"][value="S2-89015CF5D245"]')});
+ await expect(option.locator('img')).toHaveAttribute('alt','Futura de Jean-Louis Barrault');
+ await expect(option.locator('img')).toHaveAttribute('src',/le-creuset-jean-louis-barrault-futura.jpeg$/);
+ await expect.poll(()=>option.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+});

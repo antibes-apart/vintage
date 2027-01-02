@@ -62,7 +62,7 @@ test('colour refinement is conditional and bounded by base interval',()=>{
 test('static build emits six indexable routes and idempotent guide links',()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'dating-build-'));
  try{
-  for(const p of ['scripts/dating-tools/build.cjs','scripts/dating-tools/validate.cjs','scripts/dating-tools/publication.json','data/dating-tools/family-memory.public.v1.json']){
+  for(const p of ['scripts/dating-tools/build.cjs','scripts/dating-tools/validate.cjs','scripts/dating-tools/publication.json','data/dating-tools/family-memory.public.v1.json','docs/dating-tools/public-photo-editorial-catalogue.json']){
    fs.mkdirSync(path.dirname(path.join(tmp,p)),{recursive:true});fs.copyFileSync(path.join(root,p),path.join(tmp,p));
   }
   for(const l of ['en','fr']){fs.mkdirSync(path.join(tmp,l,'guides'),{recursive:true});fs.writeFileSync(path.join(tmp,l,'guides/le-creuset-dating-guide.html'),'<html><head></head><body><h1>Guide</h1></body></html>');}
@@ -114,7 +114,8 @@ test('the build pins the exact JSON, checks active photographs and fails closed 
  assert.deepEqual(validate(bytes),data);
  assert.throws(()=>validate(JSON.stringify({...data,customer:'example'})),/Unreviewed/);
  const published=load(root);
- assert.equal(published.photos.length,data.photos.length);
+ assert.equal(published.photos.length,data.photos.length+1);
+ assert.deepEqual(published.photos.find(p=>p.id==='editorial-futura').modelIds,['S2-510F2AD954F9','S2-89015CF5D245']);
  const listing=data.photos.find(p=>p.id==='wordmark');
  assert(!available(root,listing,[]));
  assert(!available(root,{...listing,src:'/items/../secret.jpg'},[]));

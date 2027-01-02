@@ -138,6 +138,15 @@
     reviewAnswers();
   }
 
+  function photoFor(question, opt) {
+    const editorial = question.id === 'model'
+      ? [...photos.values()].find(p => p.modelIds?.includes(opt.id)) : null;
+    const classic = question.id === 'model' && opt.id === 'classic' && answers.category === 'cocottes'
+      ? (brand === 'Le Creuset' && answers.shape === 'round' ? photos.get('lc-hero')
+        : brand === 'Cousances' && answers.shape === 'oval' ? photos.get('cousances-hero') : null) : null;
+    return photos.get(opt.photoId) || editorial || classic;
+  }
+
   function option(question, opt, previous) {
     const row = el('label', null, 'dt-option');
     const input = el('input');
@@ -149,13 +158,13 @@
     title.id = 'dt-option-' + opt.id;
     input.setAttribute('aria-labelledby', title.id);
     row.append(input, title);
-    const photo = photos.get(opt.photoId);
+    const photo = photoFor(question, opt);
     if (photo) {
       const img = el('img');
       img.src = photo.src;
       img.alt = photo.label[lang];
       img.loading = 'lazy';
-      const caption = el('small', t('Example only. ', 'Exemple uniquement. ') + photo.label[lang]);
+      const caption = el('small', t('Example only. ', 'Exemple uniquement. ') + (photo.caption?.[lang] || photo.label[lang]));
       caption.id = 'dt-caption-' + opt.id;
       input.setAttribute('aria-describedby', caption.id);
       row.append(img, caption);
@@ -168,7 +177,7 @@
     const question = DatingEngine.next(data, brand, answers);
     if (!question) return showResult();
 
-    if (question.id === 'model' && question.options.some(opt => !['unknown','other'].includes(opt.id) && !photos.has(opt.photoId))) {
+    if (question.id === 'model' && question.options.some(opt => !['unknown','other'].includes(opt.id) && !photoFor(question, opt))) {
       root.append(el('p', t('Some designs have no verified photograph here. Use the description or select “Not sure”.',
         'Certains modèles n’ont pas de photo vérifiée ici. Utilisez la description ou choisissez « Je ne sais pas ».')));
     }

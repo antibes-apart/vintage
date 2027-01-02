@@ -62,6 +62,19 @@ function load(root) {
   const items = fs.existsSync(catalogue) ? JSON.parse(fs.readFileSync(catalogue)).items : [];
   // Never reuse a replaced image or republish a withdrawn listing by path alone.
   data.photos = data.photos.filter(p => available(root, p, items));
+  // Editorial photographs are a public, pinned visual aid, never chronology.
+  const editorialBytes=fs.readFileSync(path.join(root,'docs/dating-tools/public-photo-editorial-catalogue.json'));
+  assert.equal(digest(editorialBytes),approved.editorialCatalogueSha256,'Unreviewed editorial catalogue');
+  const editorial=JSON.parse(editorialBytes);
+  assert.equal(editorial.schemaVersion,1);
+  for(const entry of editorial.images.filter(p=>p.modelIds)){
+    assert(!data.photos.some(p=>p.id===entry.id),'Duplicate editorial photo');
+    assert(entry.modelIds.length && entry.modelIds.every(id=>data.families.some(f=>f.id===id)),
+      'Unknown editorial model');
+    const photo={id:entry.id,src:'/'+entry.path,sourcePage:entry.sourcePage,
+      label:{en:entry.en.label,fr:entry.fr.label},caption:{en:entry.en.caption,fr:entry.fr.caption},modelIds:entry.modelIds};
+    if(available(root,photo,items))data.photos.push(photo);
+  }
   return data;
 }
 module.exports = {load, validate, available};

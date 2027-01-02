@@ -91,3 +91,10 @@ To generate it after a local build, run
 `node scripts/dating-tools/preview.cjs /path/to/empty-directory`. Choose a
 directory outside the checkout. The output contains only public projection
 data and validated public assets.
+
+
+The website also pins the public editorial catalogue by checksum. Its Futura
+photograph is tied only to the two reviewed Futura design IDs and appears as an
+illustration, not a date. The build checks both language guide pages and the
+image hash before including it. Removing or changing the photograph requires a
+new editorial review and checksum update.

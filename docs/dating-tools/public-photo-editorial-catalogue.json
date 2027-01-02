@@ -122,6 +122,25 @@
       },
       "sourcePage": "/en/collection/le-creuset-cousances-doufeu-cast-iron-cocotte.html",
       "usage": "Existing public Cook & Collect asset; illustrative, not proof of date or family assignment"
+    },
+    {
+      "id": "editorial-futura",
+      "path": "img/guides/le-creuset/archive/le-creuset-jean-louis-barrault-futura.jpeg",
+      "feature": "model",
+      "sourcePage": "/en/guides/vintage-le-creuset.html",
+      "modelIds": [
+        "S2-510F2AD954F9",
+        "S2-89015CF5D245"
+      ],
+      "en": {
+        "label": "Futura by Jean-Louis Barrault",
+        "caption": "One photographed Futura example; compare the bridge grip and body. This does not establish a date."
+      },
+      "fr": {
+        "label": "Futura de Jean-Louis Barrault",
+        "caption": "Un exemplaire Futura photographié ; comparez la prise en pont et le corps. Cette image ne date pas la pièce."
+      },
+      "usage": "Original Cook & Collect photograph; design attribution confirmed in the published guide, not a specimen date."
     }
   ]
 }
