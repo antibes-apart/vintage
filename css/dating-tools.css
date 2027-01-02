@@ -47,3 +47,14 @@
 .dt-page .guide-breadcrumb ol{list-style:none}
 .dt-card figcaption{font-size:.9rem;color:var(--dt-muted);padding:.5rem 1.15rem 0}
 .dt-card .dt-button,.dating-tools-discovery a.dt-button{color:white}
+
+/* Native controls remain usable with keyboard, zoom and small screens. */
+.dt-option[hidden] { display: none; }
+.dt-model-filter { margin: 0 0 1rem; }
+.dt-model-filter label { display: block; font-weight: 600; }
+.dt-model-filter input { width: min(100%, 30rem); padding: .65rem; font: inherit; }
+.dt-model-filter p:empty { display: none; }
+.dt-review { margin: 1.25rem 0; }
+.dt-review summary { cursor: pointer; font-weight: 600; }
+.dt-review li { margin: .5rem 0; }
+.dt-review .dt-button { margin-left: .5rem; padding: .3rem .6rem; }

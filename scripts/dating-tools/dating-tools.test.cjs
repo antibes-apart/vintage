@@ -79,20 +79,28 @@ test('static build emits six indexable routes and idempotent guide links',()=>{
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
 
-test('counter exposes only thresholded aggregates and rejects cross-origin writes',async()=>{
+test('counter publishes only a global threshold and fails closed without rate limiting',async()=>{
  const {handleDatingCounts}=await import('./counter-worker.mjs');
- const counts=new Map([['Le Creuset',99]]);
- const db={prepare(sql){return {bind(brand){return {async run(){counts.set(brand,(counts.get(brand)||0)+1);}};},
+ const counts=new Map([['Le Creuset',99],['Cousances',0]]);
+ const db={prepare(){return {bind(brand){return {async run(){counts.set(brand,(counts.get(brand)||0)+1);}};},
   async all(){return {results:[...counts].map(([brand,completed])=>({brand,completed}))};}};}};
- const env={DATING_COUNTS:db},url='https://cookandcollect.eu/api/dating-counts';
- assert.equal((await (await handleDatingCounts(new Request(url),env)).json()).total,null);
- const post=(origin,brand)=>new Request(url,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({brand})});
+ const env={DATING_COUNTS:db,DATING_RATE_LIMITER:{async limit(){return {success:true};}}};
+ const url='https://cookandcollect.eu/api/dating-counts';
+ const read=async()=>await (await handleDatingCounts(new Request(url),env)).json();
+ const post=(origin,brand,extra={})=>new Request(url,{method:'POST',headers:{Origin:origin,
+  'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',...extra},body:JSON.stringify({brand})});
+ assert.deepEqual(await read(),{total:null});
  assert.equal((await handleDatingCounts(post('https://evil.example','Le Creuset'),env)).status,403);
  assert.equal((await handleDatingCounts(post('https://cookandcollect.eu','Other'),env)).status,400);
+ assert.equal((await handleDatingCounts(post('https://cookandcollect.eu','Le Creuset'),{DATING_COUNTS:db})).status,503);
+ assert.equal((await handleDatingCounts(post('https://cookandcollect.eu','Le Creuset'),{...env,DATING_RATE_LIMITER:{async limit(){return {success:false};}}})).status,429);
+ assert.equal((await handleDatingCounts(post('https://cookandcollect.eu','Le Creuset',{'Sec-GPC':'1'}),env)).status,204);
+ assert.equal(counts.get('Le Creuset'),99);
  assert.equal((await handleDatingCounts(post('https://cookandcollect.eu','Le Creuset'),env)).status,204);
- const publicCounts=await (await handleDatingCounts(new Request(url),env)).json();
- assert.equal(publicCounts.total,100);assert.equal(publicCounts.brands['Le Creuset'],100);assert.equal(publicCounts.brands.Cousances,null);
+ assert.deepEqual(await read(),{total:100});
+ counts.set('Cousances',1);assert.deepEqual(await read(),{total:101});
 });
+
 test('browser scripts parse',()=>{
  const vm=require('node:vm');
  for(const f of ['dating-tools-engine.js','dating-tools-ui.js','dating-tools-counter.js']){
@@ -177,7 +185,7 @@ test('optional aggregate adapter separates thresholds and rejects sensitive or u
   return {all:async()=>({results:[{brand:'Le Creuset',completed:99},{brand:'Cousances',completed:1}]})};
  }}};
  assert.deepEqual(await (await handleDatingCounts(new Request(url),env)).json(),
-  {total:100,brands:{'Le Creuset':null,Cousances:null}});
+  {total:100});
  const send=(value,headers)=>handleDatingCounts(new Request(url,{method:'POST',headers:{
   Origin:'https://cookandcollect.eu','Content-Type':'application/json',...headers},body:JSON.stringify(value)}),env);
  const body={brand:'Cousances'};
@@ -263,4 +271,21 @@ test('named Cousances models keep the acquisition phase only, with a literal cas
  for(const extra of [{material:'unknown'},{mark:'ac'},{mark:'cousances'},{mark:'unknown',lidMark:'par'}]){
   assert.deepEqual(run(extra),[]);
  }
+});
+
+
+test('review bundle is isolated, noindex and contains the six actual routes',()=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'dating-preview-'));
+ try{
+  cp.execFileSync(process.execPath,[path.join(root,'scripts/dating-tools/preview.cjs'),tmp]);
+  for(const lang of ['en','fr'])for(const slug of ['vintage-cookware-dating-tools','le-creuset-dating-tool','cousances-dating-tool']){
+   const html=fs.readFileSync(path.join(tmp,lang,'guides',slug+'.html'),'utf8');
+   assert.match(html,/noindex,nofollow/);
+   assert.doesNotMatch(html,/data-dating-counter=/);
+   assert(html.includes('href="/'+lang+'/guides/le-creuset-dating-tool.html"')||slug!=='vintage-cookware-dating-tools');
+  }
+  assert(fs.existsSync(path.join(tmp,'js/dating-tools-engine.js')));
+  assert(fs.existsSync(path.join(tmp,'fonts/inter-latin.woff2')));
+  assert.throws(()=>cp.execFileSync(process.execPath,[path.join(root,'scripts/dating-tools/preview.cjs'),tmp],{stdio:'pipe'}));
+ }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });

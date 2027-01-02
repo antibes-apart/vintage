@@ -172,3 +172,28 @@ test('lid alone cannot trigger a body colour refinement or a completion',async({
  await expect(tool.locator('select')).toHaveCount(0);
  expect(sent).toEqual([]);
 });
+
+test('model search and earlier-answer review preserve only valid answers',async({page})=>{
+ await page.goto('/en/guides/le-creuset-dating-tool.html');
+ const tool=page.locator('[data-dating-tool]');
+ await tool.locator('input[name="category"][value="cocottes"]').check();
+ await tool.getByRole('button',{name:'Continue'}).click();
+ await tool.locator('input[name="shape"][value="round"]').check();
+ await tool.getByRole('button',{name:'Continue'}).click();
+ const search=tool.getByRole('searchbox',{name:'Search model names'});
+ await expect(search).toBeVisible();
+ await search.fill('doufeu');
+ await expect(tool.locator('input[name="model"][value="S2-6CF3408D725A"]')).toBeVisible();
+ await expect(tool.locator('input[name="model"][value="classic"]')).toBeHidden();
+ await tool.locator('input[name="model"][value="S2-6CF3408D725A"]').check();
+ await search.fill('classic');
+ await expect(tool.getByRole('button',{name:'Continue'})).toBeDisabled();
+ await tool.locator('input[name="model"][value="classic"]').check();
+ await tool.getByRole('button',{name:'Continue'}).click();
+ await tool.getByText('Review your answers').click();
+ await tool.locator('.dt-review li').filter({hasText:'What shape is the body?'}).getByRole('button',{name:'Edit'}).click();
+ await expect(tool.locator('input[name="shape"][value="round"]')).toBeChecked();
+ await tool.locator('input[name="shape"][value="oval"]').check();
+ await tool.getByRole('button',{name:'Continue'}).click();
+ await expect(tool.locator('input[name="model"]:checked')).toHaveCount(0);
+});

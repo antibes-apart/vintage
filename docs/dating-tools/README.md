@@ -53,10 +53,41 @@ Other choices use descriptions, including all 103 added family selectors.
 Shared shape and feature illustrations are examples only. No new family-specific
 image rights were presumed. A raw iron surface has no verified photograph here.
 
-## Optional counters remain disabled
+## Optional global counter: release gate
 
-No production endpoint, D1 binding, migration or event registration is made here. Leave `CC_DATING_COUNTER_PATH` unset. The commercial events endpoint does not accept these sessions. Never reuse a purchase event or send questionnaire data to it.
+The static site does not write or read counters by default. A completed supported
+estimate can increment a private per-maker aggregate, once per attempt. Only the
+global total is exposed, and only from 100 sessions onward. No brand subtotals
+are returned: subtraction must not disclose a small brand count. These are
+sessions, not distinct objects or people. Repeated visits can still affect totals.
+No answers, photos, referrers or identifiers are stored in D1. The browser
+honours Global Privacy Control and the endpoint honours Sec-GPC.
 
-The local mock tests the optional same-origin handler. A session qualifies once it reaches a supported estimate without a conflict. Back and colour changes do not increment it again. Starting over clears the attempt without recording a completion. The only possible request body contains the maker. It includes no answers, identifier, image, referrer or credentials. Global Privacy Control suppresses the requests. Totals combine both languages and apply the threshold of 100 independently to the hub and each brand. These are completed sessions. Anonymous aggregates cannot establish distinct objects or prevent repeat visits. Exact totals may allow a smaller brand value to be inferred by subtraction.
+The optional Cloudflare adapter in `scripts/dating-tools/counter-worker.mjs`
+requires a private `DATING_COUNTS` D1 binding and a `DATING_RATE_LIMITER`
+binding for writes. The limiter receives the Cloudflare-provided client IP as
+an ephemeral key; the application does not persist it. Missing or failed
+limiting blocks writes. Configure a conservative limit and verify the binding
+in a staging environment. Rate limits are not proof of distinct visitors.
 
-Before activation obtain separate infrastructure and privacy approval. Validate rate limits and abuse controls, bind the approved database to `DATING_COUNTS`, provision the reviewed schema separately, verify the handler at the same-origin `/api/dating-counts` route and reconcile the aggregate totals privately. Only then configure that exact build path with approval. The default site contains no public usage count.
+Activation requires separate owner approval for infrastructure, privacy and
+release. Verify that Cloudflare can route the exact same-origin
+`/api/dating-counts` path to the adapter without disrupting GitHub Pages;
+do not assume DNS proxying is enabled. Provision and migrate the private
+binding, test the route and rollback, then set `CC_DATING_COUNTER_PATH` to
+that exact path for the approved site build. Never point it at the commerce
+events endpoint. Until all checks pass, leave the environment variable unset.
+
+## Review without publishing
+
+The Dating Tools PR's unit workflow uploads a `dating-tools-review` artifact
+for the exact reviewed commit. Download and extract it, then run
+`python3 -m http.server 8080` from the extracted directory and open
+`http://localhost:8080/`. The six pages and their assets are local, counters
+are disabled, and the bundle carries noindex metadata. Other site links point
+to the public site. The preview is not a production deployment.
+
+To generate it after a local build, run
+`node scripts/dating-tools/preview.cjs /path/to/empty-directory`. Choose a
+directory outside the checkout. The output contains only public projection
+data and validated public assets.

@@ -72,7 +72,6 @@ for(const lang of ['en','fr']){
   const embedded=JSON.stringify(publicData(b.id)).replace(/</g,'\\u003c');
   body='<p><a href="'+route(lang,hub)+'">'+esc(t.back)+'</a></p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p>'+
    '<p>'+esc(t.method)+'</p><section data-dating-tool data-brand="'+esc(b.id)+'" data-counter-endpoint="'+esc(endpoint)+'"></section>'+
-   (endpoint?'<p data-dating-counter="'+esc(endpoint)+'" data-brand="'+esc(b.id)+'" hidden></p><script defer src="/js/dating-tools-counter.js"></script>':'')+
    '<p data-dating-fallback>'+esc(t.nojs)+'</p><script id="dating-data" type="application/json">'+embedded+'</script>'+
    '<p>'+guideLink(b)+'</p>';
   write(lang+'/guides/'+tool(b)+'.html',shell(lang,tool(b),title,desc,body,true));urls.push(site+route(lang,tool(b)));

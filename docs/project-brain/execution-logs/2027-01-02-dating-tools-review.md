@@ -20,3 +20,12 @@ states when model-specific examples are unavailable. The static build pins the
 public projection to its source commit and checksum. No external analysis, new
 historical research, deployment, tracking activation or database change is involved.
 Verify the exact commit checks before considering a separate release.
+
+## Follow-up review
+
+The model selector now filters long lists by bilingual labels and lets visitors
+edit an earlier answer without retaining dependent answers. The global counter
+adapter exposes no brand subtotals and fails closed on writes without a
+configured rate limiter. No infrastructure or counter is activated.
+The exact-commit CI can export an isolated six-page review bundle; its assets
+are public and its pages are noindex. Production release remains separate.

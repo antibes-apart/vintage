@@ -68,6 +68,58 @@
     root.scrollIntoView({block: 'start'});
   }
 
+  // Editing an earlier answer invalidates all later dependent answers.
+  function reviewAnswers() {
+    if (!history.length) return;
+    const details = el('details', null, 'dt-review');
+    details.append(el('summary', t('Review your answers', 'Revoir vos réponses')));
+    const list = el('ol');
+    history.forEach((key, index) => {
+      const row = el('li');
+      const question = questions.get(key);
+      row.append(el('span', question.label[lang] + ' · ' + (label(key, answers[key]) || '')));
+      row.append(button(t('Edit', 'Modifier'), () => {
+        const previous = answers[key];
+        for (const later of history.slice(index)) delete answers[later];
+        history.splice(index);
+        render(previous);
+      }));
+      list.append(row);
+    });
+    details.append(list);
+    root.append(details);
+  }
+
+  // Large model lists remain a native, keyboard-accessible radio group.
+  function addModelFilter(form, fieldset, submit) {
+    const wrap = el('div', null, 'dt-model-filter');
+    const caption = el('label', t('Search model names', 'Rechercher un nom de modèle'));
+    const input = el('input');
+    input.type = 'search';
+    input.id = 'dt-model-search';
+    caption.htmlFor = input.id;
+    input.autocomplete = 'off';
+    const status = el('p');
+    status.setAttribute('role', 'status');
+    const norm = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    input.addEventListener('input', () => {
+      const terms = norm(input.value).split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const row of fieldset.querySelectorAll('.dt-option')) {
+        const radio = row.querySelector('input');
+        const text = norm(row.textContent);
+        const show = ['unknown', 'other'].includes(radio.value) || terms.every(term => text.includes(term));
+        row.hidden = !show;
+        if (show) visible++;
+        else if (radio.checked) radio.checked = false;
+      }
+      submit.disabled = !fieldset.querySelector('input[type="radio"]:checked');
+      status.textContent = t('Options shown: ', 'Options affichées : ') + visible;
+    });
+    wrap.append(caption, input, status);
+    form.append(wrap);
+  }
+
   function nav() {
     const row = el('div', null, 'dt-actions');
     if (history.length) row.append(button(t('Back', 'Retour'), () => {
@@ -83,6 +135,7 @@
       render();
     }));
     root.append(row);
+    reviewAnswers();
   }
 
   function option(question, opt, previous) {
@@ -129,6 +182,7 @@
     submit.type = 'submit';
     submit.disabled = !fieldset.querySelector('input:checked');
     fieldset.addEventListener('change', () => { submit.disabled = false; });
+    if (question.id === 'model' && question.options.length > 8) addModelFilter(form, fieldset, submit);
     form.append(fieldset, submit);
     form.addEventListener('submit', event => {
       event.preventDefault();
