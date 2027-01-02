@@ -28,6 +28,18 @@ jobs:
       - name: Run build and unit tests
         run: npm run test:unit
 
+      - name: Prepare isolated Dating Tools review bundle
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'draft/interactive-dating-tools-20270101'
+        run: node scripts/dating-tools/preview.cjs "$RUNNER_TEMP/dating-tools-preview"
+      - name: Upload Dating Tools review bundle
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'draft/interactive-dating-tools-20270101'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dating-tools-review
+          path: ${{ runner.temp }}/dating-tools-preview
+          retention-days: 7
+          if-no-files-found: error
+
   e2e-desktop:
     name: browser / desktop-chromium
     runs-on: ubuntu-latest

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editorial copy only; historical claims and intervals must be rendered from validated Family Memory export.",
+  "en": {
+    "hubTitle": "Vintage Cookware Dating Tools",
+    "hubIntro": "Compare your cookware with photographs and choose the details you can see. The tool uses these answers to suggest compatible models and an approximate period where the historical record supports one.",
+    "method": "Check the shape, base, lid and markings together. A colour or a single mark rarely dates a piece on its own.",
+    "lcTitle": "Le Creuset Dating Tool",
+    "lcSummary": "Compare base types, lid designs, markings and enamel finishes to explore likely manufacturing generations.",
+    "cousancesTitle": "Cousances Dating Tool",
+    "cousancesSummary": "Compare André and AC markings, lid construction and base details to explore historic Cousances models.",
+    "start": "Start identification",
+    "unsure": "Not sure / not visible",
+    "result": "Your estimated result",
+    "noDate": "The available evidence does not support a production interval for this model. See the historical context below.",
+    "colourLimit": "Colour can support a narrower estimate, but lighting and similar finishes can make it uncertain."
+  },
+  "fr": {
+    "hubTitle": "Outils de datation des ustensiles de cuisine anciens",
+    "hubIntro": "Comparez votre ustensile aux photographies et sélectionnez les détails visibles. L’outil propose des modèles compatibles et une période approximative lorsque les sources le permettent.",
+    "method": "Examinez ensemble la forme, le fond, le couvercle et les marquages. Une couleur ou une marque isolée suffit rarement à dater une pièce.",
+    "lcTitle": "Outil de datation Le Creuset",
+    "lcSummary": "Comparez les fonds, les couvercles, les marquages et les émaux pour explorer les générations de fabrication probables.",
+    "cousancesTitle": "Outil de datation Cousances",
+    "cousancesSummary": "Comparez les marquages André et AC, la construction du couvercle et le fond pour explorer les modèles Cousances anciens.",
+    "start": "Commencer l’identification",
+    "unsure": "Je ne sais pas / non visible",
+    "result": "Votre estimation",
+    "noDate": "Les éléments disponibles ne permettent pas de proposer une période de fabrication pour ce modèle. Consultez le contexte historique ci-dessous.",
+    "colourLimit": "La couleur peut affiner une estimation, mais l’éclairage et les émaux similaires peuvent créer une incertitude."
+  }
+}
